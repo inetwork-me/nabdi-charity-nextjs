@@ -1,1 +1,116 @@
-{}
+{
+  "summary": {
+    "banner": {
+      "title": "Offers are sealed until {date}",
+      "received": "{count, plural, =0 {No offers have arrived yet.} one {You have # offer from an approved provider.} other {You have # offers from approved providers.}}",
+      "opens": "{days, plural, =0 {They all open together today, and nobody can see them before.} one {They all open together in # day, and nobody can see them before.} other {They all open together in # days, and nobody can see them before.}}",
+      "daysLeft": "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
+      "published": "Published {date}",
+      "opensOn": "Opens {date}"
+    },
+    "details": {
+      "title": "Case details",
+      "specialty": "Specialty",
+      "procedure": "Procedure",
+      "city": "City",
+      "priority": "Priority",
+      "deadline": "Offers deadline",
+      "budget": "Estimated budget",
+      "publishedBy": "Published by",
+      "budgetValue": "{amount} · for you only",
+      "twin": "{hijri} · {gregorian}",
+      "by": "{name} · {date}"
+    },
+    "providers": {
+      "title": "What providers see",
+      "badge": "No personal data"
+    },
+    "beneficiary": {
+      "title": "Beneficiary",
+      "badge": "Hidden from providers",
+      "mobile": "Mobile",
+      "nameShownTo": "Name shown to",
+      "chosenOnly": "Chosen provider only"
+    },
+    "payment": {
+      "title": "Payment",
+      "hold": "Hold in Nabdi",
+      "on": "On",
+      "off": "Off",
+      "deposit": "Deposit",
+      "depositValue": "{pct}% after choosing",
+      "method": "Payment method"
+    },
+    "stages": {
+      "title": "Case stages"
+    }
+  },
+  "files": {
+    "pdf": "PDF",
+    "image": "{ext}",
+    "imageLong": "{ext} image",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "sharedPdf": "shared with providers",
+    "sharedImage": "shared with providers",
+    "internal": "charity only"
+  },
+  "documentsTab": {
+    "logTitle": "Case log",
+    "logEmpty": "Nothing has happened yet."
+  },
+  "offersTab": {
+    "title": "{count, plural, one {# offer sealed until {date}} other {# offers sealed until {date}}}",
+    "text": "They all open together, then you compare them with a Nabdi summary.",
+    "arrived": "Arrived {date} · {time}",
+    "emptyTitle": "No offers yet",
+    "emptyBody": "We sent the case to matching providers. Each offer shows here, sealed until {date}.",
+    "openedTitle": "Offers are open"
+  },
+  "dialogs": {
+    "extend": {
+      "title": "Extend the offers deadline",
+      "desc": "Providers who sent offers can update them until the new deadline.",
+      "date": "New deadline",
+      "hint": "{gregorian} · you can extend by up to {days, plural, one {# day} other {# days}}",
+      "reason": "Reason",
+      "notify": "{count, plural, =0 {We tell the matching providers about the new deadline.} one {We tell the provider who sent an offer about the new deadline.} =2 {We tell the two providers about the new deadline.} =3 {We tell the three providers about the new deadline.} =4 {We tell the four providers about the new deadline.} =5 {We tell the five providers about the new deadline.} =6 {We tell the six providers about the new deadline.} =7 {We tell the seven providers about the new deadline.} =8 {We tell the eight providers about the new deadline.} =9 {We tell the nine providers about the new deadline.} =10 {We tell the ten providers about the new deadline.} other {We tell the # providers about the new deadline.}}",
+      "cancel": "Cancel",
+      "submit": "Extend deadline",
+      "errNotLater": "Choose a date after the current deadline",
+      "errTooFar": "You can extend by up to {days} days only"
+    },
+    "cancel": {
+      "title": "Cancel case {id}?",
+      "desc": "{count, plural, =0 {The case is cancelled and we tell the providers. You can’t undo this.} one {The sealed offer is deleted without being opened, and we tell the provider. You can’t undo this.} =2 {The two offers are deleted without being opened, and we tell the providers. You can’t undo this.} =3 {The three offers are deleted without being opened, and we tell the providers. You can’t undo this.} =4 {The four offers are deleted without being opened, and we tell the providers. You can’t undo this.} =5 {The five offers are deleted without being opened, and we tell the providers. You can’t undo this.} =6 {The six offers are deleted without being opened, and we tell the providers. You can’t undo this.} =7 {The seven offers are deleted without being opened, and we tell the providers. You can’t undo this.} =8 {The eight offers are deleted without being opened, and we tell the providers. You can’t undo this.} =9 {The nine offers are deleted without being opened, and we tell the providers. You can’t undo this.} =10 {The ten offers are deleted without being opened, and we tell the providers. You can’t undo this.} other {The # offers are deleted without being opened, and we tell the providers. You can’t undo this.}}",
+      "descDraft": "The draft is cancelled and stays under Drafts & cancelled. You can’t undo this.",
+      "keep": "No, keep it",
+      "confirm": "Cancel case"
+    },
+    "addDoc": {
+      "title": "Add a document to the case",
+      "desc": "Choose who sees it. Internal documents are never sent to providers.",
+      "visibility": "Who sees it",
+      "shared": "Shared with providers",
+      "sharedDesc": "We hide personal data before it’s shared",
+      "internal": "Internal, charity only",
+      "internalDesc": "Never shown to any provider",
+      "willHide": "We check the file and hide the name, ID number and mobile in the copy providers see. The original stays with you.",
+      "cancel": "Cancel",
+      "submit": "Add document"
+    }
+  },
+  "toasts": {
+    "extended": {
+      "title": "Deadline extended",
+      "body": "Offers open on {date}."
+    },
+    "cancelled": {
+      "title": "Case cancelled",
+      "body": "We told the providers and deleted the sealed offers."
+    },
+    "doc": {
+      "title": "Document added",
+      "body": "It’s now under Documents & log."
+    }
+  }
+}

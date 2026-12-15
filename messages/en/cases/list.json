@@ -1,1 +1,78 @@
-{}
+{
+  "list": {
+    "filters": {
+      "search": "Search by case number or procedure",
+      "specialty": "Specialty",
+      "allSpecialties": "All specialties",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "reset": "Clear filters",
+      "results": "{count, plural, =0 {No cases} one {# case} other {# cases}}",
+      "statuses": {
+        "sealed": "Has sealed offers",
+        "awaitingOffers": "Awaiting offers",
+        "waiting": "Offers waiting",
+        "committee": "With committee",
+        "awaitingDate": "Awaiting date confirmation",
+        "booked": "Booked · deposit paid",
+        "awaitingConfirmation": "Awaiting your confirmation",
+        "dispute": "Dispute under review",
+        "completed": "Completed",
+        "draft": "Draft",
+        "cancelled": "Cancelled",
+        "noOffers": "Closed with no offers"
+      }
+    },
+    "stats": {
+      "label": "Cases summary",
+      "active": "Active cases",
+      "activeCaption": "Last published {date}",
+      "toDecide": "Offers to decide",
+      "toDecideCaption": "{count, plural, =0 {Nothing waiting for you} one {Across # case} other {Across # cases}}",
+      "inProgress": "In progress",
+      "inProgressCaption": "{count, plural, =0 {None awaiting your confirmation} other {# awaiting your confirmation}}",
+      "held": "Held in Nabdi",
+      "heldCaption": "{count, plural, =0 {Nothing held right now} one {For # case in progress} other {For # cases in progress}}"
+    },
+    "columns": {
+      "case": "Case",
+      "beneficiary": "Beneficiary",
+      "provider": "Provider",
+      "deadline": "Offers deadline",
+      "treatment": "Treatment date",
+      "completedOn": "Completed on",
+      "updated": "Last updated",
+      "status": "Status",
+      "budget": "Budget",
+      "offerTotal": "Offer total",
+      "paid": "Paid",
+      "actions": "Actions",
+      "caseId": "Case number",
+      "specialty": "Specialty"
+    },
+    "table": {
+      "caption": "My cases · {tab}"
+    },
+    "menu": {
+      "trigger": "Options for {id}",
+      "label": "{id} · {title}",
+      "view": "View case",
+      "edit": "Edit case",
+      "extend": "Extend deadline",
+      "copy": "Copy as a new case",
+      "cancel": "Cancel case"
+    },
+    "empty": {
+      "tabTitle": "No cases here yet",
+      "tabBody": "Cases show up here as soon as they reach this stage.",
+      "filteredTitle": "No cases match your search",
+      "filteredBody": "Try another word or clear the filters."
+    },
+    "toasts": {
+      "exported": {
+        "title": "Cases file ready",
+        "body": "An Excel file of the listed cases has downloaded."
+      }
+    }
+  }
+}

@@ -1,1 +1,78 @@
-{}
+{
+  "list": {
+    "filters": {
+      "search": "دوّر برقم الحالة أو الإجراء",
+      "specialty": "التخصص",
+      "allSpecialties": "كل التخصصات",
+      "status": "الوضع",
+      "allStatuses": "كل الأوضاع",
+      "reset": "مسح الفلاتر",
+      "results": "{count, plural, =0 {ما فيه حالات} one {حالة وحدة} two {حالتين} few {# حالات} many {# حالة} other {# حالة}}",
+      "statuses": {
+        "sealed": "فيها عروض مغلقة",
+        "awaitingOffers": "بانتظار العروض",
+        "waiting": "عروض تنتظركم",
+        "committee": "عند اللجنة",
+        "awaitingDate": "بانتظار تأكيد الموعد",
+        "booked": "محجوز · دُفع العربون",
+        "awaitingConfirmation": "بانتظار تأكيدكم",
+        "dispute": "اعتراض قيد المراجعة",
+        "completed": "مكتملة",
+        "draft": "مسودة",
+        "cancelled": "ملغاة",
+        "noOffers": "انتهت بدون عروض"
+      }
+    },
+    "stats": {
+      "label": "ملخص الحالات",
+      "active": "حالات نشطة",
+      "activeCaption": "آخر حالة انتشرت {date}",
+      "toDecide": "عروض تنتظر قراركم",
+      "toDecideCaption": "{count, plural, =0 {ما فيه عروض تنتظركم} one {في حالة وحدة} two {في حالتين} few {في # حالات} many {في # حالة} other {في # حالة}}",
+      "inProgress": "في التنفيذ",
+      "inProgressCaption": "{count, plural, =0 {ما فيه شي ينتظر تأكيدكم} one {وحدة تنتظر تأكيدكم} two {ثنتين تنتظر تأكيدكم} few {# تنتظر تأكيدكم} many {# تنتظر تأكيدكم} other {# تنتظر تأكيدكم}}",
+      "held": "محجوز في نبضي",
+      "heldCaption": "{count, plural, =0 {ما فيه مبالغ محجوزة} one {لحالة وحدة في التنفيذ} two {لحالتين في التنفيذ} few {لـ# حالات في التنفيذ} many {لـ# حالة في التنفيذ} other {لـ# حالة في التنفيذ}}"
+    },
+    "columns": {
+      "case": "الحالة",
+      "beneficiary": "المستفيد",
+      "provider": "المزود",
+      "deadline": "آخر موعد للعروض",
+      "treatment": "موعد العلاج",
+      "completedOn": "اكتملت في",
+      "updated": "آخر تحديث",
+      "status": "الوضع",
+      "budget": "الميزانية",
+      "offerTotal": "قيمة العرض",
+      "paid": "المدفوع",
+      "actions": "الإجراءات",
+      "caseId": "رقم الحالة",
+      "specialty": "التخصص"
+    },
+    "table": {
+      "caption": "حالاتي · {tab}"
+    },
+    "menu": {
+      "trigger": "خيارات {id}",
+      "label": "‏{id} · {title}",
+      "view": "شوف الحالة",
+      "edit": "عدّل الحالة",
+      "extend": "مدّد الموعد",
+      "copy": "انسخها كحالة جديدة",
+      "cancel": "ألغِ الحالة"
+    },
+    "empty": {
+      "tabTitle": "ما فيه حالات هنا للحين",
+      "tabBody": "أول ما توصل حالة لهالمرحلة بتلقونها هنا.",
+      "filteredTitle": "ما لقينا حالات تطابق بحثكم",
+      "filteredBody": "جرّبوا كلمة ثانية أو امسحوا الفلاتر."
+    },
+    "toasts": {
+      "exported": {
+        "title": "جهّزنا ملف الحالات",
+        "body": "نزل ملف Excel بالحالات الظاهرة."
+      }
+    }
+  }
+}

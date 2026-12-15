@@ -1,1 +1,139 @@
-{}
+{
+  "publish": {
+    "continue": "Continue",
+    "back": "Back",
+    "saveDraft": "Save as draft",
+    "publish": "Publish case",
+    "saveChanges": "Save changes",
+    "details": {
+      "beneficiaryGroup": "Beneficiary",
+      "beneficiary": "Beneficiary",
+      "beneficiaryPlaceholder": "Choose one of your beneficiaries",
+      "beneficiaryOption": "{name} · {id}",
+      "beneficiaryHint": "Their name and ID reach a provider only after you choose them.",
+      "procedureGroup": "Requested procedure",
+      "specialty": "Specialty",
+      "specialtyPlaceholder": "Choose the specialty",
+      "city": "City",
+      "cityPlaceholder": "Choose the city",
+      "procedure": "Procedure",
+      "description": "Description for providers",
+      "priority": "Priority",
+      "offersGroup": "Offers",
+      "deadline": "Offers deadline",
+      "deadlineSuffix": "Offers stay sealed until then",
+      "budget": "Estimated budget (optional)",
+      "budgetHint": "For you only. Providers don’t see it"
+    },
+    "report": {
+      "providerGroup": "Information for providers",
+      "age": "Age",
+      "ageUnit": "years",
+      "sex": "Sex",
+      "sexPlaceholder": "Choose",
+      "diagnosis": "Diagnosis",
+      "chronic": "Chronic conditions",
+      "declaration": "I confirm the files and details contain no beneficiary name or ID",
+      "checkOk": "{n, plural, one {We checked the file: no name, ID number or medical record number.} =2 {We checked both files: no name, ID number or medical record number.} other {We checked all # files: no name, ID number or medical record number.}}",
+      "kinds": {
+        "pdf": "PDF",
+        "jpg": "JPG",
+        "png": "PNG",
+        "image": "Image"
+      },
+      "pages": "{n, plural, one {# page} other {# pages}}"
+    },
+    "payment": {
+      "group": "Payment",
+      "hold": "Hold the amount in Nabdi until treatment is done",
+      "holdDesc": "The deposit is paid on booking. The rest stays held in Nabdi and reaches the provider after you confirm.",
+      "deposit": "Deposit on booking",
+      "depositHint": "From the charity policy",
+      "method": "Payment method",
+      "depositRow": "Deposit · after choosing an offer",
+      "restRow": "The rest · after treatment and the post-treatment report",
+      "committeeGroup": "Committee",
+      "committee": "Send the offers to the committee before choosing",
+      "committeeOptional": "Charity rule: the committee approves cases over {amount}. This case is below, so it’s optional.",
+      "committeeNoBudget": "Charity rule: the committee approves cases over {amount}. You haven’t set a budget, so it’s optional.",
+      "committeeRequired": "Charity rule: the committee approves cases over {amount}. This case’s budget is above it, so the offers go to the committee.",
+      "reviewGroup": "Review the case",
+      "edit": "Edit",
+      "editLabel": "Edit the case details",
+      "rows": {
+        "beneficiary": "Beneficiary",
+        "procedure": "Procedure",
+        "specialtyCity": "Specialty and city",
+        "priority": "Priority",
+        "deadline": "Offers deadline",
+        "files": "Files"
+      },
+      "beneficiaryHidden": "{name} · hidden from providers",
+      "filesValue": "{n, plural, one {# file without personal data} other {# files without personal data}}",
+      "consent": "I confirm the details are correct and the beneficiary agrees to share their report without their name"
+    },
+    "side": {
+      "seeTitle": "What providers see",
+      "see": {
+        "procedure": "Specialty, procedure and city",
+        "ageSex": "Age and sex",
+        "report": "The medical report, with personal data removed",
+        "deadline": "Offers deadline",
+        "identity": "Beneficiary name, ID and mobile",
+        "identityDesc": "Shown only to the provider you choose",
+        "budget": "Estimated budget",
+        "budgetDesc": "For you only"
+      },
+      "hideTitle": "How we hide personal data",
+      "hide": {
+        "read": "We read every page",
+        "readDesc": "We find names, ID, mobile and record numbers",
+        "cover": "We cover them before publishing",
+        "coverDesc": "Providers see a copy without personal data",
+        "check": "You check it yourselves",
+        "checkDesc": "Tap View before you continue"
+      },
+      "afterTitle": "After you publish",
+      "after": {
+        "notify": "We notify matching providers",
+        "notifyDesc": "{specialty} in {city}",
+        "sealed": "Offers arrive sealed",
+        "sealedDesc": "Nobody sees them before the deadline",
+        "open": "All open on {date}",
+        "compare": "You compare and choose",
+        "compareDesc": "With a neutral summary from Nabdi"
+      }
+    },
+    "found": {
+      "title": "We found personal data in the file",
+      "desc": "In {name}. We hide it in the copy providers see; the original stays with you.",
+      "listLabel": "Personal data we found",
+      "items": {
+        "name": "Beneficiary name",
+        "nationalId": "National ID number",
+        "mobile": "Mobile number"
+      },
+      "where": "Page {page} · line {line}",
+      "another": "Upload another file",
+      "hide": "Hide it and continue"
+    },
+    "toasts": {
+      "published": {
+        "title": "Case {id} published",
+        "body": "We’re notifying matching providers. Offers arrive sealed until {date}."
+      },
+      "saved": {
+        "title": "Changes saved",
+        "body": "Providers now see the updated case."
+      },
+      "draft": {
+        "title": "Draft saved",
+        "body": "Find it under Drafts & cancelled."
+      },
+      "hidden": {
+        "title": "Personal data hidden",
+        "body": "The file is ready for providers."
+      }
+    }
+  }
+}

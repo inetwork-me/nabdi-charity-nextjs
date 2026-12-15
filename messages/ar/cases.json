@@ -93,14 +93,14 @@
   },
   "log": {
     "filesChecked": "فحصنا الملفات وأخفينا البيانات الشخصية",
-    "published": "{name} نشرت الحالة",
+    "published": "{gender, select, m {{name} نشر الحالة} other {{name} نشرت الحالة}}",
     "sent": "أرسلنا الحالة لـ {count, plural, one {مزود واحد} two {مزودين اثنين} few {# مزودين} many {# مزود} other {# مزود}} في {city}",
     "offersArrived": "وصل أول عرضين (مغلقة)",
     "offerArrived": "{ordinal, select, 1 {وصل أول عرض (مغلق)} 2 {وصل عرض ثاني (مغلق)} 3 {وصل عرض ثالث (مغلق)} 4 {وصل عرض رابع (مغلق)} 5 {وصل عرض خامس (مغلق)} other {وصل عرض جديد (مغلق)}}",
     "extended": "مدّدنا موعد العروض لين {date}",
-    "cancelled": "{name} ألغت الحالة",
+    "cancelled": "{gender, select, m {{name} ألغى الحالة} other {{name} ألغت الحالة}}",
     "docAdded": "انضاف مستند: {name}",
-    "edited": "{name} عدّلت الحالة",
+    "edited": "{gender, select, m {{name} عدّل الحالة} other {{name} عدّلت الحالة}}",
     "at": "{date} · {time}"
   },
   "stages": {

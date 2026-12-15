@@ -10,6 +10,8 @@ const u = (id, ar, en, iniAr, iniEn, role, committee, title, extra = {}) => ({
   role,
   committee,
   title,
+  // Arabic verbs agree with the person («نورة نشرت» / «فهد نشر»): f · m.
+  gender: ['U-03', 'U-05', 'U-06', 'U-08'].includes(id) ? 'm' : 'f',
   status: 'active',
   ...extra,
 })

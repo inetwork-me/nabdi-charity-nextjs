@@ -38,14 +38,15 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraI
     router.replace({ pathname, query }, { locale: other.locale, scroll: false })
   }
   const items = [
-    { key: 'profile', icon: 'profile-circle', label: t('profile'), onSelect: go('profile') },
+    { key: 'profile', icon: 'user', label: t('profile'), onSelect: go('profile') },
     { key: 'settings', icon: 'setting-2', label: t('settings'), onSelect: go('settings') },
     { key: 'help', icon: 'message-question', label: t('help'), onSelect: go('help') },
     ...extraItems,
-    { key: 'language', icon: 'global', label: <span lang={other.locale}>{other.label}</span>, onSelect: switchLanguage },
+    { key: 'language', icon: 'translate', label: <span lang={other.locale}>{other.label}</span>, onSelect: switchLanguage },
     { key: 'logout', icon: 'logout', label: t('logout'), variant: 'destructive', separatorBefore: true, onSelect: onLogout ?? go('logout') },
   ]
-  const name = pick(user.name, locale)
+  // Figma 8:3925: AR label = name · role; EN 11:5261 = name only.
+  const name = locale === 'ar' && user.role ? `${pick(user.name, locale)} · ${pick(user.role, locale)}` : pick(user.name, locale)
 
   if (!desktop) return <ResponsiveMenu mode="mobile" title={name} trigger={trigger} items={items} />
 

@@ -10,9 +10,9 @@ export const NAV_GROUPS = [
     label: { ar: 'الحالات', en: 'Cases' },
     items: [
       { module: 'dashboard', href: '/', icon: 'category', label: { ar: 'الرئيسية', en: 'Home' } },
-      { module: 'cases', href: '/cases', icon: 'heart-add', label: { ar: 'حالاتي', en: 'My cases' } },
-      { module: 'offers', href: '/offers', icon: 'receipt-discount', label: { ar: 'عروض بانتظار القرار', en: 'Pending offers' } },
-      { module: 'beneficiaries', href: '/beneficiaries', icon: 'people', label: { ar: 'المستفيدون', en: 'Beneficiaries' } },
+      { module: 'cases', href: '/cases', icon: 'clipboard-text', label: { ar: 'حالاتي', en: 'My cases' } },
+      { module: 'offers', href: '/offers', icon: 'ticket-discount', label: { ar: 'عروض بانتظار القرار', en: 'Pending offers' } },
+      { module: 'beneficiaries', href: '/beneficiaries', icon: 'profile-2-user', label: { ar: 'المستفيدون', en: 'Beneficiaries' } },
     ],
   },
   {
@@ -20,14 +20,14 @@ export const NAV_GROUPS = [
     label: { ar: 'المال', en: 'Money' },
     items: [
       { module: 'payments', href: '/payments', icon: 'wallet-money', label: { ar: 'المدفوعات والفواتير', en: 'Payments & bills' } },
-      { module: 'reports', href: '/reports', icon: 'chart-2', label: { ar: 'التقارير', en: 'Reports' } },
+      { module: 'reports', href: '/reports', icon: 'graph', label: { ar: 'التقارير', en: 'Reports' } },
     ],
   },
   {
     key: 'charity',
     label: { ar: 'الجمعية', en: 'Charity' },
     items: [
-      { module: 'team', href: '/team', icon: 'profile-2user', label: { ar: 'الفريق والصلاحيات', en: 'Team & roles' } },
+      { module: 'team', href: '/team', icon: 'security-user', label: { ar: 'الفريق والصلاحيات', en: 'Team & roles' } },
       { module: 'notifications', href: '/notifications', icon: 'notification', label: { ar: 'الإشعارات', en: 'Notifications' } },
       { module: 'settings', href: '/settings', icon: 'setting-2', label: { ar: 'بيانات الجمعية', en: 'Settings' } },
       { module: 'help', href: '/help', icon: 'message-question', label: { ar: 'المساعدة', en: 'Help' } },
@@ -47,9 +47,9 @@ export const DEMO_CHARITY = {
   city: { ar: 'الرياض', en: 'Riyadh' },
 }
 export const DEMO_USER = {
-  initials: { ar: 'نق', en: 'NA' },
+  initials: { ar: 'نق', en: 'NQ' },
   name: { ar: 'نورة القحطاني', en: 'Noura Al-Qahtani' },
-  role: { ar: 'مدير الجمعية', en: 'Charity admin' },
+  role: { ar: 'مديرة الجمعية', en: 'Charity admin' },
 }
 
 /** Groups with hidden modules removed (and empty groups dropped). */

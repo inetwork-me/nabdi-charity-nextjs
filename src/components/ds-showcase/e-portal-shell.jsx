@@ -126,7 +126,7 @@ export function ShowcaseE() {
             <Tooltip open>
               <TooltipTrigger asChild>
                 <span className={railItemClass} aria-label={L(D.casesTip)}>
-                  <Icon name="heart-add" size={20} />
+                  <Icon name="clipboard-text" size={20} />
                 </span>
               </TooltipTrigger>
               <TooltipContent side={endSide}>{L(D.casesTip)}</TooltipContent>

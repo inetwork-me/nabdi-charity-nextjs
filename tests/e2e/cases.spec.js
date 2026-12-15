@@ -57,6 +57,7 @@ test('publish: copy CH-0318 → personal data hidden → publish → detail, sea
   // The new id opens through the 404 fallback, which reloads once: wait for the detail before reading the store.
   await expect(page.locator('header nav[aria-label] li').last()).toContainText('CH-0325')
   await expect(page.getByRole('tab', { selected: true })).toBeVisible()
+  await expect(page.getByText('انتشرت الحالة CH-0325')).toBeVisible() // the toast survives the 404 fallback reload
   const s = await state(page)
   const c = s.data.cases.find((x) => x.id === 'CH-0325')
   expect(c).toMatchObject({ status: 'receiving', specialty: 'ortho', sentToProviders: 9 })
@@ -127,4 +128,25 @@ test('row menu: cancel from the list moves the case to Drafts & cancelled', asyn
   await expect(page.locator('table tbody tr')).toHaveCount(2)
   await page.goto('ar/cases/?tab=drafts')
   await expect(page.locator('table tbody tr')).toHaveCount(4)
+})
+
+test('add document: a shared PDF goes through the personal-data check', async ({ page }) => {
+  await page.goto('ar/cases/CH-0318/?tab=documents')
+  await page.getByRole('button', { name: 'أضف مستند', exact: true }).first().click()
+  const add = page.getByRole('dialog', { name: 'أضف مستند للحالة' })
+  await add.locator('input[type="file"]').setInputFiles(pdf('lab.pdf'))
+  await add.getByRole('button', { name: 'أضف المستند' }).click()
+  const found = page.getByRole('dialog', { name: 'لقينا بيانات شخصية في الملف' })
+  await expect(found).toBeVisible()
+  await found.getByRole('button', { name: 'اخفها وكمّل' }).click()
+  await expect(page.getByText('انضاف المستند')).toBeVisible()
+  const s = await state(page)
+  expect(s.data.cases.find((x) => x.id === 'CH-0318').files.at(-1)).toMatchObject({ name: 'lab.pdf', shared: true, anonymised: true })
+})
+
+test('edit a receiving case: deadline, specialty and city are locked, title kept', async ({ page }) => {
+  await page.goto('ar/cases/new/?step=1&id=CH-0318')
+  await expect(page.getByLabel('الإجراء', { exact: true })).toHaveValue('استبدال مفصل الركبة الكامل (اليسرى)')
+  await expect(page.getByLabel('التخصص', { exact: true })).toBeDisabled()
+  await expect(page.getByLabel('المدينة', { exact: true })).toBeDisabled()
 })

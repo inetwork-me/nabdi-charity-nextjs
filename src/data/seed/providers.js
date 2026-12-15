@@ -13,7 +13,18 @@ export const providers = [
 ]
 
 /**
- * Approved providers in Nabdi's network per specialty in Riyadh (the charity sees only the count it was sent to;
+ * Approved providers in Nabdi's network per city and specialty (the charity sees only the count it was sent to;
  * the network itself is Nabdi's). Publishing a case "sends to" this many (CH-0318: 9 orthopaedic providers, B 2009:8799).
  */
-export const network = { ortho: 9, eye: 6, cardio: 4, neuro: 3, dental: 7, general: 8, physio: 5, ent: 4, gastro: 4, audio: 3 }
+export const network = {
+  riyadh: { ortho: 9, eye: 6, cardio: 4, neuro: 3, dental: 7, general: 8, physio: 5, ent: 4, gastro: 4, audio: 3 },
+  jeddah: { ortho: 7, eye: 5, cardio: 3, neuro: 2, dental: 6, general: 6, physio: 4, ent: 3, gastro: 3, audio: 2 },
+  makkah: { ortho: 4, eye: 3, cardio: 2, neuro: 1, dental: 4, general: 4, physio: 2, ent: 2, gastro: 2, audio: 1 },
+  madinah: { ortho: 4, eye: 3, cardio: 2, neuro: 1, dental: 4, general: 4, physio: 2, ent: 2, gastro: 2, audio: 1 },
+  dammam: { ortho: 5, eye: 4, cardio: 3, neuro: 2, dental: 5, general: 5, physio: 3, ent: 2, gastro: 2, audio: 2 },
+  qassim: { ortho: 3, eye: 2, cardio: 1, neuro: 1, dental: 3, general: 3, physio: 2, ent: 1, gastro: 1, audio: 1 },
+  abha: { ortho: 2, eye: 2, cardio: 1, neuro: 1, dental: 3, general: 3, physio: 1, ent: 1, gastro: 1, audio: 1 },
+  tabuk: { ortho: 2, eye: 1, cardio: 1, neuro: 1, dental: 2, general: 2, physio: 1, ent: 1, gastro: 1, audio: 1 },
+  hail: { ortho: 2, eye: 1, cardio: 1, neuro: 1, dental: 2, general: 2, physio: 1, ent: 1, gastro: 1, audio: 1 },
+  jazan: { ortho: 2, eye: 1, cardio: 1, neuro: 1, dental: 2, general: 2, physio: 1, ent: 1, gastro: 1, audio: 1 },
+}

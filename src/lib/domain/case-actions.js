@@ -6,10 +6,16 @@
 // is clean. «اخفها وكمّل» marks the file anonymised. The original stays with the charity.
 import { write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
-import { committeeRequired, extendLimit } from './cases'
+import { canCancel, committeeRequired, extendLimit } from './cases'
 
 const clone = (v) => JSON.parse(JSON.stringify(v))
 const nowIso = () => DEMO_NOW
+
+/** Approved providers Nabdi sends a case to: the network count for the specialty in that city (seed data.network). */
+export function providersFor(state, specialty, city) {
+  const n = state.data.network
+  return n?.[city]?.[specialty] ?? 0
+}
 
 /** Next case number: one more than the highest CH-#### in the store. */
 export function nextCaseId(state) {
@@ -59,7 +65,8 @@ function formToCase(state, form, base = {}) {
   const keep = (v, old) => (old && typeof old === 'object' && (old.ar === v || old.en === v) ? old : text(v))
   return {
     ...base,
-    title: keep(form.procedure, base.title) ?? base.title,
+    // The list title follows the procedure only when the procedure text was changed (caseToForm fills it from procedure).
+    title: keep(form.procedure, base.procedure ?? base.title) === (base.procedure ?? base.title) ? (base.title ?? text(form.procedure)) : text(form.procedure),
     procedure: keep(form.procedure, base.procedure ?? base.title),
     specialty: form.specialty || null,
     city: form.city || null,
@@ -90,12 +97,16 @@ export function publishCase(form, { id = null } = {}) {
   let out
   write((s) => {
     const existing = id ? s.data.cases.find((c) => c.id === id) : null
+    // Only a draft (publish it) or a receiving case (edit it) can come through here.
+    if (existing && !['draft', 'receiving'].includes(existing.status)) return void (out = null)
     const editing = existing && existing.status === 'receiving'
     const caseId = existing?.id ?? nextCaseId(s)
-    const sent = s.data.network?.[form.specialty] ?? 0
+    const sent = providersFor(s, form.specialty, form.city)
     const base = existing ? clone(existing) : { id: caseId }
     const c = formToCase(s, form, base)
     if (editing) {
+      // Providers were already sent the case and its deadline: those stay; the deadline moves only through Extend.
+      Object.assign(c, { deadline: existing.deadline, specialty: existing.specialty, city: existing.city })
       c.log = [...(existing.log ?? []), { type: 'edited', at: nowIso(), by: s.session.userId }]
     } else {
       Object.assign(c, {
@@ -163,7 +174,7 @@ export function cancelCase(id) {
   let out = false
   write((s) => {
     const c = s.data.cases.find((x) => x.id === id)
-    if (!c) return
+    if (!c || !canCancel(c)) return
     const deleted = s.data.offers.filter((o) => o.caseId === id && o.status === 'sealed').length
     s.data.offers = s.data.offers.filter((o) => !(o.caseId === id && o.status === 'sealed'))
     c.log = [...(c.log ?? []), { type: 'cancelled', at: nowIso(), by: s.session.userId, deleted }]
@@ -176,10 +187,15 @@ export function cancelCase(id) {
   return out
 }
 
-/** Add a document: shared (anonymised before it reaches providers) or internal (charity only). */
-export function addCaseDocument(id, file, { shared }) {
+/**
+ * Add a document: shared (anonymised before it reaches providers) or internal (charity only).
+ * A shared file with personal data needs «اخفها وكمّل» first: without `anonymised: true` it comes back as
+ * { ok: false, reason: 'personalData', record, findings } and nothing is saved.
+ */
+export function addCaseDocument(id, file, { shared, anonymised = false }) {
   const scan = scanFile(file)
   if (!scan.ok) return scan
+  if (shared && scan.findings.length && !anonymised) return { ok: false, reason: 'personalData', record: scan.record, findings: scan.findings }
   write((s) => {
     const c = s.data.cases.find((x) => x.id === id)
     if (!c) return

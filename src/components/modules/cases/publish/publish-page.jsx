@@ -21,6 +21,7 @@ import { formatHijri } from '@/lib/dates'
 import { caseDetailErrors, caseReportErrors, caseToForm, canEdit, emptyCaseForm } from '@/lib/domain/cases'
 import { publishCase, saveCaseDraft } from '@/lib/domain/case-actions'
 import { notify } from '@/components/nabdi/notify'
+import { queueToast } from '@/lib/pending-toast'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { StepIndicator } from '@/components/portal/compositions/shared/step-indicator'
@@ -206,12 +207,14 @@ function Wizard({ source, urlStep }) {
       id: source.mode === 'edit' || source.mode === 'draft' ? source.caseId : null,
     })
     dropSession(source.key)
+    if (!id) return // the case can no longer be published or edited (moved on in another tab)
+    // Shown on the case page: a new case's page loads through the 404 id fallback, which reloads the app.
     if (editing)
-      notify.success(t('publish.toasts.saved.title'), {
+      queueToast('success', t('publish.toasts.saved.title'), {
         description: t('publish.toasts.saved.body'),
       })
     else
-      notify.success(t('publish.toasts.published.title', { id }), {
+      queueToast('success', t('publish.toasts.published.title', { id }), {
         description: t('publish.toasts.published.body', {
           date: formatHijri(form.deadline, locale, { year: false }),
         }),
@@ -245,7 +248,7 @@ function Wizard({ source, urlStep }) {
           label={tsteps('label')}
         />
       </Card>
-      {step === 1 && <StepDetails form={form} update={update} beneficiaries={beneficiaries} nav={nav} />}
+      {step === 1 && <StepDetails form={form} update={update} beneficiaries={beneficiaries} nav={nav} locked={source.mode === 'edit'} />}
       {step === 2 && <StepReport form={form} update={update} nav={nav} fileUrls={fileUrls} />}
       {step === 3 && (
         <StepPayment

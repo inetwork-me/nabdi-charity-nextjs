@@ -20,10 +20,12 @@ export function SealedOfferCard({ n, arrival, className }) {
       <div className="flex items-start gap-3">
         <IconTile icon="lock" />
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="type-label text-foreground">{t('title')}</span>
-          {arrival && <span className="type-caption text-muted-foreground">{arrival}</span>}
+          <div className="flex items-start justify-between gap-2">
+            <span className="type-label text-foreground">{t('title')}</span>
+            <OfferBadge n={n} />
+          </div>
+          {arrival && <span className="type-caption whitespace-nowrap text-muted-foreground">{arrival}</span>}
         </div>
-        <OfferBadge n={n} />
       </div>
       <div className="flex flex-col gap-3" role="img" aria-label={t('hiddenLabel')}>
         {[0, 1, 2].map((i) => (

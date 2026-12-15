@@ -111,6 +111,40 @@ describe('actions', () => {
     expect(getState().data.offers.filter((o) => o.caseId === 'CH-0318')).toHaveLength(0)
     expect(C.caseTab(find('CH-0318'))).toBe('drafts')
   })
+  it('sent count follows the city: a Jeddah ortho case goes to the Jeddah network', () => {
+    const id = X.publishCase({ ...form(), city: 'jeddah' })
+    expect(find(id).sentToProviders).toBe(getState().data.network.jeddah.ortho)
+  })
+  it('editing a receiving case keeps its title, deadline, specialty and city', () => {
+    const before = find('CH-0318')
+    const f = C.caseToForm(getState(), before, 'ar')
+    X.publishCase({ ...f, deadline: '2027-03-01', specialty: 'eye', city: 'jeddah' }, { id: 'CH-0318' })
+    const c = find('CH-0318')
+    expect(c.title).toEqual(before.title)
+    expect(c).toMatchObject({ deadline: before.deadline, specialty: 'ortho', city: 'riyadh', status: 'receiving' })
+    expect(c.log.at(-1).type).toBe('edited')
+  })
+  it('a changed procedure becomes the new title', () => {
+    const f = C.caseToForm(getState(), find('CH-0318'), 'ar')
+    X.publishCase({ ...f, procedure: 'إجراء جديد' }, { id: 'CH-0318' })
+    expect(find('CH-0318').title.ar).toBe('إجراء جديد')
+  })
+  it('publish and cancel refuse cases that have moved on', () => {
+    const committee = find('CH-0322')
+    expect(X.publishCase(C.caseToForm(getState(), committee, 'ar'), { id: 'CH-0322' })).toBe(null)
+    expect(find('CH-0322').status).toBe('committee')
+    const done = getState().data.cases.find((c) => c.status === 'completed')
+    expect(X.cancelCase(done.id)).toBe(false)
+    expect(find(done.id).status).toBe('completed')
+  })
+  it('add document: a shared PDF with personal data needs «اخفها وكمّل» first', () => {
+    const file = { name: 'report.pdf', size: 1000, type: 'application/pdf' }
+    const n = find('CH-0318').files.length
+    expect(X.addCaseDocument('CH-0318', file, { shared: true })).toMatchObject({ ok: false, reason: 'personalData' })
+    expect(find('CH-0318').files).toHaveLength(n)
+    expect(X.addCaseDocument('CH-0318', file, { shared: true, anonymised: true })).toEqual({ ok: true })
+    expect(find('CH-0318').files.at(-1)).toMatchObject({ shared: true, anonymised: true })
+  })
   it('add document: internal stays internal', () => {
     X.addCaseDocument('CH-0318', { name: 'note.pdf', size: 1000, type: 'application/pdf' }, { shared: false })
     const f = find('CH-0318').files.at(-1)

@@ -93,7 +93,7 @@ export function DocumentsTab({ state, c }) {
   return (
     <div className="grid grid-cols-1 gap-6 max-md:gap-4 lg:grid-cols-2">
       <CaseCard className="h-full">
-        <DocsCardHead title={tp('caseTitle')} description={tp('caseDesc')} action={<AddDocButton onClick={() => setAdding(true)} />} />
+        <DocsCardHead title={tp('caseTitle')} description={tp('caseDesc')} action={['cancelled', 'completed', 'noOffers'].includes(c.status) ? null : <AddDocButton onClick={() => setAdding(true)} />} />
         {files.length > 0 && (
           <DocList
             dense

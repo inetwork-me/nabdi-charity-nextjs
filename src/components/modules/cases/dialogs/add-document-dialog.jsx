@@ -24,6 +24,7 @@ import {
 } from '@/components/nabdi/responsive-dialog'
 import { DocRow, Dropzone } from '@/components/portal/compositions/cases/documents'
 import { fileIcon, fileMeta } from '../detail/parts'
+import { PersonalDataDialog } from '../publish/personal-data-dialog'
 
 const isPdf = (m) => m.type === 'application/pdf' || /\.pdf$/i.test(m.name)
 
@@ -37,10 +38,14 @@ function AddBody({ caseId, onOpenChange, onDone }) {
 
   const pickedRecord = picked && { name: picked.name, kind: isPdf(picked) ? 'pdf' : 'image', shared }
 
-  const submit = () => {
+  // A shared file with personal data goes through «لقينا بيانات شخصية» first, like the Publish wizard.
+  const [found, setFound] = React.useState(null) // { record, findings }
+  const submit = (anonymised = false) => {
     if (!picked) return
-    const res = addCaseDocument(caseId, picked, { shared })
+    const res = addCaseDocument(caseId, picked, { shared, anonymised })
+    if (res?.reason === 'personalData') return setFound({ record: res.record, findings: res.findings })
     if (!res?.ok) return
+    setFound(null)
     notify.success(t('toasts.doc.title'), { description: t('toasts.doc.body') })
     onOpenChange(false)
     onDone?.()
@@ -84,10 +89,18 @@ function AddBody({ caseId, onOpenChange, onDone }) {
         <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
           {t('dialogs.addDoc.cancel')}
         </Button>
-        <Button type="button" onClick={submit} disabled={!picked}>
+        <Button type="button" onClick={() => submit()} disabled={!picked}>
           {t('dialogs.addDoc.submit')}
         </Button>
       </ResponsiveDialogFooter>
+      <PersonalDataDialog
+        pending={found}
+        onDrop={() => {
+          setFound(null)
+          setPicked(null)
+        }}
+        onHide={() => submit(true)}
+      />
     </>
   )
 }

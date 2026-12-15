@@ -37,7 +37,9 @@ const groupThousands = (v) => {
   return dec !== undefined ? `${g}.${dec.slice(0, 2)}` : g
 }
 
-export function StepDetails({ form, update, beneficiaries, nav }) {
+// `locked` (editing a case that's taking offers): providers already have its specialty, city and deadline, so those
+// fields are read-only here; the deadline moves only through «مدّد الموعد» (logged + providers told).
+export function StepDetails({ form, update, beneficiaries, nav, locked = false }) {
   const t = useTranslations('cases')
   const tp = useTranslations('cases.publish.details')
   const ts = useTranslations('cases.publish.side.see')
@@ -152,6 +154,7 @@ export function StepDetails({ form, update, beneficiaries, nav }) {
                 aria-describedby={p['aria-describedby']}
                 value={form.specialty || undefined}
                 onValueChange={set('specialty')}
+                disabled={locked}
                 placeholder={tp('specialtyPlaceholder')}
                 title={tp('specialty')}
                 options={SPECIALTIES.map((k) => ({
@@ -172,6 +175,7 @@ export function StepDetails({ form, update, beneficiaries, nav }) {
                 aria-describedby={p['aria-describedby']}
                 value={form.city || undefined}
                 onValueChange={set('city')}
+                disabled={locked}
                 placeholder={tp('cityPlaceholder')}
                 title={tp('city')}
                 options={CASE_CITIES.map((k) => ({
@@ -226,6 +230,7 @@ export function StepDetails({ form, update, beneficiaries, nav }) {
                 calendar="hijri"
                 value={form.deadline || undefined}
                 onChange={set('deadline')}
+                disabled={locked}
                 today={DEMO_TODAY}
                 minDate={minDeadline}
               />

@@ -17,6 +17,7 @@ import { RouteTop, useActiveTab } from './route-top'
 import { MODULES, matchRoute } from './routes'
 import { ModuleEmpty, ErrorWithIcon, PagePlaceholder, StateSkeleton } from './states'
 import { NotFoundView } from './not-found-view'
+import { HideNavCounts } from '@/components/portal/app-shell/page-crumbs'
 
 /** Page column: top, then the body; 24 between them. */
 export function PageStack({ children }) {
@@ -66,6 +67,8 @@ export function ModulePage() {
   const user = useCurrentUser()
   const m = matchRoute(pathname)
   const exists = useStore((s) => (m ? recordExists(s, m.route.path, m.params) : false))
+  // A charity that just got approved (Wave 2 «ادخلوا البوابة»): first-run greeting, no sidebar counters (A 59:6342).
+  const firstRun = useStore((s) => s.session.firstRun)
   const labels = useStore(
     (s) => (m ? labelsFor(s, m.route.path, m.params, locale, t) : {}),
     (a, b) => JSON.stringify(a) === JSON.stringify(b),
@@ -80,9 +83,11 @@ export function ModulePage() {
   }
   const last = route.crumbs?.at(-1)
   const title = last && !last.param ? t(`${mod.ns}.${last.label.replace(/:(\w+)/g, (_, k) => m.params[k])}`, Object.fromEntries((last.values ?? []).map((k) => [k, m.params[k]]))) : t(`${mod.ns}.title`)
-  const greeting = route.module === 'dashboard' ? greetingFor(user, locale, t) : undefined
+  const dashboard = route.module === 'dashboard'
+  const greeting = dashboard ? greetingFor(user, locale, t, { firstRun }) : undefined
   return (
     <PageStack>
+      {dashboard && firstRun ? <HideNavCounts /> : null}
       <RouteTop crumbLabels={labels} greeting={greeting} />
       <React.Suspense fallback={<Body route={route} ns={mod.ns} icon={mod.icon} title={title} />}>
         <DevState moduleKey={route.module}>

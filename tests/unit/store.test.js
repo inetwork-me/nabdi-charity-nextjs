@@ -9,7 +9,7 @@ globalThis.localStorage = {
   clear: () => mem.clear(),
 }
 globalThis.window = { localStorage: globalThis.localStorage, addEventListener() {} }
-const { STORAGE_KEY, getState, write, reset, __resetForTests, seedState } = await import('@/lib/store/store')
+const { SCHEMA, STORAGE_KEY, getState, write, reset, __resetForTests, seedState } = await import('@/lib/store/store')
 const { setSidebarCollapsed, signOut, signIn, setAsRole } = await import('@/lib/store/actions')
 const { currentUser } = await import('@/lib/domain/session')
 
@@ -44,7 +44,7 @@ describe('store', () => {
     expect(getState().data.cases.length).toBe(seedState().data.cases.length)
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ schema: 0, data: {} }))
     __resetForTests()
-    expect(getState().schema).toBe(1)
+    expect(getState().schema).toBe(SCHEMA)
   })
   it('sign out / in and the ?as= role', () => {
     signOut()

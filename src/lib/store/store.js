@@ -1,7 +1,8 @@
 // The browser store (brief §3): every page reads and writes ONE localStorage document.
 //   key    nabdi-charity:v1 (bump SCHEMA when the seed shape changes: an older document is dropped and reseeded)
 //   shape  { schema, session, prefs, data, log }
-//            session: who is signed in ({ signedIn, userId, asRole, firstRun })
+//            session: who is signed in ({ signedIn, userId, asRole, firstRun, dataset: 'seed'|'fresh', signIn, reset })
+//            registration: the public register / forgot-password flow (src/lib/domain/auth.js), kept across reloads
 //            prefs:   per-browser UI choices ({ sidebarCollapsed })
 //            data:    the charity's records, seeded from src/data/seed
 //            log:     what the demo did (sent messages, mocked sends), newest first
@@ -12,7 +13,7 @@ import { SEED } from '@/data/seed'
 import { DEMO_NOW } from '@/lib/clock'
 
 export const STORAGE_KEY = 'nabdi-charity:v1'
-export const SCHEMA = 1
+export const SCHEMA = 2
 
 const clone = (v) => (typeof structuredClone === 'function' ? structuredClone(v) : JSON.parse(JSON.stringify(v)))
 
@@ -20,7 +21,8 @@ const clone = (v) => (typeof structuredClone === 'function' ? structuredClone(v)
 export function seedState() {
   return {
     schema: SCHEMA,
-    session: { signedIn: true, userId: SEED.session.userId, asRole: null, firstRun: false },
+    session: { signedIn: true, userId: SEED.session.userId, asRole: null, firstRun: false, dataset: 'seed', signIn: { failed: 0, lockedUntil: null }, reset: null },
+    registration: null,
     prefs: { sidebarCollapsed: false },
     data: clone(SEED.data),
     log: [],

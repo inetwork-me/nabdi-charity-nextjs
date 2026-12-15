@@ -104,3 +104,15 @@ describe('forgot password', () => {
     expect(getState().session.reset).toBe(null)
   })
 })
+
+describe('returned → fix', () => {
+  it('reopens step 2 without the letter', () => {
+    for (const k of A.REG_DOCS) A.uploadDoc(k, pdf())
+    A.submitRegistration()
+    A.returnRegistration()
+    A.reopenForFix()
+    const r = A.registration(getState())
+    expect(r).toMatchObject({ status: 'draft', step: 2 })
+    expect(A.docsDone(r)).toBe(3)
+  })
+})

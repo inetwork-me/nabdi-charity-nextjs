@@ -187,6 +187,16 @@ export const returnRegistration = (reason) =>
     r.returnedReason = reason ?? 'authLetterStamp'
   })
 
+/** «عدّلوا المستند» (Request returned): back to a draft on step 2 with the returned document taken out. */
+export function reopenForFix() {
+  write((s) => {
+    const r = draft(s)
+    if (r.returnedReason === 'authLetterStamp') delete r.documents.authLetter
+    r.status = 'draft'
+    r.step = 2
+  })
+}
+
 /**
  * «ادخلوا البوابة»: sign in to a FRESH charity (first run, checklist 1 of 4): the charity from the registration
  * details, the contact as the only user (charity admin), no beneficiaries, cases or money yet.

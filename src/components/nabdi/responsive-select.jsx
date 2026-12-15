@@ -24,6 +24,7 @@ export function ResponsiveSelect({
   id,
   className,
   'aria-label': ariaLabel,
+  'aria-describedby': ariaDescribedBy,
 }) {
   const desktop = useIsDesktop()
   const [inner, setInner] = React.useState(defaultValue)
@@ -37,7 +38,7 @@ export function ResponsiveSelect({
   if (desktop) {
     return (
       <Select value={current} onValueChange={change} disabled={disabled}>
-        <SelectTrigger id={id} size={size} aria-invalid={invalid || undefined} aria-label={ariaLabel} className={className}>
+        <SelectTrigger id={id} size={size} aria-invalid={invalid || undefined} aria-label={ariaLabel} aria-describedby={ariaDescribedBy} className={className}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -61,6 +62,7 @@ export function ResponsiveSelect({
           disabled={disabled}
           aria-haspopup="dialog"
           aria-label={ariaLabel}
+          aria-describedby={ariaDescribedBy}
           data-invalid={invalid || undefined}
           className={cn(
             controlVariants({ size }),

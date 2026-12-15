@@ -31,6 +31,8 @@ import {
 import { AuthLayout, AuthTitle, AuthCard } from '../auth-layout'
 
 const DEMO_IDENTIFIER = '0551 234 876'
+/** Keep an email LTR inside Arabic text (LRI … PDI). */
+const ltr = (v) => `\u2066${v}\u2069`
 
 /** «أرسلنا الرمز» toast: mobile → last 3 digits, email → the address. */
 function useCodeToast() {
@@ -38,7 +40,7 @@ function useCodeToast() {
   return (identifier) => {
     const last = mobileEnd(identifier)
     if (last) notify.info(t('codeMobile.title'), { description: t('codeMobile.body', { last }) })
-    else notify.info(t('codeEmail.title'), { description: t('codeEmail.body', { email: identifier.trim() }) })
+    else notify.info(t('codeEmail.title'), { description: t('codeEmail.body', { email: ltr(identifier.trim()) }) })
   }
 }
 
@@ -126,7 +128,7 @@ function VerifyStep({ identifier, sentAt, onVerified, onBack }) {
   }, [left])
 
   const last = mobileEnd(identifier)
-  const sub = last ? t('subMobile', { last }) : t('subEmail', { email: identifier })
+  const sub = last ? t('subMobile', { last }) : t('subEmail', { email: ltr(identifier) })
   const resend = () => {
     resendCode()
     codeToast(identifier)
@@ -152,9 +154,11 @@ function VerifyStep({ identifier, sentAt, onVerified, onBack }) {
                 {t('resend')}
               </Button>
             )}
-            <Button type="button" variant="link" size="sm" onClick={onBack}>
-              {t('changeNumber')}
-            </Button>
+            {last ? (
+              <Button type="button" variant="link" size="sm" onClick={onBack}>
+                {t('changeNumber')}
+              </Button>
+            ) : null}
           </div>
           <Button type="submit" className="w-full" disabled={code.length !== 6}>
             {t('verify')}
@@ -193,9 +197,9 @@ function NewPasswordStep({ onSaved }) {
   const onSubmit = (e) => {
     e.preventDefault()
     if (!ready) return
+    onSaved() // navigate first: clearing the reset would drop the page back to the Forgot step for a frame
     setNewPassword()
     notify.success(tt('password.title'), { description: tt('password.body') })
-    onSaved()
   }
   return (
     <>
@@ -252,13 +256,14 @@ function Flow() {
   const reset = useStore((s) => s.session?.reset ?? null)
 
   // Guard the step against the store: no code sent → Forgot; code not verified → no New password.
+  const [saved, setSaved] = React.useState(false)
   let step = 'forgot'
   if (asked === 'verify' && reset?.identifier) step = 'verify'
-  if (asked === 'new' && reset?.verified) step = 'new'
+  if ((asked === 'new' && reset?.verified) || saved) step = 'new'
 
   const go = (next) => router.push(next ? { pathname: '/forgot-password', query: { step: next } } : '/forgot-password')
 
-  if (!hydrated && asked) return <AuthLayout width="form">{null}</AuthLayout>
+  if (!hydrated) return <AuthLayout width="form">{null}</AuthLayout>
   return (
     <AuthLayout width="form">
       {step === 'forgot' ? (
@@ -272,7 +277,10 @@ function Flow() {
           onBack={() => go(null)}
         />
       ) : (
-        <NewPasswordStep key="new" onSaved={() => router.replace('/sign-in')} />
+        <NewPasswordStep key="new" onSaved={() => {
+            setSaved(true)
+            router.replace('/sign-in')
+          }} />
       )}
     </AuthLayout>
   )

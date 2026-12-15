@@ -117,3 +117,20 @@ describe('returned → fix', () => {
     expect(A.docsDone(r)).toBe(3)
   })
 })
+
+describe('review fixes', () => {
+  it('a miss older than 15 minutes no longer counts', () => {
+    signOut()
+    const t0 = 5_000_000
+    expect(A.attemptSignIn({ identifier: 'a', password: '1' }, t0).triesLeft).toBe(3)
+    expect(A.attemptSignIn({ identifier: 'a', password: '1' }, t0 + 16 * 60_000).triesLeft).toBe(3)
+  })
+  it('fresh portal keeps the seed document shape and derives initials', () => {
+    A.saveDetails({ fullName: 'سارة العتيبي', licence: '9911', licenceExpiry: '2028-01-01' })
+    A.enterFreshPortal()
+    const s = getState()
+    const licence = s.data.charity.documents.find((d) => d.key === 'licence')
+    expect(licence).toMatchObject({ no: '9911', expires: '2028-01-01' })
+    expect(s.data.users[0].initials.ar).toBe('سع')
+  })
+})

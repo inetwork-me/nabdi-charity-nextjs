@@ -41,6 +41,7 @@ export function DetailsStep({ reg, go }) {
 
   const set = (key) => (v) => {
     setValues((s) => ({ ...s, [key]: v }))
+    saveDetails({ [key]: v }) // write through: the draft survives a language switch or a reload
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }))
   }
   const onInput = (key) => (e) => set(key)(e.target.value)
@@ -158,6 +159,7 @@ export function DetailsStep({ reg, go }) {
               <ResponsiveSelect
                 id={p.id}
                 invalid={Boolean(p['aria-invalid'])}
+                aria-describedby={p['aria-describedby']}
                 value={values.city || undefined}
                 onValueChange={set('city')}
                 title={t('details.city')}
@@ -196,7 +198,7 @@ export function DetailsStep({ reg, go }) {
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <ChoiceRow
               id={fid('terms')}
-              className="min-h-0 w-auto min-w-0 flex-1"
+              className="w-auto min-w-0 flex-1 items-center lg:min-h-0 max-lg:min-h-11"
               label={t('details.terms')}
               checked={Boolean(reg.acceptedTerms)}
               onCheckedChange={(v) => setTerms(v === true)}

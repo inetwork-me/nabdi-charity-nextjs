@@ -25,7 +25,7 @@ const POINTS = [
 function BrandPanel() {
   const t = useTranslations('auth.brand')
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[520px] shrink-0 flex-col justify-between gap-8 overflow-y-auto bg-primary p-14 text-primary-foreground lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-[400px] shrink-0 xl:w-[520px] flex-col justify-between gap-8 overflow-y-auto bg-primary p-10 text-primary-foreground lg:flex xl:p-14">
       <div className="flex flex-col items-start gap-5">
         <Image src={withBase('/brand/nabdi-logo-mark-on-dark.svg')} alt={t('logo')} width={120} height={49} unoptimized priority />
         <p className="type-h1">{t('title')}</p>
@@ -52,7 +52,7 @@ export function AuthLayout({ width = 'form', top = false, children }) {
   const t = useTranslations('auth.brand')
   return (
     <div className="flex min-h-dvh bg-background">
-      <main className="flex min-w-0 flex-1 flex-col gap-8 px-5 py-8 sm:px-10 lg:px-16 lg:py-10">
+      <main className="flex min-w-0 flex-1 flex-col gap-8 px-5 py-8 sm:px-10 lg:px-10 lg:py-10 xl:px-16">
         <div className="flex items-center justify-between gap-4 lg:justify-end">
           <Image
             src={withBase('/brand/nabdi-logo-mark-on-light.svg')}
@@ -103,8 +103,8 @@ export function StatusTile({ icon, tone = 'primary' }) {
 export function InfoRow({ label, value, latin = false }) {
   return (
     <div className="flex items-start justify-between gap-4 py-0.5">
-      <span className="type-body-sm text-muted-foreground">{label}</span>
-      <span className="type-label-sm text-end text-foreground" dir={latin ? 'ltr' : undefined}>
+      <span className="type-body-sm shrink-0 text-muted-foreground">{label}</span>
+      <span className="type-label-sm min-w-0 break-words text-end text-foreground [overflow-wrap:anywhere]" dir={latin ? 'ltr' : undefined}>
         {value}
       </span>
     </div>

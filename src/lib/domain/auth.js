@@ -69,6 +69,17 @@ const CITY_NAMES = {
   dammam: ['الدمام', 'Dammam'], qassim: ['القصيم', 'Qassim'], abha: ['أبها', 'Abha'], tabuk: ['تبوك', 'Tabuk'], hail: ['حائل', 'Hail'], jazan: ['جازان', 'Jazan'],
 }
 
+/** «نورة القحطاني» → «نق»; "Noura Al-Qahtani" → "NQ" (first letter of the first and last word; Al- dropped). */
+const initialsOf = (name) => {
+  const one = (v) => {
+    const w = String(v ?? '').trim().split(/\s+/).filter(Boolean)
+    const first = w[0] ?? ''
+    const last = (w.length > 1 ? w.at(-1) : '').replace(/^(ال|Al-)/i, '')
+    return (first.slice(0, 1) + last.slice(0, 1)).toUpperCase()
+  }
+  return { ar: one(name.ar), en: one(name.en) }
+}
+
 /* ---------------- sign in ---------------- */
 
 /** Is sign-in locked right now? → ms left (0 = not locked). `nowMs` = Date.now() (real minutes for the lock). */
@@ -88,7 +99,10 @@ export function attemptSignIn({ identifier, password }, nowMs = Date.now()) {
       return
     }
     if (!identifier?.trim() || String(password ?? '').length < MIN_PASSWORD) {
+      // Old misses expire: a miss more than LOCK_MINUTES ago doesn't count towards the next lock.
+      if (s.session.signIn.lastFailedAt && nowMs - s.session.signIn.lastFailedAt > LOCK_MINUTES * 60000) s.session.signIn.failed = 0
       s.session.signIn.failed += 1
+      s.session.signIn.lastFailedAt = nowMs
       // Figma 20:8697: the first wrong password already reads «باقي لكم 3 محاولات» → 3 more tries, the 4th miss locks.
       const triesLeft = Math.max(0, MAX_TRIES + 1 - s.session.signIn.failed)
       if (triesLeft === 0) {
@@ -118,7 +132,7 @@ export const emptyRegistration = () => ({
   step: 1,
   details: clone(DEMO_DETAILS),
   documents: {}, // key → { name, size, type, uploadedAt }
-  acceptedTerms: false,
+  acceptedTerms: true, // drawn ticked on 16:5086 (Figma wins; reported as a question)
   requestId: null,
   submittedAt: null,
   returnedReason: null,
@@ -221,12 +235,18 @@ export function enterFreshPortal() {
         ...(d.email ? { email: d.email } : {}),
         accreditedOn: DEMO_NOW.slice(0, 10),
         status: 'approved',
-        documents: REG_DOCS.map((key) => ({ key, file: r.documents?.[key]?.name ?? null })),
+        // Same shape as the seed's charity documents (Settings › Documents reads no / expires).
+        documents: seedCharity.documents.map((doc) => ({
+          ...clone(doc),
+          ...(doc.key === 'licence' ? { no: d.licence ?? doc.no, expires: d.licenceExpiry ?? doc.expires } : {}),
+          ...(doc.key === 'vat' ? { no: d.vat ?? doc.no } : {}),
+          file: r.documents?.[doc.key]?.name ?? null,
+        })),
       },
       users: [
         {
           ...clone(seedAdmin),
-          ...(d.fullName ? { name: both(d.fullName) } : {}),
+          ...(d.fullName ? { name: both(d.fullName), initials: initialsOf(both(d.fullName)) } : {}),
           ...(d.jobTitle ? { title: both(d.jobTitle) } : {}),
           ...(d.email ? { email: d.email } : {}),
           ...(d.mobile ? { mobile: d.mobile } : {}),

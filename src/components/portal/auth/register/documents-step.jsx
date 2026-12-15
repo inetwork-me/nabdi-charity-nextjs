@@ -7,6 +7,7 @@
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { formatHijri } from '@/lib/dates'
+import { withBase } from '@/lib/demo'
 import { REG_DOCS, docsDone, uploadDoc } from '@/lib/domain/auth'
 import { Icon } from '@/components/icons'
 import { notify } from '@/components/nabdi/notify'
@@ -50,7 +51,7 @@ export function DocumentsStep({ reg, go }) {
   const docs = REG_DOCS.map((key) => {
     const doc = reg.documents?.[key]
     const name = t(`documents.names.${key}`)
-    if (failed[key])
+    if (failed[key] && !doc)
       return {
         id: key,
         name,
@@ -127,19 +128,11 @@ export function DocumentsStep({ reg, go }) {
             <p className="type-label text-foreground">{t('documents.template.title')}</p>
             <p className="type-body-sm text-muted-foreground">{t('documents.template.text')}</p>
           </div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="self-end sm:self-auto"
-            onClick={() =>
-              notify.success(tt('template.title'), {
-                description: tt('template.body'),
-              })
-            }
-          >
-            <Icon name="document-download" size={16} aria-hidden="true" />
-            {t('documents.template.action')}
+          <Button variant="outline" size="sm" className="self-end sm:self-auto" asChild>
+            <a href={withBase('/templates/nabdi-authorisation-letter.pdf')} download>
+              <Icon name="document-download" size={16} aria-hidden="true" />
+              {t('documents.template.action')}
+            </a>
           </Button>
         </div>
       )}
@@ -169,7 +162,7 @@ export function DocumentsStep({ reg, go }) {
         )}
       </div>
 
-      <UploadDialog key={dialog.n} docKey={dialog.key} open={dialog.open} onOpenChange={setOpen} onUpload={onUpload} onCloseAutoFocus={focusRow} />
+      <UploadDialog key={dialog.n} docKey={dialog.key} open={dialog.open} onOpenChange={setOpen} replacing={Boolean(reg.documents?.[dialog.key])} onUpload={onUpload} onCloseAutoFocus={focusRow} />
     </>
   )
 }

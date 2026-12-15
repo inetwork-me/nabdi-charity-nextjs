@@ -14,7 +14,7 @@ import { Alert, AlertTitle } from '@/components/ui/alert'
 import { PasswordInput } from '@/components/nabdi/password-input'
 import { ChoiceRow } from '@/components/nabdi/choice-row'
 import { useStore, useHydrated } from '@/lib/store/use-store'
-import { attemptSignIn, lockLeft } from '@/lib/domain/auth'
+import { attemptSignIn, lockLeft, DEMO_DETAILS } from '@/lib/domain/auth'
 import { AuthLayout, AuthTitle, AuthCard } from '../auth-layout'
 
 const FAKE_DELAY = 700
@@ -26,7 +26,7 @@ export function SignInForm() {
   const hydrated = useHydrated()
   const lockedUntil = useStore((s) => s.session?.signIn?.lockedUntil ?? null)
   const [identifier, setIdentifier] = React.useState(DEMO_IDENTIFIER)
-  const [password, setPassword] = React.useState('')
+  const [password, setPassword] = React.useState(DEMO_DETAILS.password) // drawn filled (16:4240); a short one = the error state
   const [remember, setRemember] = React.useState(true)
   const [loading, setLoading] = React.useState(false)
   const [error, setError] = React.useState(null) // { reason: 'wrong', triesLeft } | null
@@ -87,7 +87,7 @@ export function SignInForm() {
               dir="ltr"
               className="text-start rtl:text-end"
               autoComplete="username"
-              inputMode="email"
+              inputMode="text"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
             />
@@ -108,7 +108,7 @@ export function SignInForm() {
               label={t('remember')}
               checked={remember}
               onCheckedChange={(v) => setRemember(v === true)}
-              className="w-auto min-h-0 items-center"
+              className="w-auto items-center lg:min-h-0 max-lg:min-h-11"
             />
             <Button variant="link" size="sm" asChild>
               <Link href="/forgot-password">{t('forgot')}</Link>

@@ -31,7 +31,7 @@ import { GregorianCaption, sizeText } from './shared'
  * Props: { docKey, open, onOpenChange, onUpload({ meta, problem }) (the screen stores it / marks the row failed),
  * onCloseAutoFocus (focus back on the row's button) }.
  */
-export function UploadDialog({ docKey, open, onOpenChange, onUpload, onCloseAutoFocus }) {
+export function UploadDialog({ docKey, open, onOpenChange, onUpload, onCloseAutoFocus, replacing = false }) {
   const t = useTranslations('auth.register')
   const locale = useLocale()
   const [picked, setPicked] = React.useState(null) // { meta: { name, size, type }, problem: null | 'size' | 'type' }
@@ -103,7 +103,7 @@ export function UploadDialog({ docKey, open, onOpenChange, onUpload, onCloseAuto
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             {t('upload.cancel')}
           </Button>
-          <Button type="button" disabled={!picked} onClick={() => picked && onUpload(picked)}>
+          <Button type="button" disabled={!picked || (bad && replacing)} onClick={() => picked && onUpload(picked)}>
             {t('upload.upload')}
           </Button>
         </ResponsiveDialogFooter>

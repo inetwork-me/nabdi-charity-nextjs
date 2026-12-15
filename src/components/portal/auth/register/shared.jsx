@@ -70,6 +70,6 @@ export function kindKey(type, name) {
     ?.toLowerCase()
   if (type === 'application/pdf' || (!type && ext === 'pdf')) return 'pdf'
   if (type === 'image/png' || (!type && ext === 'png')) return 'imagePng'
-  if (String(type ?? '').startsWith('image/') || (!type && ['jpg', 'jpeg', 'heic', 'webp'].includes(ext))) return 'image'
+  if (type === 'image/jpeg' || (!type && ['jpg', 'jpeg'].includes(ext))) return 'image'
   return null
 }

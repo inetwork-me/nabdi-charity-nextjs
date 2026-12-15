@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { routing, DIR } from '@/i18n/routing'
 import { inter, plexArabic } from '@/lib/fonts'
 import { Providers } from '@/components/providers'
+import { StoreBoot } from '@/components/portal/boot/store-boot'
 import '../globals.css'
 
 export function generateStaticParams() {
@@ -26,7 +27,10 @@ export default async function LocaleLayout({ children, params }) {
     <html lang={locale} dir={dir} className={`${inter.variable} ${plexArabic.variable} h-full`}>
       <body className="min-h-full">
         <NextIntlClientProvider>
-          <Providers dir={dir}>{children}</Providers>
+          <Providers dir={dir}>
+            <StoreBoot />
+            {children}
+          </Providers>
         </NextIntlClientProvider>
       </body>
     </html>

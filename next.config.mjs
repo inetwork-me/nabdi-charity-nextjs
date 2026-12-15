@@ -16,6 +16,8 @@ const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   devIndicators: false,
+  // app/global-not-found.jsx = 404.html (two root layouts; the id fallback lives there, src/lib/id-fallback.js)
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' },

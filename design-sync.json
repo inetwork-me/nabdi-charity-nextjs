@@ -914,6 +914,81 @@
       "en": "2019:15305",
       "en768": "2019:15972"
     },
-    "$comment": "route → page frames (AR 1440 / AR 768 / EN 1440 / EN 768). Wave 1: page tops from docs/WAVE1_PAGETOP_MAP.md; bodies per module wave."
+    "$comment": "route → page frames (AR 1440 / AR 768 / EN 1440 / EN 768). Wave 1: page tops from docs/WAVE1_PAGETOP_MAP.md; bodies per module wave.",
+    "/sign-in": {
+      "file": "A",
+      "ar": "16:4240",
+      "ar768": "16:4879",
+      "en": "23:7897",
+      "en768": "23:8132"
+    },
+    "/register?step=1": {
+      "file": "A",
+      "ar": "16:5086",
+      "ar768": "16:5725",
+      "en": "23:8334",
+      "en768": "23:8695"
+    },
+    "/register?step=2": {
+      "file": "A",
+      "ar": "17:4972",
+      "ar768": "17:5435",
+      "en": "23:9038",
+      "en768": "23:9363"
+    },
+    "/register?step=2 (4 of 4)": {
+      "file": "A",
+      "ar": "17:5737",
+      "ar768": "17:6017",
+      "en": "23:9656",
+      "en768": "23:9949"
+    },
+    "/register?step=3": {
+      "file": "A",
+      "ar": "17:6280",
+      "ar768": "17:6798",
+      "en": "24:9220",
+      "en768": "24:9549"
+    },
+    "/register/status (under review)": {
+      "file": "A",
+      "ar": "18:7409",
+      "ar768": "18:8052",
+      "en": "24:9851",
+      "en768": "24:10042"
+    },
+    "/register/status (approved)": {
+      "file": "A",
+      "ar": "18:7732",
+      "ar768": "18:8230",
+      "en": "24:10217",
+      "en768": "24:10407"
+    },
+    "/register/status (returned)": {
+      "file": "A",
+      "ar": "20:9191",
+      "en": "24:12794"
+    },
+    "/forgot-password": {
+      "file": "A",
+      "ar": "19:6971",
+      "ar768": "19:7953",
+      "en": "24:10585",
+      "en768": "24:11170"
+    },
+    "/forgot-password?step=verify": {
+      "file": "A",
+      "ar": "19:7294",
+      "ar768": "19:8123",
+      "en": "24:10771",
+      "en768": "24:11334"
+    },
+    "/forgot-password?step=new": {
+      "file": "A",
+      "ar": "19:7626",
+      "ar768": "19:8312",
+      "en": "24:10972",
+      "en768": "24:11513"
+    }
   }
 }

@@ -121,7 +121,8 @@ test('sign out → sign in → back to the portal', async ({ page }) => {
   await expect(page).toHaveURL(/\/ar\/sign-in\/$/)
   await page.goto('ar/cases/')
   await expect(page).toHaveURL(/\/ar\/sign-in\/$/) // signed out: the portal sends you to Sign in
-  await page.getByRole('button').first().click()
+  await page.getByLabel('كلمة المرور', { exact: true }).fill('wasl2026pass')
+  await page.getByRole('button', { name: 'سجّل الدخول' }).click()
   await expect(page).toHaveURL(/\/ar\/$/)
 })
 

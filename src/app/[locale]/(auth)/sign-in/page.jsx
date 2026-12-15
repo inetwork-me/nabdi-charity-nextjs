@@ -1,5 +1,5 @@
-import { AuthPlaceholder } from '@/components/portal/auth/auth-placeholder'
+import { SignInForm } from '@/components/portal/auth/sign-in/sign-in-form'
 
 export default function Page() {
-  return <AuthPlaceholder page="signIn" />
+  return <SignInForm />
 }

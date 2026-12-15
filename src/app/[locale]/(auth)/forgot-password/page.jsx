@@ -1,5 +1,5 @@
-import { AuthPlaceholder } from '@/components/portal/auth/auth-placeholder'
+import { ForgotFlow } from '@/components/portal/auth/forgot/forgot-flow'
 
 export default function Page() {
-  return <AuthPlaceholder page="forgot" />
+  return <ForgotFlow />
 }

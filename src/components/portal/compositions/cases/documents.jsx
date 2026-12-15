@@ -141,19 +141,26 @@ const DOC_STATE = {
   anonymised: { badge: { variant: 'success' }, action: { variant: 'outline', icon: 'eye' }, tile: 'primary' },
   missing: { badge: { variant: 'warning' }, action: { variant: 'default', icon: 'document-upload' }, tile: 'warning' },
   internal: { badge: { variant: 'secondary' }, action: null, tile: 'primary' },
+  // Upload failed (Register A 20:8909): destructive tile + meta, Badge destructive soft, Default sm refresh. No
+  // portal.cases.docs copy for it: pass badgeLabel («ما انرفع») and actionLabel («جرّبوا مرة ثانية») from the screen.
+  failed: { badge: { variant: 'destructive' }, action: { variant: 'default', icon: 'refresh' }, tile: 'destructive', metaTone: 'text-destructive' },
 }
 
 /**
  * Document row. Props: { name, meta, icon ('document-text' | 'gallery' | 'profile-circle'), state ('uploaded' |
- * 'missing' | 'internal' | 'anonymised'), onAction (shows the state's sm button: بدّل / ارفع / شوف; Internal has none),
- * actionLabel, dense (Case documents list, no 74 px row), className }.
+ * 'missing' | 'internal' | 'anonymised' | 'failed'), onAction (shows the state's sm button: بدّل / ارفع / شوف /
+ * جرّبوا مرة ثانية; Internal has none), actionLabel, badgeLabel (overrides the state badge text), dense (Case documents
+ * list, no 74 px row), className }.
+ * 'failed' has no default copy: pass badgeLabel + actionLabel. Its meta (the reason) is destructive and describes the button.
  * File names stay in their own direction (<bdi>).
  */
-export function DocRow({ name, meta, icon = 'document-text', state = 'uploaded', onAction, actionLabel, dense = false, className }) {
+export function DocRow({ name, meta, icon = 'document-text', state = 'uploaded', onAction, actionLabel, badgeLabel, dense = false, className }) {
   const t = useTranslations('portal.cases.docs')
+  const metaId = React.useId()
   const cfg = DOC_STATE[state] ?? DOC_STATE.uploaded
   const showAction = cfg.action && onAction
   const label = actionLabel ?? (cfg.action ? t(`action.${state}`) : null)
+  const describe = state === 'failed' && meta ? metaId : undefined
   return (
     <div data-slot="doc-row" data-state={state} className={cn('flex items-center gap-3', dense ? 'py-2' : 'min-h-[74px] py-3', className)}>
       <IconTile icon={icon} tone={cfg.tile} />
@@ -161,14 +168,25 @@ export function DocRow({ name, meta, icon = 'document-text', state = 'uploaded',
         <span className="truncate type-label text-foreground">
           <bdi>{name}</bdi>
         </span>
-        {meta && <span className="type-caption text-muted-foreground">{meta}</span>}
+        {meta && (
+          <span id={describe} className={cn('type-caption', cfg.metaTone ?? 'text-muted-foreground')}>
+            {meta}
+          </span>
+        )}
       </div>
       <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 md:gap-3">
         <Badge variant={cfg.badge.variant} tone="soft">
-          {t(`state.${state}`)}
+          {badgeLabel ?? t(`state.${state}`)}
         </Badge>
         {showAction && (
-          <Button type="button" variant={cfg.action.variant} size="sm" aria-label={t('actionFor', { action: label, name })} onClick={onAction}>
+          <Button
+            type="button"
+            variant={cfg.action.variant}
+            size="sm"
+            aria-label={t('actionFor', { action: label, name })}
+            aria-describedby={describe}
+            onClick={onAction}
+          >
             <Icon name={cfg.action.icon} size={16} aria-hidden="true" />
             <span aria-hidden="true">{label}</span>
           </Button>

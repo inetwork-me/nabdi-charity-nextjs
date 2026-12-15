@@ -1,5 +1,5 @@
-import { AuthPlaceholder } from '@/components/portal/auth/auth-placeholder'
+import { RegistrationStatus } from '@/components/portal/auth/status/registration-status'
 
 export default function Page() {
-  return <AuthPlaceholder page="status" />
+  return <RegistrationStatus />
 }

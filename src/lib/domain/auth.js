@@ -1,6 +1,6 @@
 // Auth simulation, browser only (brief §6g; Figma A 4:2). No server: every step writes the store.
 //   Sign in: any identifier + a password of 8+ characters opens the seeded Wasl Health Charity. A shorter password is
-//            the drawn "wrong password" state (20:8697): 3 tries, then a 15-minute lock (real minutes).
+//            the drawn "wrong password" state (20:8697): 3 more tries after the first miss, then a 15-minute lock (real minutes).
 //   Register: 1 charity details → 2 four documents (PDF/photo ≤ 10 MB; «كمّل» needs 4 of 4) → 3 review & submit.
 //            «احفظ وكمّل بعدين» keeps the draft. Submit → request CR-1448-0418, under review; the steps advance on
 //            their own (~3 s, the page's timer) → approved. «ادخلوا البوابة» → Dashboard FIRST RUN with an empty charity.
@@ -89,7 +89,8 @@ export function attemptSignIn({ identifier, password }, nowMs = Date.now()) {
     }
     if (!identifier?.trim() || String(password ?? '').length < MIN_PASSWORD) {
       s.session.signIn.failed += 1
-      const triesLeft = Math.max(0, MAX_TRIES - s.session.signIn.failed)
+      // Figma 20:8697: the first wrong password already reads «باقي لكم 3 محاولات» → 3 more tries, the 4th miss locks.
+      const triesLeft = Math.max(0, MAX_TRIES + 1 - s.session.signIn.failed)
       if (triesLeft === 0) {
         s.session.signIn = { failed: 0, lockedUntil: nowMs + LOCK_MINUTES * 60000 }
         result = { ok: false, reason: 'locked', msLeft: LOCK_MINUTES * 60000 }
@@ -185,6 +186,7 @@ export const returnRegistration = (reason) =>
     const r = draft(s)
     r.status = 'returned'
     r.returnedReason = reason ?? 'authLetterStamp'
+    r.returnedAt = new Date(Date.parse(r.submittedAt ?? DEMO_NOW) + 3000).toISOString()
   })
 
 /** «عدّلوا المستند» (Request returned): back to a draft on step 2 with the returned document taken out. */

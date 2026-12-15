@@ -20,9 +20,10 @@ beforeEach(() => {
 const pdf = (size = 300 * 1024, name = 'x.pdf') => ({ name, size, type: 'application/pdf' })
 
 describe('sign in', () => {
-  it('a short password is wrong; the third try locks for 15 minutes', () => {
+  it('a short password is wrong (3 tries left, as drawn); the fourth miss locks for 15 minutes', () => {
     signOut()
     const t0 = 1_000_000
+    expect(A.attemptSignIn({ identifier: 'noura@wasl.org.sa', password: '123' }, t0)).toEqual({ ok: false, reason: 'wrong', triesLeft: 3 })
     expect(A.attemptSignIn({ identifier: 'noura@wasl.org.sa', password: '123' }, t0)).toEqual({ ok: false, reason: 'wrong', triesLeft: 2 })
     expect(A.attemptSignIn({ identifier: 'noura@wasl.org.sa', password: '123' }, t0)).toEqual({ ok: false, reason: 'wrong', triesLeft: 1 })
     const third = A.attemptSignIn({ identifier: 'noura@wasl.org.sa', password: '123' }, t0)

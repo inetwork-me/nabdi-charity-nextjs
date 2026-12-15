@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "Charity Portal",
+    "tagline": "Charities fund their beneficiaries’ treatment with Nabdi"
+  },
+  "ds": {
+    "title": "Nabdi Design System",
+    "description": "Every design-system component the Charity Portal pages use, in Arabic and English."
+  }
+}

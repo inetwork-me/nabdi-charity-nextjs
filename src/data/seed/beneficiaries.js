@@ -18,7 +18,9 @@ const b = (id, ar, en, iniAr, iniEn, age, sex, city, district, status, updated, 
 const RIYADH = tx('الرياض', 'Riyadh')
 
 export const beneficiaries = [
-  b('B-0142', 'سعد الدوسري', 'Saad Al-Dosari', 'سد', 'SD', 64, 'm', RIYADH, tx('السويدي', 'Al-Suwaidi'), 'active', h(RAJAB, 1)),
+  b('B-0142', 'سعد الدوسري', 'Saad Al-Dosari', 'سد', 'SD', 64, 'm', RIYADH, tx('السويدي', 'Al-Suwaidi'), 'active', h(RAJAB, 1), {
+    mobileMasked: '05•• ••• 412', // as drawn on CH-0318 (B 2009:8287); the same ending as Haila's is a Figma coincidence
+  }),
   b('B-0151', 'هيلة العتيبي', 'Haila Al-Otaibi', 'هع', 'HO', 58, 'f', RIYADH, tx('النسيم', 'Al-Naseem'), 'active', h(RAJAB, 5), {
     mobileMasked: '05•• ••• 412',
     channels: ['sms', 'whatsapp'],

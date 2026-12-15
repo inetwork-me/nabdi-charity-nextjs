@@ -7,25 +7,51 @@
 //   republished (CH-0274, history only; no tab)
 import { h, ht, JUM1, JUM2, RAJAB, sar, tx } from './h'
 
-const SPEC = {
-  ortho: tx('جراحة العظام', 'Orthopaedics'),
-  eye: tx('طب العيون', 'Ophthalmology'),
-  cardio: tx('أمراض القلب', 'Cardiology'),
-  neuro: tx('جراحة المخ والأعصاب', 'Neurosurgery'),
-  dental: tx('طب الأسنان', 'Dentistry'),
-  general: tx('الجراحة العامة', 'General surgery'),
-  physio: tx('العلاج الطبيعي', 'Physiotherapy'),
-  ent: tx('الأنف والأذن والحنجرة', 'ENT'),
-  gastro: tx('الجهاز الهضمي', 'Gastroenterology'),
-  audio: tx('السمعيات', 'Audiology'),
-}
-const RIYADH = tx('الرياض', 'Riyadh')
+export const SPECIALTIES = ['ortho', 'eye', 'cardio', 'neuro', 'dental', 'general', 'physio', 'ent', 'gastro', 'audio']
+
+// specialty / city are keys: labels in messages cases.specialties.* / cases.cities.* (filters and the publish form use them).
+const SPEC = { ortho: 'ortho', eye: 'eye', cardio: 'cardio', neuro: 'neuro', dental: 'dental', general: 'general', physio: 'physio', ent: 'ent', gastro: 'gastro', audio: 'audio' }
+const RIYADH = 'riyadh'
 
 export const cases = [
   {
     id: 'CH-0318',
     title: tx('استبدال مفصل الركبة الكامل', 'Total knee replacement'),
     procedure: tx('استبدال مفصل الركبة الكامل (اليسرى)', 'Total knee replacement (left)'),
+    shortTitle: tx('استبدال مفصل الركبة', 'Knee replacement'), // row-menu label (B 2011:7956)
+    description: tx(
+      'يعاني من خشونة متقدمة في الركبة اليسرى، ويحتاج استبدال كامل للمفصل مع تنويم وعلاج طبيعي بعد العملية.',
+      'Advanced osteoarthritis in the left knee. Needs a full joint replacement with a hospital stay and physiotherapy after surgery.',
+    ),
+    medical: {
+      age: 64,
+      sex: 'm',
+      diagnosis: tx(
+        'خشونة متقدمة في الركبة اليسرى (الدرجة الرابعة) مع تشوّه بسيط. جرّب العلاج الدوائي والطبيعي 8 شهور بدون تحسّن.',
+        'Advanced left knee osteoarthritis (grade 4) with mild deformity. 8 months of medication and physiotherapy without improvement.',
+      ),
+      chronic: tx('سكري النوع الثاني، ضغط الدم', 'Type 2 diabetes, high blood pressure'),
+    },
+    // shared = goes to providers (anonymised copy); internal = charity only, never sent (brief §6c).
+    files: [
+      { id: 'F-0318-1', name: tx('تقرير-العظام.pdf', 'orthopaedic-report.pdf'), kind: 'pdf', pages: 2, size: 1153434, shared: true, anonymised: true },
+      { id: 'F-0318-2', name: tx('أشعة-الركبة.jpg', 'knee-x-ray.jpg'), kind: 'image', size: 2516582, shared: true, anonymised: true },
+      { id: 'F-0318-3', name: tx('هوية المستفيد', 'Beneficiary ID'), kind: 'image', size: 412000, shared: false },
+      { id: 'F-0318-4', name: tx('دراسة الحالة الاجتماعية', 'Social assessment'), kind: 'pdf', size: 268000, shared: false },
+    ],
+    depositPct: 30,
+    paymentMethod: 'bankNabdi',
+    filesCheckedAt: ht(RAJAB, 1, '13:12'),
+    sentAt: ht(RAJAB, 2, '08:40'),
+    // Case log as drawn (B 2009:8799). Newer events are appended by the case actions.
+    log: [
+      { type: 'filesChecked', at: ht(RAJAB, 1, '13:12') },
+      { type: 'published', at: ht(RAJAB, 1, '13:15'), by: 'U-01' },
+      { type: 'sent', at: ht(RAJAB, 2, '08:40'), count: 9 },
+      { type: 'offersArrived', at: ht(RAJAB, 3, '11:05'), n: 2, first: true },
+      { type: 'offerArrived', at: ht(RAJAB, 5, '16:32'), ordinal: 3 },
+      { type: 'offerArrived', at: ht(RAJAB, 6, '09:10'), ordinal: 4 },
+    ],
     specialty: SPEC.ortho,
     city: RIYADH,
     beneficiaryId: 'B-0142',

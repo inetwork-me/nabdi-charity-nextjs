@@ -107,12 +107,37 @@ function StaticTabsRow({ spec, ...rest }) {
   return <TabsRow tabs={tabs} value={tabs[0]?.value} {...rest} />
 }
 
-/** The page top. noActions: states that drop the page action (Payments / Notifications Empty, Dashboard Loading). */
-export function RouteTop({ crumbLabels, noActions = false, greeting }) {
+/**
+ * Merge a page's handlers into the routes.js actions. overrides = { export | secondary | primary: { onClick } | { href }
+ * | { hidden: true } | { disabled, disabledReason } }. A role-blocked action (disabledReason) stays blocked.
+ */
+export function applyActionOverrides(actions, overrides) {
+  if (!actions || !overrides) return actions
+  const out = { ...actions }
+  for (const key of ['export', 'secondary', 'primary']) {
+    const o = overrides[key]
+    if (!o || !out[key]) continue
+    if (o.hidden) {
+      out[key] = undefined
+      continue
+    }
+    const blocked = Boolean(out[key].disabledReason)
+    out[key] = blocked
+      ? out[key]
+      : { ...out[key], ...o, onClick: o.href ? undefined : (o.onClick ?? out[key].onClick), href: o.href ?? (o.onClick ? undefined : out[key].href) }
+  }
+  return out
+}
+
+/**
+ * The page top. noActions: states that drop the page action (Payments / Notifications Empty, Dashboard Loading).
+ * actionOverrides: see applyActionOverrides (module pages wire their dialogs here).
+ */
+export function RouteTop({ crumbLabels, noActions = false, greeting, actionOverrides }) {
   const top = useRouteTop({ crumbLabels })
   if (!top) return null
   const { route, params, ns, crumbs, tabLabel } = top
-  const actions = noActions ? undefined : top.actions
+  const actions = noActions ? undefined : applyActionOverrides(top.actions, actionOverrides)
   if (route.module === 'dashboard') {
     return (
       <>

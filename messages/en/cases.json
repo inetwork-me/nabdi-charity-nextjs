@@ -32,5 +32,98 @@
   "error": {
     "title": "We couldn’t load your cases",
     "body": "Check your connection and try again. Your cases and offers are safe."
-  }
+  },
+  "status": {
+    "sealed": "{count, plural, one {# sealed offer} other {# sealed offers}}",
+    "awaitingOffers": "Awaiting offers",
+    "waiting": "{count, plural, one {# offer waiting} other {# offers waiting}}",
+    "committee": "With committee",
+    "awaitingDate": "Awaiting the date",
+    "booked": "Booked · deposit paid",
+    "awaitingConfirmation": "Awaiting your confirmation",
+    "dispute": "Dispute under review",
+    "completed": "Completed",
+    "draft": "Draft",
+    "cancelled": "Cancelled",
+    "noOffers": "Closed with no offers"
+  },
+  "specialties": {
+    "ortho": "Orthopaedics",
+    "eye": "Ophthalmology",
+    "cardio": "Cardiology",
+    "neuro": "Neurosurgery",
+    "dental": "Dentistry",
+    "general": "General surgery",
+    "physio": "Physiotherapy",
+    "ent": "ENT",
+    "gastro": "Gastroenterology",
+    "audio": "Audiology"
+  },
+  "cities": {
+    "riyadh": "Riyadh",
+    "jeddah": "Jeddah",
+    "makkah": "Makkah",
+    "madinah": "Madinah",
+    "dammam": "Dammam",
+    "qassim": "Qassim",
+    "abha": "Abha",
+    "tabuk": "Tabuk",
+    "hail": "Hail",
+    "jazan": "Jazan"
+  },
+  "priority": {
+    "normal": "Normal · within a month",
+    "urgent": "Urgent · within a week"
+  },
+  "paymentMethods": {
+    "bankNabdi": "Bank transfer through Nabdi"
+  },
+  "sex": {
+    "m": "Male",
+    "f": "Female"
+  },
+  "person": {
+    "m": "Male, {age}",
+    "f": "Female, {age}"
+  },
+  "extendReasons": {
+    "moreOffers": "We want more offers",
+    "beneficiaryAsked": "The beneficiary asked",
+    "moreTime": "We need more time to review"
+  },
+  "log": {
+    "filesChecked": "We checked the files and hid personal data",
+    "published": "{name} published the case",
+    "sent": "We sent the case to {count, plural, one {# provider} other {# providers}} in {city}",
+    "offersArrived": "The first two offers arrived (sealed)",
+    "offerArrived": "{ordinal, select, 1 {The first offer arrived (sealed)} 2 {A second offer arrived (sealed)} 3 {A third offer arrived (sealed)} 4 {A fourth offer arrived (sealed)} 5 {A fifth offer arrived (sealed)} other {A new offer arrived (sealed)}}",
+    "extended": "Offers deadline extended to {date}",
+    "cancelled": "{name} cancelled the case",
+    "docAdded": "Document added: {name}",
+    "edited": "{name} edited the case",
+    "at": "{date} · {time}"
+  },
+  "stages": {
+    "published": "Case published",
+    "collecting": "Collecting offers",
+    "open": "Offers open",
+    "choose": "You choose a provider",
+    "payment": "Payment & execution"
+  },
+  "errors": {
+    "procedure": "Enter the requested procedure",
+    "deadlinePast": "That date has passed. Choose a date after today",
+    "beneficiary": "Choose the beneficiary",
+    "specialty": "Choose the specialty",
+    "city": "Choose the city",
+    "deadline": "Choose the offers deadline",
+    "budget": "Enter a valid amount",
+    "files": "Upload the medical report",
+    "filesNotChecked": "A file still has personal data",
+    "age": "Enter the age",
+    "sex": "Choose the sex",
+    "diagnosis": "Enter the diagnosis",
+    "declaration": "Confirm the declaration to continue"
+  },
+  "dash": "—"
 }

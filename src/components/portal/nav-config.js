@@ -58,11 +58,16 @@ export function visibleGroups(hiddenModules = []) {
   return NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !hidden.has(i.module)) })).filter((g) => g.items.length > 0)
 }
 
+// Compare / offer detail / committee live under /cases/<id>/… but sit under «عروض بانتظار القرار» in Figma
+// (B 2016:2413, 2015:3202, 2016:4359 breadcrumbs).
+const OFFER_PAGES = /^\/cases\/[^/]+\/(compare|committee|offers)(\/|$)/
+
 /** Active when the pathname (locale stripped by next-intl usePathname) is the href or below it. Home is exact. */
 export function isActive(pathname, href) {
   if (!pathname) return false
   const p = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname // trailingSlash: true
   if (href === '/') return p === '/'
+  if (OFFER_PAGES.test(p)) return href === '/offers'
   return p === href || p.startsWith(`${href}/`)
 }
 

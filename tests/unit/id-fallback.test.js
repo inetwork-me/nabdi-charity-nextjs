@@ -19,3 +19,14 @@ describe('404 id fallback', () => {
     expect(placeholderFor('/ar/cases/a/b/c/')).toBeNull()
   })
 })
+
+import { isActive } from '@/components/portal/nav-config'
+describe('nav active item', () => {
+  it('offer pages under /cases highlight Pending offers', () => {
+    expect(isActive('/cases/CH-0321/compare/', '/offers')).toBe(true)
+    expect(isActive('/cases/CH-0321/compare/', '/cases')).toBe(false)
+    expect(isActive('/cases/CH-0321/', '/cases')).toBe(true)
+    expect(isActive('/cases/CH-0321/offers/OF-0321-ruya/', '/offers')).toBe(true)
+    expect(isActive('/', '/')).toBe(true)
+  })
+})

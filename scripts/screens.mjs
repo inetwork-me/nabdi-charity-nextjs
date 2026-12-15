@@ -19,7 +19,7 @@ for (const width of [1440, 768]) {
     for (const route of routes) {
       await page.goto(`${BASE}/${locale}${route}`, { waitUntil: 'networkidle' })
       await page.waitForTimeout(400) // charts settle (no animation under reduced motion)
-      const slug = route.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'
+      const slug = route.replace(/^\/|\/$/g, '').replace(/[/?=&]/g, '_') || 'home'
       if (anchors.length) {
         for (const id of anchors) {
           // Clip by bounding box (element screenshots wait for "stable", which live charts / tooltips never are).

@@ -1,3 +1,11 @@
 {
-  "title": "Settings"
+  "title": "Charity details",
+  "sections": {
+    "info": "Charity info",
+    "documents": "Documents & accreditation",
+    "bank": "Bank account & payment",
+    "policy": "Case policy",
+    "notifications": "Notifications"
+  },
+  "sectionLabel": "Section"
 }

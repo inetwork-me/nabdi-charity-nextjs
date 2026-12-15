@@ -13,7 +13,8 @@
   "states": {
     "tryAgain": "Try again",
     "contactSupport": "Contact support",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "tryAgainPlural": "Try again"
   },
   "notFound": {
     "crumb": "Page not found",
@@ -69,5 +70,9 @@
   "date": {
     "hijriSuffix": "AH",
     "gregorianSuffix": ""
+  },
+  "error": {
+    "title": "We couldn’t load this",
+    "body": "Check your connection and try again. Your data is safe."
   }
 }

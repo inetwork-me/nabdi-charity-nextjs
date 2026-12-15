@@ -12,10 +12,8 @@ import { usePathname } from '@/i18n/navigation'
 
 import { notify } from '@/components/nabdi/notify'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
-import { TabsRow } from '@/components/portal/page-top'
-import { useStore, shallowEqual } from '@/lib/store/use-store'
+import { GreetingRow, TabsRow } from '@/components/portal/page-top'
 import { useCurrentUser } from '@/lib/domain/session'
-import { tabCounts } from '@/lib/domain/counts'
 import { MODULES, matchRoute, fillPath, tabHref } from './routes'
 import { allowed, tabsFor } from './tab-access'
 
@@ -46,8 +44,8 @@ export function useResolveAction(ns) {
   )
 }
 
-/** Everything the current route's top needs. crumbLabel replaces a { param } crumb (record name). */
-export function useRouteTop({ crumbLabel } = {}) {
+/** Everything the current route's top needs. crumbLabels = { <param>: record name } for { param } crumbs. */
+export function useRouteTop({ crumbLabels = {} } = {}) {
   const pathname = usePathname()
   const t = useTranslations()
   const m = matchRoute(pathname)
@@ -58,12 +56,13 @@ export function useRouteTop({ crumbLabel } = {}) {
   const ns = mod.ns
 
   const trail = [{ label: t('common.home'), href: '/' }]
-  if (route.module !== 'dashboard') trail.push({ label: t(`${ns}.title`), href: mod.href })
+  if (route.module !== 'dashboard') trail.push({ label: t(`${ns}.title`), href: route.moduleHref ?? mod.href })
   for (const c of route.crumbs ?? []) {
-    if (c.param) trail.push({ label: crumbLabel ?? params[c.param], href: c.href && fillPath(c.href, params) })
+    if (c.param) trail.push({ label: crumbLabels[c.param] ?? params[c.param], href: c.href && fillPath(c.href, params) })
     else {
       const values = Object.fromEntries((c.values ?? []).map((k) => [k, params[k]]))
-      trail.push({ label: t(`${ns}.${c.label}`, values), href: c.href && fillPath(c.href, params) })
+      const key = c.label.replace(/:(\w+)/g, (_, k) => params[k] ?? '')
+      trail.push({ label: t(`${ns}.${key}`, values), href: c.href && fillPath(c.href, params) })
     }
   }
   const crumbs = trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : c))
@@ -79,12 +78,10 @@ export function useRouteTop({ crumbLabel } = {}) {
 function useTabs({ tabsDef, ns, path, params, param }) {
   const t = useTranslations(ns)
   const user = useCurrentUser()
-  const counts = useStore(tabCounts, shallowEqual)
   return tabsFor({ tabs: tabsDef }, user).map((tab, i) => ({
     value: tab.value,
     label: t(tab.label),
     href: tabHref(fillPath(path, params), tab.value, i === 0, param),
-    count: tab.count && counts[tab.count] > 0 ? counts[tab.count] : undefined,
   }))
 }
 
@@ -108,14 +105,20 @@ function StaticTabsRow({ spec, ...rest }) {
   return <TabsRow tabs={tabs} value={tabs[0]?.value} {...rest} />
 }
 
-/** The page top. primaryOnly: state frames that show only the primary. */
-export function RouteTop({ crumbLabel, primaryOnly = false }) {
-  const top = useRouteTop({ crumbLabel })
+/** The page top. noActions: states that drop the page action (Payments / Notifications Empty, Dashboard Loading). */
+export function RouteTop({ crumbLabels, noActions = false, greeting }) {
+  const top = useRouteTop({ crumbLabels })
   if (!top) return null
   const { route, params, ns, crumbs, tabLabel } = top
-  let actions = top.actions
-  if (primaryOnly && actions) actions = { primary: actions.primary }
-  if (route.module === 'dashboard') return <PageCrumbs items={crumbs} />
+  const actions = noActions ? undefined : top.actions
+  if (route.module === 'dashboard') {
+    return (
+      <>
+        <PageCrumbs items={crumbs} />
+        {greeting && <GreetingRow title={greeting.title} caption={greeting.caption} actions={actions} />}
+      </>
+    )
+  }
   const spec = { tabsDef: route.tabs, ns, path: route.path, params, param: route.tabParam ?? 'tab' }
   return (
     <>

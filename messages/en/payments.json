@@ -1,3 +1,19 @@
 {
-  "title": "Payments & bills"
+  "title": "Payments & bills",
+  "tabs": {
+    "payments": "Payments",
+    "held": "Held amounts",
+    "invoices": "Invoices and receipts",
+    "statements": "Statements"
+  },
+  "actions": {
+    "exportStatement": "Export statement",
+    "print": "Print",
+    "sendToFinance": "Send to finance",
+    "download": "Download invoice"
+  },
+  "empty": {
+    "title": "No payments yet",
+    "body": "Once you choose an offer for a case, the hold funding and every payment to the provider show up here."
+  }
 }

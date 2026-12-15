@@ -1,3 +1,13 @@
 {
-  "title": "Team & roles"
+  "title": "Team & roles",
+  "tabs": {
+    "users": "Users",
+    "roles": "Roles & permissions",
+    "committee": "Committee"
+  },
+  "actions": {
+    "invite": "Invite a user",
+    "pause": "Pause account",
+    "changeRole": "Change role"
+  }
 }

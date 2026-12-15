@@ -18,9 +18,10 @@ export const MODULES = {
     href: '/cases',
     icon: 'clipboard-text',
     empty: { icon: 'clipboard-text', href: '/cases/new', ability: 'publishCase' },
+    error: true,
     skeleton: 'table7',
   },
-  offers: { ns: 'offers', href: '/offers', icon: 'ticket-discount', empty: { icon: 'ticket-discount', href: '/cases' }, skeleton: 'cards' },
+  offers: { ns: 'offers', href: '/offers', icon: 'ticket-discount', empty: { icon: 'ticket-discount', href: '/cases' }, error: true, skeleton: 'cards' },
   beneficiaries: {
     ns: 'beneficiaries',
     href: '/beneficiaries',
@@ -28,22 +29,23 @@ export const MODULES = {
     empty: { icon: 'profile-2-user', href: '/beneficiaries/new', ability: 'editBeneficiaries' },
     skeleton: 'table7',
   },
-  payments: { ns: 'payments', href: '/payments', icon: 'wallet-money', empty: { icon: 'wallet-money', href: '/cases' }, skeleton: 'finance' },
-  reports: { ns: 'reports', href: '/reports', icon: 'graph', empty: { icon: 'graph', href: '/reports' }, skeleton: 'dashboard' },
+  // Figma 2012:5564: no Empty action (and the page action is hidden in that state).
+  payments: { ns: 'payments', href: '/payments', icon: 'wallet-money', empty: { icon: 'empty-wallet', noAction: true }, skeleton: 'finance' },
+  reports: { ns: 'reports', href: '/reports', icon: 'graph', empty: { icon: 'graph' }, skeleton: 'dashboard' },
   team: { ns: 'team', href: '/team', icon: 'security-user', skeleton: 'table7' },
-  notifications: { ns: 'notifications', href: '/notifications', icon: 'notification', empty: { icon: 'notification', href: '/settings/notifications' }, skeleton: 'rows' },
+  notifications: { ns: 'notifications', href: '/notifications', icon: 'notification', empty: { icon: 'notification', noAction: true }, skeleton: 'rows' },
   settings: { ns: 'settings', href: '/settings', icon: 'setting-2', skeleton: 'settings' },
   help: { ns: 'help', href: '/help', icon: 'message-question', skeleton: 'cards' },
 }
 
-/* ---------- shared tab sets ---------- */
+/* ---------- tab sets (docs/WAVE1_PAGETOP_MAP.md; Figma draws no count badges on tabs) ---------- */
 const CASES_TABS = [
   { value: 'active', label: 'tabs.active' },
   { value: 'in-progress', label: 'tabs.inProgress' },
   { value: 'completed', label: 'tabs.completed' },
   { value: 'drafts', label: 'tabs.drafts' },
 ]
-const CASE_TABS = [
+export const CASE_TABS = [
   { value: 'summary', label: 'detail.tabs.summary' },
   { value: 'offers', label: 'detail.tabs.offers' },
   { value: 'payment', label: 'detail.tabs.payment' },
@@ -75,9 +77,11 @@ const TEAM_TABS = [
   { value: 'roles', label: 'tabs.roles' },
   { value: 'committee', label: 'tabs.committee' },
 ]
+// Not in brief §5c: `?tab=all|action|unread` (map oddity 14).
 const NOTE_TABS = [
   { value: 'all', label: 'tabs.all' },
-  { value: 'unread', label: 'tabs.unread', count: 'notifications' },
+  { value: 'action', label: 'tabs.action' },
+  { value: 'unread', label: 'tabs.unread' },
 ]
 const REPORT_PERIODS = [
   { value: '1448', label: 'periods.y1448' },
@@ -85,46 +89,114 @@ const REPORT_PERIODS = [
   { value: 'custom', label: 'periods.custom' },
 ]
 
-/* ---------- actions ---------- */
+/* ---------- actions (visual L→R: export-type Outline sm · secondary Outline · primary) ---------- */
 const A = {
   publish: { label: 'actions.publish', icon: 'add', href: '/cases/new', ability: 'publishCase' },
   addBeneficiary: { label: 'actions.add', icon: 'add', href: '/beneficiaries/new', ability: 'editBeneficiaries' },
+  sendToCommittee: { label: 'actions.sendToCommittee', icon: 'profile-2-user', ability: 'sendToCommittee' },
+  noneSuit: { label: 'actions.noneSuit', icon: 'close-circle', ability: 'chooseProvider' },
 }
 
 export const ROUTES = [
-  { path: '/', module: 'dashboard' },
+  // Dashboard (A 28:5616): greeting row instead of tabs; crumb «الرئيسية» only.
+  {
+    path: '/',
+    module: 'dashboard',
+    actions: {
+      secondary: { label: 'actions.addBeneficiary', icon: 'user-add', href: '/beneficiaries/new', ability: 'editBeneficiaries' },
+      primary: { label: 'actions.publish', icon: 'add', href: '/cases/new', ability: 'publishCase' },
+    },
+  },
 
   // Cases (B 2004:2)
   { path: '/cases', module: 'cases', tabs: CASES_TABS, actions: { export: { label: 'actions.export' }, primary: A.publish } },
   { path: '/cases/new', module: 'cases', crumbs: [{ label: 'crumbs.new' }] },
-  { path: '/cases/:id/compare', module: 'cases', crumbs: [{ param: 'id', href: '/cases/:id' }, { label: 'crumbs.compare' }] },
-  { path: '/cases/:id/committee', module: 'cases', crumbs: [{ param: 'id', href: '/cases/:id' }, { label: 'crumbs.committee' }] },
-  { path: '/cases/:id/offers/:offerId', module: 'cases', crumbs: [{ param: 'id', href: '/cases/:id?tab=offers' }, { param: 'offerId' }] },
-  { path: '/cases/:id', module: 'cases', tabs: CASE_TABS, crumbs: [{ param: 'id' }] },
+  // Case detail (CH-0318 2009:8287). The Offers / Payment tabs swap these per case state (Waves 4–5).
+  {
+    path: '/cases/:id',
+    module: 'cases',
+    tabs: CASE_TABS,
+    crumbs: [{ param: 'id' }],
+    actions: {
+      export: { label: 'actions.cancel', icon: 'close-circle', ability: 'publishCase' },
+      secondary: { label: 'actions.extend', icon: 'calendar-tick', ability: 'publishCase' },
+      primary: { label: 'actions.edit', icon: 'edit-2', ability: 'publishCase' },
+    },
+  },
 
-  // Offers (B 2004:3)
+  // Pending offers (B 2004:3). Compare / offer / committee sit under «عروض بانتظار القرار» in Figma.
   { path: '/offers', module: 'offers', tabs: OFFERS_TABS },
+  {
+    path: '/cases/:id/compare',
+    module: 'offers',
+    crumbs: [{ param: 'id', href: '/cases/:id?tab=offers' }, { label: 'crumbs.compare' }],
+    actions: { export: A.noneSuit, secondary: A.sendToCommittee },
+  },
+  {
+    path: '/cases/:id/offers/:offerId',
+    module: 'offers',
+    crumbs: [{ param: 'id', href: '/cases/:id?tab=offers' }, { param: 'offerId' }],
+    actions: {
+      export: { label: 'actions.compare', icon: 'arrow-swap-horizontal', href: '/cases/:id/compare' },
+      secondary: A.sendToCommittee,
+      primary: { label: 'actions.choose', icon: 'tick-circle', ability: 'chooseProvider' },
+    },
+  },
+  {
+    path: '/cases/:id/committee',
+    module: 'offers',
+    crumbs: [{ label: 'crumbs.committee', values: ['id'] }],
+    actions: { primary: { label: 'actions.vote', icon: 'tick-square', ability: 'vote' } },
+  },
 
   // Beneficiaries (C 2004:2)
   { path: '/beneficiaries', module: 'beneficiaries', tabs: BEN_TABS, actions: { export: { label: 'actions.export' }, primary: A.addBeneficiary } },
   { path: '/beneficiaries/new', module: 'beneficiaries', crumbs: [{ label: 'crumbs.new' }] },
   { path: '/beneficiaries/:id/edit', module: 'beneficiaries', crumbs: [{ param: 'id', href: '/beneficiaries/:id' }, { label: 'crumbs.edit' }] },
-  { path: '/beneficiaries/:id', module: 'beneficiaries', tabs: BEN_DETAIL_TABS, crumbs: [{ param: 'id' }] },
+  {
+    path: '/beneficiaries/:id',
+    module: 'beneficiaries',
+    tabs: BEN_DETAIL_TABS,
+    crumbs: [{ param: 'id' }],
+    actions: {
+      export: { label: 'actions.archive', icon: 'archive-tick', ability: 'editBeneficiaries' },
+      secondary: { label: 'actions.edit', icon: 'edit-2', href: '/beneficiaries/:id/edit', ability: 'editBeneficiaries' },
+      primary: { label: 'actions.send', icon: 'send-2', ability: 'sendToBeneficiary' },
+    },
+  },
 
   // Payments & bills (C 2004:3)
-  { path: '/payments', module: 'payments', tabs: PAY_TABS },
-  { path: '/payments/invoices/:id', module: 'payments', crumbs: [{ param: 'id' }] },
+  { path: '/payments', module: 'payments', tabs: PAY_TABS, actions: { primary: { label: 'actions.exportStatement', icon: 'export', ability: 'seePayments' } } },
+  {
+    path: '/payments/invoices/:id',
+    module: 'payments',
+    moduleHref: '/payments?tab=invoices',
+    crumbs: [{ param: 'id' }],
+    actions: {
+      export: { label: 'actions.print', icon: 'printer' },
+      secondary: { label: 'actions.sendToFinance', icon: 'send-2' },
+      primary: { label: 'actions.download', icon: 'document-download' },
+    },
+  },
 
   // Reports (C 2004:4)
-  { path: '/reports', module: 'reports', tabs: REPORT_PERIODS, tabParam: 'period' },
+  { path: '/reports', module: 'reports', tabs: REPORT_PERIODS, tabParam: 'period', actions: { primary: { label: 'actions.export', icon: 'export', ability: 'reports' } } },
 
   // Team & roles, Settings, Notifications, Help (C 2004:5)
-  { path: '/team', module: 'team', tabs: TEAM_TABS },
-  { path: '/team/users/:id', module: 'team', crumbs: [{ param: 'id' }] },
+  { path: '/team', module: 'team', tabs: TEAM_TABS, actions: { primary: { label: 'actions.invite', icon: 'user-add', ability: 'manageTeam' } } },
+  {
+    path: '/team/users/:id',
+    module: 'team',
+    crumbs: [{ param: 'id' }],
+    actions: {
+      secondary: { label: 'actions.pause', icon: 'minus-cirlce', ability: 'manageTeam' },
+      primary: { label: 'actions.changeRole', icon: 'profile-tick', ability: 'manageTeam' },
+    },
+  },
   { path: '/settings', module: 'settings' },
-  { path: '/settings/:section', module: 'settings' },
-  { path: '/notifications', module: 'notifications', tabs: NOTE_TABS },
-  { path: '/help', module: 'help' },
+  { path: '/settings/:section', module: 'settings', crumbs: [{ label: 'sections.:section' }] },
+  { path: '/notifications', module: 'notifications', tabs: NOTE_TABS, actions: { primary: { label: 'actions.markAllRead', icon: 'tick-square' } } },
+  { path: '/help', module: 'help', actions: { primary: { label: 'actions.contact', icon: 'headphone' } } },
 ]
 
 export const SETTINGS_SECTIONS = ['info', 'documents', 'bank', 'policy', 'notifications']

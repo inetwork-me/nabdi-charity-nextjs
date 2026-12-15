@@ -1,9 +1,8 @@
 'use client'
 
 // Empty · Loading · Error states per module (WAVE1_MAP §3), DS parts only (Card + Empty + Skeleton + Button).
-// Common pattern: one centred Card, a 48 round icon circle (primary-soft; Error = destructive-soft + danger), Title,
-// Body sm muted, then the action(s). Error buttons: «جرّب مرة ثانية» (refresh, primary, rightmost in AR) +
-// «كلّم الدعم» (headphone, outline → the Support dialog, Q39). Bookings Error = one outline «جرّب مرة ثانية» (FIGMA).
+// Empty: one centred Card, a 48 round primary-soft icon circle, Title, Body sm muted, then the action (or none).
+// Error: destructive Alert + Outline «جرّبوا مرة ثانية» (see ErrorWithIcon).
 // The page top (crumbs, tabs row, actions) stays above every state: the caller renders <RouteTop> first.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -11,7 +10,7 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
 import { notify } from '@/components/nabdi/notify'
-import { ActionGroup } from '@/components/nabdi/page-header'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
@@ -46,7 +45,9 @@ export function ModuleEmpty({ moduleKey, className }) {
   const label = t('empty.action')
   const ok = allowed(user, spec)
   let action
-  if (!ok) {
+  if (spec.noAction) {
+    action = undefined
+  } else if (!ok) {
     action = (
       <SimpleTooltip label={tc('errors.forbidden')}>
         <span tabIndex={0} role="button" aria-disabled="true" aria-label={label} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -78,47 +79,26 @@ export function ModuleError({ moduleKey, onRetry }) {
   return <ErrorWithIcon ns={mod.ns} retryOnly={mod.errorRetryOnly} onRetry={onRetry} />
 }
 
-// Error blocks drawn wider than the 360 Empty column.
-const WIDE_ERROR = new Set(['dashboard'])
 
-/** ns = the module namespace (or 'dashboard'); retryOnly = Bookings (one outline Try again). */
-export function ErrorWithIcon({ ns, retryOnly = false, onRetry }) {
+/**
+ * Error (Figma Cases 2009:10887, Offers 2017:4576, Payment release failed 2022:3463): destructive Alert (title + body)
+ * with an Outline «جرّبوا مرة ثانية» (refresh) under it on the start side. Modules without an Error frame use the
+ * same pattern with the common copy (common.error, not drawn).
+ */
+export function ErrorWithIcon({ ns, onRetry }) {
   const t = useTranslations(ns)
   const tc = useTranslations('common.states')
   return (
-    <StateCard>
-      <div data-slot="empty" role="alert" className={cn('mx-auto flex w-full flex-col items-center gap-3 px-6 py-8 text-center', WIDE_ERROR.has(ns) ? 'max-w-[960px]' : 'max-w-[360px]')}>
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-destructive-soft p-3 text-destructive">
-          <Icon name="danger" size={24} />
-        </div>
-        <div className="flex flex-col items-center gap-1">
-          <div className="type-title text-foreground">{t('error.title')}</div>
-          <div className="type-body-sm text-balance text-muted-foreground">{t('error.body')}</div>
-        </div>
-        <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
-          {retryOnly ? (
-            <Button variant="outline" onClick={onRetry}>
-              <Icon name="refresh" size={16} />
-              {tc('tryAgain')}
-            </Button>
-          ) : (
-            <ActionGroup className="justify-center">
-              {/* «كلّم الدعم» → Help (the Support dialog arrives with Help, Wave 7). */}
-              <Button variant="outline" asChild>
-                <Link href="/help">
-                  <Icon name="headphone" size={16} />
-                  {tc('contactSupport')}
-                </Link>
-              </Button>
-              <Button onClick={onRetry}>
-                <Icon name="refresh" size={16} />
-                {tc('tryAgain')}
-              </Button>
-            </ActionGroup>
-          )}
-        </div>
-      </div>
-    </StateCard>
+    <div className="flex flex-col items-start gap-3">
+      <Alert variant="destructive" icon="info-circle" className="w-full">
+        <AlertTitle>{t('error.title')}</AlertTitle>
+        <AlertDescription>{t('error.body')}</AlertDescription>
+      </Alert>
+      <Button variant="outline" onClick={onRetry}>
+        <Icon name="refresh" size={16} />
+        {tc('tryAgainPlural')}
+      </Button>
+    </div>
   )
 }
 

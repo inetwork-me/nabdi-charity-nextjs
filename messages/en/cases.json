@@ -1,3 +1,36 @@
 {
-  "title": "My cases"
+  "title": "My cases",
+  "tabs": {
+    "active": "Active",
+    "inProgress": "In progress",
+    "completed": "Completed",
+    "drafts": "Drafts & cancelled"
+  },
+  "actions": {
+    "export": "Export",
+    "publish": "Publish a case",
+    "cancel": "Cancel case",
+    "extend": "Extend deadline",
+    "edit": "Edit case"
+  },
+  "crumbs": {
+    "new": "Publish a case"
+  },
+  "detail": {
+    "tabs": {
+      "summary": "Summary",
+      "offers": "Offers",
+      "payment": "Payment & execution",
+      "documents": "Documents & log"
+    }
+  },
+  "empty": {
+    "title": "You haven’t published a case yet",
+    "body": "Publish your first case and we send it to approved providers without the beneficiary’s name. Offers arrive sealed until your deadline.",
+    "action": "Publish a case"
+  },
+  "error": {
+    "title": "We couldn’t load your cases",
+    "body": "Check your connection and try again. Your cases and offers are safe."
+  }
 }

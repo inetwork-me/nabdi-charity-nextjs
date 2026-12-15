@@ -1,3 +1,15 @@
 {
-  "title": "Notifications"
+  "title": "Notifications",
+  "tabs": {
+    "all": "All",
+    "action": "Needs action",
+    "unread": "Unread"
+  },
+  "actions": {
+    "markAllRead": "Mark all as read"
+  },
+  "empty": {
+    "title": "You’re all caught up",
+    "body": "You’ve read every notification. We’ll tell you as soon as an offer or decision needs you."
+  }
 }

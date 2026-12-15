@@ -13,7 +13,8 @@
   "states": {
     "tryAgain": "جرّب مرة ثانية",
     "contactSupport": "كلّم الدعم",
-    "loading": "نحمّل…"
+    "loading": "نحمّل…",
+    "tryAgainPlural": "جرّبوا مرة ثانية"
   },
   "notFound": {
     "crumb": "الصفحة مو موجودة",
@@ -69,5 +70,9 @@
   "date": {
     "hijriSuffix": "هـ",
     "gregorianSuffix": "م"
+  },
+  "error": {
+    "title": "ما قدرنا نجيب البيانات",
+    "body": "تأكدوا من الاتصال وجرّبوا مرة ثانية. بياناتكم محفوظة."
   }
 }

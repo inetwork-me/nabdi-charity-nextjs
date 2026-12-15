@@ -2,6 +2,7 @@
 // changes; ?reset=1 reseeds; the 404 id fallback opens records created in the browser; no page errors.
 import { test, expect } from '@playwright/test'
 
+// [path, sidebar label, last crumb]
 const NAV = [
   ['', 'الرئيسية'],
   ['cases/', 'حالاتي'],
@@ -11,7 +12,7 @@ const NAV = [
   ['reports/', 'التقارير'],
   ['team/', 'الفريق والصلاحيات'],
   ['notifications/', 'الإشعارات'],
-  ['settings/info/', 'بيانات الجمعية'],
+  ['settings/info/', 'بيانات الجمعية', 'معلومات الجمعية'],
   ['help/', 'المساعدة'],
 ]
 const KEY = 'nabdi-charity:v1'
@@ -32,11 +33,11 @@ test.beforeEach(async ({ page }) => {
 test('every sidebar item routes (static build)', async ({ page }, info) => {
   const errors = watchErrors(page)
   if (info.project.name === 'tablet') test.skip(true, 'the sidebar is an overlay at 768: covered by the overlay test')
-  for (const [path, label] of NAV) {
+  for (const [path, label, crumb = label] of NAV) {
     await page.goto('ar/')
     await page.locator('[data-slot="portal-sidebar"]').getByRole('link', { name: label, exact: false }).first().click()
     await expect(page).toHaveURL(new RegExp(`/ar/${path.replace('info/', '(info/)?')}$`))
-    await expect(page.locator('header nav[aria-label] li').last()).toContainText(path === '' ? 'الرئيسية' : label)
+    await expect(page.locator('header nav[aria-label] li').last()).toContainText(crumb)
   }
   expect(errors).toEqual([])
 })

@@ -5,11 +5,14 @@
 // work through the 404 id fallback); an unknown id shows the in-shell Not found view.
 // Dev only: `?state=empty|loading|error` shows the module's designed state, so they can be reviewed early.
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { usePathname } from '@/i18n/navigation'
 import { useStore, useHydrated } from '@/lib/store/use-store'
 import { recordExists } from '@/lib/domain/records'
+import { crumbLabels as labelsFor } from '@/lib/domain/labels'
+import { greeting as greetingFor } from '@/lib/domain/greeting'
+import { useCurrentUser } from '@/lib/domain/session'
 import { RouteTop, useActiveTab } from './route-top'
 import { MODULES, matchRoute } from './routes'
 import { ModuleEmpty, ErrorWithIcon, PagePlaceholder, StateSkeleton } from './states'
@@ -26,7 +29,7 @@ function DevState({ moduleKey, children }) {
   if (process.env.NODE_ENV === 'production' || !state) return children
   if (state === 'loading') return <StateSkeleton kind={mod.skeleton} />
   if (state === 'empty' && mod.empty) return <ModuleEmpty moduleKey={moduleKey} />
-  if (state === 'error') return <ErrorWithIcon ns={mod.ns} onRetry={() => window.location.reload()} />
+  if (state === 'error') return <ErrorWithIcon ns={mod.error ? mod.ns : 'common'} onRetry={() => window.location.reload()} />
   return children
 }
 
@@ -58,9 +61,15 @@ function Body({ route, ns, icon, title }) {
 export function ModulePage() {
   const pathname = usePathname()
   const t = useTranslations()
+  const locale = useLocale()
   const hydrated = useHydrated()
+  const user = useCurrentUser()
   const m = matchRoute(pathname)
   const exists = useStore((s) => (m ? recordExists(s, m.route.path, m.params) : false))
+  const labels = useStore(
+    (s) => (m ? labelsFor(s, m.route.path, m.params, locale, t) : {}),
+    (a, b) => JSON.stringify(a) === JSON.stringify(b),
+  )
   if (!m) return <NotFoundView />
   const { route } = m
   const mod = MODULES[route.module]
@@ -70,10 +79,11 @@ export function ModulePage() {
     return <NotFoundView />
   }
   const last = route.crumbs?.at(-1)
-  const title = last && !last.param ? t(`${mod.ns}.${last.label}`) : t(`${mod.ns}.title`)
+  const title = last && !last.param ? t(`${mod.ns}.${last.label.replace(/:(\w+)/g, (_, k) => m.params[k])}`, Object.fromEntries((last.values ?? []).map((k) => [k, m.params[k]]))) : t(`${mod.ns}.title`)
+  const greeting = route.module === 'dashboard' ? greetingFor(user, locale, t) : undefined
   return (
     <PageStack>
-      <RouteTop />
+      <RouteTop crumbLabels={labels} greeting={greeting} />
       <React.Suspense fallback={<Body route={route} ns={mod.ns} icon={mod.icon} title={title} />}>
         <DevState moduleKey={route.module}>
           <Body route={route} ns={mod.ns} icon={mod.icon} title={title} />

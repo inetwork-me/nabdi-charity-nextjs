@@ -1,3 +1,29 @@
 {
-  "title": "Pending offers"
+  "title": "Pending offers",
+  "tabs": {
+    "waiting": "Waiting for you",
+    "committee": "With committee",
+    "chosen": "Chosen"
+  },
+  "actions": {
+    "noneSuit": "None suit us",
+    "sendToCommittee": "Send to committee",
+    "compare": "Compare offers",
+    "choose": "Choose this offer",
+    "vote": "Cast your vote"
+  },
+  "crumbs": {
+    "compare": "Compare offers",
+    "offer": "{provider} offer",
+    "committee": "{id} · Committee"
+  },
+  "empty": {
+    "title": "No offers waiting for you",
+    "body": "When a case’s deadline passes its offers open here, and we notify you. Cases with sealed offers are under My cases.",
+    "action": "Go to My cases"
+  },
+  "error": {
+    "title": "We couldn’t load the offers",
+    "body": "Check your connection and try again. The offers are safe and sealed with Nabdi."
+  }
 }

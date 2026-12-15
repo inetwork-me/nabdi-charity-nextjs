@@ -1,3 +1,17 @@
 {
-  "title": "Reports"
+  "title": "Reports",
+  "periods": {
+    "y1448": "1448 so far",
+    "y1447": "1447",
+    "custom": "Custom period"
+  },
+  "actions": {
+    "export": "Export report",
+    "changePeriod": "Change the period"
+  },
+  "empty": {
+    "title": "No data for this period",
+    "body": "This period is before you joined Nabdi on 14 Shawwal 1446. Try another period.",
+    "action": "Change the period"
+  }
 }

@@ -1,3 +1,6 @@
 {
-  "title": "Help"
+  "title": "Help",
+  "actions": {
+    "contact": "Contact us"
+  }
 }

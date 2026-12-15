@@ -1,3 +1,12 @@
 {
-  "title": "الرئيسية"
+  "title": "الرئيسية",
+  "greeting": {
+    "evening": "مساء الخير، {name}",
+    "morning": "صباح الخير، {name}",
+    "firstRun": "أهلًا {name}، جمعيتكم صارت على نبضي"
+  },
+  "actions": {
+    "addBeneficiary": "أضف مستفيد",
+    "publish": "انشر حالة"
+  }
 }

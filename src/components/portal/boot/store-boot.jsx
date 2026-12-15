@@ -21,7 +21,7 @@ export function StoreBoot() {
       p.delete('as')
       changed = true
     }
-    if (changed) window.history.replaceState(window.history.state, '', url.pathname + (p.size ? `?${p}` : '') + url.hash)
+    if (changed) window.history.replaceState(null, '', url.pathname + (p.size ? `?${p}` : '') + url.hash)
   }, [])
   return null
 }

@@ -30,11 +30,11 @@ export function AuthPlaceholder({ page }) {
             page === 'signIn' ? (
               <Button onClick={enter}>
                 <Icon name="login" size={16} />
-                {t('pages.signIn')}
+                {t('signInAction')}
               </Button>
             ) : (
               <Button variant="outline" asChild>
-                <Link href="/sign-in">{t('pages.signIn')}</Link>
+                <Link href="/sign-in">{t('signInAction')}</Link>
               </Button>
             )
           }

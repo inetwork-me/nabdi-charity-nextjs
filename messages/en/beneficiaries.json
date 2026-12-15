@@ -1,3 +1,31 @@
 {
-  "title": "Beneficiaries"
+  "title": "Beneficiaries",
+  "tabs": {
+    "all": "All",
+    "active": "With active cases",
+    "archived": "Archived"
+  },
+  "actions": {
+    "export": "Export",
+    "add": "Add beneficiary",
+    "archive": "Archive file",
+    "edit": "Edit details",
+    "send": "Send to him"
+  },
+  "crumbs": {
+    "new": "Add beneficiary",
+    "edit": "Edit details"
+  },
+  "detail": {
+    "tabs": {
+      "details": "Details",
+      "cases": "Cases",
+      "documents": "Documents"
+    }
+  },
+  "empty": {
+    "title": "You haven’t added any beneficiaries yet",
+    "body": "Add your first beneficiary, then you can publish a case for them. Their details stay with you, and only the provider you choose sees their name.",
+    "action": "Add beneficiary"
+  }
 }

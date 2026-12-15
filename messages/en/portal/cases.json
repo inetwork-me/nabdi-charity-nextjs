@@ -1,1 +1,89 @@
-{ "cases": {} }
+{
+  "cases": {
+    "steps": {
+      "label": "Publish a case steps",
+      "details": "Case details",
+      "report": "Medical report",
+      "payment": "Payment & review"
+    },
+    "dropzone": {
+      "title": "Drag files here or choose them from your device",
+      "dropOver": "Drop the files here",
+      "pick": "Choose a file",
+      "hint": "PDF or image · up to 10 MB each",
+      "errType": "This file type isn’t supported. Upload a PDF or an image",
+      "errSize": "This file is over 10 MB"
+    },
+    "docs": {
+      "state": {
+        "uploaded": "Uploaded",
+        "missing": "Missing",
+        "internal": "Internal",
+        "anonymised": "Anonymised"
+      },
+      "action": {
+        "uploaded": "Replace",
+        "missing": "Upload",
+        "anonymised": "View"
+      },
+      "actionFor": "{action}: {name}",
+      "requiredTitle": "Required documents",
+      "requiredDesc": "PDF or a clear photo, up to 10 MB each.",
+      "count": "{done} of {total}",
+      "progressLabel": "{done} of {total} documents uploaded",
+      "caseTitle": "Documents",
+      "caseDesc": "Internal documents are never sent to providers, even after you choose.",
+      "add": "Add document",
+      "reportTitle": "Medical report",
+      "reportDesc": "Upload the report and imaging. We check them and hide any name or ID before providers see them.",
+      "checkOk": "We checked both files: no name, ID number or medical record number."
+    },
+    "sealed": {
+      "title": "Sealed",
+      "note": "Provider and price hidden until the deadline",
+      "hiddenLabel": "Offer details hidden",
+      "whyTitle": "Why are offers sealed?",
+      "whyText": "So every provider competes fairly: nobody sees another’s price, and nobody can change an offer after it opens."
+    },
+    "countdown": {
+      "progressLabel": "Time passed until the offers open"
+    },
+    "offer": {
+      "badge": "Offer {n}",
+      "totalInclVat": "Total incl. VAT",
+      "details": "Details",
+      "choose": "Choose offer",
+      "rating": "{rating} · {count} reviews",
+      "votes": "{n, plural, one {{count} vote} other {{count} votes}}"
+    },
+    "compare": {
+      "label": "Compare offers",
+      "rowHead": "Item",
+      "choose": "Choose this offer",
+      "chooseFor": "Choose this offer: {name}",
+      "tag": {
+        "lowest": "Lowest",
+        "soonest": "Soonest",
+        "highest": "Highest"
+      }
+    },
+    "summary": {
+      "title": "Nabdi summary",
+      "noRecommendation": "No recommendation",
+      "foot": "Nabdi doesn’t recommend an offer. We only sum up the differences; the decision is yours."
+    },
+    "committee": {
+      "openTitle": "The committee votes until {until}",
+      "openText": "Majority decides: {majority} of {total} votes. {voted} have voted; yours is left.",
+      "openTextVoted": "Majority decides: {majority} of {total} votes. {voted} of {total} have voted.",
+      "votedChip": "{voted} of {total} voted",
+      "closedTitle": "The committee approved {provider}’s offer",
+      "closedText": "{votes} of {total} votes. You can choose the offer now.",
+      "closedChip": "Voting closed",
+      "vote": "Cast your vote",
+      "chooseApproved": "Choose {provider}’s offer",
+      "votesTitle": "Committee votes",
+      "notVoted": "{gender, select, female {Not voted yet} other {Not voted yet}}"
+    }
+  }
+}

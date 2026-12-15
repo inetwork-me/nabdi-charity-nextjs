@@ -1,1 +1,46 @@
-{ "records": {} }
+{
+  "records": {
+    "matrix": {
+      "caption": "What each role can do",
+      "permission": "Permission",
+      "can": "Can",
+      "cannot": "Can't",
+      "member": "If a member",
+      "nonMoney": "Non-money",
+      "addOnNote": "Committee member is an add-on role on top of any other role."
+    },
+    "role": {
+      "users": "{count, plural, one {{n} user} other {{n} users}}"
+    },
+    "charts": {
+      "tableHeaders": { "month": "Month", "specialty": "Specialty", "way": "How chosen", "amount": "Amount in thousands of SAR", "cases": "Cases" },
+      "cases": "{count, plural, one {{n} case} other {{n} cases}}"
+    },
+    "send": {
+      "title": "Send to {name}",
+      "sub": "We send it from Nabdi in your charity's name.",
+      "what": "What to send",
+      "preview": "Message preview",
+      "channels": "Channels",
+      "channel": {
+        "sms": "SMS",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "print": "Printed copy",
+        "app": "Nabdi app"
+      },
+      "preferred": "{gender, select, female {Her preferred channel} other {His preferred channel}}",
+      "printDesc": "{gender, select, female {We make a PDF for you to hand her} other {We make a PDF for you to hand him}}",
+      "appDesc": "{gender, select, female {She also gets it in the Nabdi app} other {He also gets it in the Nabdi app}}",
+      "reason": {
+        "noMobile": "No mobile on file",
+        "noWhatsapp": "No WhatsApp on file",
+        "noEmail": "No email on file",
+        "noApp": "{gender, select, female {She has no app account} other {He has no app account}}"
+      },
+      "needOne": "Pick at least one channel besides the app.",
+      "cancel": "Cancel",
+      "send": "Send"
+    }
+  }
+}

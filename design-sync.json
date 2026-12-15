@@ -611,6 +611,124 @@
       "code": [
         "src/components/portal/page-top.jsx"
       ]
+    },
+    {
+      "figma": "A 16:5086 / 23:8334 · B 2009:5458 · B 2021:644 (5 steps)",
+      "set": "Step indicator (3 + 5 steps)",
+      "code": [
+        "src/components/portal/compositions/shared/step-indicator.jsx"
+      ]
+    },
+    {
+      "figma": "A 17:5267 · B 2021:2756 · C 2012:1591 · C 2024:1115",
+      "set": "Meter bar (6 px)",
+      "code": [
+        "src/components/portal/compositions/shared/meter-bar.jsx"
+      ]
+    },
+    {
+      "figma": "A 17:4972 · B 2009:6452 · B 2009:8799 · C 2007:3029",
+      "set": "Dropzone + document rows",
+      "code": [
+        "src/components/portal/compositions/cases/documents.jsx"
+      ]
+    },
+    {
+      "figma": "B 2009:8608 · 2017:22443 · 2017:22455",
+      "set": "Countdown banner + sealed-offer card",
+      "code": [
+        "src/components/portal/compositions/cases/countdown-banner.jsx",
+        "src/components/portal/compositions/cases/sealed-offer-card.jsx"
+      ]
+    },
+    {
+      "figma": "B 2015:2493",
+      "set": "Offer card",
+      "code": [
+        "src/components/portal/compositions/cases/offer-card.jsx",
+        "src/components/portal/compositions/cases/case-card.jsx"
+      ]
+    },
+    {
+      "figma": "B 2016:2935",
+      "set": "Compare table",
+      "code": [
+        "src/components/portal/compositions/cases/compare-table.jsx"
+      ]
+    },
+    {
+      "figma": "B 2015:2457",
+      "set": "Nabdi summary (no recommendation)",
+      "code": [
+        "src/components/portal/compositions/cases/nabdi-summary.jsx"
+      ]
+    },
+    {
+      "figma": "B 2016:4359 · 2016:4787 · 2016:4798",
+      "set": "Committee vote card",
+      "code": [
+        "src/components/portal/compositions/cases/committee-votes.jsx",
+        "src/components/portal/compositions/cases/countdown-banner.jsx"
+      ]
+    },
+    {
+      "figma": "B 2021:64 · 2021:831",
+      "set": "Stage card + 5-step payment indicator",
+      "code": [
+        "src/components/portal/compositions/money/stage-card.jsx"
+      ]
+    },
+    {
+      "figma": "B 2021:711 · 2021:2756",
+      "set": "Pay row · payments card · final invoice · extras cap",
+      "code": [
+        "src/components/portal/compositions/money/pay-row.jsx",
+        "src/components/portal/compositions/money/invoice-lines.jsx",
+        "src/components/portal/compositions/money/money-math.js"
+      ]
+    },
+    {
+      "figma": "B 2009:8754 · 2021:2820",
+      "set": "Timeline",
+      "code": [
+        "src/components/portal/compositions/money/timeline.jsx"
+      ]
+    },
+    {
+      "figma": "B 2021:3366",
+      "set": "Conversation thread",
+      "code": [
+        "src/components/portal/compositions/money/conversation-thread.jsx"
+      ]
+    },
+    {
+      "figma": "C 2012:1591 · 2012:1185",
+      "set": "Held-amount card + how the hold works",
+      "code": [
+        "src/components/portal/compositions/money/held-amount-card.jsx"
+      ]
+    },
+    {
+      "figma": "C 2016:1613 · 2016:1562",
+      "set": "Permission matrix + role cards",
+      "code": [
+        "src/components/portal/compositions/records/permission-matrix.jsx",
+        "src/components/portal/compositions/records/charity-permissions.js"
+      ]
+    },
+    {
+      "figma": "C 2024:1051 · 2024:1115 · 2024:1092",
+      "set": "Charts (vertical bars, horizontal bars, donut)",
+      "code": [
+        "src/components/portal/compositions/records/charts.jsx"
+      ]
+    },
+    {
+      "figma": "C 2009:7724 / 2011:16847",
+      "set": "Send-to-beneficiary block",
+      "code": [
+        "src/components/portal/compositions/records/send-to-beneficiary.jsx"
+      ]
     }
   ],
   "frames": {}

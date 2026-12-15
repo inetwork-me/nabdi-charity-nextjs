@@ -1,1 +1,89 @@
-{ "cases": {} }
+{
+  "cases": {
+    "steps": {
+      "label": "خطوات نشر الحالة",
+      "details": "تفاصيل الحالة",
+      "report": "التقرير الطبي",
+      "payment": "الدفع والمراجعة"
+    },
+    "dropzone": {
+      "title": "اسحبوا الملفات هنا أو اختاروها من جهازكم",
+      "dropOver": "افلتوا الملفات هنا",
+      "pick": "اختاروا ملف",
+      "hint": "ملف PDF أو صورة · لين 10 ميجا للملف",
+      "errType": "نوع الملف ما ينقبل. ارفعوا PDF أو صورة",
+      "errSize": "الملف أكبر من 10 ميجا"
+    },
+    "docs": {
+      "state": {
+        "uploaded": "مرفوع",
+        "missing": "ناقص",
+        "internal": "داخلي",
+        "anonymised": "انخفت البيانات"
+      },
+      "action": {
+        "uploaded": "بدّل",
+        "missing": "ارفع",
+        "anonymised": "شوف"
+      },
+      "actionFor": "{action}: {name}",
+      "requiredTitle": "المستندات المطلوبة",
+      "requiredDesc": "ملف PDF أو صورة واضحة، وحجم كل ملف لين 10 ميجا.",
+      "count": "{done} من {total}",
+      "progressLabel": "رفعتوا {done} من {total} مستندات",
+      "caseTitle": "المستندات",
+      "caseDesc": "المستندات الداخلية ما تنرسل للمزود أبد، حتى بعد الاختيار.",
+      "add": "أضف مستند",
+      "reportTitle": "التقرير الطبي",
+      "reportDesc": "ارفعوا التقرير والأشعة. نفحصها ونخفي أي اسم أو رقم هوية قبل ما يشوفها المزود.",
+      "checkOk": "فحصنا الملفين: ما فيها اسم أو رقم هوية أو رقم ملف طبي."
+    },
+    "sealed": {
+      "title": "مغلق",
+      "note": "المزود والسعر مخفيين لين الموعد",
+      "hiddenLabel": "تفاصيل العرض مخفية",
+      "whyTitle": "ليش العروض مغلقة؟",
+      "whyText": "عشان كل المزودين يتنافسون بعدل: ما أحد يشوف سعر غيره، ولا يقدر يعدّل عرضه بعد ما ينفتح."
+    },
+    "countdown": {
+      "progressLabel": "الوقت اللي مضى لين تنفتح العروض"
+    },
+    "offer": {
+      "badge": "العرض {n}",
+      "totalInclVat": "الإجمالي شامل الضريبة",
+      "details": "التفاصيل",
+      "choose": "اختر العرض",
+      "rating": "{rating} · {count} تقييم",
+      "votes": "{n, plural, zero {بدون أصوات} one {صوت واحد} two {صوتين} few {{count} أصوات} many {{count} صوت} other {{count} صوت}}"
+    },
+    "compare": {
+      "label": "مقارنة العروض",
+      "rowHead": "البند",
+      "choose": "اختر هالعرض",
+      "chooseFor": "اختر هالعرض: {name}",
+      "tag": {
+        "lowest": "الأقل",
+        "soonest": "الأقرب",
+        "highest": "الأعلى"
+      }
+    },
+    "summary": {
+      "title": "ملخص نبضي",
+      "noRecommendation": "بدون توصية",
+      "foot": "نبضي ما ترشّح عرض. نلخّص الفروقات بس، والقرار لكم."
+    },
+    "committee": {
+      "openTitle": "اللجنة تصوّت لين {until}",
+      "openText": "القرار بالأغلبية: {majority} من {total} أصوات. صوّت {voted}، وباقي صوتك.",
+      "openTextVoted": "القرار بالأغلبية: {majority} من {total} أصوات. صوّت {voted} من {total}.",
+      "votedChip": "صوّت {voted} من {total}",
+      "closedTitle": "اعتمدت اللجنة عرض {provider}",
+      "closedText": "{votes} من {total} أصوات. تقدرون تختارون العرض الحين.",
+      "closedChip": "اكتمل التصويت",
+      "vote": "صوّت",
+      "chooseApproved": "اختر عرض {provider}",
+      "votesTitle": "أصوات اللجنة",
+      "notVoted": "{gender, select, female {ما صوّتت للحين} other {ما صوّت للحين}}"
+    }
+  }
+}

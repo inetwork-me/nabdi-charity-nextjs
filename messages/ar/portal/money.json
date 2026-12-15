@@ -1,1 +1,67 @@
-{ "money": {} }
+{
+  "money": {
+    "steps": {
+      "label": "مراحل الدفع",
+      "offerChosen": "اخترتوا العرض",
+      "dateConfirmed": "تأكد الموعد",
+      "deposit": "العربون",
+      "treatment": "العلاج",
+      "finalInvoice": "الفاتورة النهائية"
+    },
+    "payments": {
+      "title": "الدفعات",
+      "total": "الإجمالي",
+      "totalInclVat": "الإجمالي شامل الضريبة"
+    },
+    "status": {
+      "waitingRelease": "ينتظر التحرير",
+      "heldInNabdi": "محجوز في نبضي",
+      "released": "انحرر",
+      "onHold": "موقوف",
+      "dueFromYou": "مطلوب منكم",
+      "awaitingApproval": "بانتظار اعتمادكم",
+      "booked": "محجوز",
+      "depositDue": "بانتظار العربون"
+    },
+    "direction": {
+      "toNabdi": "من حسابكم لنبضي",
+      "toProvider": "من الحجز للمزود"
+    },
+    "invoice": {
+      "title": "الفاتورة النهائية",
+      "extra": "إضافة",
+      "unapproved": "ما انطلبت موافقتكم"
+    },
+    "extras": {
+      "cap": "سقف الإضافات {pct}%",
+      "used": "{used} من {cap} ر.س",
+      "within": "الإضافات {pct}% من قيمة العرض، داخل السقف المتفق عليه.",
+      "barLabel": "الإضافات من السقف"
+    },
+    "timeline": {
+      "caseProgress": "سير الحالة",
+      "disputeSteps": "خطوات الاعتراض"
+    },
+    "thread": {
+      "title": "المحادثة"
+    },
+    "held": {
+      "paidOut": "انصرف {paid} من {total} ر.س",
+      "full": "المبلغ الكامل",
+      "paid": "انصرف للمزود",
+      "stillHeld": "باقي محجوز",
+      "nextStep": "الخطوة الجاية",
+      "openCase": "افتح الحالة",
+      "howTitle": "كيف يشتغل الحجز؟",
+      "how1Title": "تحوّلون المبلغ لنبضي",
+      "how1Desc": "أول ما تختارون العرض",
+      "how2Title": "العربون يروح للمزود",
+      "how2Desc": "بعد ما يأكد الموعد وتوافقون",
+      "how3Title": "الباقي بعد الفاتورة النهائية",
+      "how3Desc": "ما ينصرف إلا باعتمادكم",
+      "how4Title": "ينرد لكم كامل",
+      "how4Desc": "إذا ألغى المزود قبل العلاج",
+      "note": "نبضي ما يصرف ولا ريال من الحجز بدون موافقتكم."
+    }
+  }
+}

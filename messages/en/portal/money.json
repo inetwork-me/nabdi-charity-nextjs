@@ -1,1 +1,67 @@
-{ "money": {} }
+{
+  "money": {
+    "steps": {
+      "label": "Payment steps",
+      "offerChosen": "Offer chosen",
+      "dateConfirmed": "Date confirmed",
+      "deposit": "Deposit",
+      "treatment": "Treatment",
+      "finalInvoice": "Final invoice"
+    },
+    "payments": {
+      "title": "Payments",
+      "total": "Total",
+      "totalInclVat": "Total incl. VAT"
+    },
+    "status": {
+      "waitingRelease": "Waiting for release",
+      "heldInNabdi": "Held in Nabdi",
+      "released": "Released",
+      "onHold": "On hold",
+      "dueFromYou": "Due from you",
+      "awaitingApproval": "Awaiting your approval",
+      "booked": "Booked",
+      "depositDue": "Deposit due"
+    },
+    "direction": {
+      "toNabdi": "From your account to Nabdi",
+      "toProvider": "From the hold to the provider"
+    },
+    "invoice": {
+      "title": "Final invoice",
+      "extra": "Extra",
+      "unapproved": "Not sent for your approval"
+    },
+    "extras": {
+      "cap": "Extras cap {pct}%",
+      "used": "SAR {used} of {cap}",
+      "within": "Extras are {pct}% of the offer, within the agreed cap.",
+      "barLabel": "Extras used of the cap"
+    },
+    "timeline": {
+      "caseProgress": "Case progress",
+      "disputeSteps": "Dispute steps"
+    },
+    "thread": {
+      "title": "Conversation"
+    },
+    "held": {
+      "paidOut": "Paid out {paid} of SAR {total}",
+      "full": "Full amount",
+      "paid": "Paid to provider",
+      "stillHeld": "Still held",
+      "nextStep": "Next step",
+      "openCase": "Open case",
+      "howTitle": "How the hold works",
+      "how1Title": "You transfer the amount to Nabdi",
+      "how1Desc": "As soon as you choose the offer",
+      "how2Title": "The deposit goes to the provider",
+      "how2Desc": "Once the date is confirmed and you agree",
+      "how3Title": "The rest after the final invoice",
+      "how3Desc": "Only paid out when you approve",
+      "how4Title": "Refunded in full",
+      "how4Desc": "If the provider cancels before treatment",
+      "note": "Nabdi never pays out a riyal from the hold without your approval."
+    }
+  }
+}

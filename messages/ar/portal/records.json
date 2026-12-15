@@ -1,1 +1,46 @@
-{ "records": {} }
+{
+  "records": {
+    "matrix": {
+      "caption": "صلاحيات كل دور",
+      "permission": "الصلاحية",
+      "can": "يقدر",
+      "cannot": "ما يقدر",
+      "member": "إذا عضو",
+      "nonMoney": "غير مالي",
+      "addOnNote": "عضو اللجنة دور إضافي، ينضاف فوق أي دور ثاني."
+    },
+    "role": {
+      "users": "{count, plural, zero {{n} مستخدم} one {{n} مستخدم} two {{n} مستخدمين} few {{n} مستخدمين} many {{n} مستخدم} other {{n} مستخدم}}"
+    },
+    "charts": {
+      "tableHeaders": { "month": "الشهر", "specialty": "التخصص", "way": "طريقة الاختيار", "amount": "المبلغ بالألف ريال", "cases": "عدد الحالات" },
+      "cases": "{count, plural, zero {{n} حالة} one {{n} حالة} two {{n} حالات} few {{n} حالات} many {{n} حالة} other {{n} حالة}}"
+    },
+    "send": {
+      "title": "أرسل ل{name}",
+      "sub": "نرسلها من نبضي باسم جمعيتكم.",
+      "what": "وش ترسل؟",
+      "preview": "معاينة الرسالة",
+      "channels": "القنوات",
+      "channel": {
+        "sms": "رسالة SMS",
+        "whatsapp": "واتساب",
+        "email": "إيميل",
+        "print": "نسخة مطبوعة",
+        "app": "تطبيق نبضي"
+      },
+      "preferred": "{gender, select, female {القناة اللي تفضّلها} other {القناة اللي يفضّلها}}",
+      "printDesc": "{gender, select, female {نطلع لكم PDF تسلّمونه لها} other {نطلع لكم PDF تسلّمونه له}}",
+      "appDesc": "{gender, select, female {توصلها في تطبيق نبضي بعد} other {توصله في تطبيق نبضي بعد}}",
+      "reason": {
+        "noMobile": "{gender, select, female {ما عندها جوال مسجّل} other {ما عنده جوال مسجّل}}",
+        "noWhatsapp": "{gender, select, female {ما عندها واتساب مسجّل} other {ما عنده واتساب مسجّل}}",
+        "noEmail": "{gender, select, female {ما عندها إيميل مسجّل} other {ما عنده إيميل مسجّل}}",
+        "noApp": "{gender, select, female {ما عندها حساب في التطبيق} other {ما عنده حساب في التطبيق}}"
+      },
+      "needOne": "اختاروا قناة وحدة على الأقل غير التطبيق.",
+      "cancel": "إلغاء",
+      "send": "أرسل"
+    }
+  }
+}

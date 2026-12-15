@@ -8,7 +8,7 @@
 //   done:    primary fill + `tick-circle` 16 white, label muted
 // connector="line" (3 steps): flex-1 h 2, border while pending, primary once passed.
 // connector="dash" (5 steps): short fixed 16 px dash.
-// compactLabels: below md only the current step shows its label (brief §5a: "at 768 only the current step shows its
+// compactLabels: below 1024 (the 768 frames) only the current step shows its label (brief §5a: "at 768 only the current step shows its
 // label"); the others keep it for screen readers.
 import * as React from 'react'
 import { Icon } from '@/components/icons'
@@ -42,7 +42,7 @@ export function StepIndicator({ steps, current = 0, connector = 'line', compactL
                 className={cn(
                   'truncate type-label-sm',
                   state === 'current' ? 'text-foreground' : 'text-muted-foreground',
-                  compactLabels && state !== 'current' && 'max-md:sr-only',
+                  compactLabels && state !== 'current' && 'max-lg:sr-only',
                 )}
               >
                 {s.label}

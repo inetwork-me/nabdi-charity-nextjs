@@ -60,18 +60,21 @@ export function formatAmount(halalas, { decimals = true } = {}) {
 /**
  * "SAR 1,234.50" / «ر.س 1,234.50» (shown as "1,234.50 ر.س"). opts: { decimals, sign: 'auto'|'always'|'never', currency: true,
  * compact, inline }
- * Arabic (Figma, Wave 5 Q1): a standalone amount is drawn with the number on the LEFT and ر.س on its RIGHT
+ * CHARITY PORTAL (WAVE0_MAP, offer cards B 2015:2106, invoice B 2021:2347, held C 2012:1185): every Arabic amount is drawn
+ * in reading order, number first and ر.س after it (visually ر.س on the LEFT: «8,900 ر.س»), standalone or inline. So
+ * Arabic always uses the inline form here. `standalone: true` keeps the Provider Portal form below if a frame ever needs it.
+ * Provider Portal (Figma, Wave 5 Q1): a standalone amount is drawn with the number on the LEFT and ر.س on its RIGHT
  * ("2,252.17 ر.س", "−259.00 ر.س"), so ر.س comes first in reading order and the signed number is an LTR isolate.
  * Inside an Arabic sentence or caption (`inline: true`) Figma keeps the reading order «استرداد 150.00 ر.س لمنيرة»:
  * number first, ر.س after it (visually on its left). Compact amounts carry an Arabic word and always read in order.
  */
-export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'auto', currency = true, compact = false, inline = false } = {}) {
+export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'auto', currency = true, compact = false, inline = true, standalone = false } = {}) {
   const n = compact ? compactAmount(halalas, locale) : formatAmount(halalas, { decimals })
   const neg = halalas < 0
   const s = neg && sign !== 'never' ? MINUS : !neg && sign === 'always' && halalas !== 0 ? '+' : ''
   if (locale === 'ar') {
     if (!currency) return s ? `${LRI}${s}${n}${PDI}` : n
-    if (compact || inline) return `${s ? `${LRI}${s}${n}${PDI}` : n} ر.س`
+    if (compact || (inline && !standalone)) return `${s ? `${LRI}${s}${n}${PDI}` : n} ر.س`
     return `ر.س ${LRI}${s}${n}${PDI}`
   }
   return currency ? `${s}SAR ${n}` : `${s}${n}`

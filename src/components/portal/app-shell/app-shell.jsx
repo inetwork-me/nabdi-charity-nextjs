@@ -89,6 +89,14 @@ export function AppShell({ shell = {}, onCollapsedChange, onLogout, children }) 
           aria-describedby={undefined}
           className="w-64 border-0 lg:hidden"
           onClickCapture={closeOnLink}
+          // Focus the current nav link, not the collapse button: its focus tooltip would take the first Esc.
+          onOpenAutoFocus={(e) => {
+            const link = e.currentTarget.querySelector('a[aria-current="page"], a[href]')
+            if (link) {
+              e.preventDefault()
+              link.focus()
+            }
+          }}
           onCloseAutoFocus={(e) => {
             if (expandRef.current?.isConnected) {
               e.preventDefault()

@@ -5,7 +5,8 @@ import { can, roleOverride, rolesFor, ROLE_LABELS } from './roles'
 export function currentUser(state) {
   const base = state.data.users?.find((u) => u.id === state.session.userId) ?? null
   const o = roleOverride(state.session.asRole)
-  return base && o ? { ...base, ...o } : base
+  // Under an override the drawn title («مديرة الجمعية») no longer fits: the shell falls back to the role label.
+  return base && o ? { ...base, ...o, title: undefined } : base
 }
 
 export const useCurrentUser = () => useStore(currentUser)

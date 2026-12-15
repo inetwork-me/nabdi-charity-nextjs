@@ -161,9 +161,11 @@ function MoreMenu({ items, tour }) {
 export function PageActions({ actions, collapse = true, tour = 'page', className }) {
   const locale = useLocale()
   if (!actions) return null
-  const { export: exp, secondary, primary, more = [] } = actions
+  const { export: exp, secondary, primary, more = [], moreOnly = false } = actions
   if (!exp && !secondary && !primary) return null
-  const hidden = primary && collapse
+  // moreOnly (no primary): below 1024 the actions fold into the ⋯ menu alone (Charity Compare 768, B 2016:2951).
+  const folds = collapse && (primary || moreOnly)
+  const hidden = folds
     ? [
         exp && { key: 'export', ...exp, icon: exp.icon ?? 'export' },
         secondary && { key: 'secondary', ...secondary },
@@ -177,13 +179,13 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
   ].filter(Boolean)
   return (
     <div data-slot="page-actions" className={cn('flex shrink-0 items-center gap-2', className)}>
-      <div className={cn('flex items-center gap-2', primary && collapse && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
-      {primary && collapse && (
+      <div className={cn('flex items-center gap-2', folds && 'max-lg:hidden')}>{primaryRightmost(full, locale)}</div>
+      {folds && (
         <div className="flex items-center gap-2 lg:hidden">
           {primaryRightmost(
             [
               hidden.length > 0 && <MoreMenu key="more" items={hidden} tour={tour ? `${tour}-more` : undefined} />,
-              <CompactPrimary key="primary" action={primary} tour={tour ? `${tour}-primary` : undefined} />,
+              primary && <CompactPrimary key="primary" action={primary} tour={tour ? `${tour}-primary` : undefined} />,
             ].filter(Boolean),
             locale,
           )}

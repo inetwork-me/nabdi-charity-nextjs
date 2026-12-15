@@ -65,12 +65,14 @@ export function useRouteTop({ crumbLabels = {} } = {}) {
       trail.push({ label: t(`${ns}.${key}`, values), href: c.href && fillPath(c.href, params) })
     }
   }
-  const crumbs = trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : c))
+  // Figma draws the full trail at 768 too (2009:9254, 2007:3503, 2016:2951, 2016:5499): every crumb is `keep`.
+  const crumbs = trail.map((c, i) => (i === trail.length - 1 ? { label: c.label } : { ...c, keep: true }))
 
   const actions = route.actions && {
     export: route.actions.export && withExportIcon(resolve(route.actions.export, params)),
     secondary: resolve(route.actions.secondary, params),
     primary: resolve(route.actions.primary, params),
+    moreOnly: route.actions.moreOnly,
   }
   return { route, params, module: mod, ns, crumbs, actions, tabLabel: t(`${ns}.title`) }
 }

@@ -4,6 +4,7 @@
 // portal as another role (`?as=` empty or `?as=me` clears it). Both are stripped from the URL afterwards.
 import * as React from 'react'
 import { reset, setAsRole } from '@/lib/store/actions'
+import { roleOverride } from '@/lib/domain/roles'
 
 export function StoreBoot() {
   React.useEffect(() => {
@@ -17,7 +18,8 @@ export function StoreBoot() {
     }
     if (p.has('as')) {
       const as = p.get('as')
-      setAsRole(as && as !== 'me' ? as : null)
+      // Unknown values clear the override (roles.js roleOverride).
+      setAsRole(roleOverride(as) ? as : null)
       p.delete('as')
       changed = true
     }

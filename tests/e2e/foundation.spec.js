@@ -47,6 +47,9 @@ test('tablet: the brand opens the sidebar overlay, a link closes it', async ({ p
   await page.locator('[data-slot="portal-rail"] [data-shell-toggle]').click()
   const sheet = page.getByRole('dialog')
   await expect(sheet).toBeVisible()
+  await page.keyboard.press('Escape') // one press closes it
+  await expect(sheet).toBeHidden()
+  await page.locator('[data-slot="portal-rail"] [data-shell-toggle]').click()
   await sheet.getByRole('link', { name: 'حالاتي' }).click()
   await expect(page).toHaveURL(/\/ar\/cases\/$/)
   await expect(sheet).toBeHidden()
@@ -120,4 +123,13 @@ test('sign out → sign in → back to the portal', async ({ page }) => {
   await expect(page).toHaveURL(/\/ar\/sign-in\/$/) // signed out: the portal sends you to Sign in
   await page.getByRole('button').first().click()
   await expect(page).toHaveURL(/\/ar\/$/)
+})
+
+test('768: full breadcrumb trail; Compare folds into ⋯ only', async ({ page }, info) => {
+  test.skip(info.project.name !== 'tablet')
+  await page.goto('ar/cases/CH-0321/compare/')
+  const crumbs = page.locator('header nav[aria-label] li:visible')
+  await expect(crumbs.filter({ hasText: 'CH-0321' })).toHaveCount(1)
+  await expect(page.locator('[data-slot="page-actions"] button:visible')).toHaveCount(1)
+  await expect(page.locator('[data-slot="page-actions"] button:visible')).toHaveAttribute('aria-label', 'المزيد')
 })

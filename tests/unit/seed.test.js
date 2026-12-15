@@ -86,9 +86,10 @@ describe('money rules', () => {
     expect(releasableDuringDispute(4643000, 95000)).toBe(4548000) // the rest + extra night released, brace held
     expect(needsCommittee(5000000)).toBe(false)
     expect(needsCommittee(6240000)).toBe(true)
-    const v = (x) => ({ vote: x })
-    expect(committeeOutcome([v('approve'), v('approve'), v('reject')])).toBe('open')
-    expect(committeeOutcome([v('approve'), v('approve'), v('approve')])).toBe('approved')
-    expect(committeeOutcome([v('reject'), v('reject')])).toBe('rejected')
+    // CH-0322 seed: Fahad Wateen, Sarah Sama, Abdulrahman Wateen → open; Noura's Wateen vote → approved 3 of 4.
+    const seeded = d.votes.filter((v) => v.caseId === 'CH-0322')
+    expect(committeeOutcome(seeded)).toEqual({ status: 'open' })
+    expect(committeeOutcome([...seeded, { offerId: 'OF-0322-wateen' }])).toEqual({ status: 'approved', offerId: 'OF-0322-wateen' })
+    expect(committeeOutcome([...seeded, { offerId: 'OF-0322-sama' }])).toEqual({ status: 'noMajority' })
   })
 })

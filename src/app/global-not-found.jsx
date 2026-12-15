@@ -8,6 +8,7 @@ import { fallbackScript } from '@/lib/id-fallback'
 import { BASE_PATH } from '@/lib/demo'
 import { Empty } from '@/components/ui/empty'
 import { Card } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/icons'
 import ar from '../../messages/ar/common.json'
 import en from '../../messages/en/common.json'
@@ -24,10 +25,12 @@ function Block({ lang, copy }) {
           title={copy.notFound.title}
           description={copy.notFound.body}
           action={
-            <a href={`${BASE_PATH}/${lang}/`} className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <Icon name="home-2" size={16} />
-              {copy.notFound.action}
-            </a>
+            <Button asChild>
+              <a href={`${BASE_PATH}/${lang}/`}>
+                <Icon name="home-2" size={16} />
+                {copy.notFound.action}
+              </a>
+            </Button>
           }
         />
       </Card>

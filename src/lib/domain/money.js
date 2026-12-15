@@ -38,13 +38,19 @@ export const releasableDuringDispute = (dueHalalas, disputedHalalas) => Math.max
 /** Does this offer total need the committee? (strictly above 50,000 SAR) */
 export const needsCommittee = (offerHalalas, threshold = COMMITTEE_THRESHOLD) => offerHalalas > threshold
 
-/** Committee outcome from votes [{ vote: 'approve'|'reject'|null }]: 'approved' | 'rejected' | 'open'. */
+/**
+ * Committee outcome. Members vote for an OFFER (B 2016:4359): votes = [{ offerId }].
+ * → { status: 'approved', offerId }  an offer reached the majority (3 of 4)
+ *   { status: 'open' }               still possible, votes missing
+ *   { status: 'noMajority' }         no offer can reach the majority any more → the charity admin decides (C 2016:1883)
+ */
 export function committeeOutcome(votes, { majority = COMMITTEE_MAJORITY, members = COMMITTEE_MEMBERS } = {}) {
-  const approve = votes.filter((v) => v.vote === 'approve').length
-  const reject = votes.filter((v) => v.vote === 'reject').length
-  if (approve >= majority) return 'approved'
-  if (reject > members - majority) return 'rejected'
-  return 'open'
+  const tally = new Map()
+  for (const v of votes) if (v.offerId) tally.set(v.offerId, (tally.get(v.offerId) ?? 0) + 1)
+  for (const [offerId, n] of tally) if (n >= majority) return { status: 'approved', offerId }
+  const left = members - votes.filter((v) => v.offerId).length
+  const best = Math.max(0, ...tally.values())
+  return best + left >= majority ? { status: 'open' } : { status: 'noMajority' }
 }
 
 /** 0–100 share for a 6 px meter bar. */

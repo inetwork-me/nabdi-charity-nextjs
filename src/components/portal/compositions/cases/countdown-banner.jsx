@@ -15,7 +15,7 @@ import { CaseCard, StatusPill } from './case-card'
  * Props: { title, text, chip ({ label, tone: 'warning' | 'success' | 'primary', icon }), icon ('lock'), tone ('primary'),
  * progress (0–100; omit for the no-progress variant), startLabel / endLabel (under the bar), progressLabel, className }.
  */
-export function StatusBanner({ title, text, chip, icon = 'lock', tone = 'primary', progress, startLabel, endLabel, progressLabel, className }) {
+export function StatusBanner({ title, text, chip, icon = 'lock', tone = 'primary', progress, startLabel, endLabel, progressLabel, as: Heading = 'h3', className }) {
   const t = useTranslations('portal.cases.countdown')
   const withProgress = progress != null
   return (
@@ -23,7 +23,7 @@ export function StatusBanner({ title, text, chip, icon = 'lock', tone = 'primary
       <div className="flex flex-wrap items-center gap-3">
         <IconTile icon={icon} tone={tone} />
         <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
-          <h2 className="type-title text-foreground">{title}</h2>
+          <Heading className="type-title text-foreground">{title}</Heading>
           {text && <p className="type-body-sm text-muted-foreground">{text}</p>}
         </div>
         {chip && (

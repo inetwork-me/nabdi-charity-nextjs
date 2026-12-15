@@ -15,6 +15,8 @@ import { PortalSidebar } from '@/components/portal/portal-sidebar'
 import { PortalRail } from '@/components/portal/portal-rail'
 import { PortalHeader } from '@/components/portal/portal-header'
 import { UserMenu } from '@/components/portal/user-menu'
+import { Button } from '@/components/ui/button'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { TabsRow, ActionsRow, GreetingRow } from '@/components/portal/page-top'
 import { DEMO_COUNTS, DEMO_USER } from '@/components/portal/nav-config'
 
@@ -158,6 +160,22 @@ export function ShowcaseE() {
               </button>
             }
           />
+        </Demo>
+      </Section>
+
+      <Section id="popover" title="Popover" figma="DS Popover (used by the Date Picker and the tours)" code="ui/popover.jsx">
+        <Demo label={L({ ar: 'مثال: ليش العروض مغلقة؟', en: 'Example: why are offers sealed?' })}>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="outline">
+                <Icon name="lock" size={16} />
+                {L({ ar: 'ليش العروض مغلقة؟', en: 'Why are offers sealed?' })}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-72 type-body-sm text-muted-foreground">
+              {L({ ar: 'عشان كل المزودين يتنافسون بعدل: ما أحد يشوف سعر غيره، ولا يقدر يعدّل عرضه بعد ما ينفتح.', en: 'So every provider competes fairly: nobody sees another’s price, and nobody can change an offer after it opens.' })}
+            </PopoverContent>
+          </Popover>
         </Demo>
       </Section>
 

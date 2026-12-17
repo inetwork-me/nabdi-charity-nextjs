@@ -104,11 +104,14 @@
     "decisions": {
       "title": "آخر قرارات اللجنة",
       "open": "التصويت مفتوح لين {date} · صوّت {voted} من {size}",
+      "openExtended": "مددنا التصويت لين {date} · صوّت {voted} من {size}",
+      "noMajority": "قفل التصويت بدون أغلبية · صوّت {voted} من {size} · {date}",
       "approved": "اعتمدت عرض {provider} {amount} · {voted} من {size} · {date}",
       "declined": "ما ناسبت العروض · {voted} من {size} · {date}",
       "republished": "ما ناسبت العروض وأعيد النشر · {voted} من {size} · {date}",
       "badge": {
         "open": "مفتوح",
+        "noMajority": "بدون أغلبية",
         "approved": "معتمد",
         "declined": "ما ناسبت",
         "republished": "أعيد النشر"
@@ -120,6 +123,7 @@
       "add": "أضف عضو",
       "voted": "{gender, select, female {صوّتت} other {صوّت}} على {count, plural, one {حالة وحدة} two {حالتين} few {# حالات} other {# حالة}}",
       "notYet": "{gender, select, female {ما صوّتت للحين} other {ما صوّت للحين}}",
+      "notVoter": "{gender, select, female {ما تصوّت لين يتفعّل حسابها} other {ما يصوّت لين يتفعّل حسابه}}",
       "privacy": "العضو يشوف العروض بدون اسم المستفيد لين تختارون المزود."
     }
   },

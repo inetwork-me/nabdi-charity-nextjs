@@ -8,7 +8,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { DEMO_NOW } from '@/lib/clock'
 import { formatHijri } from '@/lib/dates'
-import { formatClock, pick, relativeClock } from '@/lib/format'
+import { arTo, formatClock, pick, relativeClock } from '@/lib/format'
 import { firstName } from '@/lib/domain/beneficiaries'
 import { STATUS_TONE, genderOf, userStatus } from '@/lib/domain/team'
 import { Avatar } from '@/components/ui/avatar'
@@ -24,8 +24,8 @@ export const Ltr = ({ children, className }) => (
   </bdi>
 )
 
-/** Arabic «ل» + name attaches («للمى», «لخالد»); English "to Lama" is the plain name. */
-export const toName = (name, locale) => (locale === 'ar' ? `ل${name}` : name)
+/** Arabic «ل» + name attaches («للمى», «لخالد», «ال…» → «لل…»); English "to Lama" is the plain name. */
+export const toName = (name, locale) => (locale === 'ar' ? arTo(name) : name)
 
 export function useTeamText() {
   const t = useTranslations('team')

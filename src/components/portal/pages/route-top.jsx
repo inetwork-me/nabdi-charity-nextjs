@@ -112,7 +112,9 @@ function StaticTabsRow({ spec, ...rest }) {
 
 /**
  * Merge a page's handlers into the routes.js actions. overrides = { export | secondary | primary: { onClick } | { href }
- * | { hidden: true } | { disabled, disabledReason } }. A role-blocked action (disabledReason) stays blocked.
+ * | { hidden: true } | { disabled, disabledReason } | { label, icon } }. A role-blocked action (disabledReason) stays
+ * blocked with its reason, but still takes the override's label and icon (an invited user's «ألغِ الدعوة» shows as
+ * itself, disabled, for a finance user).
  */
 export function applyActionOverrides(actions, overrides) {
   if (!actions || !overrides) return actions
@@ -126,7 +128,7 @@ export function applyActionOverrides(actions, overrides) {
     }
     const blocked = Boolean(out[key].disabledReason)
     out[key] = blocked
-      ? out[key]
+      ? { ...out[key], ...(o.label != null ? { label: o.label } : {}), ...(o.icon != null ? { icon: o.icon } : {}) }
       : { ...out[key], ...o, onClick: o.href ? undefined : (o.onClick ?? out[key].onClick), href: o.href ?? (o.onClick ? undefined : out[key].href) }
   }
   return out

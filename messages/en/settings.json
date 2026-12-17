@@ -131,6 +131,7 @@
     "errors": {
       "bank": "Choose the bank",
       "iban": "The IBAN starts with SA followed by 22 digits",
+      "same": "That’s the current account.",
       "accountName": "Enter the account name",
       "proof": "Upload the bank letter or IBAN certificate",
       "code": "That code is wrong. Check it and try again"

@@ -1,8 +1,9 @@
 // Team & roles model (Wave 7, docs/WAVE7_TEAM_SETTINGS_MAP.md §3.1–3.4, §7–8). Pure functions over the store document:
 // every count is computed (never the Figma numbers): Users stats, role-card counts, the committee rule + members with
 // their vote counts (seed votesBefore + live votes), recent committee decisions, a user's abilities and activity.
+import { DEMO_NOW } from '@/lib/clock'
 import { charityCan, CHARITY_ROLES } from '@/components/portal/compositions/records/charity-permissions'
-import { committeeOutcome, COMMITTEE_HOURS, COMMITTEE_MAJORITY, COMMITTEE_THRESHOLD } from './money'
+import { committeeOutcome, COMMITTEE_HOURS, COMMITTEE_THRESHOLD } from './money'
 import { rolesOf } from './roles'
 
 export const USER_STATUSES = ['active', 'paused', 'invited']
@@ -69,14 +70,26 @@ export function teamRows(state, { q = '', role = '', status = '' } = {}) {
 /** Admins who can still sign in (the last one can't be paused or demoted). */
 export const activeAdmins = (state) => state.data.users.filter((u) => u.role === 'admin' && userStatus(u) === 'active')
 
-/** Next user id U-09, U-10 … */
+/**
+ * Next user id U-09, U-10 … — never reused: the highest id ever handed out (current users, every user id the log names,
+ * e.g. a cancelled invite's `userInvited` / `inviteCancelled`, and `charity.nextUserSeq` when kept) + 1.
+ */
 export function nextUserId(state) {
-  const max = state.data.users.reduce((m, u) => Math.max(m, Number(String(u.id).replace(/\D/g, '')) || 0), 0)
+  const num = (id) => Number(/^U-(\d+)$/.exec(String(id ?? ''))?.[1] ?? 0)
+  const seen = [...state.data.users.map((u) => u.id), ...(state.log ?? []).map((e) => e.userId)]
+  const max = Math.max(0, (state.data.charity?.nextUserSeq ?? 1) - 1, ...seen.map(num))
   return `U-${String(max + 1).padStart(2, '0')}`
 }
 
 /** The charity admin (for «مديرة الجمعية» wording + the bank OTP mobile). */
 export const charityAdmin = (state) => state.data.users.find((u) => u.id === state.data.charity.contactUserId) ?? activeAdmins(state)[0] ?? null
+
+/** Who gets the bank-change OTP: the signed-in admin (their own mobile), else the charity admin. */
+export function otpRecipient(state) {
+  const me = state.data.users.find((u) => u.id === state.session?.userId)
+  if (me?.role === 'admin' && userStatus(me) === 'active' && (me.mobile || me.mobileMasked)) return me
+  return charityAdmin(state)
+}
 
 /* ---------------- committee ---------------- */
 
@@ -88,54 +101,129 @@ export const MIN_COMMITTEE = 3
 /** Votes needed for a decision with n members. */
 export const votesNeeded = (decision, n) => (decision === 'unanimous' ? n : Math.floor(n / 2) + 1)
 
-/** The committee rule as the pages read it (defaults when an older document lacks a field). */
+const isActive = (state, id) => {
+  const u = findUser(state, id)
+  return Boolean(u) && userStatus(u) === 'active'
+}
+
+/**
+ * The committee rule as the pages read it (defaults when an older document lacks a field). rosterIds = everyone on the
+ * committee (invited and paused included, for the Members list); memberIds = the ACTIVE members only — they are the
+ * voters: n, the votes needed, the Send list and the MIN_COMMITTEE checks all count them alone.
+ */
 export function committeeRule(state) {
   const c = state.data.charity.committee ?? {}
-  const memberIds = (c.memberIds ?? state.data.users.filter((u) => u.committee).map((u) => u.id)).filter((id) => state.data.users.some((u) => u.id === id))
+  const rosterIds = (c.memberIds ?? state.data.users.filter((u) => u.committee).map((u) => u.id)).filter((id) => state.data.users.some((u) => u.id === id))
+  const memberIds = rosterIds.filter((id) => isActive(state, id))
   const n = memberIds.length
-  const decision = c.decision ?? (c.majority != null && c.majority >= n && n > 0 ? 'unanimous' : 'majority')
+  const decision = DECISIONS.includes(c.decision) ? c.decision : c.majority != null && c.majority >= (c.members ?? n) && n > 0 ? 'unanimous' : 'majority'
   return {
     threshold: c.threshold ?? COMMITTEE_THRESHOLD,
     decision,
-    majority: c.majority ?? COMMITTEE_MAJORITY,
+    majority: votesNeeded(decision, n),
     members: n,
     hours: c.hours ?? COMMITTEE_HOURS,
-    onIncomplete: c.onIncomplete ?? 'admin',
+    onIncomplete: ON_INCOMPLETE.includes(c.onIncomplete) ? c.onIncomplete : 'admin',
     memberIds,
+    rosterIds,
   }
 }
 
-/** Members (rule order) with how many cases each voted on: seed history + distinct live votes. */
+/**
+ * Why «أوقف الحساب» can't go ahead for this user (null = it can): 'self' · 'notActive' · 'lastAdmin' (the last active
+ * admin) · 'committeeTooSmall' (an active committee member whose pause leaves fewer than MIN_COMMITTEE voters).
+ * The role check (manageTeam) is the caller's.
+ */
+export function pauseRefusal(state, id, selfId = state.session?.userId) {
+  const u = findUser(state, id)
+  if (!u) return 'notFound'
+  if (id === selfId) return 'self'
+  if (userStatus(u) !== 'active') return 'notActive'
+  if (u.role === 'admin' && activeAdmins(state).length <= 1) return 'lastAdmin'
+  if (u.committee && committeeRule(state).memberIds.includes(id) && committeeRule(state).memberIds.length - 1 < MIN_COMMITTEE) return 'committeeTooSmall'
+  return null
+}
+
+/** Hours a vote stays open past its deadline when the rule says «نمدد التصويت 24 ساعة». */
+export const EXTEND_HOURS = 24
+const plusHours = (iso, h) => {
+  // Keep the +03:00 wall clock of the stored ISO (DEMO_NOW style): shift the instant, re-render in Riyadh time.
+  const t = new Date(new Date(iso).getTime() + h * 3600000)
+  const r = new Date(t.getTime() + 3 * 3600000).toISOString().slice(0, 19)
+  return `${r}+03:00`
+}
+
+/**
+ * The rule a case's vote runs by: the one stored on `c.committee` when it was sent (memberIds · majority · decision ·
+ * onIncomplete), falling back to the charity's rule for older cases. Only votes of the case's members count. With
+ * onIncomplete 'extend', a vote past its deadline with no result stays open 24 h more (closesAt = the extended one).
+ * → { memberIds, size, majority, decision, onIncomplete, votes, outcome: { status, offerId? }, closesAt, deadline,
+ *     extended, closed }
+ */
+export function caseCommittee(state, c, nowIso = DEMO_NOW) {
+  const cc = c?.committee ?? {}
+  const rule = committeeRule(state)
+  const memberIds = Array.isArray(cc.memberIds) && cc.memberIds.length ? cc.memberIds : rule.memberIds
+  const size = memberIds.length
+  const decision = DECISIONS.includes(cc.decision) ? cc.decision : rule.decision
+  const majority = Number.isInteger(cc.majority) && cc.majority > 0 ? cc.majority : votesNeeded(decision, size)
+  const onIncomplete = ON_INCOMPLETE.includes(cc.onIncomplete) ? cc.onIncomplete : rule.onIncomplete
+  const votes = state.data.votes.filter((v) => v.caseId === c?.id && memberIds.includes(v.userId))
+  const tallied = committeeOutcome(votes, { majority, members: size })
+  const deadline = cc.closesAt ?? null
+  let closesAt = deadline
+  let extended = false
+  if (deadline && tallied.status === 'open' && onIncomplete === 'extend' && nowIso > deadline) {
+    closesAt = plusHours(deadline, EXTEND_HOURS)
+    extended = true
+  }
+  // A result recorded when the vote closed (castVote) stands.
+  let outcome = tallied
+  if (cc.result === 'approved' && cc.approvedOfferId) outcome = { status: 'approved', offerId: cc.approvedOfferId }
+  else if (cc.result === 'noMajority') outcome = { status: 'noMajority' }
+  const closed = outcome.status !== 'open' || (Boolean(closesAt) && nowIso > closesAt)
+  if (outcome.status === 'open' && closed) outcome = { status: 'noMajority' }
+  return { memberIds, size, majority, decision, onIncomplete, votes, outcome, closesAt, deadline, extended, closed }
+}
+
+/**
+ * Members in roster order with how many cases each voted on (seed history + distinct live votes) and their status:
+ * invited / paused members show (with their status) but aren't voters.
+ */
 export function committeeMembers(state) {
-  const { memberIds } = committeeRule(state)
-  return memberIds
+  const { rosterIds } = committeeRule(state)
+  return rosterIds
     .map((id) => findUser(state, id))
     .filter(Boolean)
     .map((user) => {
       const live = new Set(state.data.votes.filter((v) => v.userId === user.id).map((v) => v.caseId)).size
-      return { user, votedCount: (user.votesBefore ?? 0) + live }
+      const status = userStatus(user)
+      return { user, status, voter: status === 'active', votedCount: (user.votesBefore ?? 0) + live }
     })
 }
 
 /**
- * Recent committee decisions (§3.3): cases at the committee now (open: closes, voted / size) and decided ones
- * (approved with the chosen offer, or declined → republished). Newest first.
+ * Recent committee decisions (§3.3), newest first. Per case:
+ *   open        — at the committee now and the vote (incl. a 24 h extension) hasn't closed: closes, voted / size;
+ *   approved    — the committee approved an offer (seed `committeeDecision`, or decided live: `committee.result` +
+ *                 `closedAt` + `approvedOfferId`, kept after the case moved on to awaitingDeposit / booked …);
+ *   noMajority  — the vote closed (or ran out of time) without a majority;
+ *   declined / republished — seed decisions where no offer suited.
  */
-export function committeeDecisions(state) {
-  const { cases, offers, votes, providers } = state.data
+export function committeeDecisions(state, now = DEMO_NOW) {
+  const { cases, offers, providers } = state.data
   const rule = committeeRule(state)
   const out = []
+  const providerOf = (offerId) => {
+    const offer = offerId ? offers.find((o) => o.id === offerId) : null
+    const p = offer ? providers.find((x) => x.id === offer.providerId) : null
+    return { offer, provider: p ? (p.short ?? p.name) : null }
+  }
   for (const c of cases) {
-    if (c.status === 'committee' && c.committee) {
-      const size = (c.committee.memberIds ?? rule.memberIds).length || rule.members
-      const list = votes.filter((v) => v.caseId === c.id)
-      const outcome = committeeOutcome(list, { majority: rule.majority, members: size })
-      out.push({ caseId: c.id, title: c.title, kind: 'open', voted: list.length, size, closesAt: c.committee.closesAt ?? null, sortAt: c.committee.sentAt ?? '', outcome: outcome.status })
-    } else if (c.committeeDecision) {
+    if (c.committeeDecision) {
       const d = c.committeeDecision
       const approved = d.result === 'approved'
-      const offer = approved ? offers.find((o) => o.id === c.offerId) : null
-      const provider = offer ? providers.find((p) => p.id === offer.providerId) : null
+      const { offer, provider } = providerOf(approved ? c.offerId : null)
       const on = d.on ?? c.chosenOn ?? null
       out.push({
         caseId: c.id,
@@ -146,8 +234,26 @@ export function committeeDecisions(state) {
         on,
         sortAt: on ?? '',
         total: offer?.total ?? c.total ?? null,
-        provider: provider ? (provider.short ?? provider.name) : null,
+        provider,
       })
+      continue
+    }
+    if (!c.committee) continue
+    const v = caseCommittee(state, c, now)
+    const voted = v.votes.length
+    if (!v.closed) {
+      out.push({ caseId: c.id, title: c.title, kind: 'open', voted, size: v.size, closesAt: v.closesAt, extended: v.extended, sortAt: c.committee.sentAt ?? '', outcome: 'open' })
+      continue
+    }
+    const closedAt = c.committee.closedAt ?? v.closesAt ?? c.committee.sentAt ?? null
+    const on = closedAt ? String(closedAt).slice(0, 10) : null
+    if (v.outcome.status === 'approved') {
+      const offerId = c.committee.approvedOfferId ?? v.outcome.offerId ?? null
+      const { offer, provider } = providerOf(offerId)
+      const backing = v.votes.filter((x) => x.offerId === offerId).length
+      out.push({ caseId: c.id, title: c.title, kind: 'approved', voted: backing, size: v.size, on, sortAt: closedAt ?? '', total: offer?.total ?? c.total ?? null, provider })
+    } else {
+      out.push({ caseId: c.id, title: c.title, kind: 'noMajority', voted, size: v.size, on, sortAt: closedAt ?? '', total: null, provider: null })
     }
   }
   return out.sort((a, b) => String(b.sortAt).localeCompare(String(a.sortAt)))
@@ -221,7 +327,7 @@ export function userActivity(state, userId, limit = 5) {
   const { cases, votes, transactions, beneficiaries, users } = state.data
   const user = users.find((u) => u.id === userId)
   const list = []
-  const add = (e) => list.push({ ...e, key: `${e.type}:${e.caseId ?? e.beneficiaryId ?? e.userId ?? e.id ?? e.section ?? ''}` })
+  const add = (e) => list.push({ ...e, key: `${e.type}:${e.caseId ?? e.beneficiaryId ?? e.userId ?? e.id ?? e.section ?? ''}:${e.doc ?? ''}` })
   for (const c of cases) {
     if (c.publishedBy === userId && c.publishedAt) add({ type: 'casePublished', caseId: c.id, at: c.publishedAt })
     if (c.committee?.sentBy === userId && c.committee.sentAt) add({ type: 'sentToCommittee', caseId: c.id, at: c.committee.sentAt })

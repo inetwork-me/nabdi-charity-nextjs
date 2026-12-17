@@ -16,7 +16,7 @@ import { useStore } from '@/lib/store/use-store'
 import { useCan } from '@/lib/domain/session'
 import { BANKS, OTP_RESEND_SECONDS, bankErrors, maskIban, validIban } from '@/lib/domain/settings'
 import { checkBankChange, confirmBankChange } from '@/lib/domain/settings-actions'
-import { charityAdmin, genderOf } from '@/lib/domain/team'
+import { genderOf, otpRecipient } from '@/lib/domain/team'
 import { Icon } from '@/components/icons'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -54,7 +54,7 @@ function FormStep({ form, setForm, errors, setErrors, admin, onClose, onNext }) 
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }))
   }
   const err = (k) => (errors[k] ? t(`bank.errors.${errors[k]}`) : undefined)
-  const mobile = admin?.mobile ? maskMobile(admin.mobile) : ''
+  const mobile = admin?.mobile ? maskMobile(admin.mobile) : admin?.mobileMasked ? `‪${admin.mobileMasked}‬` : ''
   return (
     <>
       <ResponsiveDialogHeader>
@@ -193,9 +193,9 @@ function OtpStep({ admin, sentAt, onResend, onBack, onConfirm }) {
 
 const EMPTY = { bank: '', iban: '', accountName: '', proof: null }
 
-function ChangeBankDialog({ open, onOpenChange, defaultName }) {
+function ChangeBankDialog({ open, onOpenChange, defaultName, current }) {
   const t = useTranslations('settings')
-  const admin = useStore(charityAdmin)
+  const admin = useStore(otpRecipient)
   const [step, setStep] = React.useState('form')
   const [form, setForm] = React.useState({ ...EMPTY, accountName: defaultName })
   const [errors, setErrors] = React.useState({})
@@ -210,7 +210,7 @@ function ChangeBankDialog({ open, onOpenChange, defaultName }) {
   }
   const codeToast = () => notify.info(t('toasts.codeSent.title'), { description: t('toasts.codeSent.body') })
   const next = () => {
-    const errs = bankErrors(form)
+    const errs = bankErrors(form, current)
     if (Object.keys(errs).length) {
       setErrors(errs)
       requestAnimationFrame(() => focusFirst(ORDER, errs))
@@ -260,7 +260,7 @@ export function BankSection() {
   const tb = useTranslations('settings.bank')
   const locale = useLocale()
   const charity = useStore((s) => s.data.charity)
-  const admin = useStore(charityAdmin)
+  const admin = useStore(otpRecipient)
   const can = useCan('editCharity').allowed
   const [open, setOpen] = React.useState(false)
   const bank = charity.bank ?? {}
@@ -322,7 +322,7 @@ export function BankSection() {
       <Alert variant="info">
         <AlertDescription>{tb('otpAlert', { gender: genderOf(admin) })}</AlertDescription>
       </Alert>
-      <ChangeBankDialog open={open} onOpenChange={setOpen} defaultName={pick(charity.name, locale)} />
+      <ChangeBankDialog open={open} onOpenChange={setOpen} defaultName={pick(charity.name, locale)} current={bank} />
     </>
   )
 }

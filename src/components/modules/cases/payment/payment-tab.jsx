@@ -12,7 +12,7 @@ import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useHydrated } from '@/lib/store/use-store'
 import { daysFromToday } from '@/lib/clock'
-import { pick } from '@/lib/format'
+import { arTo, pick } from '@/lib/format'
 import { DISPUTE_REPLY_DAYS, caseDispute, invoiceView, isPaymentCase, paymentStage, paymentView } from '@/lib/domain/payments'
 import { Icon } from '@/components/icons'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -83,7 +83,7 @@ function Stage({ state, c, view, iv, dispute }) {
         <StageCard
           variant="booked"
           title={c.appointment ? t('stage.bookedTitle', { what: noun, date: hijri(c.appointment, locale), time: time(c.appointment, locale) }) : noun}
-          text={t('stage.bookedText', { provider: providerShort })}
+          text={t('stage.bookedText', { provider: providerShort, toProvider: arTo(providerShort) })}
           chip={chip}
           step={step}
         />
@@ -94,7 +94,7 @@ function Stage({ state, c, view, iv, dispute }) {
       const text =
         d.surgery && d.discharged
           ? t('stage.invoiceText', { what: noun, surgery: hijri(d.surgery, locale, false), gender: bGender, name: bFirst, discharged: hijri(d.discharged, locale, false) })
-          : t('stage.invoiceTextShort', { date: hijri(d.treatmentDone ?? d.invoice ?? iv?.invoice.issuedOn, locale, false), provider: providerShort })
+          : t('stage.invoiceTextShort', { date: hijri(d.treatmentDone ?? d.invoice ?? iv?.invoice.issuedOn, locale, false), provider: providerShort, toProvider: arTo(providerShort) })
       const arrived = d.invoice ?? iv?.invoice.issuedOn
       return (
         <StageCard
@@ -125,7 +125,7 @@ function Stage({ state, c, view, iv, dispute }) {
         <StageCard
           variant="completed"
           title={t('stage.completedTitle')}
-          text={approvedOn ? t('stage.completedText', { date: hijri(approvedOn, locale, false), provider, total }) : t('stage.completedTextPlain', { provider, total })}
+          text={approvedOn ? t('stage.completedText', { date: hijri(approvedOn, locale, false), provider, toProvider: arTo(provider), total }) : t('stage.completedTextPlain', { provider, toProvider: arTo(provider), total })}
           chip={{ label: t('stage.completedChip'), icon: 'tick-circle', tone: 'success' }}
           step={5}
         />

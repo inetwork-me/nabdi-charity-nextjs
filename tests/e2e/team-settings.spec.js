@@ -133,6 +133,21 @@ test('roles tab: computed counts and the matrix; viewer reads only', async ({ pa
   expect(errors).toEqual([])
 })
 
+test('finance sees the invited / paused page actions as themselves, disabled with the role reason', async ({ page }, info) => {
+  test.skip(!desktop(info), 'page-top labels are checked at 1440')
+  const errors = watchErrors(page)
+  const main = page.locator('main')
+  const blocked = (name) => main.locator('[aria-disabled="true"]').filter({ hasText: name }).first()
+  await page.goto('ar/team/users/U-08/?as=finance')
+  await expect(blocked('ألغِ الدعوة')).toBeVisible()
+  await expect(blocked('أعد إرسال الدعوة')).toBeVisible()
+  await expect(main.getByRole('button', { name: 'أوقف الحساب', exact: true })).toHaveCount(0)
+  await page.goto('ar/team/users/U-07/?as=finance')
+  await expect(blocked('رجّع الحساب')).toBeVisible()
+  await expect(blocked('غيّر الدور')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
 test('settings: info save, renew the authorisation letter, policy and notifications', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('ar/settings/info/')

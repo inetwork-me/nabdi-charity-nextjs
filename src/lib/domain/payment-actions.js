@@ -8,7 +8,7 @@
 import { getState, write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
 import { formatHijri } from '@/lib/dates'
-import { formatClock, formatTime } from '@/lib/format'
+import { arTo, formatClock, formatTime } from '@/lib/format'
 import { formatAmount, formatMoney } from '@/lib/money'
 import { userCan } from './offers'
 import {
@@ -159,7 +159,7 @@ function paidNotice(s, c, { title, amount, invoiceId }) {
     tone: 'success',
     read: true,
     title,
-    body: { ar: `${money(amount, 'ar')} ل${p?.short?.ar ?? ''}.`, en: `${money(amount, 'en')} to ${p?.name?.en ?? ''}.` },
+    body: { ar: `${money(amount, 'ar')} ${arTo(p?.short?.ar ?? '')}.`, en: `${money(amount, 'en')} to ${p?.name?.en ?? ''}.` },
     caseId: c.id,
     ...(invoiceId ? { invoiceId } : {}),
   })

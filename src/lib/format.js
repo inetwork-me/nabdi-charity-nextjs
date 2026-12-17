@@ -5,6 +5,15 @@ import { formatHijri, formatGregorian, formatHijriNumeric, parseISO } from './da
 /** Bilingual record text {ar,en} → string for the locale (falls back to the other language). */
 export const pick = (text, locale) => (text == null ? '' : typeof text === 'string' ? text : (text[locale] ?? text.ar ?? text.en ?? ''))
 
+/**
+ * Arabic «ل» (to / for) + a name: a name starting «ال» drops its alef («ل» + «النهار» → «للنهار»), any other name just
+ * attaches («لوتين», «لخالد»).
+ */
+export function arTo(name) {
+  const n = String(name ?? '')
+  return n.startsWith('ال') ? `لل${n.slice(2)}` : `ل${n}`
+}
+
 /** 2,400 · 1,284,560 — grouped, Latin digits, up to `decimals`. */
 export function formatNumber(n, { decimals = 0, min = 0 } = {}) {
   if (n == null || Number.isNaN(n)) return '—'

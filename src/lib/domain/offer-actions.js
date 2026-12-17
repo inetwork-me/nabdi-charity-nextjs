@@ -7,6 +7,7 @@ import { getState, write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
 import { committeeView, canChooseOffer, canNoneSuit, openOffers, shouldOpen, userCan } from './offers'
 import { currentUser } from './session'
+import { charityAdmin, committeeRule, genderOf, votesNeeded } from './team'
 import { providersFor } from './case-actions'
 import { addNotification, applyDateConfirmation } from './payment-actions'
 import { formatMoney } from '@/lib/money'
@@ -32,13 +33,26 @@ export function sendToCommittee(caseId, { memberIds, closesAt, note = '' } = {})
     if (!c || c.status !== 'deciding') return void (out = { ok: false, reason: 'notDeciding' })
     if (!userCan(s, 'sendToCommittee')) return void (out = { ok: false, reason: 'role' })
     const sender = s.session.userId
-    const roster = s.data.charity.committee?.memberIds ?? []
-    // Only the charity's committee members can be asked; the sender always votes too.
-    const members = [...new Set([...(memberIds ?? roster).filter((id) => roster.includes(id)), sender])]
+    // Only the charity's ACTIVE committee members can be asked (invited / paused ones don't vote); a sender who is on the
+    // committee always votes too.
+    const rule = committeeRule(s)
+    const roster = rule.memberIds
+    const members = [...new Set([...(memberIds ?? roster), ...(roster.includes(sender) ? [sender] : [])])].filter((id) => roster.includes(id))
     if (members.length < 2) return void (out = { ok: false, reason: 'noMembers' })
     if (!closesAt || closesAt <= DEMO_TODAY) return void (out = { ok: false, reason: 'badDeadline' })
     c.status = 'committee'
-    c.committee = { sentAt: nowIso(), sentBy: sender, closesAt: `${closesAt}T${nowIso().slice(11)}`, memberIds: members, note: note || null }
+    // The vote runs by the rule it was sent with: these members, the votes needed out of them, the decision and what
+    // happens when it doesn't finish — a later rule or roster change doesn't move a vote in progress.
+    c.committee = {
+      sentAt: nowIso(),
+      sentBy: sender,
+      closesAt: `${closesAt}T${nowIso().slice(11)}`,
+      memberIds: members,
+      majority: votesNeeded(rule.decision, members.length),
+      decision: rule.decision,
+      onIncomplete: rule.onIncomplete,
+      note: note || null,
+    }
     c.log = [...(c.log ?? []), { type: 'sentToCommittee', at: nowIso(), by: sender, members: members.length }]
     s.data.votes = s.data.votes.filter((v) => v.caseId !== caseId)
     logEvent(s, { type: 'sentToCommittee', caseId })
@@ -68,7 +82,7 @@ export function castVote(caseId, offerId, comment = '') {
     const c = findCase(s, caseId)
     if (!c || c.status !== 'committee') return void (out = { ok: false, reason: 'notVoting' })
     const me = s.session.userId
-    const members = c.committee?.memberIds ?? s.data.charity.committee?.memberIds ?? []
+    const members = committeeView(s, c).members.map((m) => m.user?.id)
     if (!members.includes(me) || !currentUser(s)?.committee) return void (out = { ok: false, reason: 'notMember' })
     if (offerId != null && !openOffers(s, caseId).some((o) => o.id === offerId)) return void (out = { ok: false, reason: 'badOffer' })
     const before = committeeView(s, c)
@@ -83,6 +97,7 @@ export function castVote(caseId, offerId, comment = '') {
       // Wave 7: the committee result («اعتمدت اللجنة…» / no majority → the admin chooses).
       const won = after.outcome.status === 'approved' ? s.data.offers.find((o) => o.id === after.outcome.offerId) : null
       const short = won ? shortOf(s, won.providerId) : null
+      const adminFemale = genderOf(charityAdmin(s)) === 'female'
       addNotification(s, {
         kind: 'decision',
         icon: won ? 'tick-circle' : 'security-user',
@@ -92,7 +107,7 @@ export function castVote(caseId, offerId, comment = '') {
           : { ar: `قفل تصويت ${caseId} بدون أغلبية`, en: `Voting on ${caseId} closed without a majority` },
         body: won
           ? { ar: 'تقدرون تختارون العرض الحين.', en: 'You can choose the offer now.' }
-          : { ar: 'مدير الجمعية هو اللي يختار العرض.', en: 'The charity admin chooses the offer.' },
+          : { ar: adminFemale ? 'مديرة الجمعية هي اللي تختار العرض.' : 'مدير الجمعية هو اللي يختار العرض.', en: 'The charity admin chooses the offer.' },
         caseId,
       })
     }

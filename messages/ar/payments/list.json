@@ -139,7 +139,7 @@
   "detail": {
     "close": "سكّر",
     "downloadReceipt": "نزّل الإيصال",
-    "descOut": "دفعة من الحجز في نبضي ل{provider}.",
+    "descOut": "دفعة من الحجز في نبضي {toProvider}.",
     "descIn": "تحويل من حسابكم للحجز في نبضي.",
     "descAwaiting": "تحويل منكم للحجز في نبضي، ما وصل للحين.",
     "amount": "المبلغ",

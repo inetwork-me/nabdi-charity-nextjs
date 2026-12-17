@@ -104,11 +104,14 @@
     "decisions": {
       "title": "Recent committee decisions",
       "open": "Voting open until {date} · {voted} of {size} voted",
+      "openExtended": "Voting extended until {date} · {voted} of {size} voted",
+      "noMajority": "Closed without a majority · {voted} of {size} voted · {date}",
       "approved": "Approved {provider}’s {amount} offer · {voted} of {size} · {date}",
       "declined": "Offers declined · {voted} of {size} · {date}",
       "republished": "Offers declined and republished · {voted} of {size} · {date}",
       "badge": {
         "open": "Open",
+        "noMajority": "No majority",
         "approved": "Approved",
         "declined": "Declined",
         "republished": "Republished"
@@ -120,6 +123,7 @@
       "add": "Add member",
       "voted": "Voted on {count, plural, one {# case} other {# cases}}",
       "notYet": "Hasn’t voted yet",
+      "notVoter": "Doesn’t vote until the account is active",
       "privacy": "Members see offers without the beneficiary’s name until you choose the provider."
     }
   },

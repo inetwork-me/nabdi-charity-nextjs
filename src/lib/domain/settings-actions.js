@@ -89,7 +89,7 @@ export function checkBankChange(form) {
   let out
   write((s) => {
     if (!userCan(s, 'editCharity')) return void (out = { ok: false, reason: 'role' })
-    const errors = bankErrors(form)
+    const errors = bankErrors(form, s.data.charity.bank)
     if (Object.keys(errors).length) return void (out = { ok: false, reason: 'invalid', errors })
     logEvent(s, { type: 'bankCodeSent' })
     out = { ok: true }
@@ -102,7 +102,8 @@ export function confirmBankChange(form, code) {
   let out
   write((s) => {
     if (!userCan(s, 'editCharity')) return void (out = { ok: false, reason: 'role' })
-    if (Object.keys(bankErrors(form)).length) return void (out = { ok: false, reason: 'invalid' })
+    const errors = bankErrors(form, s.data.charity.bank)
+    if (Object.keys(errors).length) return void (out = { ok: false, reason: 'invalid', errors })
     if (!otpValid(code)) return void (out = { ok: false, reason: 'code' })
     const bank = BANKS.find((b) => b.key === form.bank)
     const name = String(form.accountName).trim()

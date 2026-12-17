@@ -47,7 +47,7 @@ function NoteAction({ n }) {
           data-disabled-reason={reason}
           className="relative z-10 inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <Button variant="outline" size="sm" disabled tabIndex={-1} aria-hidden="true">
+          <Button variant="outline" size="sm" disabled tabIndex={-1} aria-hidden="true" className="max-lg:min-h-11">
             {label}
           </Button>
         </span>
@@ -55,7 +55,7 @@ function NoteAction({ n }) {
     )
   }
   return (
-    <Button variant="outline" size="sm" asChild className="relative z-10">
+    <Button variant="outline" size="sm" asChild className="relative z-10 max-lg:min-h-11">
       <Link href={n.actionLink} onClick={() => markRead(n.id)} data-note-action={n.action}>
         {label}
       </Link>

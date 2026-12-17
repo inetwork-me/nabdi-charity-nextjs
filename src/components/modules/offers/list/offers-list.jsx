@@ -22,6 +22,7 @@ import { useStore, useHydrated } from '@/lib/store/use-store'
 import { useCan, useCurrentUser } from '@/lib/domain/session'
 import { pendingGroups, pendingStats, providerOf } from '@/lib/domain/offers'
 import { COMMITTEE_MEMBERS } from '@/lib/domain/money'
+import { committeeRule } from '@/lib/domain/team'
 import { formatHijri } from '@/lib/dates'
 import { formatMoney } from '@/lib/money'
 import { OffersSkeleton } from './offers-skeleton'
@@ -93,7 +94,7 @@ function decisionOf(state, c) {
   if (c.committeeDecision?.votes != null) return { votes: c.committeeDecision.votes, of: c.committeeDecision.of ?? COMMITTEE_MEMBERS }
   if (!c.viaCommittee || !c.offerId) return null
   const votes = state.data.votes.filter((v) => v.caseId === c.id && v.offerId === c.offerId).length
-  const of = c.committee?.memberIds?.length ?? state.data.charity?.committee?.memberIds?.length ?? COMMITTEE_MEMBERS
+  const of = c.committee?.memberIds?.length || committeeRule(state).members || COMMITTEE_MEMBERS
   return votes ? { votes, of } : null
 }
 

@@ -2,8 +2,10 @@
 
 // Team › Committee (C 2016:1883 · EN 2019:7451; map §3.3). Main 736 + Side 360 at ≥1024, one column below.
 // Main: «قاعدة اللجنة» (the live charity.committee rule; Outline sm «عدّل القاعدة» → rule dialog, admin only) ·
-// «آخر قرارات اللجنة» (computed from the cases: open vote with the live tally, approved / declined decisions; each row
-// opens the case). Side: «الأعضاء» (roster order, «صوّتت على 9 حالات» = seed history + live votes; Outline sm
+// «آخر قرارات اللجنة» (computed from the cases: open vote with the live tally — «ممدد» after a 24 h extension —,
+// approved (seeded or decided live, also after the case moved on), closed without a majority, declined; each row
+// opens the case). Side: «الأعضاء» (roster order, «صوّتت على 9 حالات» = seed history + live votes; invited / paused
+// members listed with their status badge, not as voters; Outline sm
 // «أضف عضو» → Invite with the committee add-on ticked) + the privacy Info Alert.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -20,10 +22,10 @@ import { Badge } from '@/components/ui/badge'
 import { GroupCard } from '@/components/portal/compositions/shared/form-group'
 import { InfoRows } from '@/components/portal/compositions/cases/case-card'
 import { IconTile } from '@/components/portal/icon-tile'
-import { MaybeBlocked, useTeamText } from './shared'
+import { MaybeBlocked, UserStatusBadge, useTeamText } from './shared'
 
 const RLM = '‏'
-const DECISION_TONE = { open: 'info', approved: 'success', declined: 'secondary', republished: 'secondary' }
+const DECISION_TONE = { open: 'info', approved: 'success', noMajority: 'warning', declined: 'secondary', republished: 'secondary' }
 const rowLink =
   'flex min-h-11 items-center gap-3 rounded-lg py-3 text-foreground no-underline outline-none transition-colors hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 -mx-2 px-2'
 
@@ -69,10 +71,11 @@ function DecisionsCard({ state }) {
       ) : (
         <ul className="flex flex-col divide-y divide-border">
           {list.map((d) => {
-            const href = d.kind === 'open' ? `/cases/${encodeURIComponent(d.caseId)}/committee` : `/cases/${encodeURIComponent(d.caseId)}?tab=summary`
+            const atCommittee = d.kind === 'open' || state.data.cases.some((c) => c.id === d.caseId && c.status === 'committee')
+            const href = atCommittee ? `/cases/${encodeURIComponent(d.caseId)}/committee` : `/cases/${encodeURIComponent(d.caseId)}?tab=summary`
             const meta =
               d.kind === 'open'
-                ? t('open', { date: x.date(d.closesAt, { year: false }), voted: d.voted, size: d.size })
+                ? t(d.extended ? 'openExtended' : 'open', { date: x.date(d.closesAt, { year: false }), voted: d.voted, size: d.size })
                 : t(d.kind, {
                     provider: pick(d.provider, x.locale),
                     amount: d.total != null ? formatMoney(d.total, x.locale, { decimals: false }) : '',
@@ -122,9 +125,10 @@ function MembersCard({ state, onAdd }) {
       }
     >
       <ul className="flex flex-col divide-y divide-border">
-        {members.map(({ user, votedCount }) => {
+        {members.map(({ user, votedCount, voter }) => {
           const gender = x.gender(user)
-          const voted = votedCount > 0 ? t('voted', { gender, count: votedCount }) : t('notYet', { gender })
+          // Invited / paused members stay listed with their status but don't vote.
+          const voted = !voter ? t('notVoter', { gender }) : votedCount > 0 ? t('voted', { gender, count: votedCount }) : t('notYet', { gender })
           return (
             <li key={user.id}>
               <Link href={`/team/users/${encodeURIComponent(user.id)}`} className={cn(rowLink, 'py-2.5')}>
@@ -135,6 +139,7 @@ function MembersCard({ state, onAdd }) {
                     {pick(user.title, x.locale)} · {voted}
                   </span>
                 </span>
+                {voter ? null : <UserStatusBadge user={user} className="shrink-0" />}
               </Link>
             </li>
           )

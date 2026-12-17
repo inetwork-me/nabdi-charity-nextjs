@@ -3,7 +3,8 @@
 // Users row ⋯ menu (not drawn, map §9 proposal): DropdownMenu ≥768, Bottom Sheet below. Items: Open account · Change
 // role · then by status: active → Pause account (destructive) · paused → Restore account · invited → Resend invite +
 // Cancel invite (destructive). Team changes need `manageTeam`; a blocked item stays visible, disabled, with the
-// reason under its label (yourself: «ما تقدر توقف حسابك…»; others: «يسويها مدير الجمعية بس.»).
+// reason under its label (yourself: «ما تقدر توقف حسابك…»; the last active admin / a committee member the committee
+// can't spare: the same refusal copy as pauseUser; others: «يسويها مدير الجمعية بس.»).
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { userStatus } from '@/lib/domain/team'
@@ -11,6 +12,9 @@ import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
+
+const PAUSE_REFUSALS = ['self', 'lastAdmin', 'committeeTooSmall']
+const pauseReasonOf = (t, key) => (PAUSE_REFUSALS.includes(key) ? t(`refusal.${key}`) : null)
 
 function Reason({ label, reason }) {
   return (
@@ -21,8 +25,11 @@ function Reason({ label, reason }) {
   )
 }
 
-/** row = { user, name }. can = manageTeam. selfId = the signed-in user. on = { role, pause, restore, resend, cancel }(id). */
-export function UserRowMenu({ row, can, selfId, on }) {
+/**
+ * row = { user, name }. can = manageTeam. selfId = the signed-in user. pauseBlock = pauseRefusal() for this row
+ * ('self' | 'lastAdmin' | 'committeeTooSmall' | …). on = { role, pause, restore, resend, cancel }(id).
+ */
+export function UserRowMenu({ row, can, selfId, pauseBlock = null, on }) {
   const t = useTranslations('team')
   const router = useRouter()
   const u = row.user
@@ -34,7 +41,7 @@ export function UserRowMenu({ row, can, selfId, on }) {
     block({ key: 'role', icon: 'profile-tick', label: t('menu.changeRole'), onSelect: () => on.role(u.id) }, roleReason),
   ]
   if (st === 'active')
-    items.push(block({ key: 'pause', icon: 'minus-cirlce', label: t('menu.pause'), variant: 'destructive', separatorBefore: true, onSelect: () => on.pause(u.id) }, roleReason ?? (u.id === selfId ? t('refusal.self') : null)))
+    items.push(block({ key: 'pause', icon: 'minus-cirlce', label: t('menu.pause'), variant: 'destructive', separatorBefore: true, onSelect: () => on.pause(u.id) }, roleReason ?? pauseReasonOf(t, u.id === selfId ? 'self' : pauseBlock)))
   if (st === 'paused') items.push(block({ key: 'restore', icon: 'refresh', label: t('menu.restore'), separatorBefore: true, onSelect: () => on.restore(u.id) }, roleReason))
   if (st === 'invited') {
     items.push(block({ key: 'resend', icon: 'send-2', label: t('menu.resend'), separatorBefore: true, onSelect: () => on.resend(u.id) }, roleReason))

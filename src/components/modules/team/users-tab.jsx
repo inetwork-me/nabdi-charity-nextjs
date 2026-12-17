@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { pick } from '@/lib/format'
 import { useCurrentUser, useCan } from '@/lib/domain/session'
-import { ROLE_FILTERS, USER_STATUSES, teamRows, teamStats } from '@/lib/domain/team'
+import { ROLE_FILTERS, USER_STATUSES, pauseRefusal, teamRows, teamStats, userStatus } from '@/lib/domain/team'
 import { CHARITY_ROLES } from '@/components/portal/compositions/records/charity-permissions'
 import { Icon } from '@/components/icons'
 import { Avatar } from '@/components/ui/avatar'
@@ -33,7 +33,7 @@ function Stats({ state }) {
   const x = useTeamText()
   const s = React.useMemo(() => teamStats(state), [state])
   const latest = s.invites.latest
-  const missing = s.users.active - state.data.users.filter((u) => u.status === 'active' && u.twoStep).length
+  const missing = s.users.active - state.data.users.filter((u) => userStatus(u) === 'active' && u.twoStep).length
   return (
     <section aria-label={t('label')} className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
       <StatCard label={t('users')} icon="profile-2-user" value={s.users.total} caption={t('usersCaption', { active: s.users.active, paused: s.users.paused })} />
@@ -125,7 +125,7 @@ export function UsersTab({ state, on, quick }) {
   )
   const filtered = Boolean(filters.q.trim()) || filters.role !== ALL || filters.status !== ALL
   const reset = () => setFilters(EMPTY)
-  const menu = (r) => <UserRowMenu row={r} can={can} selfId={me?.id} on={{ ...on, ...quick }} />
+  const menu = (r) => <UserRowMenu row={r} can={can} selfId={me?.id} pauseBlock={pauseRefusal(state, r.id, me?.id)} on={{ ...on, ...quick }} />
 
   const columns = React.useMemo(
     () => [

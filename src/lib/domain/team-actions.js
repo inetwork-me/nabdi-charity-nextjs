@@ -4,12 +4,13 @@
 //   inviteUser · changeRole · pauseUser · restoreUser · resendInvite · cancelInvite   → manageTeam (admin)
 //   saveCommitteeRule                                                                 → committeeRule (admin)
 // Guards: you can't pause or demote yourself; the last active admin can't be paused or demoted; the committee can't
-// drop below MIN_COMMITTEE (3) members; the votes needed follow the roster (majority of n, or all n).
+// drop below MIN_COMMITTEE (3) ACTIVE members (removing the add-on or pausing a member); the votes needed follow the
+// active members (majority of n, or all n) — invited / paused members stay on the roster but don't vote.
 import { write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW } from '@/lib/clock'
 import { userCan } from './offers'
 import { formatMobile, initialsOf, latinDigits, normalizeMobile } from './beneficiaries'
-import { ASSIGNABLE_ROLES, DECISIONS, MIN_COMMITTEE, ON_INCOMPLETE, VOTING_HOURS, activeAdmins, committeeRule, nextUserId, roleTitle, userStatus, votesNeeded } from './team'
+import { ASSIGNABLE_ROLES, DECISIONS, MIN_COMMITTEE, ON_INCOMPLETE, VOTING_HOURS, committeeRule, nextUserId, pauseRefusal, roleTitle, userStatus, votesNeeded, activeAdmins } from './team'
 
 const find = (s, id) => s.data.users.find((u) => u.id === id) ?? null
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -28,15 +29,19 @@ export function inviteErrors(state, form) {
   return e
 }
 
-/** Keep the committee roster and size in step with the users' add-on. */
+/**
+ * Keep the committee roster in step with the users' add-on (memberIds = the roster, any status), and the stored size /
+ * votes needed in step with the ACTIVE members (committeeRule recomputes them too, so a pause or restore is covered).
+ */
 function syncCommittee(s, userId, on) {
   const c = s.data.charity.committee ?? (s.data.charity.committee = {})
   const ids = new Set(c.memberIds ?? s.data.users.filter((u) => u.committee).map((u) => u.id))
   if (on) ids.add(userId)
   else ids.delete(userId)
   c.memberIds = s.data.users.map((u) => u.id).filter((id) => ids.has(id))
-  c.members = c.memberIds.length
-  c.majority = votesNeeded(c.decision ?? 'majority', c.members)
+  const rule = committeeRule(s)
+  c.members = rule.members
+  c.majority = votesNeeded(rule.decision, rule.members)
 }
 
 /** «ادعُ مستخدم» → an invited user U-09… → { ok, id, name } | { ok: false, reason: 'role' | 'invalid', errors }. */
@@ -47,6 +52,8 @@ export function inviteUser(form) {
     const errors = inviteErrors(s, form)
     if (Object.keys(errors).length) return void (out = { ok: false, reason: 'invalid', errors })
     const id = nextUserId(s)
+    // The id counter only goes up (a cancelled invite's id is never handed out again).
+    s.data.charity.nextUserSeq = Number(id.replace(/\D/g, '')) + 1
     const name = String(form.name).trim().replace(/\s+/g, ' ')
     const user = {
       id,
@@ -70,7 +77,7 @@ export function inviteUser(form) {
     }
     s.data.users.push(user)
     if (user.committee) syncCommittee(s, id, true)
-    logEvent(s, { type: 'userInvited', userId: id })
+    logEvent(s, { type: 'userInvited', userId: id, name: user.name })
     out = { ok: true, id, name }
   })
   return out
@@ -91,7 +98,8 @@ export function changeRole(id, { role = null, committee = false } = {}) {
     const demoting = u.role === 'admin' && nextRole !== 'admin'
     if (demoting && id === s.session.userId) return void (out = { ok: false, reason: 'self' })
     if (demoting && activeAdmins(s).filter((a) => a.id !== id).length === 0) return void (out = { ok: false, reason: 'lastAdmin' })
-    if (u.committee && !committee) {
+    if (u.committee && !committee && userStatus(u) === 'active') {
+      // Only active members count towards the minimum (an invited / paused one leaving changes nothing).
       if (committeeRule(s).memberIds.length - 1 < MIN_COMMITTEE) return void (out = { ok: false, reason: 'committeeTooSmall' })
     }
     const changed = u.role !== nextRole || Boolean(u.committee) !== Boolean(committee)
@@ -110,18 +118,21 @@ export function changeRole(id, { role = null, committee = false } = {}) {
   return out
 }
 
-/** «أوقف الحساب» → { ok } | { ok: false, reason: 'role' | 'notFound' | 'self' | 'lastAdmin' | 'notActive' } */
+/**
+ * «أوقف الحساب» → { ok } | { ok: false, reason: 'role' | 'notFound' | 'self' | 'lastAdmin' | 'committeeTooSmall' |
+ * 'notActive' } — a paused committee member stops voting, so the committee can't drop below MIN_COMMITTEE active ones.
+ */
 export function pauseUser(id) {
   let out
   write((s) => {
     if (!userCan(s, 'manageTeam')) return void (out = { ok: false, reason: 'role' })
     const u = find(s, id)
     if (!u) return void (out = { ok: false, reason: 'notFound' })
-    if (id === s.session.userId) return void (out = { ok: false, reason: 'self' })
-    if (userStatus(u) !== 'active') return void (out = { ok: false, reason: 'notActive' })
-    if (u.role === 'admin' && activeAdmins(s).length <= 1) return void (out = { ok: false, reason: 'lastAdmin' })
+    const refusal = pauseRefusal(s, id)
+    if (refusal) return void (out = { ok: false, reason: refusal })
     u.status = 'paused'
     u.pausedOn = DEMO_NOW
+    if (u.committee) syncCommittee(s, id, true)
     logEvent(s, { type: 'userPaused', userId: id })
     out = { ok: true }
   })
@@ -138,6 +149,7 @@ export function restoreUser(id) {
     if (userStatus(u) !== 'paused') return void (out = { ok: false, reason: 'notPaused' })
     u.status = 'active'
     delete u.pausedOn
+    if (u.committee) syncCommittee(s, id, true)
     logEvent(s, { type: 'userRestored', userId: id })
     out = { ok: true }
   })
@@ -159,7 +171,10 @@ export function resendInvite(id) {
   return out
 }
 
-/** «ألغِ الدعوة»: the invited user is removed (and leaves the committee roster). */
+/**
+ * «ألغِ الدعوة»: the invited user is removed (and leaves the committee roster); notifications about them go too, so a
+ * later invite never inherits them (ids aren't reused either, see nextUserId).
+ */
 export function cancelInvite(id) {
   let out
   write((s) => {
@@ -169,6 +184,7 @@ export function cancelInvite(id) {
     if (userStatus(u) !== 'invited') return void (out = { ok: false, reason: 'notInvited' })
     if (u.committee) syncCommittee(s, id, false)
     s.data.users = s.data.users.filter((x) => x.id !== id)
+    s.data.notifications = (s.data.notifications ?? []).filter((n) => n.userId !== id)
     logEvent(s, { type: 'inviteCancelled', userId: id, name: u.name })
     out = { ok: true }
   })
@@ -185,8 +201,10 @@ export function parseThreshold(text) {
 
 /**
  * «احفظ القاعدة»: threshold (halalas) · decision ('majority' | 'unanimous') · hours (24 | 48 | 72) · onIncomplete.
- * Writes charity.committee { threshold, decision, majority, members, hours, onIncomplete } (memberIds kept) — read by
- * committeeRequired / needsCommittee / committeeView / defaultVotingDeadline for cases sent after the save.
+ * Writes charity.committee { threshold, decision, majority, members, hours, onIncomplete } (the roster kept; majority /
+ * members = the active members now). The threshold applies at once to which cases need the committee; the decision,
+ * hours and on-incomplete apply to cases sent AFTER the save — a vote already in progress keeps the members, votes
+ * needed, decision and on-incomplete stored on its case when it was sent (sendToCommittee).
  */
 export function saveCommitteeRule({ threshold, decision, hours, onIncomplete }) {
   let out
@@ -204,7 +222,7 @@ export function saveCommitteeRule({ threshold, decision, hours, onIncomplete }) 
       members: n,
       hours: Number(hours),
       onIncomplete,
-      memberIds: rule.memberIds,
+      memberIds: rule.rosterIds,
     }
     logEvent(s, { type: 'committeeRuleSaved', threshold, decision, hours: Number(hours), onIncomplete })
     out = { ok: true }

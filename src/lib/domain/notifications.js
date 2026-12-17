@@ -10,6 +10,7 @@ import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
 import { addDays, formatHijri, toHijri } from '@/lib/dates'
 import { daysBetween, formatClock } from '@/lib/format'
 import { committeeView } from './offers'
+import { caseCommittee } from './team'
 import { currentUser } from './session'
 import { can } from './roles'
 
@@ -115,10 +116,9 @@ export function actionState(state, n) {
   const user = currentUser(state)
   let allowed = ability ? can(user, ability) : false
   if (allowed && n.action === 'vote') {
-    // Only the members the case went to can vote on it (castVote's rule).
+    // Only the members the case went to can vote on it (castVote's rule; older cases: the charity's active members).
     const c = findCase(state, n.caseId)
-    const members = c?.committee?.memberIds ?? state.data.charity?.committee?.memberIds ?? []
-    allowed = members.includes(user?.id)
+    allowed = c ? caseCommittee(state, c).memberIds.includes(user?.id) : false
   }
   return { open: isOpen(state, n), allowed, ability }
 }

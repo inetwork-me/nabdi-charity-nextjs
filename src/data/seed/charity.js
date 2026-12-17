@@ -17,6 +17,7 @@ export const charity = {
   // status 'verified' | 'review' (a change after the OTP waits for Nabdi; `pending` holds the new account until then).
   bank: {
     name: tx('مصرف الراجحي', 'Al Rajhi Bank'),
+    iban: 'SA44 8000 0000 6080 1016 3961', // fictional; the verified account a change can't repeat
     ibanMasked: 'SA44 8000 •••• •••• 3961',
     accountName: tx('جمعية وصل الصحية', 'Wasl Health Charity'),
     verifiedOn: h(10, 14, 1446),

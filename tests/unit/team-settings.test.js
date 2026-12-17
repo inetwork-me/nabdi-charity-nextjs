@@ -105,7 +105,10 @@ describe('team actions', () => {
     const u = user('U-09')
     expect(u).toMatchObject({ status: 'invited', role: 'caseManager', gender: 'f', mobile: '0554 219 730' })
     expect(u.title.ar).toBe('مسؤولة حالات')
-    expect(getState().data.charity.committee).toMatchObject({ members: 5, majority: 3 })
+    // On the roster, but an invited member doesn't vote: still 4 voters, 3 needed.
+    expect(getState().data.charity.committee.memberIds).toContain('U-09')
+    expect(getState().data.charity.committee).toMatchObject({ members: 4, majority: 3 })
+    expect(T.committeeRule(getState())).toMatchObject({ members: 4, majority: 3 })
     expect(getState().log[0]).toMatchObject({ type: 'userInvited', userId: 'U-09', by: 'U-01' })
   })
   it('invite validation: email taken, bad mobile, no role', () => {
@@ -212,5 +215,165 @@ describe('settings', () => {
     expect(S.notificationPrefsFor(getState(), 'U-05')).toMatchObject({ quietHours: 'off', saved: true })
     expect(S.notificationPrefsFor(getState(), 'U-05').events.paymentMade.sms).toBe(true)
     expect(S.notificationPrefsFor(getState(), 'U-02').saved).toBe(false)
+  })
+})
+
+const X = await import('@/lib/domain/offer-actions')
+const O = await import('@/lib/domain/offers')
+const R = await import('@/lib/domain/reports')
+const { arTo } = await import('@/lib/format')
+const caseOf = (id) => getState().data.cases.find((c) => c.id === id)
+
+describe('committee: only active members vote (review fix 2)', () => {
+  it('a paused member leaves the count: 3 voters, 2 needed; listed with status, not as a voter', () => {
+    expect(TA.pauseUser('U-05')).toEqual({ ok: true })
+    expect(T.committeeRule(getState())).toMatchObject({ members: 3, majority: 2, memberIds: ['U-01', 'U-03', 'U-04'] })
+    const m = T.committeeMembers(getState()).find((x) => x.user.id === 'U-05')
+    expect(m).toMatchObject({ status: 'paused', voter: false })
+    expect(T.teamStats(getState()).committee).toMatchObject({ count: 3, majority: 2 })
+    expect(TA.restoreUser('U-05')).toEqual({ ok: true })
+    expect(T.committeeRule(getState())).toMatchObject({ members: 4, majority: 3 })
+  })
+  it("pausing can't drop the active committee below 3; removing the add-on counts active members only", () => {
+    expect(TA.pauseUser('U-05')).toEqual({ ok: true })
+    expect(T.pauseRefusal(getState(), 'U-03')).toBe('committeeTooSmall')
+    expect(TA.pauseUser('U-03')).toEqual({ ok: false, reason: 'committeeTooSmall' })
+    expect(TA.changeRole('U-04', { role: 'finance', committee: false })).toEqual({ ok: false, reason: 'committeeTooSmall' })
+    // A paused member can leave the committee: the 3 active ones stay.
+    expect(TA.changeRole('U-05', { role: null, committee: false })).toMatchObject({ ok: false, reason: 'empty' })
+    expect(TA.changeRole('U-05', { role: 'viewer', committee: false })).toEqual({ ok: true })
+  })
+  it('the last active admin can\'t be paused (row menu reason)', () => {
+    signInAs('U-02')
+    asRole('admin')
+    expect(T.pauseRefusal(getState(), 'U-01', 'U-02')).toBe('lastAdmin')
+  })
+  it('the send list = active members; the dialog-less send stores the rule on the case', () => {
+    TA.pauseUser('U-05')
+    expect(X.sendToCommittee('CH-0321', { closesAt: O.defaultVotingDeadline() })).toEqual({ ok: true })
+    expect(caseOf('CH-0321').committee).toMatchObject({ memberIds: ['U-01', 'U-03', 'U-04'], majority: 2, decision: 'majority', onIncomplete: 'admin' })
+  })
+})
+
+describe('a vote runs by the rule it was sent with (review fix 1)', () => {
+  it('seed CH-0322 carries its own rule', () => {
+    expect(caseOf('CH-0322').committee).toMatchObject({ memberIds: ['U-01', 'U-03', 'U-04', 'U-05'], majority: 3, decision: 'majority', onIncomplete: 'admin' })
+  })
+  it('a later rule / roster change does not move it: unanimous + a paused member, Noura\'s vote still makes 3 of 4', () => {
+    expect(TA.saveCommitteeRule({ threshold: 5000000, decision: 'unanimous', hours: 48, onIncomplete: 'extend' })).toEqual({ ok: true })
+    expect(TA.pauseUser('U-05')).toEqual({ ok: true })
+    const v = O.committeeView(getState(), caseOf('CH-0322'))
+    expect(v).toMatchObject({ size: 4, majority: 3, decision: 'majority', onIncomplete: 'admin', voted: 3 })
+    expect(X.castVote('CH-0322', 'OF-0322-wateen').outcome).toEqual({ status: 'approved', offerId: 'OF-0322-wateen' })
+  })
+  it('only votes of the case members count', () => {
+    write((s) => void s.data.votes.push({ caseId: 'CH-0322', userId: 'U-02', offerId: 'OF-0322-wateen', at: DEMO_NOW }))
+    const v = O.committeeView(getState(), caseOf('CH-0322'))
+    expect(v.voted).toBe(3)
+    expect(v.outcome.status).toBe('open')
+  })
+  it('a case sent under the unanimous rule needs every member', () => {
+    TA.saveCommitteeRule({ threshold: 5000000, decision: 'unanimous', hours: 48, onIncomplete: 'admin' })
+    X.sendToCommittee('CH-0321', { closesAt: O.defaultVotingDeadline() })
+    expect(caseOf('CH-0321').committee).toMatchObject({ majority: 4, decision: 'unanimous' })
+  })
+})
+
+describe('onIncomplete (review fix 5)', () => {
+  const after = (iso, h) => {
+    const t = new Date(new Date(iso).getTime() + h * 3600000 + 3 * 3600000).toISOString().slice(0, 19)
+    return `${t}+03:00`
+  }
+  it("'admin': past the deadline with no majority → closed, the admin decides", () => {
+    const c = caseOf('CH-0322')
+    const v = O.committeeView(getState(), c, after(c.committee.closesAt, 1))
+    expect(v.outcome).toEqual({ status: 'noMajority' })
+    expect(v.extended).toBe(false)
+  })
+  it("'extend': open 24 h past the deadline (the extended one shown), then closes", () => {
+    write((s) => void (s.data.cases.find((c) => c.id === 'CH-0322').committee.onIncomplete = 'extend'))
+    const c = caseOf('CH-0322')
+    const v = O.committeeView(getState(), c, after(c.committee.closesAt, 1))
+    expect(v.outcome.status).toBe('open')
+    expect(v.extended).toBe(true)
+    expect(v.closesAt).toBe(after(c.committee.closesAt, 24))
+    expect(v.deadline).toBe(c.committee.closesAt)
+    const later = O.committeeView(getState(), c, after(c.committee.closesAt, 25))
+    expect(later.outcome).toEqual({ status: 'noMajority' })
+    // Recent decisions: extended = still open; after the extension = closed without a majority (not «مفتوح»).
+    expect(T.committeeDecisions(getState(), after(c.committee.closesAt, 1)).find((d) => d.caseId === 'CH-0322')).toMatchObject({ kind: 'open', extended: true })
+    expect(T.committeeDecisions(getState(), after(c.committee.closesAt, 25)).find((d) => d.caseId === 'CH-0322')).toMatchObject({ kind: 'noMajority', voted: 3, size: 4 })
+  })
+})
+
+describe('recent committee decisions decided live (review fix 4)', () => {
+  it('approved live stays listed after the case moves on', () => {
+    X.castVote('CH-0322', 'OF-0322-wateen')
+    expect(X.chooseOffer('CH-0322', 'OF-0322-wateen')).toEqual({ ok: true })
+    expect(caseOf('CH-0322').status).toBe('awaitingDeposit')
+    const d = T.committeeDecisions(getState()).find((x) => x.caseId === 'CH-0322')
+    expect(d).toMatchObject({ kind: 'approved', voted: 3, size: 4, total: caseOf('CH-0322').total, on: DEMO_NOW.slice(0, 10) })
+    expect(d.provider.en).toBe('Wateen')
+  })
+  it('a closed no-majority vote has its own kind', () => {
+    X.castVote('CH-0322', 'OF-0322-sama')
+    expect(T.committeeDecisions(getState()).find((x) => x.caseId === 'CH-0322')).toMatchObject({ kind: 'noMajority', voted: 4, size: 4 })
+  })
+  it('the no-majority notice names the charity admin by gender (Noura → «مديرة الجمعية هي…»)', () => {
+    X.castVote('CH-0322', 'OF-0322-sama')
+    const n = getState().data.notifications[0]
+    expect(n.body).toEqual({ ar: 'مديرة الجمعية هي اللي تختار العرض.', en: 'The charity admin chooses the offer.' })
+  })
+})
+
+describe('committee report denominator (review fix 6)', () => {
+  it('a round sent to 3 members reports «of 3»', () => {
+    expect(X.sendToCommittee('CH-0321', { memberIds: ['U-01', 'U-03', 'U-04'], closesAt: O.defaultVotingDeadline() })).toEqual({ ok: true })
+    const r = R.committeeRows(getState(), R.resolvePeriod({ period: '1448' }))
+    expect(r.rows.find((x) => x.caseId === 'CH-0321')).toMatchObject({ result: 'open', of: 3 })
+    expect(r.rows.find((x) => x.caseId === 'CH-0322')).toMatchObject({ of: 4 })
+  })
+})
+
+describe('user ids are never reused (review fix 3)', () => {
+  it('cancel U-09 → the next invite is U-10; its notifications go; the log keeps the name', () => {
+    expect(TA.inviteUser(invite())).toMatchObject({ ok: true, id: 'U-09' })
+    write((s) => void s.data.notifications.push({ id: 'N-X', userId: 'U-09', title: { ar: 'x', en: 'x' } }))
+    expect(TA.cancelInvite('U-09')).toEqual({ ok: true })
+    expect(getState().data.notifications.some((n) => n.userId === 'U-09')).toBe(false)
+    expect(T.nextUserId(getState())).toBe('U-10')
+    expect(TA.inviteUser(invite({ email: 'lama2@wasl.org.sa' }))).toMatchObject({ ok: true, id: 'U-10' })
+    const a = T.userActivity(getState(), 'U-01', 10).find((e) => e.type === 'inviteCancelled')
+    expect(a).toMatchObject({ userId: 'U-09', name: { ar: 'لمى الزهراني' } })
+  })
+  it('the activity dedup key keeps two documents apart', () => {
+    SA.renewDocument('authLetter', { file: { name: 'a.pdf', size: 1 }, expires: '2027-12-28' })
+    SA.renewDocument('licence', { file: { name: 'b.pdf', size: 1 }, expires: '2030-12-28' })
+    const docs = T.userActivity(getState(), 'U-01', 10).filter((e) => e.type === 'documentRenewed')
+    expect(docs.map((e) => e.doc).sort()).toEqual(['authLetter', 'licence'])
+  })
+})
+
+describe('bank change + OTP (review fix 10)', () => {
+  it('the verified IBAN itself is refused', () => {
+    const form = { bank: 'rajhi', iban: 'SA44 8000 0000 6080 1016 3961', accountName: 'جمعية وصل الصحية', proof: { name: 'iban.pdf', size: 2000 } }
+    expect(SA.checkBankChange(form)).toMatchObject({ ok: false, errors: { iban: 'same' } })
+    expect(SA.confirmBankChange(form, '482916')).toMatchObject({ ok: false, reason: 'invalid' })
+  })
+  it('the code goes to the signed-in admin, else the charity admin', () => {
+    expect(T.otpRecipient(getState()).id).toBe('U-01')
+    write((s) => {
+      const u = s.data.users.find((x) => x.id === 'U-02')
+      u.role = 'admin'
+      s.session.userId = 'U-02'
+    })
+    expect(T.otpRecipient(getState()).id).toBe('U-02')
+  })
+})
+
+describe('arTo', () => {
+  it('«ل» + «ال…» → «لل…»; other names just attach', () => {
+    expect(arTo('النهار')).toBe('للنهار')
+    expect(arTo('وتين')).toBe('لوتين')
   })
 })

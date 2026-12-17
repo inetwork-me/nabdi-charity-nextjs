@@ -216,7 +216,10 @@ export function ReportBody({ report, onDownload }) {
   const t = useTranslations('reports')
   return (
     <div className="flex flex-col gap-6 max-md:gap-4" data-testid="report-body">
-      <Stats stats={report.stats} />
+      <div className="flex flex-col gap-2">
+        <Stats stats={report.stats} />
+        {report.partialYears?.length ? <p className="type-caption text-muted-foreground">{t('stats.partialYears')}</p> : null}
+      </div>
       <div className="grid items-stretch gap-6 max-md:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         <MonthsCard report={report} />
         <PathCard report={report} />

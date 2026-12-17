@@ -9,7 +9,7 @@
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useStore } from '@/lib/store/use-store'
-import { pick } from '@/lib/format'
+import { arTo, pick } from '@/lib/format'
 import { findProvider } from '@/lib/domain/records'
 import { canReleaseDeposit, paymentView } from '@/lib/domain/payments'
 import { releaseDeposit } from '@/lib/domain/payment-actions'
@@ -61,7 +61,7 @@ function ReleaseBody({ c, onOpenChange }) {
   return (
     <>
       <ResponsiveDialogHeader>
-        <ResponsiveDialogTitle>{t('release.title', { provider })}</ResponsiveDialogTitle>
+        <ResponsiveDialogTitle>{t('release.title', { provider, toProvider: locale === 'ar' ? arTo(provider) : provider })}</ResponsiveDialogTitle>
         <ResponsiveDialogDescription>{t('release.desc', { amount: money(m.release) })}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>

@@ -5,7 +5,8 @@
 import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
 import { addDays, toHijri } from '@/lib/dates'
 import { daysBetween } from '@/lib/format'
-import { committeeOutcome, depositSplit, extrasCap, needsCommittee, COMMITTEE_HOURS, COMMITTEE_MAJORITY, COMMITTEE_MEMBERS } from './money'
+import { depositSplit, extrasCap, needsCommittee, COMMITTEE_HOURS } from './money'
+import { caseCommittee } from './team'
 import { needsDecision } from './cases'
 import { currentUser } from './session'
 import { can } from './roles'
@@ -50,7 +51,7 @@ export function pendingStats(state) {
   const countOpen = (list) => list.reduce((n, c) => n + openOffers(state, c.id).length, 0)
   const chosen = cases.filter((c) => c.chosenOn && sameHijriMonth(c.chosenOn, DEMO_TODAY))
   const lastOpened = deciding.map((c) => ({ id: c.id, on: c.offersOpenedOn })).filter((x) => x.on).sort((a, b) => (a.on < b.on ? 1 : -1))[0] ?? null
-  const nextClose = committee.map((c) => c.committee?.closesAt).filter(Boolean).sort()[0] ?? null
+  const nextClose = committee.map((c) => committeeView(state, c).closesAt).filter(Boolean).sort()[0] ?? null
   const nextOpen = receiving.map((c) => ({ id: c.id, on: c.deadline })).sort((a, b) => (a.on < b.on ? -1 : 1))[0] ?? null
   return {
     waiting: { value: countOpen(deciding), caseId: lastOpened?.id ?? null, on: lastOpened?.on ?? null },
@@ -164,28 +165,32 @@ export const offerNumber = (state, o) => caseOffers(state, o.caseId).filter((x) 
 
 /* ---------------- committee ---------------- */
 
-/** Committee page model (B 2016:4359): members in the drawn order, their vote, the tally, outcome, who's left. */
-export function committeeView(state, c) {
-  const { users, charity, votes } = state.data
-  const memberIds = c.committee?.memberIds ?? charity.committee?.memberIds ?? users.filter((u) => u.committee).map((u) => u.id)
-  const list = votes.filter((v) => v.caseId === c.id)
-  const mine = (id) => list.find((v) => v.userId === id) ?? null
+/**
+ * Committee page model (B 2016:4359): members in the drawn order, their vote, the tally, outcome, who's left. The vote
+ * runs by the rule stored on the case when it was sent (members · votes needed · decision · on-incomplete; older cases
+ * fall back to the charity rule) and counts only the case members' votes. closesAt = the deadline shown (24 h later
+ * when the rule extends an unfinished vote: extended true, deadline = the original one).
+ */
+export function committeeView(state, c, nowIso = DEMO_NOW) {
+  const { users } = state.data
+  const v = caseCommittee(state, c, nowIso)
+  const mine = (id) => v.votes.find((x) => x.userId === id) ?? null
   // Drawn order: other members first, the sender (you) last.
-  const ordered = [...memberIds.filter((id) => id !== c.committee?.sentBy), ...memberIds.filter((id) => id === c.committee?.sentBy)]
+  const ordered = [...v.memberIds.filter((id) => id !== c.committee?.sentBy), ...v.memberIds.filter((id) => id === c.committee?.sentBy)]
   const members = ordered.map((id) => ({ user: byId(users, id), vote: mine(id) }))
-  const majority = charity.committee?.majority ?? COMMITTEE_MAJORITY
-  const size = memberIds.length || COMMITTEE_MEMBERS
-  const outcome = committeeOutcome(list, { majority, members: size })
-  const tally = Object.fromEntries(openOffers(state, c.id).map((o) => [o.id, list.filter((v) => v.offerId === o.id).length]))
-  const closed = Boolean(c.committee?.closesAt) && DEMO_NOW > c.committee.closesAt
+  const tally = Object.fromEntries(openOffers(state, c.id).map((o) => [o.id, v.votes.filter((x) => x.offerId === o.id).length]))
   return {
     members,
-    voted: list.length,
-    size,
-    majority,
+    voted: v.votes.length,
+    size: v.size,
+    majority: v.majority,
+    decision: v.decision,
+    onIncomplete: v.onIncomplete,
     tally,
-    outcome: outcome.status === 'open' && closed ? { status: 'noMajority' } : outcome,
-    closesAt: c.committee?.closesAt ?? null,
+    outcome: v.outcome,
+    closesAt: v.closesAt,
+    deadline: v.deadline,
+    extended: v.extended,
     sentAt: c.committee?.sentAt ?? null,
     sentBy: byId(users, c.committee?.sentBy),
   }

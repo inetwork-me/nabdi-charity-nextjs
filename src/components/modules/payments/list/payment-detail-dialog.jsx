@@ -7,6 +7,7 @@
 // only; an extras transfer still awaited adds the transfer box (Nabdi hold bank + IBAN + reference = the tx id).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
+import { arTo } from '@/lib/format'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -65,7 +66,7 @@ function DetailBody({ row, onClose }) {
     <>
       <ResponsiveDialogHeader>
         <ResponsiveDialogTitle>{title(row)}</ResponsiveDialogTitle>
-        <ResponsiveDialogDescription>{out ? t('descOut', { provider }) : awaiting ? t('descAwaiting') : t('descIn')}</ResponsiveDialogDescription>
+        <ResponsiveDialogDescription>{out ? t('descOut', { provider, toProvider: arTo(provider) }) : awaiting ? t('descAwaiting') : t('descIn')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
         <dl className="flex flex-col divide-y divide-border">

@@ -1,10 +1,11 @@
 'use client'
 
-// Send to committee (B 2017:5091 / EN 2019:15717; WAVE4_OFFERS_MAP §4.1). Members = charity.committee.memberIds as
-// ChoiceRow checkboxes (all ticked; the sender's own row locked on, «… · تصوّتين معهم»); the others can be unticked
-// while at least `majority` members stay (else the primary is disabled and the reason shows under the list).
-// Deadline = DS DateField (Hijri) default now + 48 h, max = the earliest offer validity; one-option Select
-// «الأغلبية · 3 من 4». → sendToCommittee → «أرسلتوا العروض للجنة» toast → onDone({ ok, caseId }).
+// Send to committee (B 2017:5091 / EN 2019:15717; WAVE4_OFFERS_MAP §4.1). Members = the ACTIVE committee members
+// (committeeRule().memberIds; invited / paused ones don't vote) as ChoiceRow checkboxes (all ticked; the sender's own
+// row, when on the committee, locked on «… · تصوّتين معهم»); the others can be unticked while at least the rule's
+// votes needed stay (unanimous: everyone; else the primary is disabled and the reason shows under the list).
+// Deadline = DS DateField (Hijri) default now + the rule's hours, max = the earliest offer validity; one-option Select
+// following the rule's decision («الأغلبية · 3 من 4» / «بالإجماع · 4 من 4»). → sendToCommittee → toast → onDone.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useStore } from '@/lib/store/use-store'
@@ -12,6 +13,7 @@ import { DEMO_TODAY } from '@/lib/clock'
 import { addDays } from '@/lib/dates'
 import { pick } from '@/lib/format'
 import { defaultVotingDeadline, openOffers } from '@/lib/domain/offers'
+import { committeeRule, votesNeeded } from '@/lib/domain/team'
 import { sendToCommittee } from '@/lib/domain/offer-actions'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
@@ -25,15 +27,15 @@ import { GregorianCaption } from '@/components/portal/compositions/shared/form-g
 import { DialogActions, OfferDialogShell, useFieldSize, useFormatters } from './shared'
 
 function model(s, c) {
-  const committee = s.data.charity.committee ?? {}
+  const rule = committeeRule(s)
   const senderId = s.session.userId
-  const ids = [...new Set([...(committee.memberIds ?? []), senderId])]
+  const member = rule.memberIds.includes(senderId)
   // Drawn order: the other members first, the sender (you) last.
-  const ordered = [...ids.filter((id) => id !== senderId), senderId]
+  const ordered = [...rule.memberIds.filter((id) => id !== senderId), ...(member ? [senderId] : [])]
   const users = ordered.map((id) => s.data.users.find((u) => u.id === id)).filter(Boolean)
   const offers = openOffers(s, c.id)
   const validity = offers.map((o) => o.validUntil).filter(Boolean).sort()[0] ?? null
-  return { users, senderId, majority: committee.majority ?? 3, hours: committee.hours, offers: offers.length, validity }
+  return { users, senderId, decision: rule.decision, majority: rule.majority, hours: rule.hours, offers: offers.length, validity }
 }
 
 function SendBody({ c, onOpenChange, onDone }) {
@@ -52,7 +54,9 @@ function SendBody({ c, onOpenChange, onDone }) {
   const ids = { legend: React.useId(), few: React.useId(), date: React.useId(), hint: React.useId(), err: React.useId(), method: React.useId(), note: React.useId() }
 
   const count = m.users.filter((u) => selected.has(u.id) || u.id === m.senderId).length
-  const enough = count >= m.majority
+  const unanimous = m.decision === 'unanimous'
+  const enough = count >= Math.max(2, m.majority)
+  const needed = votesNeeded(m.decision, count)
   const minDate = addDays(DEMO_TODAY, 1)
   const maxDate = m.validity && m.validity >= minDate ? m.validity : undefined
 
@@ -104,7 +108,7 @@ function SendBody({ c, onOpenChange, onDone }) {
           })}
           {!enough && (
             <p id={ids.few} className="type-body-sm text-destructive" aria-live="polite">
-              {t('dialogs.send.tooFew', { majority: m.majority })}
+              {unanimous ? t('dialogs.send.tooFewAll') : t('dialogs.send.tooFew', { majority: m.majority })}
             </p>
           )}
         </div>
@@ -133,8 +137,8 @@ function SendBody({ c, onOpenChange, onDone }) {
             id={ids.method}
             size={size}
             title={t('dialogs.send.method')}
-            value="majority"
-            options={[{ value: 'majority', label: t('dialogs.send.majority', { majority: m.majority, size: count }) }]}
+            value={m.decision}
+            options={[{ value: m.decision, label: unanimous ? t('dialogs.send.unanimous', { size: count }) : t('dialogs.send.majority', { majority: needed, size: count }) }]}
           />
         </Field>
         <Field>

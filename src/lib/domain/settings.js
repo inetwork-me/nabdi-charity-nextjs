@@ -122,11 +122,19 @@ export function maskIban(v) {
   return `${n.slice(0, 4)} ${n.slice(4, 8)} •••• •••• ${n.slice(-4)}`
 }
 
-/** Bank-change form errors (keys of settings.json bank.errors). */
-export function bankErrors(form) {
+/** The new IBAN is the verified account itself (full IBAN when stored, else its mask). */
+export function sameIban(iban, bank) {
+  if (!bank || !validIban(iban)) return false
+  if (bank.iban) return normalizeIban(bank.iban) === normalizeIban(iban)
+  return Boolean(bank.ibanMasked) && maskIban(iban) === bank.ibanMasked
+}
+
+/** Bank-change form errors (keys of settings.json bank.errors). current = the verified charity.bank («same» account). */
+export function bankErrors(form, current = null) {
   const e = {}
   if (!BANKS.some((b) => b.key === form.bank)) e.bank = 'bank'
   if (!validIban(form.iban)) e.iban = 'iban'
+  else if (sameIban(form.iban, current)) e.iban = 'same'
   if (String(form.accountName ?? '').trim().length < 3) e.accountName = 'accountName'
   if (!form.proof) e.proof = 'proof'
   return e

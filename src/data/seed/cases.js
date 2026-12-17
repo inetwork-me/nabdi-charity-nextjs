@@ -86,7 +86,16 @@ export const cases = [
     deadline: h(RAJAB, 3),
     budget: sar(14000),
     hold: true,
-    committee: { sentAt: ht(RAJAB, 6, '09:52'), sentBy: 'U-01', closesAt: ht(RAJAB, 8, '09:52') },
+    // The rule the vote was sent with (charity rule at the time): 4 active members, 3 of 4, admin decides if unfinished.
+    committee: {
+      sentAt: ht(RAJAB, 6, '09:52'),
+      sentBy: 'U-01',
+      closesAt: ht(RAJAB, 8, '09:52'),
+      memberIds: ['U-01', 'U-03', 'U-04', 'U-05'],
+      majority: 3,
+      decision: 'majority',
+      onIncomplete: 'admin',
+    },
   },
   {
     id: 'CH-0309',

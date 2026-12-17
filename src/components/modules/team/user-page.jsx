@@ -16,7 +16,7 @@ import { formatMoney } from '@/lib/money'
 import { pick } from '@/lib/format'
 import { crumbLabels as labelsFor } from '@/lib/domain/labels'
 import { useCurrentUser } from '@/lib/domain/session'
-import { abilitiesFor, committeeRule, findUser, mainRole, userActivity, userStatus } from '@/lib/domain/team'
+import { abilitiesFor, committeeRule, findUser, mainRole, pauseRefusal, userActivity, userStatus } from '@/lib/domain/team'
 import { findBeneficiary } from '@/lib/domain/records'
 import { maskMobile } from '@/components/portal/compositions/records'
 import { CHARITY_ROLES } from '@/components/portal/compositions/records/charity-permissions'
@@ -128,7 +128,9 @@ function ActivityCard({ user, state }) {
   const steps = list.map((e) => {
     const ben = e.beneficiaryId ? findBeneficiary(state, e.beneficiaryId) : null
     const other = e.userId ? findUser(state, e.userId) : null
-    const name = ben ? x.name(ben) : other ? x.name(other) : pick(e.name, x.locale)
+    // An event about a removed user (a cancelled invite) names them as logged, never whoever holds the record now.
+    const logged = e.name ? pick(e.name, x.locale) : null
+    const name = ben ? x.name(ben) : logged && (!other || e.type === 'inviteCancelled') ? logged : other ? x.name(other) : (logged ?? '')
     return { key: e.key, state: 'done', title: t(`activity.${e.type}`, { gender, id: e.caseId ? LTR(e.caseId) : '', name }), desc: x.when(e) }
   })
   if (!steps.length)
@@ -178,6 +180,7 @@ export function UserPage() {
 
   const st = userStatus(user)
   const self = me?.id === user.id
+  const pauseBlock = st === 'active' ? pauseRefusal(state, user.id, me?.id) : null
   const open = (kind) => setDialog({ kind, id: user.id })
   let actionOverrides
   if (st === 'invited')
@@ -190,8 +193,8 @@ export function UserPage() {
       secondary:
         st === 'paused'
           ? { label: tt('actions.restore'), icon: 'refresh', onClick: () => quick.restore(user.id) }
-          : self
-            ? { disabled: true, disabledReason: tt('refusal.self') }
+          : ['self', 'lastAdmin', 'committeeTooSmall'].includes(pauseBlock)
+            ? { disabled: true, disabledReason: tt(`refusal.${pauseBlock}`) }
             : { onClick: () => open('pause') },
       primary: { onClick: () => open('role') },
     }

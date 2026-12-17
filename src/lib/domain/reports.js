@@ -15,6 +15,7 @@ import { DEMO_TODAY } from '@/lib/clock'
 import { addDays, fromHijri, toHijri } from '@/lib/dates'
 import { monthRange } from './bills'
 import { SPECIALTIES } from './cases'
+import { caseCommittee, committeeRule } from './team'
 
 /** Specialty tie order of the drawn rows (Cardio before Eye, Dental before Physio); other keys follow. */
 export const REPORT_SPEC_ORDER = ['ortho', 'cardio', 'eye', 'dental', 'physio']
@@ -112,7 +113,8 @@ const specRank = (key, specialties) => {
  *   path: { direct, committee, total },
  *   specialty: [{ key, count }] (top 5 + 'other'), topSpecialty: key | null,
  *   providers: [{ id, provider, cases, amount }] (top 5 by amount), allProviders,
- *   threshold, live: { caseIds, payouts }, wholeYears: [year], archived: { months: n, years: [year] },
+ *   threshold, live: { caseIds, payouts }, wholeYears: [year], partialYears: [year] (archived years the range only
+ *   cuts: their cases / providers aren't counted), archived: { months: n, years: [year] },
  * }
  */
 export function reportFor(state, { from, to }, today = DEMO_TODAY) {
@@ -157,6 +159,8 @@ export function reportFor(state, { from, to }, today = DEMO_TODAY) {
     return p
   }
   const wholeYears = []
+  // Archived years the range only partly covers: their case counts / providers are left out (caption under the stats).
+  const partialYears = []
   let archivedMonths = 0
 
   for (const year of [...archiveYears].sort()) {
@@ -174,6 +178,7 @@ export function reportFor(state, { from, to }, today = DEMO_TODAY) {
     }
     // The year's archive: only for a range that covers the whole year (so far).
     const yr = yearRange(year, today)
+    if (arch && (yr.from < start || yr.to > end) && yr.from <= end && yr.to >= start) partialYears.push(year)
     if (!arch || yr.from < start || yr.to > end) continue
     wholeYears.push(year)
     casesBefore += arch.casesBefore ?? 0
@@ -270,6 +275,7 @@ export function reportFor(state, { from, to }, today = DEMO_TODAY) {
     allProviders,
     live: { caseIds: [...caseIds], payouts },
     wholeYears,
+    partialYears,
     archived: { months: archivedMonths, years: wholeYears },
   }
 }
@@ -335,7 +341,9 @@ export const providerRows = (report) => report.allProviders ?? []
  * = the period's committee cases with no record in the store (count only).
  */
 export function committeeRows(state, report) {
-  const members = state.data.charity?.committee?.members ?? null
+  // Seed decisions without `of` fall back to the charity rule's (active) members; a live round counts the members the
+  // case went to (c.committee.memberIds), else the rule.
+  const members = committeeRule(state).members || null
   const rows = []
   for (const c of state.data.cases ?? []) {
     let row = null
@@ -343,9 +351,11 @@ export function committeeRows(state, report) {
       const d = c.committeeDecision
       row = { caseId: c.id, result: d.result, votes: d.votes ?? null, of: d.of ?? members, on: d.on ?? c.chosenOn ?? null }
     } else if (c.committee) {
-      const votes = (state.data.votes ?? []).filter((v) => v.caseId === c.id).length
-      const result = c.committee.result ?? (c.committee.closedAt ? 'noMajority' : 'open')
-      row = { caseId: c.id, result: result === 'approved' ? 'approved' : result === 'open' ? 'open' : 'noMajority', votes, of: members, on: day(c.committee.closedAt ?? c.committee.sentAt) }
+      const v = caseCommittee(state, c)
+      const votes = v.votes.length
+      const result = c.committee.result ?? (v.closed ? v.outcome.status : 'open')
+      const of = c.committee.memberIds?.length || members
+      row = { caseId: c.id, result: result === 'approved' ? 'approved' : result === 'open' ? 'open' : 'noMajority', votes, of, on: day(c.committee.closedAt ?? c.committee.sentAt) }
     }
     if (row && row.on && row.on >= report.from && row.on <= report.to) rows.push(row)
   }

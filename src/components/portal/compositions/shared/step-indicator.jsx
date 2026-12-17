@@ -7,7 +7,7 @@
 //   pending: card fill, 1 px border, muted number, label muted
 //   done:    primary fill + `tick-circle` 16 white, label muted
 // connector="line" (3 steps): flex-1 h 2, border while pending, primary once passed.
-// connector="dash" (5 steps): a flex line from 1024 up (stage cards 2021:64 / 2021:2347 draw ~40–55 px), a short 16 px dash below.
+// connector="dash" (5 steps): never narrower than its label; the dash shrinks to ~6 px when labels are long (EN 1440, B 2023:7675); a flex line from 1024 up (stage cards 2021:64 / 2021:2347 draw ~40–55 px), a short 16 px dash below.
 // compactLabels: below 1024 (the 768 frames) only the current step shows its label (brief §5a: "at 768 only the current step shows its
 // label"); the others keep it for screen readers.
 import * as React from 'react'
@@ -26,7 +26,7 @@ export function StepIndicator({ steps, current = 0, connector = 'line', compactL
             key={s.key ?? i}
             data-state={state}
             aria-current={state === 'current' ? 'step' : undefined}
-            className={cn('flex min-w-0 items-center gap-3', !last && (connector === 'line' ? 'flex-1' : 'lg:flex-1'))}
+            className={cn('flex items-center', connector === 'line' ? 'min-w-0 gap-3' : 'min-w-fit gap-2', !last && (connector === 'line' ? 'flex-1' : 'lg:flex-auto'))}
           >
             <span className="flex min-w-0 shrink-0 items-center gap-2">
               <span
@@ -52,7 +52,7 @@ export function StepIndicator({ steps, current = 0, connector = 'line', compactL
               (connector === 'line' ? (
                 <span aria-hidden="true" className={cn('h-0.5 min-w-4 flex-1 rounded-full', i < current ? 'bg-primary' : 'bg-border')} />
               ) : (
-                <span aria-hidden="true" className={cn('h-0.5 w-4 shrink-0 rounded-full lg:w-auto lg:min-w-4 lg:flex-1', i < current ? 'bg-primary' : 'bg-border')} />
+                <span aria-hidden="true" className={cn('h-0.5 w-4 shrink-0 rounded-full lg:w-auto lg:min-w-1.5 lg:flex-1', i < current ? 'bg-primary' : 'bg-border')} />
               ))}
           </li>
         )

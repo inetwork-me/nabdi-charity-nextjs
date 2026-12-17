@@ -180,6 +180,7 @@ export const TOURS = [
     flow: 'readOffers',
     module: 'offers',
     ability: 'viewOffers',
+    seed: true,
     pages: ['/cases/:id/offers/:offerId'],
     steps: [
       S('sealed', 'manual', {
@@ -188,9 +189,16 @@ export const TOURS = [
         optional: true,
       }),
       S('cards', 'manual', { target: 'sealed-offers', optional: true }),
+      // :openCase = the deciding case (Waiting tab) else the committee case (Committee tab, map T6).
       S('list', 'click', {
         route: '/offers',
         target: '[data-row=":openCase"]',
+        when: '!openViaCommittee',
+      }),
+      S('listCommittee', 'click', {
+        route: '/offers?tab=committee',
+        target: '[data-row=":openCase"]',
+        when: 'openViaCommittee',
       }),
       S('summary', 'manual', {
         route: '/cases/:openCase?tab=offers',
@@ -209,14 +217,18 @@ export const TOURS = [
     flow: 'compareOffers',
     module: 'offers',
     ability: 'viewOffers',
+    seed: true,
     pages: ['/cases/:id/compare'],
     steps: [
+      // A deciding case: press «قارن العروض» on its Waiting card. Only a committee case (map T7 fallback, e.g. after
+      // CH-0321 is chosen): its card has no compare button, so the tour opens /cases/:openCase/compare itself.
       S('compare', 'route', {
         route: '/offers',
         target: 'offers-compare',
-        path: '/cases/:decidingCase/compare',
+        path: '/cases/:openCase/compare',
+        when: '!openViaCommittee',
       }),
-      S('summary', 'manual', { target: 'nabdi-summary' }),
+      S('summary', 'manual', { route: '/cases/:openCase/compare', target: 'nabdi-summary' }),
       S('table', 'manual', { target: 'compare-table' }),
       S('actions', 'manual', {
         target: 'page-secondary',
@@ -501,7 +513,7 @@ export const TOURS = [
     ability: 'reports',
     pages: ['/reports'],
     steps: [
-      S('year', 'manual', { route: '/reports', target: 'tab-1448' }),
+      S('year', 'manual', { route: '/reports', target: 'tab-current' }),
       S('charts', 'manual', { target: 'report-charts' }),
       S('custom', 'open', { target: 'tab-custom', selector: '[role=dialog] [data-tour="dialog-confirm"]' }),
       S('range', 'gone', { target: 'dialog-confirm' }),
@@ -521,17 +533,20 @@ export const TOURS = [
       S('who', 'input', { target: 'field-invite-name' }),
       S('role', 'manual', { target: 'field-invite-role' }),
       S('send', 'gone', { target: 'dialog-confirm' }),
+      // The role / pause half needs another active user (fact teamUser); a fresh charity (only the admin, the
+      // Dashboard checklist entry) ends cleanly after the invite is sent.
       S('user', 'route', {
         route: '/team',
         target: '[data-row=":teamUser"]',
         path: '/team/users/:teamUser',
+        when: 'teamUser',
       }),
-      S('changeRole', 'click', { target: 'page-primary' }),
-      S('pickRole', 'manual', { target: 'role-options' }),
-      S('save', 'gone', { target: 'dialog-confirm' }),
-      S('pause', 'click', { target: 'page-secondary' }),
-      S('confirm', 'gone', { target: 'dialog-confirm' }),
-      S('restore', 'click', { target: 'page-secondary' }),
+      S('changeRole', 'click', { target: 'page-primary', when: 'teamUser' }),
+      S('pickRole', 'manual', { target: 'role-options', when: 'teamUser' }),
+      S('save', 'gone', { target: 'dialog-confirm', when: 'teamUser' }),
+      S('pause', 'click', { target: 'page-secondary', when: 'teamUser' }),
+      S('confirm', 'gone', { target: 'dialog-confirm', when: 'teamUser' }),
+      S('restore', 'click', { target: 'page-secondary', when: 'teamUser' }),
     ],
   },
   {
@@ -772,7 +787,7 @@ const first = (list, fn) => list.find(fn)?.id ?? null
 
 /**
  * Token values + facts for this user, read from the live store at tour-start. Tokens: { name: id | null }; facts:
- * booleans the steps' `when` reads (chooseViaCommittee, finalSim, disputeOpen).
+ * booleans the steps' `when` reads (chooseViaCommittee, finalSim, disputeOpen, openViaCommittee, teamUser).
  */
 export function tourTokens(state, user = currentUser(state)) {
   const cases = state.data.cases ?? []
@@ -824,6 +839,8 @@ export function tourTokens(state, user = currentUser(state)) {
       chooseViaCommittee: !direct && !!approved,
       finalSim: !invoiceCase && !!bookedCase,
       disputeOpen: !!disputeCase,
+      openViaCommittee: !decidingCase && !!committeeCase,
+      teamUser: !!teamUser,
     },
   }
 }
@@ -903,10 +920,12 @@ export function activeTour(state) {
  */
 export function tourCard(state, user = currentUser(state)) {
   const p = tourProgress(state)
+  // Step counts with the live facts, so a `when` step counts only when it would run (e.g. T20 without a teamUser).
+  const { facts } = tourTokens(state, user)
   const row = (t) => ({
     key: t.key,
     minutes: t.minutes,
-    steps: stepsFor(t, user).length,
+    steps: stepsFor(t, user, facts).length,
     roles: tourRoles(t.key),
     done: !!p.done[t.key],
     pending: p.pending === t.key,

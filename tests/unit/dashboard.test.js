@@ -72,6 +72,13 @@ describe('«يحتاج قراركم»', () => {
     expect(release.provider.en).toBe('Al-Ruya')
     expect(renew).toMatchObject({ docKey: 'authLetter', expires: '2027-01-08', daysLeft: 24 })
   })
+  it('one clock: the review row counts days from the view nowIso (arrived 15 Dec)', () => {
+    const at = (now) => D.dashboardTodos(getState(), now).find((x) => x.kind === 'review').arrivedDays
+    expect(at('2026-12-15T20:00:00+03:00')).toBe(0)
+    expect(at('2026-12-16T09:00:00+03:00')).toBe(1)
+    expect(at('2026-12-20T09:00:00+03:00')).toBe(5)
+    expect(D.dashboardView(getState(), '2026-12-16T09:00:00+03:00').todos.find((x) => x.kind === 'review').arrivedDays).toBe(1)
+  })
   it('pre-choice: 3 items (no release)', () => {
     expect(D.dashboardTodos(getState()).map((x) => x.kind)).toEqual(['vote', 'review', 'renew'])
   })
@@ -116,6 +123,11 @@ describe('appointments, open cases, spend', () => {
     expect(s).toMatchObject({ year: 1448, amount: 41265000, cases: 23 })
     expect(s.months.map((m) => m.value)).toEqual([48.2, 61.9, 55.3, 72.4, 64.1, 68.4, 42.4])
     expect(s.months.map((m) => m.current)).toEqual([false, false, false, false, false, false, true])
+  })
+  it('spending follows the view clock (nowIso or a day), same as dashboardView', () => {
+    const now = '2026-12-17T10:00:00+03:00'
+    expect(D.dashboardSpend(getState(), now)).toEqual(D.dashboardSpend(getState(), '2026-12-17'))
+    expect(D.dashboardView(getState(), now).spend).toEqual(D.dashboardSpend(getState(), now))
   })
 })
 

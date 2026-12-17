@@ -16,13 +16,13 @@ import { formatGregorian, formatHijri, toHijri, weekdayName } from '@/lib/dates'
 import { formatClock, formatNumber, pick } from '@/lib/format'
 import { formatAmount, formatMoney } from '@/lib/money'
 import { riyadhDay } from '@/lib/domain/notifications'
-import { DEMO_NOW } from '@/lib/clock'
-import { daysBetween } from '@/lib/format'
 import { CardEmpty, DashCard, DateTile, IdText, RowAction, RowList, RowTitle } from './parts'
 import { MiniBars } from './mini-bars'
 
 const dayOf = (iso, locale) => (iso ? formatHijri(riyadhDay(iso), locale, { year: false }) : '')
 const money = (h, locale) => formatMoney(h, locale, { decimals: 'auto' })
+/** An amount isolated for bidi (Arabic copy, Latin digits + «ر.س»): pass as a t.rich value. */
+const Amount = ({ children }) => <bdi className="tabular-nums">{children}</bdi>
 const firstName = (name, locale) => pick(name, locale).split(' ')[0]
 
 /* ---------------- stats ---------------- */
@@ -100,20 +100,23 @@ function useTodoCopy() {
         }
       }
       case 'review': {
-        const days = daysBetween(riyadhDay(item.arrivedAt), riyadhDay(DEMO_NOW))
+        // arrivedDays comes from the view's clock (dashboardView nowIso), not a second one here.
+        const days = item.arrivedDays ?? 0
         const time = formatClock(item.arrivedAt, locale)
         const meta = days <= 0 ? t('review.metaToday', { time }) : days === 1 ? t('review.metaYesterday', { time }) : t('review.metaDate', { date: dayOf(item.arrivedAt, locale) })
         const extras = locale === 'ar' ? formatAmount(item.extras, { decimals: 'auto' }) : money(item.extras, locale)
         return {
           title: t('review.title', { id: item.caseId }),
-          body: item.extras ? t('review.body', { amount: money(item.amount, locale), extras }) : t('review.bodyNoExtras', { amount: money(item.amount, locale) }),
+          body: item.extras
+            ? t.rich('review.body', { amount: <Amount>{money(item.amount, locale)}</Amount>, extras: <Amount>{extras}</Amount> })
+            : t.rich('review.bodyNoExtras', { amount: <Amount>{money(item.amount, locale)}</Amount> }),
           meta,
         }
       }
       case 'release':
         return {
           title: t('release.title', { provider: pick(item.provider, locale), id: item.caseId }),
-          body: t('release.body', { amount: money(item.amount, locale), date: dayOf(item.dueBy, locale) }),
+          body: t.rich('release.body', { amount: <Amount>{money(item.amount, locale)}</Amount>, date: dayOf(item.dueBy, locale) }),
           meta: item.appointment ? t('release.meta', { date: dayOf(item.appointment, locale), time: formatClock(item.appointment, locale) }) : t('release.metaNoDate'),
         }
       case 'renew': {
@@ -142,9 +145,8 @@ function TodoRow({ item }) {
         <RowTitle href={item.href}>
           <IdText text={copy.title} />
         </RowTitle>
-        <span className="type-body-sm text-muted-foreground">
-          <IdText text={copy.body} />
-        </span>
+        {/* A string body may hold ids (IdText); review / release bodies come rich, their amounts already in <bdi>. */}
+        <span className="type-body-sm text-muted-foreground">{typeof copy.body === 'string' ? <IdText text={copy.body} /> : copy.body}</span>
         <span className="type-caption text-muted-foreground">{copy.meta}</span>
       </div>
       <div className="shrink-0">
@@ -285,7 +287,7 @@ export function SpendCard({ spend, canOpen }) {
   return (
     <DashCard
       title={t('title', { year: String(spend.year) })}
-      description={t('desc', { amount: money(spend.amount, locale), count: spend.cases })}
+      description={t.rich('desc', { amount: <Amount>{money(spend.amount, locale)}</Amount>, count: spend.cases })}
       data-testid="dash-spend"
       data-tour="dash-spend"
     >

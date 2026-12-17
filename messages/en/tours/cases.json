@@ -149,6 +149,11 @@
         "text": "After the deadline they all open together. Press the case.",
         "missing": "No offers are open right now. They open after the deadline."
       },
+      "listCommittee": {
+        "title": "Offers with the committee",
+        "text": "This case's offers are open and it's with the committee now. Press the case.",
+        "missing": "No offers are open right now. They open after the deadline."
+      },
       "summary": {
         "title": "Nabdi's summary",
         "text": "Nabdi's neutral summary compares offers without recommending one. Press \"Next\".",

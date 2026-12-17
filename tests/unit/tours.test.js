@@ -17,6 +17,8 @@ const { currentUser } = await import('@/lib/domain/session')
 const { FLOWS, roleOverride } = await import('@/lib/domain/roles')
 const T = await import('@/lib/domain/tours')
 const A = await import('@/lib/domain/tour-actions')
+const AUTH = await import('@/lib/domain/auth')
+const X = await import('@/lib/domain/offer-actions')
 const L = await import('@/components/portal/tours/logic')
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
@@ -168,6 +170,70 @@ describe('tokens on the seed', () => {
     expect(dep[0].route).toBeNull()
     const choose = T.planTour(T.TOUR_BY_KEY['choose-provider'], currentUser(s), ctx)
     expect(choose.map((x) => x.key)).toEqual(['offers', 'reveal', 'choose', 'payment'])
+  })
+})
+
+describe('state-dependent tours (review fixes)', () => {
+  const plan = (key) => {
+    const s = getState()
+    const user = currentUser(s)
+    return T.planTour(T.TOUR_BY_KEY[key], user, T.tourTokens(s, user))
+  }
+  const keys = (key) => plan(key).map((x) => x.key)
+  it('T20 invite-user: the full run on the seed (teamUser = U-02)', () => {
+    expect(T.tourTokens(getState()).facts.teamUser).toBe(true)
+    expect(keys('invite-user')).toEqual(['invite', 'who', 'role', 'send', 'user', 'changeRole', 'pickRole', 'save', 'pause', 'confirm', 'restore'])
+    expect(plan('invite-user').some((x) => x.noRow)).toBe(false)
+  })
+  it('T20 invite-user: a fresh charity (only the admin) ends after the invite is sent', () => {
+    AUTH.enterFreshPortal()
+    const { tokens, facts } = T.tourTokens(getState())
+    expect(tokens.teamUser).toBeNull()
+    expect(facts.teamUser).toBe(false)
+    expect(keys('invite-user')).toEqual(['invite', 'who', 'role', 'send'])
+    expect(plan('invite-user').some((x) => x.noRow)).toBe(false)
+  })
+  it('T20 invite-user: an invited (not active) user does not count', () => {
+    AUTH.enterFreshPortal()
+    write((s) => void s.data.users.push({ id: 'U-99', name: { ar: 'س', en: 'S' }, role: 'finance', status: 'invited' }))
+    expect(keys('invite-user')).toEqual(['invite', 'who', 'role', 'send'])
+  })
+  it('T6 read-offers: the seed uses the Waiting tab and the deciding case', () => {
+    expect(T.TOUR_BY_KEY['read-offers'].seed).toBe(true)
+    const p = plan('read-offers')
+    expect(p.map((x) => x.key)).not.toContain('listCommittee')
+    expect(p.find((x) => x.key === 'list')).toMatchObject({ route: '/offers', target: '[data-row="CH-0321"]' })
+    expect(p.find((x) => x.key === 'summary').route).toBe('/cases/CH-0321?tab=offers')
+  })
+  it('T6 read-offers: after CH-0321 is chosen it routes to the Committee tab (CH-0322)', () => {
+    X.chooseOffer('CH-0321', 'OF-0321-ruya')
+    expect(T.tourTokens(getState()).facts.openViaCommittee).toBe(true)
+    const p = plan('read-offers')
+    expect(p.map((x) => x.key)).not.toContain('list')
+    expect(p.find((x) => x.key === 'listCommittee')).toMatchObject({ route: '/offers?tab=committee', target: '[data-row="CH-0322"]' })
+    expect(p.find((x) => x.key === 'details').path).toBe('/cases/CH-0322/offers/*')
+    expect(p.some((x) => x.noRow)).toBe(false)
+  })
+  it('T6 read-offers: no open case at all → noRow (seed restore offered)', () => {
+    write((s) => void (s.data.cases = s.data.cases.filter((c) => !['deciding', 'committee'].includes(c.status))))
+    expect(plan('read-offers').find((x) => x.key === 'list').noRow).toBe(true)
+  })
+  it('T7 compare-offers: seed presses «قارن العروض» on CH-0321', () => {
+    expect(T.TOUR_BY_KEY['compare-offers'].seed).toBe(true)
+    const p = plan('compare-offers')
+    expect(p[0]).toMatchObject({ key: 'compare', route: '/offers', path: '/cases/CH-0321/compare' })
+    expect(p[1]).toMatchObject({ key: 'summary', route: '/cases/CH-0321/compare' })
+  })
+  it('T7 compare-offers: falls back to the committee case and opens its compare page', () => {
+    X.chooseOffer('CH-0321', 'OF-0321-ruya')
+    const p = plan('compare-offers')
+    expect(p.map((x) => x.key)).toEqual(['summary', 'table', 'actions'])
+    expect(p[0]).toMatchObject({ route: '/cases/CH-0322/compare', target: 'nabdi-summary' })
+    expect(p.some((x) => x.noRow)).toBe(false)
+  })
+  it('T19 reports: targets the stable current-year tab, not a hard-coded year', () => {
+    expect(T.TOUR_BY_KEY.reports.steps[0].target).toBe('tab-current')
+    expect(srcText).toContain("tour: 'tab-current'")
   })
 })
 

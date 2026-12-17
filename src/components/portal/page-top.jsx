@@ -196,7 +196,7 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
 }
 
 /**
- * tabs = [{ value, label, href, icon, count }]. value: current tab. onValueChange(value) — defaults to router.push(tab.href).
+ * tabs = [{ value, label, href, icon, count, tour? (data-tour, default `tab-<value>`) }]. value: current tab. onValueChange(value) — defaults to router.push(tab.href).
  * label: aria-label of the tab list. actions: see PageActions.
  */
 export function TabsRow({ tabs, value, onValueChange, label, actions, className }) {
@@ -215,7 +215,7 @@ export function TabsRow({ tabs, value, onValueChange, label, actions, className 
         <Tabs value={value} onValueChange={change} className="min-w-0">
           <TabsList aria-label={label}>
             {tabs.map((tab) => (
-              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} data-tour={`tab-${tab.value}`} className="max-lg:h-11 max-lg:px-3.5">
+              <TabsTrigger key={tab.value} value={tab.value} icon={tab.icon} count={tab.count} data-tour={tab.tour ?? `tab-${tab.value}`} className="max-lg:h-11 max-lg:px-3.5">
                 {tab.label}
               </TabsTrigger>
             ))}

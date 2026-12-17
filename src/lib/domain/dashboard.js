@@ -10,7 +10,7 @@
 //   spend         reportFor(the current Hijri year so far): total, cases, one bar per month (thousands of SAR).
 //   first run     firstRunChecklist(state): approved · team · beneficiary · first published case; the first-run view
 //                 lasts while the charity is the fresh one AND the list is under 4 of 4.
-import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
+import { DEMO_NOW } from '@/lib/clock'
 import { toHijri } from '@/lib/dates'
 import { daysBetween } from '@/lib/format'
 import { caseHref } from '@/components/modules/cases/list/list-model'
@@ -112,8 +112,10 @@ function todoOf(state, n, me, nowIso) {
     case 'review': {
       const inv = byId(state.data.invoices, c?.invoiceId ?? n.invoiceId)
       const extras = (inv?.lines ?? []).filter((l) => l.extra).reduce((s, l) => s + (l.amount ?? 0), 0)
-      // Arrival = when the invoice notification came in (the invoice itself carries only a date).
-      return { ...base, invoiceId: inv?.id ?? null, amount: inv?.amount ?? c?.total ?? 0, extras, arrivedAt: n.at, due: n.at }
+      // Arrival = when the invoice notification came in (the invoice itself carries only a date). arrivedDays = Riyadh
+      // days from arrival to the view's clock (0 today, 1 yesterday), so the row's meta uses the same nowIso.
+      const arrivedDays = n.at ? daysBetween(riyadhDay(n.at), today) : null
+      return { ...base, invoiceId: inv?.id ?? null, amount: inv?.amount ?? c?.total ?? 0, extras, arrivedAt: n.at, arrivedDays, due: n.at }
     }
     case 'release': {
       const provider = byId(state.data.providers, c?.providerId)
@@ -191,8 +193,12 @@ export function dashboardOpenCases(state, { limit = 6, nowIso = DEMO_NOW } = {})
   }
 }
 
-/** Spending in the current Hijri year so far: { year, amount, cases, months: [{ key, month, value (thousands), current }] }. */
-export function dashboardSpend(state, today = DEMO_TODAY) {
+/**
+ * Spending in the current Hijri year so far: { year, amount, cases, months: [{ key, month, value (thousands), current }] }.
+ * nowIso = the view's clock (an ISO instant or a Riyadh day).
+ */
+export function dashboardSpend(state, nowIso = DEMO_NOW) {
+  const today = riyadhDay(nowIso)
   const year = toHijri(today).year
   const r = reportFor(state, yearRange(year, today), today)
   const months = (r.months ?? []).map((m) => ({ key: m.key, month: m.month, year: m.year, value: Math.round(m.spent / 10000) / 10, current: Boolean(m.current) }))
@@ -208,7 +214,7 @@ export function dashboardView(state, nowIso = DEMO_NOW) {
     todos: dashboardTodos(state, nowIso),
     appointments: dashboardAppointments(state, nowIso),
     openCases: dashboardOpenCases(state, { nowIso }),
-    spend: dashboardSpend(state, riyadhDay(nowIso)),
+    spend: dashboardSpend(state, nowIso),
     canReports: can(user, 'reports'),
   }
 }

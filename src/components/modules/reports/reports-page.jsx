@@ -39,7 +39,8 @@ function ReportsTop({ value, actions, onCustom }) {
   const top = useRouteTop()
   const p = reportPeriods()
   const tabs = [
-    { value: p.current.value, label: t('periods.current', { year: String(p.current.year) }), href: PATH },
+    // Stable tour anchor (the value follows the clock's Hijri year): the Reports tour targets 'tab-current'.
+    { value: p.current.value, label: t('periods.current', { year: String(p.current.year) }), href: PATH, tour: 'tab-current' },
     { value: p.previous.value, label: t('periods.year', { year: String(p.previous.year) }), href: `${PATH}?period=${p.previous.value}` },
     { value: 'custom', label: t('periods.custom') },
   ]

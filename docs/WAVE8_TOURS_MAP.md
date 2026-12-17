@@ -535,7 +535,7 @@ A step whose token is null gets `route: null` / `noRow`, and is explained at onc
 
 | # | key | route | target | type | AR | EN |
 |---|---|---|---|---|---|---|
-| 1 | year | /reports | `tab-1448` | info | التقرير على السنة الهجرية. «1447» للسنة اللي قبل. اضغطوا «التالي». | Reports follow the Hijri year; "1447" is last year. Press "Next". |
+| 1 | year | /reports | `tab-current` (alias of the clock's current-year tab) | info | التقرير على السنة الهجرية. «1447» للسنة اللي قبل. اضغطوا «التالي». | Reports follow the Hijri year; "1447" is last year. Press "Next". |
 | 2 | charts | – | `report-charts` | info | الصرف حسب الشهر، وكيف اخترتوا المزود، والتخصصات. اضغطوا «التالي». | Spending by month, how you chose providers, and specialties. Press "Next". |
 | 3 | custom | – | `tab-custom` | do: `click` | تبون فترة ثانية؟ اضغطوا «فترة مخصصة». | Another period? Press "Custom period". |
 | 4 | range | – | `dialog-confirm` | dialog: `gone` | اختاروا من وإلى، واضغطوا «اعرض التقرير». | Pick from and to, then press "Show report". |

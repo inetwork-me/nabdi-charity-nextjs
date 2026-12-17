@@ -128,6 +128,70 @@ test('T7 compare offers: read-only, the ⋯ stands in for the folded actions bel
   expect(errors).toEqual([])
 })
 
+/** Move the seed on: CH-0321 chosen (as after T10), so the only opened-offers case is CH-0322 with the committee. */
+async function chooseDeciding(page) {
+  await page.evaluate((k) => {
+    const s = JSON.parse(localStorage.getItem(k))
+    s.data.cases = s.data.cases.map((c) => (c.id === 'CH-0321' ? { ...c, status: 'awaitingDeposit' } : c))
+    localStorage.setItem(k, JSON.stringify(s))
+  }, KEY)
+}
+
+test('T6 / T7 after CH-0321 is chosen: the committee case, from the Committee tab and its compare page', async ({ page }, info) => {
+  test.skip(!desktop(info), 'walked at 1440')
+  const errors = watchErrors(page)
+  await chooseDeciding(page)
+  await startFromHelp(page, 'read-offers')
+  await atStep(page, 'read-offers', 'sealed')
+  await next(page)
+  await atStep(page, 'read-offers', 'cards')
+  await next(page)
+  await atStep(page, 'read-offers', 'listCommittee')
+  await expect(page).toHaveURL(/\/offers\/?\?tab=committee/)
+  await expect(page.locator('[data-row="CH-0322"]')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(card(page)).toHaveCount(0)
+
+  await startFromHelp(page, 'compare-offers')
+  await atStep(page, 'compare-offers', 'summary')
+  await expect(page).toHaveURL(/cases\/CH-0322\/compare/)
+  await expect(page.locator('[data-tour="compare-table"]')).toBeVisible()
+  await next(page)
+  await atStep(page, 'compare-offers', 'table')
+  expect(errors).toEqual([])
+})
+
+test('T20 on a charity with only the admin: the tour ends once the invite is sent', async ({ page }, info) => {
+  test.skip(!desktop(info), 'walked at 1440')
+  const errors = watchErrors(page)
+  await page.evaluate((k) => {
+    const s = JSON.parse(localStorage.getItem(k))
+    s.data.users = s.data.users.filter((u) => u.id === s.session.userId)
+    localStorage.setItem(k, JSON.stringify(s))
+  }, KEY)
+  await startFromHelp(page, 'invite-user')
+  await atStep(page, 'invite-user', 'invite')
+  await expect(card(page)).toContainText('خطوة 1 من 4')
+  await page.locator('[data-tour="page-primary"]:visible').click()
+  await atStep(page, 'invite-user', 'who')
+  const dialog = page.getByRole('dialog').filter({ has: page.locator('#invite-form') })
+  await dialog.locator('#invite-name').fill('لمى الزهراني')
+  await dialog.locator('#invite-email').fill('lama@wasl.org.sa')
+  await next(page) // an input step: «التالي» once the field is filled
+  await atStep(page, 'invite-user', 'role')
+  await dialog.locator('#invite-mobile').fill('55 421 9730')
+  await dialog.getByLabel('الدور', { exact: true }).click()
+  await page.getByRole('option', { name: 'مسؤول الحالات', exact: true }).click()
+  await dialog.getByLabel('الجنس', { exact: true }).click()
+  await page.getByRole('option', { name: 'أنثى', exact: true }).click()
+  await next(page)
+  await atStep(page, 'invite-user', 'send')
+  await dialog.locator('[data-tour="dialog-confirm"]').click()
+  await finish(page, 'invite-user')
+  expect((await state(page)).data.users.some((u) => u.status === 'invited' && u.role === 'caseManager')).toBe(true)
+  expect(errors).toEqual([])
+})
+
 test('T18 payments as a viewer: role-limited (no export steps), detail dialog, tabs, an invoice', async ({ page }, info) => {
   test.skip(!desktop(info), 'walked at 1440')
   const errors = watchErrors(page)

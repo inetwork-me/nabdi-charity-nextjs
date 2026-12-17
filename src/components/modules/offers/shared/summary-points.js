@@ -15,7 +15,8 @@ const ICON = { price: 'wallet-money', date: 'calendar', lens: 'eye', followUps: 
 export function useSummaryPoints(caseId, { include } = {}) {
   const t = useTranslations('offers.summary')
   const locale = useLocale()
-  const facts = useStore((s) => summaryFacts(s, caseId), (a, b) => JSON.stringify(a) === JSON.stringify(b))
+  // Settings › Case policy «اعرض ملخص نبضي المحايد»: off → no summary anywhere (callers hide the card when empty).
+  const facts = useStore((s) => (s.data.charity?.policy?.neutralSummary === false ? [] : summaryFacts(s, caseId)), (a, b) => JSON.stringify(a) === JSON.stringify(b))
   const name = (p) => pick(p?.short ?? p?.name, locale)
   const money = (h) => formatMoney(h, locale, { decimals: 'auto' })
   const amount = (h) => formatMoney(h, locale, { decimals: 'auto', currency: false })

@@ -44,8 +44,8 @@ function riyadhClock(iso) {
 /** Spoken Saudi part of day for an hour: الصبح · الظهر · العصر · المغرب · الليل (as Figma writes «9:40 الصبح»). */
 export function dayPart(hour) {
   if (hour >= 4 && hour < 12) return 'الصبح'
-  if (hour < 15 && hour >= 12) return 'الظهر'
-  if (hour < 18 && hour >= 15) return 'العصر'
+  if (hour < 14 && hour >= 12) return 'الظهر'
+  if (hour < 18 && hour >= 14) return 'العصر' // «2:15 العصر» as drawn
   if (hour < 20 && hour >= 18) return 'المغرب'
   return 'الليل'
 }

@@ -1,5 +1,11 @@
-import { ModulePage } from '@/components/portal/pages/module-page'
+import { Suspense } from 'react'
+import { NotificationsPage, NotificationsPageFallback } from '@/components/modules/notifications/notifications-page'
 
+// Notifications (Wave 7). The page reads `?tab=` (useSearchParams) → Suspense for the static export.
 export default function Page() {
-  return <ModulePage />
+  return (
+    <Suspense fallback={<NotificationsPageFallback />}>
+      <NotificationsPage />
+    </Suspense>
+  )
 }

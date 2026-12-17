@@ -2,5 +2,59 @@
   "title": "Help",
   "actions": {
     "contact": "Contact us"
+  },
+  "search": {
+    "label": "What do you want to know?",
+    "placeholder": "Search help articles"
+  },
+  "topicsLabel": "Help topics",
+  "topicCount": "{count, plural, one {# article} other {# articles}}",
+  "mostRead": "Most read",
+  "results": "Search results",
+  "backToMostRead": "Back to most read",
+  "readTime": "{minutes} min read",
+  "noResults": {
+    "title": "No articles match that",
+    "body": "Try another word, or contact us and we’ll help."
+  },
+  "support": {
+    "title": "Charity support team",
+    "hours": "Hours",
+    "hoursValue": "Sun to Thu · 8 AM to 5 PM",
+    "phone": "Phone",
+    "phoneValue": "9200 33418",
+    "replies": "Replies within",
+    "repliesValue": "2 working hours",
+    "send": "Send a message"
+  },
+  "status": "All portal services are running",
+  "article": {
+    "meta": "{read} · updated {date}",
+    "close": "Close",
+    "helpful": "This helped",
+    "thanks": "Thanks, glad it helped"
+  },
+  "contact": {
+    "title": "Contact support",
+    "desc": "We reply within 2 working hours.",
+    "topic": "Topic",
+    "topicPlaceholder": "Choose a topic",
+    "case": "Case (optional)",
+    "noCase": "No case",
+    "message": "Your message",
+    "messagePlaceholder": "Write your question or the problem you’re facing",
+    "cancel": "Cancel",
+    "send": "Send",
+    "failed": "We couldn’t send your message. Try again.",
+    "topics": {
+      "billing": "Payments and invoices",
+      "other": "Something else"
+    }
+  },
+  "toasts": {
+    "sent": {
+      "title": "Message received",
+      "body": "Ticket {id}. We’ll reply within 2 hours."
+    }
   }
 }

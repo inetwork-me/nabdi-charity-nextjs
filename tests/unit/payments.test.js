@@ -51,7 +51,7 @@ describe('choose → the provider confirms the date', () => {
     const n = s.data.notifications.find((x) => x.action === 'release')
     expect(n).toMatchObject({ caseId: 'CH-0321', href: '/cases/CH-0321?tab=payment' })
     expect(n.title.ar).toBe('عيون الرؤية أكّد موعد CH-0321')
-    expect(n.body.ar).toContain('2,670 ر.س')
+    expect(n.body.ar).toBe('12 رجب 8:00 الصبح. اصرفوا العربون 2,670 قبل 9 رجب.') // Wave 7: drawn wording (C 2016:5871)
     expect(s.log.find((e) => e.type === 'beneficiaryNotified')).toMatchObject({ caseId: 'CH-0321', channels: ['sms', 'whatsapp'] })
   })
 })

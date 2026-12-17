@@ -61,14 +61,16 @@ function useAnimate() {
  * data: [{ key, label (axis: Hijri month), value (number), current? (the "so far" month → chart-2, value muted) }].
  * valueFormatter(v) → bar label text (default 1 decimal). tableHeaders: [label header, value header] for the sr table.
  * Arabic: first month at the right (axis reversed).
+ * max: a fixed y-axis top (Reports keeps one scale for both years, map §10.2); default ceil(max × 1.1 / 10) × 10.
+ * barSize: bar width (default 32; Reports passes 20 for 12 months, as the 1447 frame draws).
  */
-export function VerticalBars({ title, description, footer, data = [], valueFormatter, tableHeaders, className }) {
+export function VerticalBars({ title, description, footer, data = [], valueFormatter, tableHeaders, max: fixedMax, barSize = 32, className }) {
   const locale = useLocale()
   const rtl = locale === 'ar'
   const animate = useAnimate()
   const fmt = valueFormatter ?? ((v) => formatNumber(v, { minimumFractionDigits: 1, maximumFractionDigits: 1 }))
   const max = Math.max(0, ...data.map((d) => d.value ?? 0))
-  const top = Math.max(10, Math.ceil((max * 1.1) / 10) * 10)
+  const top = fixedMax > 0 ? Math.max(fixedMax, max) : Math.max(10, Math.ceil((max * 1.1) / 10) * 10)
   const ticks = [0, top / 3, (top * 2) / 3, top]
   const config = { value: { label: title, color: 'var(--chart-1)' } }
 
@@ -97,7 +99,7 @@ export function VerticalBars({ title, description, footer, data = [], valueForma
           <CartesianGrid vertical={false} />
           <YAxis hide domain={[0, top]} ticks={ticks} />
           <XAxis dataKey="label" reversed={rtl} tickLine={false} axisLine={false} tickMargin={8} height={28} interval={0} />
-          <Bar dataKey="value" barSize={32} radius={[4, 4, 0, 0]} isAnimationActive={animate}>
+          <Bar dataKey="value" barSize={barSize} radius={[4, 4, 0, 0]} isAnimationActive={animate}>
             {data.map((d) => (
               <Cell key={d.key ?? d.label} fill={d.current ? 'var(--chart-2)' : 'var(--chart-1)'} />
             ))}

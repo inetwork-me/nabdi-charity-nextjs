@@ -8,6 +8,340 @@
   "actions": {
     "invite": "ادعُ مستخدم",
     "pause": "أوقف الحساب",
-    "changeRole": "غيّر الدور"
+    "changeRole": "غيّر الدور",
+    "restore": "رجّع الحساب",
+    "resendInvite": "أعد إرسال الدعوة",
+    "cancelInvite": "ألغِ الدعوة"
+  },
+  "adminOnly": "يسويها مدير الجمعية بس.",
+  "error": {
+    "title": "ما قدرنا نجيب الفريق",
+    "body": "تأكدوا من الاتصال وجرّبوا مرة ثانية. حسابات الفريق ما تأثرت."
+  },
+  "empty": {
+    "title": "ما فيه مستخدمين للحين",
+    "body": "ادعوا فريقكم، وكل واحد يدخل بإيميله ويشوف اللي يخصه.",
+    "action": "ادعُ مستخدم"
+  },
+  "count": "{count, plural, one {مستخدم واحد} two {مستخدمين} few {# مستخدمين} other {# مستخدم}}",
+  "status": {
+    "active": "نشط",
+    "paused": "موقوف",
+    "invited": "بانتظار القبول"
+  },
+  "statusOf": {
+    "active": "{gender, select, female {نشطة} other {نشط}}",
+    "paused": "{gender, select, female {موقوفة} other {موقوف}}",
+    "invited": "بانتظار القبول"
+  },
+  "roleCell": "{title} · لجنة",
+  "filters": {
+    "search": "دوّر بالاسم أو الإيميل",
+    "role": "الدور",
+    "allRoles": "كل الأدوار",
+    "status": "الوضع",
+    "allStatuses": "كل الأوضاع",
+    "reset": "مسح الفلاتر",
+    "noResults": "ما فيه نتائج"
+  },
+  "stats": {
+    "label": "أرقام الفريق",
+    "users": "المستخدمون",
+    "usersCaption": "{active} نشطين · {paused} موقوف",
+    "invites": "دعوات معلّقة",
+    "invitesCaption": "{name} · أرسلناها {date}",
+    "invitesNone": "ما فيه دعوات تنتظر",
+    "committee": "أعضاء اللجنة",
+    "committeeMajority": "القرار بالأغلبية · {majority} من {members}",
+    "committeeUnanimous": "القرار بالإجماع · {members} من {members}",
+    "twoStep": "التحقق بخطوتين",
+    "twoStepValue": "{on} من {total}",
+    "twoStepAll": "كل الحسابات النشطة",
+    "twoStepMissing": "{count, plural, one {حساب نشط بدونه} two {حسابين نشطين بدونه} few {# حسابات نشطة بدونه} other {# حساب نشط بدونه}}"
+  },
+  "columns": {
+    "user": "المستخدم",
+    "role": "الدور",
+    "lastSignIn": "آخر دخول",
+    "status": "الوضع",
+    "actions": "إجراءات",
+    "caption": "مستخدمو الجمعية"
+  },
+  "never": "{gender, select, female {ما دخلت للحين} other {ما دخل للحين}}",
+  "noResults": {
+    "title": "ما لقينا أحد بهالاسم",
+    "body": "جرّبوا اسم ثاني أو إيميل، أو امسحوا الفلاتر."
+  },
+  "menu": {
+    "trigger": "خيارات {name}",
+    "open": "افتح الحساب",
+    "changeRole": "غيّر الدور",
+    "pause": "أوقف الحساب",
+    "restore": "رجّع الحساب",
+    "resend": "أعد إرسال الدعوة",
+    "cancel": "ألغِ الدعوة"
+  },
+  "rolesTab": {
+    "label": "الأدوار",
+    "addOn": "عضو اللجنة دور إضافي، ينضاف فوق أي دور ثاني.",
+    "matrixCaption": "وش يقدر يسوي كل دور"
+  },
+  "committee": {
+    "rule": {
+      "title": "قاعدة اللجنة",
+      "edit": "عدّل القاعدة",
+      "goes": "تروح للجنة",
+      "goesValue": "الحالات اللي عروضها فوق {amount}",
+      "decision": "القرار",
+      "majority": "بالأغلبية · {majority} من {members}",
+      "unanimous": "بالإجماع · {members} من {members}",
+      "window": "مدة التصويت",
+      "windowValue": "{hours} ساعة من الإرسال",
+      "incomplete": "لو ما اكتمل التصويت",
+      "incompleteAdmin": "{gender, select, female {يرجع القرار لمديرة الجمعية} other {يرجع القرار لمدير الجمعية}}",
+      "incompleteExtend": "نمدد التصويت 24 ساعة"
+    },
+    "decisions": {
+      "title": "آخر قرارات اللجنة",
+      "open": "التصويت مفتوح لين {date} · صوّت {voted} من {size}",
+      "approved": "اعتمدت عرض {provider} {amount} · {voted} من {size} · {date}",
+      "declined": "ما ناسبت العروض · {voted} من {size} · {date}",
+      "republished": "ما ناسبت العروض وأعيد النشر · {voted} من {size} · {date}",
+      "badge": {
+        "open": "مفتوح",
+        "approved": "معتمد",
+        "declined": "ما ناسبت",
+        "republished": "أعيد النشر"
+      },
+      "empty": "ما وصلت اللجنة حالات للحين."
+    },
+    "members": {
+      "title": "الأعضاء",
+      "add": "أضف عضو",
+      "voted": "{gender, select, female {صوّتت} other {صوّت}} على {count, plural, one {حالة وحدة} two {حالتين} few {# حالات} other {# حالة}}",
+      "notYet": "{gender, select, female {ما صوّتت للحين} other {ما صوّت للحين}}",
+      "privacy": "العضو يشوف العروض بدون اسم المستفيد لين تختارون المزود."
+    }
+  },
+  "user": {
+    "joined": "{gender, select, female {انضمت} other {انضم}} {date}",
+    "invitedOn": "أرسلنا الدعوة {date}",
+    "self": "هذا حسابك. ما تقدر توقفه أو تشيل دور المدير عن نفسك.",
+    "pausedAlert": "{gender, select, female {حسابها موقوف من {date}. ما تقدر تدخل البوابة لين ترجعونه.} other {حسابه موقوف من {date}. ما يقدر يدخل البوابة لين ترجعونه.}}",
+    "invitedAlert": "{gender, select, female {أرسلنا لها الدعوة {date} وللحين ما قبلتها. الرابط يصلح 7 أيام.} other {أرسلنا له الدعوة {date} وللحين ما قبلها. الرابط يصلح 7 أيام.}}",
+    "account": {
+      "title": "الحساب",
+      "email": "الإيميل",
+      "mobile": "الجوال",
+      "lastSignIn": "آخر دخول",
+      "twoStep": "التحقق بخطوتين",
+      "twoStepOn": "مفعّل · {via}",
+      "twoStepOff": "مو مفعّل",
+      "via": {
+        "sms": "رسالة SMS",
+        "app": "تطبيق التحقق"
+      },
+      "role": "الدور"
+    },
+    "can": {
+      "title": "{gender, select, female {وش تقدر تسوي} other {وش يقدر يسوي}}",
+      "paused": "{gender, select, female {حسابها موقوف، فما تقدر تسوي شي لين ترجعونه.} other {حسابه موقوف، فما يقدر يسوي شي لين ترجعونه.}}"
+    },
+    "activity": {
+      "title": "آخر نشاط",
+      "empty": "{gender, select, female {ما سوّت شي في البوابة للحين.} other {ما سوّى شي في البوابة للحين.}}"
+    }
+  },
+  "abilities": {
+    "cases": {
+      "title": "{gender, select, female {تنشر الحالات وتعدّلها} other {ينشر الحالات ويعدّلها}}",
+      "sub": "ومنها تمديد الموعد وإلغاء الحالة"
+    },
+    "beneficiariesSocial": {
+      "title": "{gender, select, female {تضيف المستفيدين وتعدّلهم} other {يضيف المستفيدين ويعدّلهم}}",
+      "sub": "{gender, select, female {وتشوف التقييم الاجتماعي} other {ويشوف التقييم الاجتماعي}}"
+    },
+    "beneficiaries": {
+      "title": "{gender, select, female {تضيف المستفيدين وتعدّلهم} other {يضيف المستفيدين ويعدّلهم}}",
+      "sub": "بدون التقييم الاجتماعي"
+    },
+    "choose": {
+      "title": "{gender, select, female {تختار المزود} other {يختار المزود}}",
+      "sub": "بعد موافقة اللجنة للحالات الكبيرة"
+    },
+    "vote": {
+      "title": "{gender, select, female {تصوّت على عروض الحالات الكبيرة} other {يصوّت على عروض الحالات الكبيرة}}",
+      "sub": "الحالات اللي عروضها فوق {amount}"
+    },
+    "money": {
+      "title": "{gender, select, female {تصرف العربون والدفعات} other {يصرف العربون والدفعات}}",
+      "sub": "{gender, select, female {وتعتمد الفواتير والإضافات} other {ويعتمد الفواتير والإضافات}}"
+    },
+    "release": {
+      "title": "{gender, select, female {تصرف العربون والدفعات} other {يصرف العربون والدفعات}}",
+      "sub": "بعد اعتماد الفاتورة"
+    },
+    "seePayments": {
+      "title": "{gender, select, female {تشوف المدفوعات والكشوف} other {يشوف المدفوعات والكشوف}}",
+      "sub": "بدون صرف أو اعتماد"
+    },
+    "disputeAll": {
+      "title": "{gender, select, female {تفتح نزاع مالي أو غير مالي} other {يفتح نزاع مالي أو غير مالي}}",
+      "sub": "{gender, select, female {وتتابعه مع فريق نبضي} other {ويتابعه مع فريق نبضي}}"
+    },
+    "disputeNonMoney": {
+      "title": "{gender, select, female {تفتح نزاع غير مالي} other {يفتح نزاع غير مالي}}",
+      "sub": "النزاعات المالية للمالية والمدير"
+    },
+    "reports": {
+      "title": "{gender, select, female {تشوف التقارير وتصدّرها} other {يشوف التقارير ويصدّرها}}",
+      "sub": "عن الحالات والمدفوعات"
+    },
+    "team": {
+      "title": "{gender, select, female {تدعو المستخدمين وتغيّر أدوارهم} other {يدعو المستخدمين ويغيّر أدوارهم}}",
+      "sub": "{gender, select, female {وتضبط قاعدة اللجنة} other {ويضبط قاعدة اللجنة}}"
+    },
+    "charity": {
+      "title": "{gender, select, female {تعدّل بيانات الجمعية والحساب البنكي} other {يعدّل بيانات الجمعية والحساب البنكي}}",
+      "sub": "وسياسة الحالات والمستندات"
+    },
+    "viewOffers": {
+      "title": "{gender, select, female {تشوف العروض وتقارنها} other {يشوف العروض ويقارنها}}",
+      "sub": "بدون اختيار أو تعديل"
+    }
+  },
+  "activity": {
+    "casePublished": "{gender, select, female {نشرت} other {نشر}} الحالة {id}",
+    "caseEdited": "{gender, select, female {عدّلت} other {عدّل}} الحالة {id}",
+    "caseExtended": "{gender, select, female {مدّدت} other {مدّد}} موعد الحالة {id}",
+    "caseCancelled": "{gender, select, female {ألغت} other {ألغى}} الحالة {id}",
+    "sentToCommittee": "{gender, select, female {أرسلت} other {أرسل}} عروض {id} للجنة",
+    "voted": "{gender, select, female {صوّتت} other {صوّت}} على عروض {id}",
+    "offerChosen": "{gender, select, female {اختارت} other {اختار}} عرض الحالة {id}",
+    "depositReleased": "{gender, select, female {صرفت} other {صرف}} عربون {id}",
+    "paymentReleased": "{gender, select, female {صرفت} other {صرف}} دفعة {id}",
+    "invoiceApproved": "{gender, select, female {اعتمدت} other {اعتمد}} فاتورة {id}",
+    "disputeOpened": "{gender, select, female {فتحت} other {فتح}} نزاع على {id}",
+    "beneficiaryAdded": "{gender, select, female {أضافت} other {أضاف}} المستفيد {name}",
+    "beneficiaryEdited": "{gender, select, female {عدّلت} other {عدّل}} بيانات {name}",
+    "beneficiaryNote": "{gender, select, female {أضافت} other {أضاف}} ملاحظة لملف {name}",
+    "beneficiaryAssessed": "{gender, select, female {قيّمت} other {قيّم}} الوضع الاجتماعي لـ{name}",
+    "beneficiaryArchived": "{gender, select, female {أرشفت} other {أرشف}} ملف {name}",
+    "beneficiaryRestored": "{gender, select, female {رجّعت} other {رجّع}} ملف {name}",
+    "userInvited": "{gender, select, female {دعت} other {دعا}} {name} للبوابة",
+    "roleChanged": "{gender, select, female {غيّرت} other {غيّر}} دور {name}",
+    "userPaused": "{gender, select, female {أوقفت} other {أوقف}} حساب {name}",
+    "userRestored": "{gender, select, female {رجّعت} other {رجّع}} حساب {name}",
+    "inviteResent": "{gender, select, female {أعادت} other {أعاد}} إرسال دعوة {name}",
+    "inviteCancelled": "{gender, select, female {ألغت} other {ألغى}} دعوة {name}",
+    "committeeRuleSaved": "{gender, select, female {عدّلت} other {عدّل}} قاعدة اللجنة",
+    "charityInfoSaved": "{gender, select, female {حدّثت} other {حدّث}} بيانات الجمعية",
+    "documentRenewed": "{gender, select, female {رفعت} other {رفع}} خطاب تفويض جديد",
+    "bankChangeRequested": "{gender, select, female {طلبت} other {طلب}} تغيير الحساب البنكي",
+    "policySaved": "{gender, select, female {عدّلت} other {عدّل}} سياسة الحالات"
+  },
+  "dialogs": {
+    "cancel": "إلغاء",
+    "invite": {
+      "title": "ادعُ مستخدم",
+      "desc": "نرسل له رابط دخول على إيميله، يصلح 7 أيام.",
+      "name": "الاسم",
+      "namePlaceholder": "لمى الزهراني",
+      "email": "الإيميل",
+      "mobile": "الجوال",
+      "mobileHelp": "للتحقق بخطوتين",
+      "role": "الدور",
+      "rolePlaceholder": "اختاروا الدور",
+      "gender": "الجنس",
+      "genderPlaceholder": "اختاروا",
+      "genderHelp": "عشان نخاطبه صح في البوابة",
+      "female": "أنثى",
+      "male": "ذكر",
+      "committee": "عضو في اللجنة",
+      "committeeDesc": "يصوّت على الحالات فوق {amount}",
+      "submit": "أرسل الدعوة",
+      "errors": {
+        "name": "اكتبوا الاسم",
+        "email": "اكتبوا إيميل صحيح، مثل lama@wasl.org.sa",
+        "emailTaken": "هالإيميل موجود عندكم في الفريق",
+        "mobile": "اكتبوا رقم جوال سعودي يبدأ بـ 5",
+        "role": "اختاروا الدور",
+        "gender": "اختاروا الجنس"
+      }
+    },
+    "role": {
+      "title": "غيّر دور {name}",
+      "desc": "{gender, select, female {يتغيّر اللي تقدر تسويه على طول.} other {يتغيّر اللي يقدر يسويه على طول.}}",
+      "legend": "الدور الأساسي",
+      "committee": "عضو في اللجنة",
+      "committeeDesc": "{gender, select, female {دور إضافي فوق دورها} other {دور إضافي فوق دوره}}",
+      "submit": "احفظ الدور"
+    },
+    "pause": {
+      "title": "توقفون حساب {name}؟",
+      "desc": "{gender, select, female {ما تقدر تدخل البوابة لين ترجعونه. حالاتها ومستفيدينها يبقون مثل ما هم.} other {ما يقدر يدخل البوابة لين ترجعونه. حالاته ومستفيدينه يبقون مثل ما هم.}}",
+      "keep": "لا، خلّه",
+      "confirm": "أوقف الحساب"
+    },
+    "cancelInvite": {
+      "title": "تلغون دعوة {name}؟",
+      "desc": "{gender, select, female {الرابط اللي وصلها يوقف، وتقدرون تدعونها مرة ثانية بعدين.} other {الرابط اللي وصله يوقف، وتقدرون تدعونه مرة ثانية بعدين.}}",
+      "keep": "لا، خلّها",
+      "confirm": "ألغِ الدعوة"
+    },
+    "rule": {
+      "title": "عدّلوا قاعدة اللجنة",
+      "desc": "تنطبق على الحالات اللي تنرسل بعد الحفظ.",
+      "threshold": "تروح للجنة الحالات اللي عروضها فوق",
+      "decision": "القرار",
+      "window": "مدة التصويت",
+      "hours": "{hours} ساعة",
+      "incomplete": "لو ما اكتمل التصويت",
+      "incompleteAdmin": "{gender, select, female {تقرر مديرة الجمعية} other {يقرر مدير الجمعية}}",
+      "submit": "احفظ القاعدة",
+      "errors": {
+        "threshold": "اكتبوا مبلغ أكبر من صفر"
+      }
+    }
+  },
+  "toasts": {
+    "invited": {
+      "title": "أرسلنا الدعوة {toName}",
+      "body": "يصلح الرابط 7 أيام."
+    },
+    "role": {
+      "title": "تغيّر دور {name}",
+      "body": "{gender, select, female {صلاحياتها الجديدة تشتغل الحين.} other {صلاحياته الجديدة تشتغل الحين.}}"
+    },
+    "paused": {
+      "title": "انوقف حساب {name}",
+      "body": "ترجعونه من نفس الصفحة أي وقت."
+    },
+    "restored": {
+      "title": "رجع حساب {name}",
+      "body": "{gender, select, female {تقدر تدخل البوابة الحين.} other {يقدر يدخل البوابة الحين.}}"
+    },
+    "resent": {
+      "title": "أرسلنا الدعوة مرة ثانية",
+      "body": "الرابط الجديد يصلح 7 أيام."
+    },
+    "inviteCancelled": {
+      "title": "انلغت دعوة {name}",
+      "body": "الرابط القديم ما عاد يشتغل."
+    },
+    "rule": {
+      "title": "انحفظت قاعدة اللجنة",
+      "body": "تنطبق على الحالات الجاية."
+    },
+    "failed": "ما مشى الإجراء"
+  },
+  "refusal": {
+    "role": "يسويها مدير الجمعية بس.",
+    "self": "ما تقدر توقف حسابك أو تشيل دور المدير عن نفسك.",
+    "lastAdmin": "لازم يبقى مدير جمعية واحد نشط على الأقل.",
+    "committeeTooSmall": "اللجنة لازم يبقى فيها 3 أعضاء على الأقل.",
+    "empty": "اختاروا دور أساسي أو خلّوه عضو في اللجنة.",
+    "notFound": "ما لقينا المستخدم.",
+    "generic": "صار خطأ، جرّبوا مرة ثانية."
   }
 }

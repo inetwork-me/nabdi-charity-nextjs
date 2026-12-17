@@ -10,6 +10,10 @@ import { currentUser } from './session'
 import { providersFor } from './case-actions'
 import { addNotification, applyDateConfirmation } from './payment-actions'
 import { formatMoney } from '@/lib/money'
+import { formatHijri } from '@/lib/dates'
+
+const hijriDay = (iso, l) => formatHijri(String(iso).slice(0, 10), l, { year: false })
+const shortOf = (s, providerId) => s.data.providers.find((p) => p.id === providerId)?.short ?? { ar: '', en: '' }
 
 const nowIso = () => DEMO_NOW
 const findCase = (s, id) => s.data.cases.find((c) => c.id === id) ?? null
@@ -38,6 +42,17 @@ export function sendToCommittee(caseId, { memberIds, closesAt, note = '' } = {})
     c.log = [...(c.log ?? []), { type: 'sentToCommittee', at: nowIso(), by: sender, members: members.length }]
     s.data.votes = s.data.votes.filter((v) => v.caseId !== caseId)
     logEvent(s, { type: 'sentToCommittee', caseId })
+    // Wave 7: the members are asked to vote (seed N-0107 wording; the voters so far are none).
+    addNotification(s, {
+      kind: 'vote',
+      icon: 'security-user',
+      tone: 'primary',
+      title: { ar: `اللجنة تنتظر صوتك على ${caseId}`, en: `The committee needs your vote on ${caseId}` },
+      body: { ar: `التصويت يقفل ${hijriDay(closesAt, 'ar')}.`, en: `Voting closes on ${hijriDay(closesAt, 'en')}.` },
+      action: 'vote',
+      href: `/cases/${caseId}/committee`,
+      caseId,
+    })
     out = { ok: true }
   })
   return out
@@ -65,6 +80,21 @@ export function castVote(caseId, offerId, comment = '') {
     if (after.outcome.status !== 'open') {
       c.committee = { ...c.committee, closedAt: nowIso(), result: after.outcome.status, approvedOfferId: after.outcome.offerId ?? null }
       c.log.push({ type: after.outcome.status === 'approved' ? 'committeeApproved' : 'committeeNoMajority', at: nowIso(), offerId: after.outcome.offerId ?? null })
+      // Wave 7: the committee result («اعتمدت اللجنة…» / no majority → the admin chooses).
+      const won = after.outcome.status === 'approved' ? s.data.offers.find((o) => o.id === after.outcome.offerId) : null
+      const short = won ? shortOf(s, won.providerId) : null
+      addNotification(s, {
+        kind: 'decision',
+        icon: won ? 'tick-circle' : 'security-user',
+        tone: won ? 'success' : 'warning',
+        title: won
+          ? { ar: `اعتمدت اللجنة عرض ${short.ar} لـ ${caseId}`, en: `The committee approved ${short.en}’s offer for ${caseId}` }
+          : { ar: `قفل تصويت ${caseId} بدون أغلبية`, en: `Voting on ${caseId} closed without a majority` },
+        body: won
+          ? { ar: 'تقدرون تختارون العرض الحين.', en: 'You can choose the offer now.' }
+          : { ar: 'مدير الجمعية هو اللي يختار العرض.', en: 'The charity admin chooses the offer.' },
+        caseId,
+      })
     }
     logEvent(s, { type: 'voted', caseId })
     out = { ok: true, outcome: after.outcome, tally: after.tally, voted: after.voted, size: after.size }
@@ -108,6 +138,7 @@ export function chooseOffer(caseId, offerId) {
     const short = s.data.providers.find((p) => p.id === o.providerId)?.short ?? { ar: '', en: '' }
     const held = (l) => formatMoney(o.total, l, { decimals: 'auto' })
     addNotification(s, {
+      kind: 'chosen',
       icon: 'tick-circle',
       tone: 'success',
       read: true, // the user's own action
@@ -167,6 +198,15 @@ export function openDueOffers(nowIso_ = DEMO_NOW) {
       c.status = 'deciding'
       c.offersOpenedOn = nowIso_.slice(0, 10)
       c.log = [...(c.log ?? []), { type: 'offersOpened', at: nowIso_ }]
+      addNotification(s, {
+        kind: 'offers',
+        icon: 'ticket-discount',
+        tone: 'primary',
+        title: { ar: `انفتحت عروض ${c.id}`, en: `${c.id} offers are open` },
+        body: { ar: 'قارنوها واختاروا المزود المناسب.', en: 'Compare them and choose a provider.' },
+        caseId: c.id,
+        at: nowIso_,
+      })
       opened.push(c.id)
     }
   })

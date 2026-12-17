@@ -8,8 +8,39 @@
   "actions": {
     "markAllRead": "Mark all as read"
   },
+  "groups": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "week": "This week",
+    "older": "Earlier"
+  },
+  "noteActions": {
+    "vote": "Vote",
+    "review": "Review",
+    "release": "Release deposit",
+    "renew": "Renew"
+  },
+  "unread": "Unread",
+  "prefs": {
+    "title": "Notification preferences",
+    "portal": "Portal and email",
+    "portalDesc": "For all notifications",
+    "sms": "SMS for urgent only",
+    "smsDesc": "Decisions, votes and invoices",
+    "edit": "Edit preferences"
+  },
+  "toasts": {
+    "read": {
+      "title": "All marked as read",
+      "body": "No new notifications left."
+    }
+  },
   "empty": {
     "title": "You’re all caught up",
     "body": "You’ve read every notification. We’ll tell you as soon as an offer or decision needs you."
+  },
+  "actionEmpty": {
+    "title": "Nothing needs your action",
+    "body": "When a vote, invoice or deposit needs you, you’ll find it here."
   }
 }

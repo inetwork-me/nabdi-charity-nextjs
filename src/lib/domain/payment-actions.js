@@ -8,8 +8,8 @@
 import { getState, write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
 import { formatHijri } from '@/lib/dates'
-import { formatTime } from '@/lib/format'
-import { formatMoney } from '@/lib/money'
+import { formatClock, formatTime } from '@/lib/format'
+import { formatAmount, formatMoney } from '@/lib/money'
 import { userCan } from './offers'
 import {
   ARRIVE_BEFORE_MIN,
@@ -38,7 +38,10 @@ const bi = (text) => (text && typeof text === 'object' ? text : { ar: String(tex
 const money = (h, l) => formatMoney(h, l, { decimals: 'auto' })
 const day = (iso, l) => formatHijri(String(iso).slice(0, 10), l, { year: false })
 
-/** Add a notification (newest first). */
+/**
+ * Add a notification (newest first). Wave 7: pass `kind` (notifications.js NOTE_KINDS) and the item it is about
+ * (caseId / invoiceId / userId / docKey): the Notifications page derives the link and the live action state from them.
+ */
 export function addNotification(s, n) {
   const max = Math.max(0, ...s.data.notifications.map((x) => Number(/^N-(\d+)$/.exec(x.id)?.[1] ?? 0)))
   s.data.notifications.unshift({ id: `N-${String(max + 1).padStart(4, '0')}`, at: DEMO_NOW, read: false, ...n })
@@ -70,13 +73,15 @@ export function applyDateConfirmation(s, c) {
   c.beneficiaryNotified = { what: 'appointment', channels, at: DEMO_NOW }
   const { deposit } = caseSplit(s, c)
   const short = p?.short ?? { ar: '', en: '' }
+  // Drawn wording (C 2016:5871 row 3): «12 رجب 8:00 الصبح. اصرفوا العربون 2,670 قبل 9 رجب.» (no «ر.س» on the deposit).
   addNotification(s, {
+    kind: 'dateConfirmed',
     icon: 'calendar-tick',
     tone: 'primary',
     title: { ar: `${short.ar} أكّد موعد ${c.id}`, en: `${short.en} confirmed the ${c.id} date` },
     body: {
-      ar: `الموعد ${day(appointment, 'ar')} ${formatTime(appointment, 'ar')}. اصرفوا العربون ${money(deposit, 'ar')} قبل ${day(due, 'ar')}.`,
-      en: `The date is ${day(appointment, 'en')}, ${formatTime(appointment, 'en')}. Release the ${money(deposit, 'en')} deposit by ${day(due, 'en')}.`,
+      ar: `${day(appointment, 'ar')} ${formatClock(appointment, 'ar')}. اصرفوا العربون ${formatAmount(deposit, { decimals: 'auto' })} قبل ${day(due, 'ar')}.`,
+      en: `${day(appointment, 'en')}, ${formatTime(appointment, 'en')}. Release the ${money(deposit, 'en')} deposit by ${day(due, 'en')}.`,
     },
     action: 'release',
     href: `/cases/${c.id}?tab=payment`,
@@ -139,9 +144,25 @@ export function releaseDeposit(caseId, { fail = false } = {}) {
     c.dates = { ...(c.dates ?? {}), depositReleased: DEMO_TODAY }
     pushLog(c, { type: 'depositReleased', by: s.session.userId, amount: deposit, txId: id })
     logEvent(s, { type: 'depositReleased', caseId, amount: deposit })
+    paidNotice(s, c, { title: { ar: `انصرف عربون ${caseId}`, en: `${caseId} deposit paid` }, amount: deposit })
     out = { ok: true, amount: deposit, id }
   })
   return out
+}
+
+/** «انصرف …» notice for a payout the user just made (read: their own action), as seed N-0101. */
+function paidNotice(s, c, { title, amount, invoiceId }) {
+  const p = findProvider(s, c.providerId)
+  addNotification(s, {
+    kind: 'payment',
+    icon: 'money',
+    tone: 'success',
+    read: true,
+    title,
+    body: { ar: `${money(amount, 'ar')} ل${p?.short?.ar ?? ''}.`, en: `${money(amount, 'en')} to ${p?.name?.en ?? ''}.` },
+    caseId: c.id,
+    ...(invoiceId ? { invoiceId } : {}),
+  })
 }
 
 const nextInvoiceId = (s, providerId) => {
@@ -180,6 +201,7 @@ export function simulateTreatment(caseId) {
     pushLog(c, { type: 'invoiceArrived', invoiceId: id, amount: c.total })
     const p = findProvider(s, c.providerId)
     addNotification(s, {
+      kind: 'invoice',
       icon: 'receipt-2',
       tone: 'warning',
       title: { ar: `فاتورة ${c.id} النهائية تنتظر اعتمادكم`, en: `${c.id}’s final invoice needs your approval` },
@@ -187,6 +209,7 @@ export function simulateTreatment(caseId) {
       action: 'review',
       href: `/cases/${c.id}?tab=payment`,
       caseId: c.id,
+      invoiceId: id,
     })
     out = { ok: true, invoiceId: id }
   })
@@ -255,6 +278,7 @@ export function approveInvoice(caseId, { confirmed = false } = {}) {
     pushLog(c, { type: 'invoiceApproved', by: me, invoiceId: inv.id, amount: inv.amount })
     pushLog(c, { type: 'completed' })
     logEvent(s, { type: 'invoiceApproved', caseId, released: view.approve.fromHold, extras: ext?.amount ?? 0 })
+    paidNotice(s, c, { title: { ar: `انصرفت الدفعة النهائية لـ ${caseId}`, en: `${caseId} final payment paid` }, amount: view.approve.fromHold + (ext?.amount ?? 0), invoiceId: inv.id })
     out = { ok: true, released: view.approve.fromHold, extras: ext?.amount ?? 0 }
   })
   return out
@@ -298,6 +322,16 @@ export function openDispute(caseId, { items = [], reason, note = '' } = {}) {
     Object.assign(c, { status: 'dispute', disputeId: id, updatedOn: DEMO_TODAY })
     pushLog(c, { type: 'disputeOpened', by: me, disputeId: id, amount })
     logEvent(s, { type: 'disputeOpened', caseId, disputeId: id, amount })
+    addNotification(s, {
+      kind: 'dispute',
+      icon: 'danger',
+      tone: 'warning',
+      read: true, // the user's own action
+      title: { ar: `فتحتوا نزاع على فاتورة ${caseId}`, en: `You opened a dispute on ${caseId}’s invoice` },
+      body: { ar: `${money(amount, 'ar')} تبقى محجوزة لين ينحل النزاع.`, en: `${money(amount, 'en')} stays held until it’s settled.` },
+      caseId,
+      invoiceId: iv.invoice.id,
+    })
     out = { ok: true, id, held: amount, released }
   })
   return out

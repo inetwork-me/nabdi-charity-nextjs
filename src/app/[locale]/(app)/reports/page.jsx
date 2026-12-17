@@ -1,5 +1,11 @@
-import { ModulePage } from '@/components/portal/pages/module-page'
+import { Suspense } from 'react'
+import { ReportsPage, ReportsPageFallback } from '@/components/modules/reports/reports-page'
 
+// Reports (Wave 7). The page reads `?period=` (useSearchParams) → Suspense for the static export.
 export default function Page() {
-  return <ModulePage />
+  return (
+    <Suspense fallback={<ReportsPageFallback />}>
+      <ReportsPage />
+    </Suspense>
+  )
 }

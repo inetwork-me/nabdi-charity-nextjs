@@ -27,7 +27,7 @@ const EXTRA_ABILITIES = {
   committeeRule: ['admin'], // flow 21
   casePolicy: ['admin'], // flow 23 (finance reads)
   charityNotificationPrefs: ['admin'], // flow 24 (charity-wide)
-  ownNotificationPrefs: ['admin', 'caseManager', 'finance', 'viewer'], // flow 24 (own)
+  ownNotificationPrefs: ['admin', 'caseManager', 'finance', 'viewer', 'committee'], // flow 24 (own)
   followExecution: ['admin', 'caseManager', 'finance', 'viewer', 'committee'], // flow 13
   help: ['admin', 'caseManager', 'finance', 'viewer', 'committee'], // flow 25
 }

@@ -22,3 +22,14 @@ describe('relativeClock', () => {
     expect(relativeClock('2026-12-12T10:00:00+03:00', 'ar', NOW)).toBeNull()
   })
 })
+
+describe('fromHijri at a year end', () => {
+  it('29 Dhu al-Hijjah 1447 = 15 Jun 2026; 1 Muharram 1448 the next day', async () => {
+    const { fromHijri, toHijri } = await import('@/lib/dates')
+    expect(fromHijri(1447, 12, 29)).toBe('2026-06-15')
+    expect(fromHijri(1448, 1, 1)).toBe('2026-06-16')
+    for (const [y, m] of [[1447, 12], [1448, 1], [1448, 6], [1448, 9]]) {
+      for (const d of [1, 15, 29]) expect(toHijri(fromHijri(y, m, d))).toEqual({ year: y, month: m, day: d })
+    }
+  })
+})

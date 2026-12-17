@@ -8,6 +8,277 @@
   "actions": {
     "invite": "Invite a user",
     "pause": "Pause account",
-    "changeRole": "Change role"
+    "changeRole": "Change role",
+    "restore": "Restore account",
+    "resendInvite": "Resend invite",
+    "cancelInvite": "Cancel invite"
+  },
+  "adminOnly": "Only the charity admin can do this.",
+  "error": {
+    "title": "We couldn’t load the team",
+    "body": "Check your connection and try again. Team accounts aren’t affected."
+  },
+  "empty": {
+    "title": "No users yet",
+    "body": "Invite your team. Everyone signs in with their own email and sees what’s theirs.",
+    "action": "Invite a user"
+  },
+  "count": "{count, plural, one {# user} other {# users}}",
+  "status": {
+    "active": "Active",
+    "paused": "Paused",
+    "invited": "Invite pending"
+  },
+  "statusOf": {
+    "active": "Active",
+    "paused": "Paused",
+    "invited": "Invite pending"
+  },
+  "roleCell": "{title} · committee",
+  "filters": {
+    "search": "Search by name or email",
+    "role": "Role",
+    "allRoles": "All roles",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "reset": "Clear filters",
+    "noResults": "No results"
+  },
+  "stats": {
+    "label": "Team figures",
+    "users": "Users",
+    "usersCaption": "{active} active · {paused} paused",
+    "invites": "Pending invitations",
+    "invitesCaption": "{name} · sent {date}",
+    "invitesNone": "No invitations waiting",
+    "committee": "Committee members",
+    "committeeMajority": "Majority decision · {majority} of {members}",
+    "committeeUnanimous": "Unanimous decision · {members} of {members}",
+    "twoStep": "Two-step verification",
+    "twoStepValue": "{on} of {total}",
+    "twoStepAll": "All active accounts",
+    "twoStepMissing": "{count, plural, one {# active account without it} other {# active accounts without it}}"
+  },
+  "columns": {
+    "user": "User",
+    "role": "Role",
+    "lastSignIn": "Last sign-in",
+    "status": "Status",
+    "actions": "Actions",
+    "caption": "Charity users"
+  },
+  "never": "Not signed in yet",
+  "noResults": {
+    "title": "No one by that name",
+    "body": "Try another name or email, or clear the filters."
+  },
+  "menu": {
+    "trigger": "Options for {name}",
+    "open": "Open account",
+    "changeRole": "Change role",
+    "pause": "Pause account",
+    "restore": "Restore account",
+    "resend": "Resend invite",
+    "cancel": "Cancel invite"
+  },
+  "rolesTab": {
+    "label": "Roles",
+    "addOn": "Committee member is an add-on role on top of any other role.",
+    "matrixCaption": "What each role can do"
+  },
+  "committee": {
+    "rule": {
+      "title": "Committee rule",
+      "edit": "Edit rule",
+      "goes": "Goes to the committee",
+      "goesValue": "Cases with offers above {amount}",
+      "decision": "Decision",
+      "majority": "By majority · {majority} of {members}",
+      "unanimous": "Unanimous · {members} of {members}",
+      "window": "Voting window",
+      "windowValue": "{hours} hours from sending",
+      "incomplete": "If voting isn’t complete",
+      "incompleteAdmin": "The charity admin decides",
+      "incompleteExtend": "We extend voting by 24 hours"
+    },
+    "decisions": {
+      "title": "Recent committee decisions",
+      "open": "Voting open until {date} · {voted} of {size} voted",
+      "approved": "Approved {provider}’s {amount} offer · {voted} of {size} · {date}",
+      "declined": "Offers declined · {voted} of {size} · {date}",
+      "republished": "Offers declined and republished · {voted} of {size} · {date}",
+      "badge": {
+        "open": "Open",
+        "approved": "Approved",
+        "declined": "Declined",
+        "republished": "Republished"
+      },
+      "empty": "No cases have gone to the committee yet."
+    },
+    "members": {
+      "title": "Members",
+      "add": "Add member",
+      "voted": "Voted on {count, plural, one {# case} other {# cases}}",
+      "notYet": "Hasn’t voted yet",
+      "privacy": "Members see offers without the beneficiary’s name until you choose the provider."
+    }
+  },
+  "user": {
+    "joined": "Joined {date}",
+    "invitedOn": "Invite sent {date}",
+    "self": "This is your account. You can’t pause it or remove your own admin role.",
+    "pausedAlert": "This account has been paused since {date}. {gender, select, female {She} other {He}} can’t sign in until you restore it.",
+    "invitedAlert": "We sent the invite {date} and it hasn’t been accepted yet. The link works for 7 days.",
+    "account": {
+      "title": "Account",
+      "email": "Email",
+      "mobile": "Mobile",
+      "lastSignIn": "Last sign-in",
+      "twoStep": "Two-step verification",
+      "twoStepOn": "On · {via}",
+      "twoStepOff": "Off",
+      "via": {
+        "sms": "SMS",
+        "app": "Authenticator app"
+      },
+      "role": "Role"
+    },
+    "can": {
+      "title": "{gender, select, female {What she can do} other {What he can do}}",
+      "paused": "The account is paused, so nothing can be done until you restore it."
+    },
+    "activity": {
+      "title": "Recent activity",
+      "empty": "Nothing in the portal yet."
+    }
+  },
+  "abilities": {
+    "cases": { "title": "Publishes and edits cases", "sub": "Including extending the deadline and cancelling a case" },
+    "beneficiariesSocial": { "title": "Adds and edits beneficiaries", "sub": "Also sees the social assessment" },
+    "beneficiaries": { "title": "Adds and edits beneficiaries", "sub": "Without the social assessment" },
+    "choose": { "title": "Chooses the provider", "sub": "After committee approval for large cases" },
+    "vote": { "title": "Votes on offers for large cases", "sub": "Cases with offers above {amount}" },
+    "money": { "title": "Releases deposits and payments", "sub": "And approves invoices and extras" },
+    "release": { "title": "Releases deposits and payments", "sub": "After the invoice is approved" },
+    "seePayments": { "title": "Sees payments and statements", "sub": "Without releasing or approving" },
+    "disputeAll": { "title": "Opens financial or non-financial disputes", "sub": "And follows them up with the Nabdi team" },
+    "disputeNonMoney": { "title": "Opens a non-financial dispute", "sub": "Financial disputes go to finance and the admin" },
+    "reports": { "title": "Views and exports reports", "sub": "On cases and payments" },
+    "team": { "title": "Invites users and changes their roles", "sub": "And sets the committee rule" },
+    "charity": { "title": "Edits charity details and the bank account", "sub": "Plus the case policy and documents" },
+    "viewOffers": { "title": "Views and compares offers", "sub": "Without choosing or editing" }
+  },
+  "activity": {
+    "casePublished": "Published case {id}",
+    "caseEdited": "Edited case {id}",
+    "caseExtended": "Extended case {id}’s deadline",
+    "caseCancelled": "Cancelled case {id}",
+    "sentToCommittee": "Sent {id} offers to the committee",
+    "voted": "Voted on {id} offers",
+    "offerChosen": "Chose the offer for {id}",
+    "depositReleased": "Released the {id} deposit",
+    "paymentReleased": "Released a {id} payment",
+    "invoiceApproved": "Approved the {id} invoice",
+    "disputeOpened": "Opened a dispute on {id}",
+    "beneficiaryAdded": "Added beneficiary {name}",
+    "beneficiaryEdited": "Edited {name}’s details",
+    "beneficiaryNote": "Added a note to {name}’s file",
+    "beneficiaryAssessed": "Assessed {name}’s social situation",
+    "beneficiaryArchived": "Archived {name}’s file",
+    "beneficiaryRestored": "Restored {name}’s file",
+    "userInvited": "Invited {name} to the portal",
+    "roleChanged": "Changed {name}’s role",
+    "userPaused": "Paused {name}’s account",
+    "userRestored": "Restored {name}’s account",
+    "inviteResent": "Resent {name}’s invite",
+    "inviteCancelled": "Cancelled {name}’s invite",
+    "committeeRuleSaved": "Edited the committee rule",
+    "charityInfoSaved": "Updated the charity details",
+    "documentRenewed": "Uploaded a new authorisation letter",
+    "bankChangeRequested": "Asked to change the bank account",
+    "policySaved": "Edited the case policy"
+  },
+  "dialogs": {
+    "cancel": "Cancel",
+    "invite": {
+      "title": "Invite a user",
+      "desc": "We email a sign-in link that works for 7 days.",
+      "name": "Name",
+      "namePlaceholder": "Lama Al-Zahrani",
+      "email": "Email",
+      "mobile": "Mobile",
+      "mobileHelp": "For two-step verification",
+      "role": "Role",
+      "rolePlaceholder": "Choose a role",
+      "gender": "Gender",
+      "genderPlaceholder": "Choose",
+      "genderHelp": "So the Arabic portal addresses them correctly",
+      "female": "Female",
+      "male": "Male",
+      "committee": "Committee member",
+      "committeeDesc": "Votes on cases above {amount}",
+      "submit": "Send invite",
+      "errors": {
+        "name": "Enter the name",
+        "email": "Enter a valid email, e.g. lama@wasl.org.sa",
+        "emailTaken": "This email is already on your team",
+        "mobile": "Enter a Saudi mobile number starting with 5",
+        "role": "Choose a role",
+        "gender": "Choose a gender"
+      }
+    },
+    "role": {
+      "title": "Change {name}’s role",
+      "desc": "{gender, select, female {What she can do changes right away.} other {What he can do changes right away.}}",
+      "legend": "Main role",
+      "committee": "Committee member",
+      "committeeDesc": "{gender, select, female {An add-on to her role} other {An add-on to his role}}",
+      "submit": "Save role"
+    },
+    "pause": {
+      "title": "Pause {name}’s account?",
+      "desc": "{gender, select, female {She can’t sign in until you restore it. Her cases and beneficiaries stay as they are.} other {He can’t sign in until you restore it. His cases and beneficiaries stay as they are.}}",
+      "keep": "No, keep it",
+      "confirm": "Pause account"
+    },
+    "cancelInvite": {
+      "title": "Cancel {name}’s invite?",
+      "desc": "The link we sent stops working. You can invite them again later.",
+      "keep": "No, keep it",
+      "confirm": "Cancel invite"
+    },
+    "rule": {
+      "title": "Edit the committee rule",
+      "desc": "Applies to cases sent after you save.",
+      "threshold": "Send to the committee when offers are above",
+      "decision": "Decision",
+      "window": "Voting window",
+      "hours": "{hours} hours",
+      "incomplete": "If voting isn’t complete",
+      "incompleteAdmin": "The charity admin decides",
+      "submit": "Save rule",
+      "errors": {
+        "threshold": "Enter an amount above zero"
+      }
+    }
+  },
+  "toasts": {
+    "invited": { "title": "Invite sent to {toName}", "body": "The link works for 7 days." },
+    "role": { "title": "{name}’s role changed", "body": "{gender, select, female {Her new permissions apply now.} other {His new permissions apply now.}}" },
+    "paused": { "title": "{name}’s account paused", "body": "Restore it from the same page any time." },
+    "restored": { "title": "{name}’s account restored", "body": "{gender, select, female {She can sign in now.} other {He can sign in now.}}" },
+    "resent": { "title": "Invite sent again", "body": "The new link works for 7 days." },
+    "inviteCancelled": { "title": "{name}’s invite cancelled", "body": "The old link no longer works." },
+    "rule": { "title": "Committee rule saved", "body": "It applies to upcoming cases." },
+    "failed": "That didn’t go through"
+  },
+  "refusal": {
+    "role": "Only the charity admin can do this.",
+    "self": "You can’t pause your own account or remove your own admin role.",
+    "lastAdmin": "At least one active charity admin has to stay.",
+    "committeeTooSmall": "The committee needs at least 3 members.",
+    "empty": "Choose a main role or keep them on the committee.",
+    "notFound": "We couldn’t find this user.",
+    "generic": "Something went wrong. Try again."
   }
 }

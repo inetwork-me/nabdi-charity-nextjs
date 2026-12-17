@@ -13,7 +13,7 @@ import { SEED } from '@/data/seed'
 import { DEMO_NOW } from '@/lib/clock'
 
 export const STORAGE_KEY = 'nabdi-charity:v1'
-export const SCHEMA = 9
+export const SCHEMA = 10
 
 const clone = (v) => (typeof structuredClone === 'function' ? structuredClone(v) : JSON.parse(JSON.stringify(v)))
 

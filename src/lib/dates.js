@@ -45,8 +45,9 @@ export function fromHijri(year, month, day) {
   let t = est
   for (let i = 0; i < 60; i++) {
     const h = toHijri(new Date(t))
-    const diff = (year - h.year) * 355 + (month - h.month) * 30 + (day - h.day)
-    if (diff === 0) return toISO(new Date(t))
+    if (h.year === year && h.month === month && h.day === day) return toISO(new Date(t))
+    // A strictly increasing ordinal (month ≤ 12, day ≤ 30): no false zero across a year end (29 Dhu al-Hijjah 1447).
+    const diff = (year - h.year) * 390 + (month - h.month) * 30 + (day - h.day)
     t += Math.sign(diff) * Math.max(1, Math.abs(diff) > 2 ? Math.floor(Math.abs(diff) * 0.9) : 1) * DAY
   }
   throw new Error(`fromHijri: no date for ${year}-${month}-${day}`)

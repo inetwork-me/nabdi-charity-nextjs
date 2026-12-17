@@ -3,15 +3,250 @@
   "periods": {
     "y1448": "1448 so far",
     "y1447": "1447",
-    "custom": "Custom period"
+    "custom": "Custom period",
+    "current": "{year} so far",
+    "year": "{year}"
   },
   "actions": {
     "export": "Export report",
     "changePeriod": "Change the period"
   },
+  "periodLine": "{from} to {to} · {gFrom} to {gTo}",
   "empty": {
     "title": "No data for this period",
     "body": "This period is before you joined Nabdi on 14 Shawwal 1446. Try another period.",
+    "beforeJoining": "This period is before you joined Nabdi on {date}. Try another period.",
+    "noDataBody": "You didn’t pay for any case in this period. Try another period.",
     "action": "Change the period"
+  },
+  "noAccess": {
+    "title": "Reports are for admins and finance",
+    "body": "You can follow your cases from My cases, and ask the charity admin for any report you need."
+  },
+  "error": {
+    "title": "We couldn’t prepare the report",
+    "body": "Something went wrong while we worked out the figures. Try again."
+  },
+  "stats": {
+    "label": "Period summary",
+    "cases": "Completed cases",
+    "casesCaption": "{count, plural, one {For # beneficiary} other {For # beneficiaries}}",
+    "spent": "Amount spent",
+    "spentCaption": "Incl. {amount} in approved extras",
+    "spentCaptionNone": "No extras",
+    "saved": "You saved",
+    "savedCaption": "{pct}% below the highest offer",
+    "time": "Average time to choose",
+    "timeValue": "{count, plural, =0 {Under a day} one {# day} other {# days}}",
+    "timeNone": "—",
+    "timeCaption": "From publishing to choosing"
+  },
+  "months": {
+    "title": "Spending by month",
+    "desc": "In thousands of SAR",
+    "footSoFar": "{month} so far · highest month {high}, {amount}",
+    "foot": "Highest month {high}, {amount}",
+    "monthHeader": "Month",
+    "valueHeader": "Spent, thousands of SAR",
+    "srLabel": "{month} {year}",
+    "short": {
+      "1": "Muh",
+      "2": "Saf",
+      "3": "Rab I",
+      "4": "Rab II",
+      "5": "Jum I",
+      "6": "Jum II",
+      "7": "Raj",
+      "8": "Sha",
+      "9": "Ram",
+      "10": "Shw",
+      "11": "Dhq",
+      "12": "Dhh"
+    },
+    "long": {
+      "1": "Muharram",
+      "2": "Safar",
+      "3": "Rabi I",
+      "4": "Rabi II",
+      "5": "Jumada I",
+      "6": "Jumada II",
+      "7": "Rajab",
+      "8": "Shaban",
+      "9": "Ramadan",
+      "10": "Shawwal",
+      "11": "Dhu al-Qadah",
+      "12": "Dhu al-Hijjah"
+    }
+  },
+  "path": {
+    "title": "How you chose the provider",
+    "centre": "{count, plural, one {case} other {cases}}",
+    "direct": "Chosen directly",
+    "committee": "Through the committee",
+    "cases": "{count, plural, one {# case} other {# cases}}",
+    "foot": "The committee reviews cases above {amount}.",
+    "header": "How you chose",
+    "valueHeader": "Cases"
+  },
+  "specialty": {
+    "title": "Cases by specialty",
+    "desc": "Number of completed cases",
+    "foot": "{name} was your most requested specialty.",
+    "header": "Specialty",
+    "valueHeader": "Cases"
+  },
+  "specialties": {
+    "ortho": "Orthopaedics",
+    "cardio": "Cardiology",
+    "eye": "Ophthalmology",
+    "dental": "Dentistry",
+    "physio": "Physiotherapy",
+    "neuro": "Neurosurgery",
+    "general": "General surgery",
+    "ent": "ENT",
+    "gastro": "Gastroenterology",
+    "audio": "Audiology",
+    "other": "Other specialties"
+  },
+  "providers": {
+    "title": "Top providers",
+    "desc": "By amount spent",
+    "row": "{cases} · {amount}"
+  },
+  "ready": {
+    "title": "Ready-made reports",
+    "desc": "Each report covers the period you picked above.",
+    "pdf": "PDF",
+    "excel": "Excel",
+    "aria": "Download the {title} as {format}",
+    "items": {
+      "spending": {
+        "title": "Spending report",
+        "desc": "Every payment and receipt in the period, with approved extras."
+      },
+      "casesBeneficiaries": {
+        "title": "Cases and beneficiaries",
+        "desc": "File numbers only, no names."
+      },
+      "providers": {
+        "title": "Provider performance",
+        "desc": "Cases, amounts and on-time rate for each provider."
+      },
+      "committee": {
+        "title": "Committee decisions",
+        "desc": "Every vote, its decision and time."
+      }
+    }
+  },
+  "privacy": "Reports show beneficiary file numbers only, never their names.",
+  "export": {
+    "title": "Export a report",
+    "desc": "We prepare the file and the download starts right away.",
+    "report": "Report",
+    "from": "From",
+    "to": "To",
+    "format": "Format",
+    "pdf": "PDF for printing and sharing",
+    "excel": "Excel for analysis",
+    "copy": "Send a copy to the finance officer’s email",
+    "copyNone": "There’s no active finance officer on the team yet.",
+    "cancel": "Cancel",
+    "submit": "Export",
+    "rangeError": "The start date must be before the end date."
+  },
+  "customDialog": {
+    "title": "Choose a period",
+    "desc": "Hijri date first, Gregorian below it.",
+    "from": "From",
+    "to": "To",
+    "cancel": "Cancel",
+    "submit": "Show report",
+    "rangeError": "The start date must be before the end date."
+  },
+  "toasts": {
+    "exported": {
+      "title": "Report ready",
+      "year": "The {year} {report} is downloading.",
+      "yearCopy": "The {year} {report} is downloading and a copy went to {name}.",
+      "range": "The {report} for {from} to {to} is downloading.",
+      "rangeCopy": "The {report} for {from} to {to} is downloading and a copy went to {name}."
+    },
+    "download": {
+      "title": "Download started",
+      "body": "The file arrives in a few seconds."
+    },
+    "failed": {
+      "title": "We couldn’t prepare the file",
+      "body": "Try again in a moment."
+    }
+  },
+  "toastNames": {
+    "spending": "spending report",
+    "casesBeneficiaries": "cases and beneficiaries report",
+    "providers": "provider performance report",
+    "committee": "committee decisions report"
+  },
+  "file": {
+    "title": "{report} · {range}",
+    "range": "{from} to {to}",
+    "subtitle": "{charity} · issued {date}",
+    "footer": "{charity} · report from Nabdi · {date}",
+    "summary": "Summary",
+    "period": "Period",
+    "gregorian": "Gregorian",
+    "spent": "Amount spent",
+    "extras": "Incl. approved extras",
+    "cases": "Cases",
+    "beneficiaries": "Beneficiaries",
+    "saved": "You saved",
+    "payouts": "Payments recorded in the portal",
+    "archive": "Before the details (from Nabdi’s records)",
+    "archiveMonth": "{month} {year}",
+    "archiveCases": "{count} cases from Nabdi’s records are included in the figures above.",
+    "archiveDecisions": "{count} decisions from Nabdi’s records are included in the figures; Nabdi holds their details.",
+    "none": "Nothing in this period.",
+    "privacy": "File numbers only, no beneficiary names.",
+    "casesList": "Cases",
+    "providersList": "Providers",
+    "decisions": "Decisions",
+    "committeeCases": "Cases through the committee",
+    "providerValue": "{cases} · {amount}",
+    "inTreatment": "In treatment",
+    "completedOn": "Completed {date}",
+    "votes": "{votes} of {of}",
+    "kinds": {
+      "deposit": "Deposit",
+      "final": "Remaining amount",
+      "extrasRelease": "Extras",
+      "payout": "Payment"
+    },
+    "via": {
+      "direct": "Chosen directly",
+      "committee": "Through the committee"
+    },
+    "results": {
+      "approved": "Approved by the committee",
+      "declined": "Declined by the committee",
+      "noMajority": "No majority",
+      "open": "Voting open"
+    },
+    "csv": {
+      "date": "Hijri date",
+      "gregorian": "Gregorian date",
+      "reference": "Reference",
+      "type": "Type",
+      "case": "Case",
+      "beneficiary": "Beneficiary file no.",
+      "specialty": "Specialty",
+      "provider": "Provider",
+      "via": "How chosen",
+      "paid": "Paid in the period",
+      "completed": "Completed on",
+      "cases": "Cases",
+      "amount": "Amount (SAR)",
+      "month": "Month",
+      "decision": "Decision",
+      "votes": "Votes"
+    }
   }
 }

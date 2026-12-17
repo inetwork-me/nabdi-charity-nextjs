@@ -1,5 +1,5 @@
 // Beneficiaries (WAVE1_SEED_MAP §3): the 11 drawn rows + the two case beneficiaries Figma draws without a B-number
-// (ids B-0160 / B-0137 assigned here). The other drawn totals (46 all) are aggregates: the rest of the list arrives
+// (ids B-0136 / B-0137 assigned here, below B-0155 so the next new file is B-0156 as drawn). The other drawn totals (46 all) are aggregates: the rest of the list arrives
 // with the Beneficiaries wave (Wave 6). status: active (has an open case) · inTreatment · none · archived.
 import { h, JUM1, JUM2, RAJAB, tx } from './h'
 
@@ -54,6 +54,6 @@ export const beneficiaries = [
   }),
   b('B-0048', 'لطيفة الدوسري', 'Latifah Al-Dosari', 'لد', 'LD', 62, 'f', null, null, 'archived', h(4, 12), { archiveReason: tx('طلبت إيقاف الدعم', 'Asked to stop support') }),
   // Drawn on cases without a B-number:
-  b('B-0160', 'عبدالله القرني', 'Abdullah Al-Qarni', 'عق', 'AQ', null, 'm', RIYADH, null, 'active', h(RAJAB, 5)),
+  b('B-0136', 'عبدالله القرني', 'Abdullah Al-Qarni', 'عق', 'AQ', null, 'm', RIYADH, null, 'active', h(RAJAB, 5)),
   b('B-0137', 'سلطان الحربي', 'Sultan Al-Harbi', 'سح', 'SH', null, 'm', RIYADH, null, 'none', h(JUM2, 10)),
 ]

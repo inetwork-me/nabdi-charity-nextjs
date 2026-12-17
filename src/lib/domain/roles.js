@@ -21,6 +21,9 @@ const EXTRA_ABILITIES = {
   reviewReport: ['admin', 'caseManager'], // flow 15
   messageProvider: ['admin', 'caseManager', 'finance'], // Wave 5 (not in the matrix; viewers read only)
   replyDispute: ['admin', 'caseManager', 'finance'], // flow 17: a reply is non-money (matrix «غير مالي»)
+  exportPayments: ['admin', 'finance'], // flow 18: statements export (viewer reads)
+  sendToFinance: ['admin', 'finance'], // flow 18: email an invoice to the finance officer
+  exportBeneficiaries: ['admin', 'caseManager'], // Wave 6: the export holds personal data
   committeeRule: ['admin'], // flow 21
   casePolicy: ['admin'], // flow 23 (finance reads)
   charityNotificationPrefs: ['admin'], // flow 24 (charity-wide)

@@ -8,6 +8,7 @@ import { cases } from './cases'
 import { offers, votes } from './offers'
 import { transactions, invoices } from './money'
 import { notifications } from './notifications'
+import { ledger } from './ledger'
 import { tx } from './h'
 
 // Nabdi's own people the charity talks to (B 2021:2940): the disputes team contact.
@@ -22,5 +23,5 @@ const nabdi = {
 
 export const SEED = {
   session: { userId: 'U-01' },
-  data: { charity, users, providers, network, beneficiaries, cases, offers, votes, transactions, invoices, notifications, disputes: [], nabdi },
+  data: { charity, users, providers, network, beneficiaries, cases, offers, votes, transactions, invoices, notifications, disputes: [], nabdi, ledger },
 }

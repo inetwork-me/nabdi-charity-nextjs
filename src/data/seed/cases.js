@@ -188,7 +188,7 @@ export const cases = [
     title: tx('تنظير القولون التشخيصي', 'Diagnostic colonoscopy'),
     specialty: SPEC.gastro,
     city: RIYADH,
-    beneficiaryId: 'B-0160',
+    beneficiaryId: 'B-0136',
     status: 'draft',
     budget: null,
     updatedOn: h(RAJAB, 5),

@@ -21,11 +21,15 @@
       "dueFromYou": "Due from you",
       "awaitingApproval": "Awaiting your approval",
       "booked": "Booked",
-      "depositDue": "Deposit due"
+      "depositDue": "Deposit due",
+      "received": "Received",
+      "paidOut": "Paid out",
+      "awaitingTransfer": "Awaiting transfer",
+      "paid": "Paid"
     },
     "direction": {
-      "toNabdi": "From your account to Nabdi",
-      "toProvider": "From the hold to the provider"
+      "toNabdi": "From you to Nabdi",
+      "toProvider": "From hold to provider"
     },
     "invoice": {
       "title": "Final invoice",

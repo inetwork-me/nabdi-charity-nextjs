@@ -23,6 +23,10 @@ export const PAY_STATUS = {
   awaitingApproval: 'warning',
   booked: 'info',
   depositDue: 'warning',
+  received: 'success',
+  paidOut: 'success',
+  awaitingTransfer: 'warning',
+  paid: 'success',
 }
 
 const DIRECTION_ICON = { toNabdi: 'money-send', toProvider: 'money-recive' }

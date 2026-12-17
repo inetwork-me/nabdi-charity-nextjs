@@ -21,7 +21,11 @@
       "dueFromYou": "مطلوب منكم",
       "awaitingApproval": "بانتظار اعتمادكم",
       "booked": "محجوز",
-      "depositDue": "بانتظار العربون"
+      "depositDue": "بانتظار العربون",
+      "received": "وصل",
+      "paidOut": "انصرف",
+      "awaitingTransfer": "بانتظار التحويل",
+      "paid": "مدفوعة"
     },
     "direction": {
       "toNabdi": "من حسابكم لنبضي",

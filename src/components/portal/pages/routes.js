@@ -175,7 +175,7 @@ export const ROUTES = [
   },
 
   // Beneficiaries (C 2004:2)
-  { path: '/beneficiaries', module: 'beneficiaries', tabs: BEN_TABS, actions: { export: { label: 'actions.export' }, primary: A.addBeneficiary } },
+  { path: '/beneficiaries', module: 'beneficiaries', tabs: BEN_TABS, actions: { export: { label: 'actions.export', ability: 'exportBeneficiaries' }, primary: A.addBeneficiary } },
   { path: '/beneficiaries/new', module: 'beneficiaries', crumbs: [{ label: 'crumbs.new' }] },
   { path: '/beneficiaries/:id/edit', module: 'beneficiaries', crumbs: [{ param: 'id', href: '/beneficiaries/:id' }, { label: 'crumbs.edit' }] },
   {
@@ -191,7 +191,7 @@ export const ROUTES = [
   },
 
   // Payments & bills (C 2004:3)
-  { path: '/payments', module: 'payments', tabs: PAY_TABS, actions: { primary: { label: 'actions.exportStatement', icon: 'export', ability: 'seePayments' } } },
+  { path: '/payments', module: 'payments', tabs: PAY_TABS, actions: { primary: { label: 'actions.exportStatement', icon: 'export', ability: 'exportPayments' } } },
   {
     path: '/payments/invoices/:id',
     module: 'payments',
@@ -199,7 +199,7 @@ export const ROUTES = [
     crumbs: [{ param: 'id' }],
     actions: {
       export: { label: 'actions.print', icon: 'printer' },
-      secondary: { label: 'actions.sendToFinance', icon: 'send-2' },
+      secondary: { label: 'actions.sendToFinance', icon: 'send-2', ability: 'sendToFinance' },
       primary: { label: 'actions.download', icon: 'document-download' },
     },
   },

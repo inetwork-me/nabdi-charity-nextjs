@@ -8,8 +8,19 @@ import { cases } from './cases'
 import { offers, votes } from './offers'
 import { transactions, invoices } from './money'
 import { notifications } from './notifications'
+import { tx } from './h'
+
+// Nabdi's own people the charity talks to (B 2021:2940): the disputes team contact.
+const nabdi = {
+  disputes: {
+    name: tx('سلمان العمري', 'Salman Al-Omari'),
+    team: tx('حل النزاعات', 'Disputes'),
+    initials: tx('سع', 'SO'),
+    ack: tx('استلمنا رد المستشفى. نراجع التقرير ونرجع لكم بقرار خلال 3 أيام عمل.', 'We have the hospital’s reply. We’ll review the report and come back with a decision within 3 working days.'),
+  },
+}
 
 export const SEED = {
   session: { userId: 'U-01' },
-  data: { charity, users, providers, network, beneficiaries, cases, offers, votes, transactions, invoices, notifications },
+  data: { charity, users, providers, network, beneficiaries, cases, offers, votes, transactions, invoices, notifications, disputes: [], nabdi },
 }

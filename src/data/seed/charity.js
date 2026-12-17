@@ -15,7 +15,8 @@ export const charity = {
   website: 'wasl.org.sa',
   contactUserId: 'U-01',
   bank: { name: tx('مصرف الراجحي', 'Al Rajhi Bank'), ibanMasked: 'SA44 8000 •••• •••• 3961', verifiedOn: h(10, 14, 1446) },
-  nabdiHold: { bank: tx('البنك الأهلي', 'SNB'), ibanMasked: 'SA03 1000 •••• 0457' },
+  // iban = the full (fictional) account the extras transfer box shows (B 2022:4166); ibanMasked elsewhere.
+  nabdiHold: { bank: tx('البنك الأهلي', 'SNB'), bankFull: tx('البنك الأهلي السعودي', 'Saudi National Bank'), ibanMasked: 'SA03 1000 •••• 0457', iban: 'SA03 1000 0002 4810 3366 0457' },
   documents: [
     { key: 'licence', no: '4410', expires: h(9, 12, 1449) },
     { key: 'vat', no: '300000000000003', expires: null },

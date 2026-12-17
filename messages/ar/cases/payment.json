@@ -1,0 +1,11 @@
+{
+  "paymentTop": {
+    "message": "راسل المزود",
+    "release": "حرّر العربون",
+    "downloadInvoice": "نزّل الفاتورة",
+    "dispute": "افتح اعتراض",
+    "approve": "اعتمد الفاتورة",
+    "reply": "أضف رد",
+    "caseReport": "نزّل تقرير الحالة"
+  }
+}

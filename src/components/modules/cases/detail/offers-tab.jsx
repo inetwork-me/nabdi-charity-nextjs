@@ -62,8 +62,3 @@ export function OffersTab({ state, c }) {
   if (c.status === 'deciding' || c.status === 'committee') return <OpenedOffers state={state} c={c} />
   return <PagePlaceholder icon="ticket-discount" title={t('detail.tabs.offers')} />
 }
-
-export function PaymentTab() {
-  const t = useTranslations('cases')
-  return <PagePlaceholder icon="wallet-money" title={t('detail.tabs.payment')} />
-}

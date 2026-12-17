@@ -19,6 +19,8 @@ export function rolesOf(user) {
 const EXTRA_ABILITIES = {
   sendToBeneficiary: ['admin', 'caseManager'], // flow 12
   reviewReport: ['admin', 'caseManager'], // flow 15
+  messageProvider: ['admin', 'caseManager', 'finance'], // Wave 5 (not in the matrix; viewers read only)
+  replyDispute: ['admin', 'caseManager', 'finance'], // flow 17: a reply is non-money (matrix «غير مالي»)
   committeeRule: ['admin'], // flow 21
   casePolicy: ['admin'], // flow 23 (finance reads)
   charityNotificationPrefs: ['admin'], // flow 24 (charity-wide)

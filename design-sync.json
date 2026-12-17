@@ -1119,6 +1119,81 @@
       "file": "B",
       "ar": "2017:5986 · 2017:6009 · 2017:6032 · 2017:6055",
       "en": "2019:16142 · 2019:16169 · 2019:16185 · 2019:16201"
+    },
+    "/cases/CH-0321?tab=payment (awaitingDeposit)": {
+      "file": "B",
+      "ar": "2021:64",
+      "ar768": "2021:831",
+      "en": "2023:3683",
+      "en768": "2023:4738"
+    },
+    "/cases/CH-0312?tab=payment (booked)": {
+      "file": "B",
+      "ar": "2021:1437",
+      "ar768": "2021:1915",
+      "en": "2023:5505",
+      "en768": "2023:6230"
+    },
+    "/cases/CH-0309?tab=payment (invoice)": {
+      "file": "B",
+      "ar": "2021:2347",
+      "ar768": "2021:4096",
+      "en": "2023:6840",
+      "en768": "2023:9325"
+    },
+    "/cases/CH-0309?tab=payment (dispute)": {
+      "file": "B",
+      "ar": "2021:2940",
+      "ar768": "2021:4632",
+      "en": "2023:7675",
+      "en768": "2023:10018"
+    },
+    "/cases/CH-0309?tab=payment (completed)": {
+      "file": "B",
+      "ar": "2021:3515",
+      "ar768": "2021:5169",
+      "en": "2023:8493",
+      "en768": "2023:10710"
+    },
+    "/cases/:id?tab=payment · Loading": {
+      "file": "B",
+      "ar": "2022:3047",
+      "en": "2023:11419"
+    },
+    "/cases/:id?tab=payment · Release failed": {
+      "file": "B",
+      "ar": "2022:3463",
+      "en": "2023:12033"
+    },
+    "dialog · Release deposit": {
+      "file": "B",
+      "ar": "2022:4037",
+      "en": "2023:12633"
+    },
+    "dialog · Approve invoice": {
+      "file": "B",
+      "ar": "2022:4166",
+      "en": "2023:12684"
+    },
+    "dialog · Open dispute": {
+      "file": "B",
+      "ar": "2022:4305",
+      "en": "2023:12750"
+    },
+    "dialog · Message provider": {
+      "file": "B",
+      "ar": "2022:4411",
+      "en": "2023:12827"
+    },
+    "dialog · Dispute reply": {
+      "file": "B",
+      "ar": "2022:4508",
+      "en": "2023:12869"
+    },
+    "toasts · payment (released, approved, disputed, sent, replied, downloaded)": {
+      "file": "B",
+      "ar": "2022:4631 · 2022:4654 · 2022:4677 · 2022:4700 · 2022:4723 · 2022:4746",
+      "en": "2023:12902 · 2023:12929 · 2023:12945 · 2023:12961 · 2023:12977 · 2023:12993"
     }
   }
 }

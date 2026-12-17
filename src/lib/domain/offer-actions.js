@@ -8,6 +8,8 @@ import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
 import { committeeView, canChooseOffer, canNoneSuit, openOffers, shouldOpen, userCan } from './offers'
 import { currentUser } from './session'
 import { providersFor } from './case-actions'
+import { addNotification, applyDateConfirmation } from './payment-actions'
+import { formatMoney } from '@/lib/money'
 
 const nowIso = () => DEMO_NOW
 const findCase = (s, id) => s.data.cases.find((c) => c.id === id) ?? null
@@ -103,6 +105,18 @@ export function chooseOffer(caseId, offerId) {
     const closed = s.data.offers.filter((x) => x.caseId === caseId && x.status === 'notChosen').length
     c.log = [...(c.log ?? []), { type: 'chosen', at: nowIso(), by: s.session.userId, offerId, closed }]
     logEvent(s, { type: 'offerChosen', caseId, offerId })
+    const short = s.data.providers.find((p) => p.id === o.providerId)?.short ?? { ar: '', en: '' }
+    const held = (l) => formatMoney(o.total, l, { decimals: 'auto' })
+    addNotification(s, {
+      icon: 'tick-circle',
+      tone: 'success',
+      read: true, // the user's own action
+      title: { ar: `اخترتوا عرض ${short.ar} لـ ${caseId}`, en: `You chose ${short.en}’s offer for ${caseId}` },
+      body: c.hold !== false ? { ar: `حوّلتوا ${held('ar')} للحجز في نبضي.`, en: `You moved ${held('en')} into the Nabdi hold.` } : null,
+      caseId,
+    })
+    // Wave 5: the provider confirms the date straight away in the demo (B 2021:64 «أكد المزود الموعد»).
+    applyDateConfirmation(s, c)
     out = { ok: true }
   })
   return out

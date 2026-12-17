@@ -1,0 +1,11 @@
+{
+  "paymentTop": {
+    "message": "Message provider",
+    "release": "Release deposit",
+    "downloadInvoice": "Download invoice",
+    "dispute": "Open a dispute",
+    "approve": "Approve invoice",
+    "reply": "Add a reply",
+    "caseReport": "Download case report"
+  }
+}

@@ -102,6 +102,8 @@ export const cases = [
     committeeDecision: { result: 'approved', votes: 4, of: 4 }, // «اعتمدته اللجنة 4 من 4» (B 2015:1060)
     dates: { surgery: h(JUM2, 28), discharged: h(RAJAB, 1), invoice: h(RAJAB, 2) },
     invoiceId: 'INV-RW-1448-0912',
+    revealedTo: 'P-RAWA',
+    dateConfirmedAt: ht(JUM2, 21, '10:00'),
   },
   {
     id: 'CH-0312',
@@ -115,7 +117,16 @@ export const cases = [
     chosenOn: h(RAJAB, 2),
     appointment: ht(RAJAB, 13, '10:30'),
     attendanceCode: '4827',
+    revealedTo: 'P-NAJD',
+    dateConfirmedAt: ht(RAJAB, 3, '10:00'),
     dates: { checkup: h(RAJAB, 4), followUp: h(RAJAB, 20) },
+    // «خطة العلاج» (B 2021:1437): the provider updates it after each visit. state: done | now | todo.
+    treatmentPlan: [
+      { title: tx('الكشف والأشعة المقطعية', 'Check-up and CT scan'), on: h(RAJAB, 4), state: 'done' },
+      { title: tx('زراعة الغرسات الأربع', 'Placing the four implants'), at: ht(RAJAB, 13, '10:30'), state: 'now' },
+      { title: tx('مراجعة بعد أسبوع', 'Check after one week'), on: h(RAJAB, 20), state: 'todo' },
+      { title: tx('تركيب التيجان', 'Fitting the crowns'), note: tx('بعد 3 شهور تقريبًا · ضمن العرض', 'In about 3 months · included in the offer'), state: 'todo' },
+    ],
   },
   {
     id: 'CH-0295',

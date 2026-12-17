@@ -106,6 +106,21 @@ export const OFFER_ACTIONS = {
   vote: { label: 'actions.vote', icon: 'tick-square', ability: 'vote' },
 }
 
+/**
+ * Payment & execution tab actions (Wave 5, B 2004:4; WAVE5_PAYMENTS_MAP §2). Labels in cases.paymentTop.* (ns 'cases').
+ * Per status: awaitingDeposit = message · release; booked = message (primary); invoice = downloadInvoice · dispute ·
+ * approve; dispute = downloadInvoice · reply; completed = caseReport (primary).
+ */
+export const PAYMENT_ACTIONS = {
+  message: { label: 'paymentTop.message', icon: 'message', ability: 'messageProvider' },
+  release: { label: 'paymentTop.release', icon: 'wallet-money', ability: 'releasePayments' },
+  downloadInvoice: { label: 'paymentTop.downloadInvoice', icon: 'document-download', ability: 'followExecution' },
+  dispute: { label: 'paymentTop.dispute', icon: 'warning-2', ability: 'openDispute' },
+  approve: { label: 'paymentTop.approve', icon: 'tick-circle', ability: 'approveInvoices' },
+  reply: { label: 'paymentTop.reply', icon: 'message', ability: 'replyDispute' },
+  caseReport: { label: 'paymentTop.caseReport', icon: 'document-download', ability: 'followExecution' },
+}
+
 export const ROUTES = [
   // Dashboard (A 28:5616): greeting row instead of tabs; crumb «الرئيسية» only.
   {

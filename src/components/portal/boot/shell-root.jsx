@@ -14,6 +14,7 @@ import { AppShell } from '@/components/portal/app-shell/app-shell'
 import { RestorePath } from './restore-path'
 import { useFlushToasts } from '@/lib/pending-toast'
 import { openDueOffers } from '@/lib/domain/offer-actions'
+import { confirmDueDates } from '@/lib/domain/payment-actions'
 
 function useShell() {
   const charity = useStore((s) => s.data.charity)
@@ -42,7 +43,10 @@ export function ShellRoot({ children }) {
   useFlushToasts(hydrated && signedIn)
   // Sealed offers open together once their deadline passes (brief §6c): checked whenever the portal loads.
   React.useEffect(() => {
-    if (hydrated && signedIn) openDueOffers()
+    if (hydrated && signedIn) {
+      openDueOffers()
+      confirmDueDates()
+    }
   }, [hydrated, signedIn])
 
   React.useEffect(() => {

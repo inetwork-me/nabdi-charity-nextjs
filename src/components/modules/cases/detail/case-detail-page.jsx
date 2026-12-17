@@ -8,6 +8,7 @@
 // now shows as cancelled and its actions disappear.
 // Offers tab with OPENED offers (deciding / committee, Wave 4): the actions switch to Compare · Send to committee ·
 // None suit us (modules/offers/case/case-offers-top). The tab is a `?tab=` query → read inside a Suspense boundary.
+// Payment tab of a chosen case (Wave 5): body = modules/cases/payment/payment-tab, actions + dialogs = payment-top.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from '@/i18n/navigation'
@@ -23,20 +24,24 @@ import { NotFoundView } from '@/components/portal/pages/not-found-view'
 import { CancelCaseDialog, ExtendDialog } from '../dialogs/case-dialogs'
 import { SummaryTab } from './summary-tab'
 import { DocumentsTab } from './documents-tab'
-import { OffersTab, PaymentTab } from './offers-tab'
+import { OffersTab } from './offers-tab'
 import { useCaseOffersTop } from '@/components/modules/offers/case/case-offers-top'
+import { PaymentTab } from '../payment/payment-tab'
+import { useCasePaymentTop } from '../payment/payment-top'
 
 function TabBody({ tab, state, c }) {
   if (tab === 'offers') return <OffersTab state={state} c={c} />
-  if (tab === 'payment') return <PaymentTab />
+  if (tab === 'payment') return <PaymentTab state={state} c={c} />
   if (tab === 'documents') return <DocumentsTab state={state} c={c} />
   return <SummaryTab state={state} c={c} />
 }
 
 /** Page top: the opened Offers tab swaps the action set; every other tab keeps the case actions. */
-function CaseTop({ labels, actionOverrides, offersTop }) {
+function CaseTop({ labels, actionOverrides, offersTop, paymentTop }) {
   const tab = useActiveTab(CASE_TABS)
   if (tab === 'offers' && offersTop) return <RouteTop crumbLabels={labels} actionSpecs={offersTop.actionSpecs} actionOverrides={offersTop.actionOverrides} crumbModule="offers" />
+  // Payment tab of a chosen case (Wave 5): the actions follow the case status; the crumb stays under My cases.
+  if (tab === 'payment' && paymentTop) return <RouteTop crumbLabels={labels} actionSpecs={paymentTop.actionSpecs} actionOverrides={paymentTop.actionOverrides} />
   return <RouteTop crumbLabels={labels} actionOverrides={actionOverrides} />
 }
 
@@ -58,6 +63,7 @@ export function CaseDetailPage() {
   const [dialog, setDialog] = React.useState(null) // 'extend' | 'cancel'
   const c = id ? findCase(state, id) : null
   const offersTop = useCaseOffersTop(c)
+  const paymentTop = useCasePaymentTop(c)
 
   if (!m) return <NotFoundView />
   if (!exists || !c) {
@@ -75,7 +81,7 @@ export function CaseDetailPage() {
   return (
     <PageStack>
       <React.Suspense fallback={<RouteTop crumbLabels={labels} actionOverrides={actionOverrides} />}>
-        <CaseTop labels={labels} actionOverrides={actionOverrides} offersTop={offersTop} />
+        <CaseTop labels={labels} actionOverrides={actionOverrides} offersTop={offersTop} paymentTop={paymentTop} />
       </React.Suspense>
       <React.Suspense fallback={<TabBody tab="summary" state={state} c={c} />}>
         <ActiveTabBody state={state} c={c} />
@@ -83,6 +89,7 @@ export function CaseDetailPage() {
       <ExtendDialog caseId={c.id} open={dialog === 'extend'} onOpenChange={close} />
       <CancelCaseDialog caseId={c.id} open={dialog === 'cancel'} onOpenChange={close} />
       {offersTop?.dialogs}
+      {paymentTop?.dialogs}
     </PageStack>
   )
 }

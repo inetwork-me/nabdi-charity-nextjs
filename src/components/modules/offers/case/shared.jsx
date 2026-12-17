@@ -43,7 +43,7 @@ export function useOfferFormat() {
       date,
       pick: (x) => pick(x, locale),
       until: (iso) => (iso ? t('case.until', { date: date(iso) }) : tc('dash')),
-      cap: (c, o, policyPct) => t('case.capValue', { pct: String(EXTRAS_CAP_PCT), amount: money(offerMoney(c, o, policyPct).cap) }),
+      cap: (c, o, policyPct) => t('case.capValue', { pct: `\u2066${EXTRAS_CAP_PCT}%\u2069`, amount: money(offerMoney(c, o, policyPct).cap) }),
       visits: (n) => (n == null ? tc('dash') : t('visits', { n })),
       stay: (s) => (s ? t(`stayLabel.${s}`) : tc('dash')),
     }),

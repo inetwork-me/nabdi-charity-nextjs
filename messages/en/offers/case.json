@@ -19,7 +19,7 @@
       "extrasCap": "Extras cap",
       "valid": "Valid"
     },
-    "capValue": "{pct}% · up to {amount}",
+    "capValue": "{pct} · up to {amount}",
     "until": "Until {date}",
     "gridLabel": "Opened offers",
     "detail": {

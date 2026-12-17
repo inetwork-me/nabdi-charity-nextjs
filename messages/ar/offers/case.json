@@ -19,7 +19,7 @@
       "extrasCap": "سقف الإضافات",
       "valid": "صلاحية العرض"
     },
-    "capValue": "{pct}% · لين {amount}",
+    "capValue": "{pct} · لين {amount}",
     "until": "لين {date}",
     "gridLabel": "العروض المفتوحة",
     "detail": {

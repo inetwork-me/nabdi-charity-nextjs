@@ -13,6 +13,7 @@ import { CrumbsProvider } from '@/components/portal/app-shell/page-crumbs'
 import { AppShell } from '@/components/portal/app-shell/app-shell'
 import { RestorePath } from './restore-path'
 import { useFlushToasts } from '@/lib/pending-toast'
+import { openDueOffers } from '@/lib/domain/offer-actions'
 
 function useShell() {
   const charity = useStore((s) => s.data.charity)
@@ -39,6 +40,10 @@ export function ShellRoot({ children }) {
   const signedIn = useStore((s) => s.session.signedIn)
   const shell = useShell()
   useFlushToasts(hydrated && signedIn)
+  // Sealed offers open together once their deadline passes (brief §6c): checked whenever the portal loads.
+  React.useEffect(() => {
+    if (hydrated && signedIn) openDueOffers()
+  }, [hydrated, signedIn])
 
   React.useEffect(() => {
     if (hydrated && !signedIn) router.replace('/sign-in')

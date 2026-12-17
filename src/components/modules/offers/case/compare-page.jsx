@@ -57,7 +57,7 @@ function useCompareRows(state, c, model) {
   if (any((o) => o.lens)) rows.push({ key: 'lensType', label: t('lensType'), values: offers.map((o) => (o.lens ? f.pick(o.lens) : f.dash)) })
   if (any((o) => o.followUps)) rows.push({ key: 'visits', label: t('visits'), values: offers.map((o) => f.visits(o.followUps)) })
   if (any((o) => o.stay)) rows.push({ key: 'stay', label: t('stay'), values: offers.map((o) => f.stay(o.stay)) })
-  rows.push({ key: 'extrasCap', label: t('extrasCap'), values: offers.map((o) => <bdi key={o.id}>{f.cap(c, o, policyPct)}</bdi>) })
+  rows.push({ key: 'extrasCap', label: t('extrasCap'), values: offers.map((o) => <span key={o.id}>{f.cap(c, o, policyPct)}</span>) })
   if (any((o) => o.validUntil)) rows.push({ key: 'valid', label: t('valid'), values: offers.map((o) => f.until(o.validUntil)) })
   return rows
 }

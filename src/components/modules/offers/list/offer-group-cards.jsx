@@ -179,7 +179,9 @@ export function CommitteeCard({ g, providers, user, canVote, forbidden }) {
   const votes = t(myTurn ? 'list.votesLeft' : 'list.votesCount', { voted: view.voted, total: view.size })
   const voteLabel = t('list.actions.voteNow', { gender: user?.gender === 'f' ? 'f' : 'm' })
   let action
-  if (!canVote) action = <Action variant="default" icon="tick-square" label={voteLabel} reason={forbidden} />
+  // Voting over (approved / no majority): everyone just opens the committee page, whatever their role.
+  if (!open) action = <Action label={t('list.actions.viewVoting')} href={href} />
+  else if (!canVote) action = <Action variant="default" icon="tick-square" label={voteLabel} reason={forbidden} />
   else if (myTurn) action = <Action variant="default" icon="tick-square" label={voteLabel} href={href} />
   else action = <Action label={t('list.actions.viewVoting')} href={href} />
   return (

@@ -92,6 +92,26 @@ describe('committee', () => {
   it('a «none suits us» vote counts as cast: Wateen 2 · Sama 1 · none 1 → no majority', () => {
     expect(X.castVote('CH-0322', null).outcome.status).toBe('noMajority')
   })
+  it('no majority: only the admin chooses', () => {
+    X.castVote('CH-0322', 'OF-0322-sama')
+    write((s) => void (s.session.asRole = 'caseManager'))
+    expect(O.canChooseOffer(getState(), find('CH-0322'), offer('OF-0322-sama'))).toEqual({ ok: false, reason: 'adminDecides' })
+  })
+  it('a vote must be for one of the case’s open offers', () => {
+    expect(X.castVote('CH-0322', 'OF-0321-ruya')).toEqual({ ok: false, reason: 'badOffer' })
+  })
+  it('none suit us is blocked while the committee votes', () => {
+    expect(X.noneSuit('CH-0322', { mode: 'cancel' })).toEqual({ ok: false, reason: 'notDeciding' })
+  })
+  it('role checks live in the actions too', () => {
+    write((s) => void (s.session.asRole = 'viewer'))
+    expect(X.chooseOffer('CH-0321', 'OF-0321-ruya')).toEqual({ ok: false, reason: 'role' })
+    expect(X.sendToCommittee('CH-0321', { closesAt: '2026-12-17' })).toEqual({ ok: false, reason: 'role' })
+  })
+  it('the hold funding of the first choice is TR-48-2213 (Wave 5 data)', () => {
+    X.chooseOffer('CH-0321', 'OF-0321-ruya')
+    expect(getState().data.transactions[0]).toMatchObject({ id: 'TR-48-2213', caseId: 'CH-0321', amount: sar(8900) })
+  })
   it('only members vote, and only while voting is open', () => {
     as('U-02')
     expect(X.castVote('CH-0322', 'OF-0322-wateen')).toEqual({ ok: false, reason: 'notMember' })

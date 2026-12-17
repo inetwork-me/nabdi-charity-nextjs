@@ -7,6 +7,8 @@ import { addDays, toHijri } from '@/lib/dates'
 import { daysBetween } from '@/lib/format'
 import { committeeOutcome, depositSplit, extrasCap, needsCommittee, COMMITTEE_HOURS, COMMITTEE_MAJORITY, COMMITTEE_MEMBERS } from './money'
 import { needsDecision } from './cases'
+import { currentUser } from './session'
+import { can } from './roles'
 
 export const REOPEN_DEFAULT_DAYS = 14 // None suit us → reopen: drawn 20 Rajab = today + 14 (B 2017:5829)
 
@@ -189,6 +191,16 @@ export function committeeView(state, c) {
   }
 }
 
+/** «ما ناسبنا أي عرض» is open on opened offers, and on a committee case only once voting ended with no majority. */
+export function canNoneSuit(state, c) {
+  if (!c) return false
+  if (c.status === 'deciding') return true
+  return c.status === 'committee' && committeeView(state, c).outcome.status === 'noMajority'
+}
+
+/** The signed-in user (with ?as=) may do this ability. */
+export const userCan = (state, ability) => can(currentUser(state), ability)
+
 /** Default voting deadline (Send dialog): now + 48 h (drawn 8 Rajab). */
 export const defaultVotingDeadline = () => addDays(DEMO_TODAY, COMMITTEE_HOURS / 24)
 export const defaultReopenDeadline = () => addDays(DEMO_TODAY, REOPEN_DEFAULT_DAYS)
@@ -196,7 +208,8 @@ export const defaultReopenDeadline = () => addDays(DEMO_TODAY, REOPEN_DEFAULT_DA
 /**
  * Can the charity choose an offer of this case right now? → { ok } | { ok: false, reason }
  *   reason: 'notDeciding' (sealed / already chosen) · 'voting' (committee still voting) · 'committeeRequired'
- *   (over 50,000 and not approved yet) · 'notApproved' (committee approved another offer)
+ *   (over 50,000 and not approved yet) · 'notApproved' (committee approved another offer) · 'adminDecides' (no
+ *   majority: only the charity admin chooses, brief §6c) · 'role' (the user can't choose providers)
  */
 export function canChooseOffer(state, c, o) {
   if (!c || !o || o.status !== 'open') return { ok: false, reason: 'notDeciding' }
@@ -204,7 +217,8 @@ export function canChooseOffer(state, c, o) {
     const v = committeeView(state, c)
     if (v.outcome.status === 'open') return { ok: false, reason: 'voting' }
     if (v.outcome.status === 'approved' && v.outcome.offerId !== o.id) return { ok: false, reason: 'notApproved' }
-    return { ok: true } // approved this offer, or no majority → the admin decides
+    if (v.outcome.status === 'noMajority' && currentUser(state)?.role !== 'admin') return { ok: false, reason: 'adminDecides' }
+    return { ok: true } // approved this offer, or no majority and the admin decides
   }
   if (c.status !== 'deciding') return { ok: false, reason: 'notDeciding' }
   if (needsCommittee(o.total)) return { ok: false, reason: 'committeeRequired' }

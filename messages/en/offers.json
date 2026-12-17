@@ -47,7 +47,9 @@
     "voting": "You can’t choose an offer until voting ends.",
     "committeeRequired": "This offer is over SAR 50,000: send it to the committee before you choose.",
     "notApproved": "The committee approved another offer.",
-    "notDeciding": "The offers haven’t opened yet."
+    "notDeciding": "The offers haven’t opened yet.",
+    "adminDecides": "Voting ended without a majority, so the charity admin decides.",
+    "role": "You don’t have permission for this."
   },
   "stayLabel": {
     "day": "Day surgery",

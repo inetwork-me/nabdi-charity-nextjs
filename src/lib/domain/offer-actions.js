@@ -3,15 +3,18 @@
 //   sendToCommittee · castVote · chooseOffer (reveal: the beneficiary's details go to THIS provider only; the other
 //   offers close; hold funding) · noneSuit (reopen with a new deadline | cancel; the reason stays private) ·
 //   openDueOffers (sealed → open after the deadline or when every invited provider replied).
-import { write, logEvent } from '@/lib/store/store'
+import { getState, write, logEvent } from '@/lib/store/store'
 import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
-import { committeeView, canChooseOffer, shouldOpen } from './offers'
+import { committeeView, canChooseOffer, canNoneSuit, openOffers, shouldOpen, userCan } from './offers'
+import { currentUser } from './session'
 import { providersFor } from './case-actions'
 
 const nowIso = () => DEMO_NOW
 const findCase = (s, id) => s.data.cases.find((c) => c.id === id) ?? null
+// Transfers made after the seed moment start at TR-48-2213 (the CH-0321 hold funding drawn in Wave 5, seed/money.js).
+const TX_FLOOR = 2212
 const nextTxId = (s) => {
-  const max = Math.max(0, ...s.data.transactions.map((t) => Number(/^TR-48-(\d+)$/.exec(t.id)?.[1] ?? 0)))
+  const max = Math.max(TX_FLOOR, ...s.data.transactions.map((t) => Number(/^TR-48-(\d+)$/.exec(t.id)?.[1] ?? 0)))
   return `TR-48-${max + 1}`
 }
 
@@ -21,8 +24,11 @@ export function sendToCommittee(caseId, { memberIds, closesAt, note = '' } = {})
   write((s) => {
     const c = findCase(s, caseId)
     if (!c || c.status !== 'deciding') return void (out = { ok: false, reason: 'notDeciding' })
+    if (!userCan(s, 'sendToCommittee')) return void (out = { ok: false, reason: 'role' })
     const sender = s.session.userId
-    const members = [...new Set([...(memberIds ?? s.data.charity.committee?.memberIds ?? []), sender])]
+    const roster = s.data.charity.committee?.memberIds ?? []
+    // Only the charity's committee members can be asked; the sender always votes too.
+    const members = [...new Set([...(memberIds ?? roster).filter((id) => roster.includes(id)), sender])]
     if (members.length < 2) return void (out = { ok: false, reason: 'noMembers' })
     if (!closesAt || closesAt <= DEMO_TODAY) return void (out = { ok: false, reason: 'badDeadline' })
     c.status = 'committee'
@@ -46,7 +52,8 @@ export function castVote(caseId, offerId, comment = '') {
     if (!c || c.status !== 'committee') return void (out = { ok: false, reason: 'notVoting' })
     const me = s.session.userId
     const members = c.committee?.memberIds ?? s.data.charity.committee?.memberIds ?? []
-    if (!members.includes(me)) return void (out = { ok: false, reason: 'notMember' })
+    if (!members.includes(me) || !currentUser(s)?.committee) return void (out = { ok: false, reason: 'notMember' })
+    if (offerId != null && !openOffers(s, caseId).some((o) => o.id === offerId)) return void (out = { ok: false, reason: 'badOffer' })
     const before = committeeView(s, c)
     if (before.outcome.status !== 'open') return void (out = { ok: false, reason: 'closed' })
     const text = comment ? { ar: comment, en: comment } : null
@@ -74,6 +81,7 @@ export function chooseOffer(caseId, offerId) {
   write((s) => {
     const c = findCase(s, caseId)
     const o = s.data.offers.find((x) => x.id === offerId && x.caseId === caseId)
+    if (!userCan(s, 'chooseProvider')) return void (out = { ok: false, reason: 'role' })
     const check = canChooseOffer(s, c, o)
     if (!check.ok) return void (out = check)
     for (const x of s.data.offers) if (x.caseId === caseId && x.status === 'open') x.status = x.id === offerId ? 'chosen' : 'notChosen'
@@ -109,7 +117,8 @@ export function noneSuit(caseId, { mode, deadline, reason = '' }) {
   let out
   write((s) => {
     const c = findCase(s, caseId)
-    if (!c || !['deciding', 'committee'].includes(c.status)) return void (out = { ok: false, reason: 'notDeciding' })
+    if (!c || !canNoneSuit(s, c)) return void (out = { ok: false, reason: 'notDeciding' })
+    if (!userCan(s, 'chooseProvider')) return void (out = { ok: false, reason: 'role' })
     if (mode === 'reopen' && (!deadline || deadline <= DEMO_TODAY)) return void (out = { ok: false, reason: 'badDeadline' })
     const closed = s.data.offers.filter((o) => o.caseId === caseId && o.status === 'open').length
     for (const o of s.data.offers) if (o.caseId === caseId && o.status === 'open') o.status = 'closed'
@@ -133,6 +142,8 @@ export function noneSuit(caseId, { mode, deadline, reason = '' }) {
 /** Open every case whose sealed offers are due (after the deadline / all replied). Returns the opened case ids. */
 export function openDueOffers(nowIso_ = DEMO_NOW) {
   const opened = []
+  const due = (s) => s.data.cases.some((c) => shouldOpen(c, s.data.offers, nowIso_))
+  if (!due(getState())) return opened // nothing due: no store write
   write((s) => {
     for (const c of s.data.cases) {
       if (!shouldOpen(c, s.data.offers, nowIso_)) continue

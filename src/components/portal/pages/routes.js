@@ -138,14 +138,14 @@ export const ROUTES = [
   {
     path: '/cases/:id/compare',
     module: 'offers',
-    crumbs: [{ param: 'id', href: '/cases/:id?tab=offers' }, { label: 'crumbs.compare' }],
+    crumbs: [{ param: 'id' }, { label: 'crumbs.compare' }],
     // No primary; at 768 Figma (2016:2951) shows only the ⋯ menu.
     actions: { export: A.noneSuit, secondary: A.sendToCommittee, moreOnly: true },
   },
   {
     path: '/cases/:id/offers/:offerId',
     module: 'offers',
-    crumbs: [{ param: 'id', href: '/cases/:id?tab=offers' }, { param: 'offerId' }],
+    crumbs: [{ param: 'id' }, { param: 'offerId' }],
     actions: {
       export: { label: 'actions.compare', icon: 'arrow-swap-horizontal', href: '/cases/:id/compare' },
       secondary: A.sendToCommittee,

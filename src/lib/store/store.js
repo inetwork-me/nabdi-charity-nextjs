@@ -6,6 +6,7 @@
 //            prefs:   per-browser UI choices ({ sidebarCollapsed })
 //            data:    the charity's records, seeded from src/data/seed
 //            log:     what the demo did (sent messages, mocked sends), newest first
+//            tours:   guided-tour progress per user (+ ?as= role), outside `data` so register / sign-in / reset keep it
 // Every change goes through write(): it clones, applies the mutator, saves, then notifies subscribers.
 // Changes survive a reload and are per browser. reset() (or ?reset=1, see StoreBoot) drops them and reseeds.
 // No server: on the build (prerender) the store is the seed, read-only.
@@ -26,6 +27,7 @@ export function seedState() {
     prefs: { sidebarCollapsed: false },
     data: clone(SEED.data),
     log: [],
+    tours: {},
   }
 }
 
@@ -86,7 +88,8 @@ export function write(mutator) {
 
 /** Drop every change and reseed (?reset=1, Settings › demo). */
 export function reset() {
-  state = seedState()
+  const tours = getState()?.tours ?? {} // tour progress survives «restore demo data»
+  state = { ...seedState(), tours }
   if (isBrowser()) {
     try {
       window.localStorage.removeItem(STORAGE_KEY)

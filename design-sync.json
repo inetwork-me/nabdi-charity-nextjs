@@ -1194,6 +1194,104 @@
       "file": "B",
       "ar": "2022:4631 · 2022:4654 · 2022:4677 · 2022:4700 · 2022:4723 · 2022:4746",
       "en": "2023:12902 · 2023:12929 · 2023:12945 · 2023:12961 · 2023:12977 · 2023:12993"
+    },
+    "/beneficiaries (all)": {
+      "file": "C",
+      "ar": "2006:5918",
+      "ar768": "2006:7967",
+      "en": "2011:5252",
+      "en768": "2011:8520"
+    },
+    "/beneficiaries?tab=active": {
+      "file": "C",
+      "ar": "2006:6669",
+      "en": "2011:6734"
+    },
+    "/beneficiaries?tab=archived": {
+      "file": "C",
+      "ar": "2006:7346",
+      "en": "2011:7671"
+    },
+    "/beneficiaries/B-0128 (details)": {
+      "file": "C",
+      "ar": "2007:2056",
+      "ar768": "2007:3503",
+      "en": "2011:9502",
+      "en768": "2011:11565"
+    },
+    "/beneficiaries/B-0128?tab=cases": {
+      "file": "C",
+      "ar": "2007:2629",
+      "en": "2011:10203"
+    },
+    "/beneficiaries/B-0128?tab=documents": {
+      "file": "C",
+      "ar": "2007:3029",
+      "en": "2011:10848"
+    },
+    "/beneficiaries/B-0128/edit": {
+      "file": "C",
+      "ar": "2007:4632",
+      "en": "2011:12849"
+    },
+    "/beneficiaries · Loading · Empty · No results · Add errors": {
+      "file": "C",
+      "ar": "2008:3977 · 2008:4452 · 2008:4805 · 2008:5446",
+      "en": "2011:14168 · 2011:14816 · 2011:15401 · 2011:16116"
+    },
+    "dialog · Send to beneficiary (profile) · Archive file · 768 profile menu": {
+      "file": "C",
+      "ar": "2009:7724 · 2009:7852 · 2009:7871",
+      "en": "2011:16847 · 2011:16941 · 2011:16969"
+    },
+    "toasts · beneficiaries (saved, saved 768, edited, sent, archived, exported)": {
+      "file": "C",
+      "ar": "2009:7990 · 2010:5241 · 2009:8012 · 2009:8034 · 2009:8062 · 2009:8084",
+      "en": "2011:17108 · 2011:17210 · 2011:17135 · 2011:17151 · 2011:17167 · 2011:17194"
+    },
+    "/payments (payments)": {
+      "file": "C",
+      "ar": "2012:71",
+      "ar768": "2012:3041",
+      "en": "2013:3437",
+      "en768": "2013:7530"
+    },
+    "/payments?tab=held": {
+      "file": "C",
+      "ar": "2012:1185",
+      "en": "2013:4907"
+    },
+    "/payments?tab=invoices": {
+      "file": "C",
+      "ar": "2012:1775",
+      "en": "2013:5728"
+    },
+    "/payments?tab=statements": {
+      "file": "C",
+      "ar": "2012:2484",
+      "en": "2013:6746"
+    },
+    "/payments/invoices/INV-RW-1448-0874": {
+      "file": "C",
+      "ar": "2012:4275",
+      "ar768": "2012:4737",
+      "en": "2013:8458",
+      "en768": "2013:9175"
+    },
+    "/payments · Loading · Empty": {
+      "file": "C",
+      "ar": "2012:5156 · 2012:5564",
+      "en": "2013:9758 · 2013:10404"
+    },
+    "dialog · Payment detail · Export statement": {
+      "file": "C",
+      "ar": "2012:6086 · 2012:6202",
+      "en": "2013:10971 · 2013:11023"
+    },
+    "toasts · bills (exported, downloaded, sent to finance, print)": {
+      "file": "C",
+      "ar": "2012:6401 · 2012:6423 · 2012:6445 · 2012:6473",
+      "en": "2013:11136 · 2013:11163 · 2013:11179 · 2013:11195"
     }
   }
 }

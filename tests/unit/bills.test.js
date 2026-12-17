@@ -10,11 +10,14 @@ globalThis.localStorage = {
   clear: () => mem.clear(),
 }
 globalThis.window = { localStorage: globalThis.localStorage, addEventListener() {} }
-const { getState, __resetForTests } = await import('@/lib/store/store')
+const { getState, write, __resetForTests } = await import('@/lib/store/store')
+const BA = await import('@/lib/domain/bill-actions')
 const B = await import('@/lib/domain/bills')
 const PA = await import('@/lib/domain/payment-actions')
 const X = await import('@/lib/domain/offer-actions')
 const { sar } = await import('@/lib/money')
+const { fromHijri } = await import('@/lib/dates')
+const { DEMO_TODAY } = await import('@/lib/clock')
 
 beforeEach(() => {
   localStorage.clear()
@@ -81,15 +84,15 @@ describe('held amounts', () => {
 })
 
 describe('invoices & receipts', () => {
-  it('7 documents as drawn, newest first', () => {
+  it('7 documents as drawn: awaiting approval first, then newest first', () => {
     expect(B.documents(getState()).map((d) => d.id)).toEqual([
-      'RC-NJ-1448-0233', 'INV-RW-1448-0912', 'RC-RW-1448-0901', 'INV-RW-1448-0874', 'INV-SM-1448-0412', 'INV-HR-1448-0157', 'INV-SM-1448-0388',
+      'INV-RW-1448-0912', 'RC-NJ-1448-0233', 'RC-RW-1448-0901', 'INV-RW-1448-0874', 'INV-SM-1448-0412', 'INV-HR-1448-0157', 'INV-SM-1448-0388',
     ])
   })
   it('a deposit released in the demo adds its receipt', () => {
     choose()
     PA.releaseDeposit('CH-0321')
-    const d = B.documents(getState())[0]
+    const d = B.documents(getState())[1]
     expect(d).toMatchObject({ id: 'RC-RU-1448-0872', kind: 'receipt', caseId: 'CH-0321', amount: sar(2670), derived: true })
     expect(B.findDocument(getState(), 'RC-RU-1448-0872')?.receiptKind).toBe('deposit')
   })
@@ -149,5 +152,35 @@ describe('statements', () => {
   })
   it('monthly statement goes to Sarah (finance) and Noura (admin); Khalid is still invited', () => {
     expect(B.financeRecipients(getState()).map((u) => u.id)).toEqual(['U-04', 'U-01'])
+  })
+})
+
+describe('invoice filters', () => {
+  it('provider options = the providers with a document, in list order (Rawa · Najd · Sama · Haraka)', () => {
+    expect(B.documentProviders(getState()).map((p) => p.id)).toEqual(['P-RAWA', 'P-NAJD', 'P-SAMA', 'P-HARAKA'])
+  })
+})
+
+describe('statement totals', () => {
+  it('default range (1 Jumada II → today) = Jumada II 14 + Rajab 2 transactions, 68,350 + 42,400 paid out', () => {
+    const r = B.defaultExportRange()
+    expect(B.statementTotals(getState(), r)).toEqual({ count: 16, out: sar(110750), archived: 6 })
+  })
+  it('1 Muharram → today includes the whole year archive (Muharram / Safar have spend but no count): 412,650 out', () => {
+    const t = B.statementTotals(getState(), { from: fromHijri(1448, 1, 1), to: DEMO_TODAY })
+    expect(t.out).toBe(sar(412650))
+    expect(t.archived).toBe(7 + 11 + 8 + 6 + 0)
+  })
+  it('a range that cuts a month counts only the store transactions in it', () => {
+    expect(B.statementTotals(getState(), { from: '2026-12-01', to: '2026-12-15' })).toMatchObject({ archived: 0 })
+  })
+})
+
+describe('bill files need seePayments', () => {
+  it('a case manager is refused (role); finance logs the file', () => {
+    write((s) => void (s.session.asRole = 'caseManager'))
+    expect(BA.logBillFile({ kind: 'download', id: 'INV-RW-1448-0874' })).toEqual({ ok: false, reason: 'role' })
+    write((s) => void (s.session.asRole = 'finance'))
+    expect(BA.logBillFile({ kind: 'download', id: 'INV-RW-1448-0874' })).toEqual({ ok: true })
   })
 })

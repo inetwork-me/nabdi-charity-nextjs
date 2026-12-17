@@ -15,5 +15,9 @@
   "empty": {
     "title": "No payments yet",
     "body": "Once you choose an offer for a case, the hold funding and every payment to the provider show up here."
+  },
+  "noAccess": {
+    "title": "This page is for finance and admins",
+    "body": "You can see your cases’ amounts in each case’s Payment & execution tab."
   }
 }

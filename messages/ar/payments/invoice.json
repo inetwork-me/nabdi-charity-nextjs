@@ -1,1 +1,122 @@
-{}
+{
+  "invoice": {
+    "downloadReceipt": "نزّل الإيصال",
+    "headMeta": "{city} · الرقم الضريبي {vat}",
+    "status": {
+      "paid": "مدفوعة",
+      "awaitingApproval": "بانتظار اعتمادكم"
+    },
+    "details": "بيانات الفاتورة",
+    "rows": {
+      "number": "رقم الفاتورة",
+      "type": "النوع",
+      "issued": "تاريخ الإصدار",
+      "gregorian": "بالميلادي",
+      "to": "إلى",
+      "case": "الحالة",
+      "beneficiary": "المستفيد",
+      "status": "الوضع"
+    },
+    "typeValue": "فاتورة ضريبية نهائية",
+    "items": {
+      "title": "البنود",
+      "noteSame": "نفس بنود العرض اللي اخترتوه، بدون إضافات.",
+      "noteExtras": "بنود العرض اللي اخترتوه، ومعها إضافات معلَّمة تحت.",
+      "noLines": "{kind, select, hospital {أرسل المستشفى الإجمالي بدون تفصيل للبنود.} other {أرسل المزود الإجمالي بدون تفصيل للبنود.}}",
+      "agreedOffer": "العرض المتفق عليه",
+      "subtotal": "المجموع قبل الضريبة",
+      "vat": "ضريبة القيمة المضافة 15%",
+      "total": "الإجمالي"
+    },
+    "awaiting": {
+      "title": "تعتمدونها من صفحة الحالة",
+      "body": "راجعوا البنود والإضافات في تبويب الدفع والتنفيذ، وبعدها اعتمدوها أو افتحوا اعتراض.",
+      "action": "افتح الحالة"
+    },
+    "caseAria": "افتح الحالة {id}",
+    "beneficiaryAria": "افتح ملف {name}"
+  },
+  "receipt": {
+    "details": "بيانات الإيصال",
+    "rows": {
+      "number": "رقم الإيصال",
+      "kind": "النوع",
+      "issued": "تاريخ الإصدار",
+      "gregorian": "بالميلادي",
+      "from": "من",
+      "to": "إلى",
+      "ref": "المرجع",
+      "approvedBy": "وافق عليها",
+      "case": "الحالة",
+      "amount": "المبلغ"
+    },
+    "kinds": {
+      "deposit": "إيصال عربون",
+      "final": "الإيصال النهائي",
+      "extrasRelease": "صرف الإضافات"
+    },
+    "fromValue": "الحجز في نبضي · {case}",
+    "dateTime": "{date} · {time}",
+    "side": {
+      "title": "إيصالات من نبضي",
+      "names": {
+        "deposit": "إيصال العربون",
+        "final": "الإيصال النهائي",
+        "extrasRelease": "إيصال صرف الإضافات"
+      },
+      "meta": "{date} · ملف PDF",
+      "download": "نزّل",
+      "downloadAria": "نزّل {name}"
+    }
+  },
+  "trail": {
+    "title": "مسار الدفع",
+    "held": "انحجز المبلغ في نبضي",
+    "deposit": "{kind, select, hospital {انصرف العربون للمستشفى} other {انصرف العربون للمزود}}",
+    "treatment": "سوّوا العملية",
+    "approved": "اعتمدتوا الفاتورة",
+    "rest": "انصرف الباقي",
+    "dateAmount": "{date} · {amount}",
+    "dateNote": "{date} · {note}",
+    "dischargedNextDay": "{gender, select, f {خرجت بعدها بيوم} other {خرج بعدها بيوم}}"
+  },
+  "files": {
+    "footer": "{charity} · من بوابة الجمعيات في نبضي · {date}",
+    "dateTime": "{date} · {time}",
+    "charity": "الجمعية",
+    "invoiceTitle": "فاتورة ضريبية {id}",
+    "receiptTitle": "إيصال من نبضي {id}",
+    "subtitle": "{name} · {date}",
+    "provider": "المزود",
+    "providerName": "الاسم",
+    "vatNo": "الرقم الضريبي",
+    "city": "المدينة",
+    "totals": "المجموع",
+    "extraApproved": "إضافة · وافقتوا عليها",
+    "extraWithInvoice": "إضافة · اعتمدتوها مع الفاتورة",
+    "extraNotPreApproved": "إضافة · ما انطلبت موافقتكم"
+  },
+  "toasts": {
+    "downloaded": {
+      "title": "نزل الملف",
+      "body": "تلقونه في مجلد التنزيلات بجهازكم."
+    },
+    "downloadFailed": {
+      "title": "ما قدرنا ننزّل الملف",
+      "body": "جرّبوا مرة ثانية بعد شوي."
+    },
+    "sent": {
+      "title": "{kind, select, receipt {أرسلنا الإيصال للمالية} other {أرسلنا الفاتورة للمالية}}",
+      "body": "{count, plural, one {{gender, select, m {وصلت ل{names} على إيميله.} other {وصلت ل{names} على إيميلها.}}} other {وصلت ل{names} على إيميلاتهم.}}",
+      "bodyReceipt": "{count, plural, one {{gender, select, m {وصل ل{names} على إيميله.} other {وصل ل{names} على إيميلها.}}} other {وصل ل{names} على إيميلاتهم.}}"
+    },
+    "sentFailed": {
+      "title": "ما أرسلناها",
+      "body": "{reason, select, noFinance {ما فيه مسؤول مالية مفعّل في فريقكم.} other {جرّبوا مرة ثانية بعد شوي.}}"
+    },
+    "print": {
+      "title": "{kind, select, receipt {جهّزنا الإيصال للطباعة} other {جهّزنا الفاتورة للطباعة}}",
+      "body": "{doc, select, receipt {انفتحت نسخة A4 جاهزة للطباعة.} other {انفتحت نسخة A4 فيها اسم {kind, select, hospital {المستشفى} other {المزود}} ورقمه الضريبي.}}"
+    }
+  }
+}

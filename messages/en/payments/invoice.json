@@ -1,1 +1,122 @@
-{}
+{
+  "invoice": {
+    "downloadReceipt": "Download receipt",
+    "headMeta": "{city} · VAT no. {vat}",
+    "status": {
+      "paid": "Paid",
+      "awaitingApproval": "Awaiting your approval"
+    },
+    "details": "Invoice details",
+    "rows": {
+      "number": "Invoice no.",
+      "type": "Type",
+      "issued": "Issued on",
+      "gregorian": "Gregorian",
+      "to": "To",
+      "case": "Case",
+      "beneficiary": "Beneficiary",
+      "status": "Status"
+    },
+    "typeValue": "Final tax invoice",
+    "items": {
+      "title": "Items",
+      "noteSame": "The same items as the offer you chose, with no extras.",
+      "noteExtras": "The items of the offer you chose, plus the extras marked below.",
+      "noLines": "{kind, select, hospital {The hospital sent the total without an item breakdown.} other {The provider sent the total without an item breakdown.}}",
+      "agreedOffer": "Agreed offer",
+      "subtotal": "Subtotal",
+      "vat": "VAT 15%",
+      "total": "Total"
+    },
+    "awaiting": {
+      "title": "Approve it from the case page",
+      "body": "Review the items and extras in the Payment & execution tab, then approve the invoice or open a dispute.",
+      "action": "Open case"
+    },
+    "caseAria": "Open case {id}",
+    "beneficiaryAria": "Open {name}’s profile"
+  },
+  "receipt": {
+    "details": "Receipt details",
+    "rows": {
+      "number": "Receipt no.",
+      "kind": "Type",
+      "issued": "Issued on",
+      "gregorian": "Gregorian",
+      "from": "From",
+      "to": "To",
+      "ref": "Reference",
+      "approvedBy": "Approved by",
+      "case": "Case",
+      "amount": "Amount"
+    },
+    "kinds": {
+      "deposit": "Deposit receipt",
+      "final": "Final receipt",
+      "extrasRelease": "Extras payout"
+    },
+    "fromValue": "Nabdi hold · {case}",
+    "dateTime": "{date} · {time}",
+    "side": {
+      "title": "Nabdi receipts",
+      "names": {
+        "deposit": "Deposit receipt",
+        "final": "Final receipt",
+        "extrasRelease": "Extras payout receipt"
+      },
+      "meta": "PDF · {date}",
+      "download": "Download",
+      "downloadAria": "Download {name}"
+    }
+  },
+  "trail": {
+    "title": "Payment trail",
+    "held": "Amount held in Nabdi",
+    "deposit": "{kind, select, hospital {Deposit paid to the hospital} other {Deposit paid to the provider}}",
+    "treatment": "Surgery done",
+    "approved": "You approved the invoice",
+    "rest": "The rest was paid out",
+    "dateAmount": "{date} · {amount}",
+    "dateNote": "{date} · {note}",
+    "dischargedNextDay": "discharged the next day"
+  },
+  "files": {
+    "footer": "{charity} · from the Nabdi charity portal · {date}",
+    "dateTime": "{date} · {time}",
+    "charity": "Charity",
+    "invoiceTitle": "Tax invoice {id}",
+    "receiptTitle": "Nabdi receipt {id}",
+    "subtitle": "{name} · {date}",
+    "provider": "Provider",
+    "providerName": "Name",
+    "vatNo": "VAT no.",
+    "city": "City",
+    "totals": "Totals",
+    "extraApproved": "Extra · you approved it",
+    "extraWithInvoice": "Extra · approved with the invoice",
+    "extraNotPreApproved": "Extra · not sent for your approval"
+  },
+  "toasts": {
+    "downloaded": {
+      "title": "File downloaded",
+      "body": "You’ll find it in your downloads folder."
+    },
+    "downloadFailed": {
+      "title": "We couldn’t download the file",
+      "body": "Try again shortly."
+    },
+    "sent": {
+      "title": "{kind, select, receipt {Receipt sent to finance} other {Invoice sent to finance}}",
+      "body": "{count, plural, one {{gender, select, m {{names} has it in his email.} other {{names} has it in her email.}}} other {{names} have it in their email.}}",
+      "bodyReceipt": "{count, plural, one {{gender, select, m {{names} has it in his email.} other {{names} has it in her email.}}} other {{names} have it in their email.}}"
+    },
+    "sentFailed": {
+      "title": "Not sent",
+      "body": "{reason, select, noFinance {There’s no active finance officer on your team.} other {Try again shortly.}}"
+    },
+    "print": {
+      "title": "{kind, select, receipt {Receipt ready to print} other {Invoice ready to print}}",
+      "body": "{doc, select, receipt {An A4 copy opened, ready to print.} other {An A4 copy opened with the {kind, select, hospital {hospital’s} other {provider’s}} name and VAT number.}}"
+    }
+  }
+}

@@ -137,7 +137,7 @@ export const cases = [
     providerId: 'P-RAWA',
     total: sar(16540),
     invoiceId: 'INV-RW-1448-0874',
-    dates: { held: h(JUM2, 2), deposit: h(JUM2, 9), surgery: h(JUM2, 16), invoice: h(JUM2, 21), approved: h(JUM2, 22) },
+    dates: { held: h(JUM2, 2), deposit: h(JUM2, 9), surgery: h(JUM2, 16), discharged: h(JUM2, 17), invoice: h(JUM2, 21), approved: h(JUM2, 22) },
     completedOn: h(JUM2, 23),
   },
   {
@@ -181,6 +181,7 @@ export const cases = [
     status: 'completed',
     providerId: 'P-NAJD',
     total: sar(2350), // not drawn: 21,250 spent on B-0128 − 18,900 (CH-0312)
+    publishedOn: h(12, 2, 1447), // «أول حالة 2 ذو الحجة 1447» (C 2007:2629)
     completedOn: h(2, 8),
   },
   {

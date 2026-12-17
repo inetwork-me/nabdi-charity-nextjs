@@ -171,7 +171,7 @@ export function receiptFor(state, t) {
 
 /**
  * Invoices & receipts tab: providers' tax invoices + Nabdi deposit receipts (seeded, plus one per deposit released in
- * the demo, i.e. after RL-48-0871), newest first. Filters: providerId, status (DOC_STATUSES), q (id / case).
+ * the demo, i.e. after RL-48-0871): awaiting approval first, then newest first. Filters: providerId, status (DOC_STATUSES), q (id / case).
  */
 export function documents(state, { provider = 'all', status = 'all', q = '' } = {}) {
   const docs = [...state.data.invoices]
@@ -186,7 +186,11 @@ export function documents(state, { provider = 'all', status = 'all', q = '' } = 
     .filter(({ d }) => provider === 'all' || d.providerId === provider)
     .filter(({ d }) => status === 'all' || d.status === status)
     .filter(({ d }) => !query || norm(`${d.id} ${d.caseId}`).includes(query))
-    .sort((a, b) => (a.d.issuedOn < b.d.issuedOn ? 1 : a.d.issuedOn > b.d.issuedOn ? -1 : b.i - a.i))
+    // Invoices awaiting your approval first (as drawn: INV-RW-1448-0912 tops the list), then newest first.
+    .sort((a, b) => {
+      const wait = Number(b.d.status === 'awaitingApproval') - Number(a.d.status === 'awaitingApproval')
+      return wait || (a.d.issuedOn < b.d.issuedOn ? 1 : a.d.issuedOn > b.d.issuedOn ? -1 : b.i - a.i)
+    })
     .map(({ d }) => ({ ...d, provider: byId(state.data.providers, d.providerId), case: byId(state.data.cases, d.caseId) }))
 }
 
@@ -314,3 +318,37 @@ export function financeRecipients(state) {
 
 /** Is there anything on Payments & bills yet? (Empty state for a new charity.) */
 export const hasPayments = (state) => state.data.transactions.length > 0 || state.data.invoices.length > 0 || state.data.cases.some(isPaymentCase)
+
+/** The providers that have a document on the Invoices tab (the «كل المزودين» filter options), in list order. */
+export function documentProviders(state) {
+  const seen = new Map()
+  for (const d of documents(state)) if (d.provider && !seen.has(d.provider.id)) seen.set(d.provider.id, d.provider)
+  return [...seen.values()]
+}
+
+/**
+ * A statement's headline figures for [from, to]: the store's transactions in the range + the ledger archive of every
+ * whole Hijri month inside it (the same totals as the month rows). { count, out, archived } — archived = archive
+ * entries counted (the PDF says older details live in Nabdi's records).
+ */
+export function statementTotals(state, { from, to }, today = DEMO_TODAY) {
+  const rows = paymentRows(state, { days: null, from, to })
+  const ledger = state.data.ledger ?? { year: 1448, months: {} }
+  const now = toHijri(today)
+  let count = rows.length
+  let out = rows.filter((r) => r.status === 'paidOut').reduce((s, r) => s + r.amount, 0)
+  let archived = 0
+  // Walk the archive itself (not monthlyStatements, which skips months without a transaction count, e.g. Muharram /
+  // Safar): every archived month wholly inside the range adds its spend; its count only when it has one. The current
+  // month's archive is «so far», so it ends today.
+  for (const [key, a] of Object.entries(ledger.months ?? {})) {
+    const month = Number(key)
+    const r = monthRange(ledger.year, month)
+    const end = ledger.year === now.year && month === now.month ? today : r.to
+    if (r.from < from || end > to) continue
+    out += a?.spent ?? 0
+    if (a?.transactions != null) archived += a.transactions
+  }
+  count += archived
+  return { count, out, archived }
+}

@@ -1,1 +1,229 @@
-{}
+{
+  "list": {
+    "filters": {
+      "search": "Search by case or reference",
+      "type": "Type",
+      "allTypes": "All types",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "reset": "Clear filters",
+      "results": "{count, plural, =0 {No transactions} one {# transaction} other {# transactions}} · last {days} days"
+    },
+    "columns": {
+      "transaction": "Transaction",
+      "provider": "Provider",
+      "direction": "Direction",
+      "status": "Status",
+      "amount": "Amount",
+      "actions": "Actions"
+    },
+    "caption": "Payments in the last {days} days",
+    "titles": {
+      "holdFunding": "Hold funding {id}",
+      "deposit": "Deposit {id}",
+      "final": "Final payment {id}",
+      "extras": "Extras {id}",
+      "extrasRelease": "Extras payout {id}",
+      "directFunding": "Direct funding {id}"
+    },
+    "menu": {
+      "trigger": "Options for {id}",
+      "openCase": "Open case",
+      "downloadReceipt": "Download receipt"
+    },
+    "empty": {
+      "filteredTitle": "No transactions match these filters",
+      "filteredBody": "Change the search or clear the filters to see every transaction.",
+      "windowTitle": "No transactions in the last {days} days",
+      "windowBody": "You’ll find older transactions in the monthly statements."
+    }
+  },
+  "kinds": {
+    "holdFunding": "Hold funding",
+    "deposit": "Deposit",
+    "final": "Final payment",
+    "extras": "Extras",
+    "extrasRelease": "Extras payout",
+    "directFunding": "Direct funding"
+  },
+  "stats": {
+    "label": "Payments summary",
+    "held": "Still held in Nabdi",
+    "heldCaption": "{count, plural, =0 {Nothing held} one {Of {funded} for # case} other {Of {funded} for # cases}}",
+    "paid": "Paid to providers",
+    "paidCaption": "{count, plural, =0 {No payments} one {# payment} other {# payments}} · last {days} days",
+    "action": "Needs your action",
+    "actionNone": "Nothing waiting on you",
+    "actionKinds": {
+      "invoice": "invoice",
+      "deposit": "deposit",
+      "extras": "extras"
+    },
+    "spent": "Spent in {year}",
+    "spentCaption": "{count, plural, =0 {No cases} one {Across # case} other {Across # cases}}"
+  },
+  "held": {
+    "label": "Held amounts per case",
+    "steps": {
+      "approveInvoice": "Approve the final invoice, sent {day}",
+      "appointment": "Appointment on {date} · {time}",
+      "releaseDeposit": "Release the {amount} deposit by {day}",
+      "awaitingDate": "Waiting for the provider to confirm the date",
+      "dispute": "{amount} held until the dispute is decided"
+    },
+    "emptyTitle": "Nothing is held right now",
+    "emptyBody": "Once you choose an offer for a case, its amount is held in Nabdi and shows up here."
+  },
+  "docs": {
+    "filters": {
+      "search": "Search by invoice or case",
+      "provider": "Provider",
+      "allProviders": "All providers",
+      "reset": "Clear filters",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "results": "{count, plural, =0 {No documents} one {# document} other {# documents}}"
+    },
+    "columns": {
+      "document": "Document",
+      "provider": "Provider",
+      "date": "Date",
+      "status": "Status",
+      "amount": "Amount",
+      "actions": "Actions"
+    },
+    "caption": "Invoices and receipts",
+    "titles": {
+      "taxInvoice": "Final invoice · {id}",
+      "deposit": "Deposit receipt · {id}",
+      "final": "Final receipt · {id}",
+      "extrasRelease": "Extras receipt · {id}",
+      "receipt": "Receipt · {id}"
+    },
+    "meta": {
+      "taxInvoice": "Tax invoice",
+      "receipt": "Nabdi receipt"
+    },
+    "menu": {
+      "trigger": "Options for {id}",
+      "open": "Open",
+      "download": "Download",
+      "openCase": "Open case"
+    },
+    "empty": {
+      "filteredTitle": "No documents match these filters",
+      "filteredBody": "Change the search or clear the filters to see every document.",
+      "title": "No invoices or receipts yet",
+      "body": "Providers’ invoices and Nabdi receipts show up here as soon as something is paid out."
+    }
+  },
+  "statements": {
+    "title": "Monthly statements",
+    "sub": "Each statement has the month’s payments, held amounts and invoices.",
+    "rowTitle": "{month} {year} statement",
+    "currentMeta": "1 {month} to today · updated daily",
+    "pastMeta": "{count, plural, =0 {No transactions} one {# transaction} other {# transactions}} · PDF and Excel",
+    "current": "So far",
+    "ready": "Ready",
+    "download": "Download",
+    "downloadLabel": "Download the {month} {year} statement",
+    "customTitle": "A statement for any period",
+    "customBody": "Pick the dates and what to include, and we prepare a PDF or Excel file.",
+    "request": "Request a statement",
+    "monthlyTitle": "Sent every month",
+    "monthlyWhen": "On the 1st of each month",
+    "monthlyTo": "To {names}",
+    "and": " and ",
+    "finance": "{name} (finance)"
+  },
+  "detail": {
+    "close": "Close",
+    "downloadReceipt": "Download receipt",
+    "descOut": "A payment from the hold in Nabdi to {provider}.",
+    "descIn": "A transfer from your account to the hold in Nabdi.",
+    "descAwaiting": "A transfer from you to the hold in Nabdi that hasn’t arrived yet.",
+    "amount": "Amount",
+    "from": "From",
+    "to": "To",
+    "date": "Date",
+    "dateTime": "{date} · {time}",
+    "reference": "Reference",
+    "approvedBy": "Approved by",
+    "status": "Status",
+    "hold": "Nabdi hold",
+    "yourAccount": "Your account · {bank}",
+    "transferTitle": "Transfer {amount} to Nabdi’s account",
+    "bank": "Bank",
+    "iban": "IBAN",
+    "transferRef": "Reference"
+  },
+  "export": {
+    "title": "Export a statement",
+    "desc": "We prepare it now and download it to your device.",
+    "from": "From",
+    "to": "To",
+    "include": "What to include",
+    "includes": {
+      "payments": "Payments",
+      "held": "Held amounts",
+      "invoices": "Invoices and receipts"
+    },
+    "format": "Format",
+    "pdf": "PDF file",
+    "pdfDesc": "For printing and records",
+    "excel": "Excel file",
+    "excelDesc": "For your accountant, one row per transaction",
+    "cancel": "Cancel",
+    "submit": "Export",
+    "rangeError": "The start date has to be before the end date.",
+    "includeError": "Pick at least one thing to include."
+  },
+  "file": {
+    "title": "Statement {range}",
+    "monthTitle": "{month} {year} statement",
+    "range": "{from} to {to}",
+    "subtitle": "{charity} · issued {date}",
+    "footer": "{charity} · statement from Nabdi · {date}",
+    "summary": "Summary",
+    "period": "Period",
+    "gregorian": "Gregorian",
+    "transactions": "Transactions",
+    "in": "Received into the hold from you",
+    "out": "Paid to providers",
+    "heldNow": "Still held today",
+    "payments": "Payments",
+    "held": "Held amounts",
+    "heldValue": "{held} of {full}",
+    "invoices": "Invoices and receipts",
+    "none": "Nothing in this period.",
+    "archiveNote": "Older transactions from Nabdi’s records are in the figures above; the details below are the ones recorded in the portal.",
+    "csv": {
+      "date": "Date",
+      "gregorian": "Gregorian",
+      "reference": "Reference",
+      "type": "Type",
+      "case": "Case",
+      "provider": "Provider",
+      "direction": "Direction",
+      "status": "Status",
+      "amount": "Amount (SAR)",
+      "full": "Full amount (SAR)",
+      "paid": "Paid out (SAR)",
+      "held": "Still held (SAR)"
+    }
+  },
+  "toasts": {
+    "exported": {
+      "title": "Your statement is ready",
+      "body": "{from} to {to}, downloaded to your device."
+    },
+    "downloaded": {
+      "title": "File downloaded",
+      "body": "You’ll find it in your downloads folder."
+    },
+    "failed": {
+      "title": "We couldn’t download the file",
+      "body": "Try again in a moment."
+    }
+  }
+}

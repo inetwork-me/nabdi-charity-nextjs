@@ -1,1 +1,229 @@
-{}
+{
+  "list": {
+    "filters": {
+      "search": "دوّر برقم الحالة أو المرجع",
+      "type": "النوع",
+      "allTypes": "كل الأنواع",
+      "status": "الوضع",
+      "allStatuses": "كل الأوضاع",
+      "reset": "مسح الفلاتر",
+      "results": "{count, plural, =0 {ما فيه عمليات} one {عملية وحدة} two {عمليتين} few {# عمليات} many {# عملية} other {# عملية}} · آخر {days} يوم"
+    },
+    "columns": {
+      "transaction": "العملية",
+      "provider": "المزود",
+      "direction": "الاتجاه",
+      "status": "الوضع",
+      "amount": "المبلغ",
+      "actions": "إجراءات"
+    },
+    "caption": "مدفوعات آخر {days} يوم",
+    "titles": {
+      "holdFunding": "تمويل حجز {id}",
+      "deposit": "عربون {id}",
+      "final": "الدفعة النهائية {id}",
+      "extras": "إضافات {id}",
+      "extrasRelease": "صرف الإضافات {id}",
+      "directFunding": "تمويل مباشر {id}"
+    },
+    "menu": {
+      "trigger": "خيارات {id}",
+      "openCase": "افتح الحالة",
+      "downloadReceipt": "نزّل الإيصال"
+    },
+    "empty": {
+      "filteredTitle": "ما لقينا عمليات بهالفلاتر",
+      "filteredBody": "غيّروا البحث أو امسحوا الفلاتر عشان تشوفون كل العمليات.",
+      "windowTitle": "ما فيه عمليات في آخر {days} يوم",
+      "windowBody": "العمليات الأقدم تلقونها في الكشوف الشهرية."
+    }
+  },
+  "kinds": {
+    "holdFunding": "تمويل حجز",
+    "deposit": "عربون",
+    "final": "الدفعة النهائية",
+    "extras": "إضافات",
+    "extrasRelease": "صرف الإضافات",
+    "directFunding": "تمويل مباشر"
+  },
+  "stats": {
+    "label": "ملخص المدفوعات",
+    "held": "باقي محجوز في نبضي",
+    "heldCaption": "{count, plural, =0 {ما فيه مبالغ محجوزة} one {من أصل {funded} لحالة وحدة} two {من أصل {funded} لحالتين} few {من أصل {funded} لـ # حالات} many {من أصل {funded} لـ # حالة} other {من أصل {funded} لـ # حالة}}",
+    "paid": "انصرف للمزودين",
+    "paidCaption": "{count, plural, =0 {ما فيه دفعات} one {دفعة وحدة} two {دفعتين} few {# دفعات} many {# دفعة} other {# دفعة}} · آخر {days} يوم",
+    "action": "يحتاج إجراء منكم",
+    "actionNone": "ما فيه شي ينتظركم",
+    "actionKinds": {
+      "invoice": "فاتورة",
+      "deposit": "عربون",
+      "extras": "تحويل إضافات"
+    },
+    "spent": "صرفتوا في {year}",
+    "spentCaption": "{count, plural, =0 {ما فيه حالات} one {على حالة وحدة} two {على حالتين} few {على # حالات} many {على # حالة} other {على # حالة}}"
+  },
+  "held": {
+    "label": "المبالغ المحجوزة لكل حالة",
+    "steps": {
+      "approveInvoice": "تعتمدون الفاتورة النهائية، مرسلة {day}",
+      "appointment": "الموعد {date} · {time}",
+      "releaseDeposit": "تصرفون العربون {amount} قبل {day}",
+      "awaitingDate": "ننتظر المزود يأكد الموعد",
+      "dispute": "نوقف {amount} لين يتقرر الاعتراض"
+    },
+    "emptyTitle": "ما فيه مبالغ محجوزة الحين",
+    "emptyBody": "أول ما تختارون عرض لحالة، ينحجز مبلغها في نبضي ويطلع هنا."
+  },
+  "docs": {
+    "filters": {
+      "search": "دوّر برقم الفاتورة أو الحالة",
+      "provider": "المزود",
+      "allProviders": "كل المزودين",
+      "reset": "مسح الفلاتر",
+      "status": "الوضع",
+      "allStatuses": "كل الأوضاع",
+      "results": "{count, plural, =0 {ما فيه مستندات} one {مستند واحد} two {مستندين} few {# مستندات} many {# مستند} other {# مستند}}"
+    },
+    "columns": {
+      "document": "المستند",
+      "provider": "المزود",
+      "date": "التاريخ",
+      "status": "الوضع",
+      "amount": "المبلغ",
+      "actions": "إجراءات"
+    },
+    "caption": "الفواتير والإيصالات",
+    "titles": {
+      "taxInvoice": "فاتورة نهائية · {id}",
+      "deposit": "إيصال عربون · {id}",
+      "final": "إيصال نهائي · {id}",
+      "extrasRelease": "إيصال الإضافات · {id}",
+      "receipt": "إيصال · {id}"
+    },
+    "meta": {
+      "taxInvoice": "فاتورة ضريبية",
+      "receipt": "إيصال من نبضي"
+    },
+    "menu": {
+      "trigger": "خيارات {id}",
+      "open": "افتح",
+      "download": "نزّل",
+      "openCase": "افتح الحالة"
+    },
+    "empty": {
+      "filteredTitle": "ما لقينا مستندات بهالفلاتر",
+      "filteredBody": "غيّروا البحث أو امسحوا الفلاتر عشان تشوفون كل المستندات.",
+      "title": "ما فيه فواتير ولا إيصالات للحين",
+      "body": "توصل هنا فواتير المزودين وإيصالات نبضي أول ما ينصرف شي."
+    }
+  },
+  "statements": {
+    "title": "الكشوف الشهرية",
+    "sub": "كل كشف فيه المدفوعات والمبالغ المحجوزة والفواتير للشهر.",
+    "rowTitle": "كشف {month} {year}",
+    "currentMeta": "من 1 {month} لين اليوم · يتحدّث كل يوم",
+    "pastMeta": "{count, plural, =0 {ما فيه عمليات} one {عملية وحدة} two {عمليتين} few {# عمليات} many {# عملية} other {# عملية}} · ملف PDF و Excel",
+    "current": "للحين",
+    "ready": "جاهز",
+    "download": "نزّل",
+    "downloadLabel": "نزّل كشف {month} {year}",
+    "customTitle": "كشف لفترة تحددونها",
+    "customBody": "اختاروا التاريخ وش يشمل، ونجهّزه لكم PDF أو Excel.",
+    "request": "اطلب كشف",
+    "monthlyTitle": "يوصلكم كل شهر",
+    "monthlyWhen": "أول يوم من كل شهر",
+    "monthlyTo": "ل{names}",
+    "and": " و",
+    "finance": "{name} (المالية)"
+  },
+  "detail": {
+    "close": "سكّر",
+    "downloadReceipt": "نزّل الإيصال",
+    "descOut": "دفعة من الحجز في نبضي ل{provider}.",
+    "descIn": "تحويل من حسابكم للحجز في نبضي.",
+    "descAwaiting": "تحويل منكم للحجز في نبضي، ما وصل للحين.",
+    "amount": "المبلغ",
+    "from": "من",
+    "to": "إلى",
+    "date": "التاريخ",
+    "dateTime": "{date} · {time}",
+    "reference": "المرجع",
+    "approvedBy": "وافق عليها",
+    "status": "الوضع",
+    "hold": "الحجز في نبضي",
+    "yourAccount": "حسابكم · {bank}",
+    "transferTitle": "حوّلوا {amount} لحساب نبضي",
+    "bank": "البنك",
+    "iban": "الآيبان",
+    "transferRef": "المرجع"
+  },
+  "export": {
+    "title": "صدّروا كشف حساب",
+    "desc": "نجهّزه لكم الحين وينزل على جهازكم.",
+    "from": "من",
+    "to": "إلى",
+    "include": "وش يشمل؟",
+    "includes": {
+      "payments": "المدفوعات",
+      "held": "المبالغ المحجوزة",
+      "invoices": "الفواتير والإيصالات"
+    },
+    "format": "الصيغة",
+    "pdf": "ملف PDF",
+    "pdfDesc": "للطباعة والأرشيف",
+    "excel": "ملف Excel",
+    "excelDesc": "للمحاسب، كل عملية في سطر",
+    "cancel": "إلغاء",
+    "submit": "صدّر",
+    "rangeError": "تاريخ البداية لازم يكون قبل تاريخ النهاية.",
+    "includeError": "اختاروا شي واحد على الأقل."
+  },
+  "file": {
+    "title": "كشف حساب {range}",
+    "monthTitle": "كشف {month} {year}",
+    "range": "من {from} لين {to}",
+    "subtitle": "{charity} · طلع {date}",
+    "footer": "{charity} · كشف من نبضي · {date}",
+    "summary": "الملخص",
+    "period": "الفترة",
+    "gregorian": "بالميلادي",
+    "transactions": "عدد العمليات",
+    "in": "وصل للحجز منكم",
+    "out": "انصرف للمزودين",
+    "heldNow": "باقي محجوز اليوم",
+    "payments": "المدفوعات",
+    "held": "المبالغ المحجوزة",
+    "heldValue": "{held} من {full}",
+    "invoices": "الفواتير والإيصالات",
+    "none": "ما فيه شي في هالفترة.",
+    "archiveNote": "العمليات الأقدم من سجلات نبضي داخلة في الأرقام فوق، وتفاصيلها تحت للعمليات المسجلة في البوابة.",
+    "csv": {
+      "date": "التاريخ",
+      "gregorian": "بالميلادي",
+      "reference": "المرجع",
+      "type": "النوع",
+      "case": "الحالة",
+      "provider": "المزود",
+      "direction": "الاتجاه",
+      "status": "الوضع",
+      "amount": "المبلغ (ر.س)",
+      "full": "المبلغ الكامل (ر.س)",
+      "paid": "انصرف (ر.س)",
+      "held": "باقي محجوز (ر.س)"
+    }
+  },
+  "toasts": {
+    "exported": {
+      "title": "جهّزنا الكشف",
+      "body": "من {from} لين {to}، نزل على جهازكم."
+    },
+    "downloaded": {
+      "title": "نزل الملف",
+      "body": "تلقونه في مجلد التنزيلات بجهازكم."
+    },
+    "failed": {
+      "title": "ما قدرنا ننزّل الملف",
+      "body": "جرّبوا مرة ثانية بعد شوي."
+    }
+  }
+}

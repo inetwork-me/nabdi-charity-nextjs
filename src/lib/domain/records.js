@@ -1,4 +1,6 @@
 // Record lookups shared by the pages (ids from the pathname, so records created in the browser work too).
+import { findDocument } from './bills'
+
 export const findCase = (s, id) => s.data.cases.find((c) => c.id === id) ?? null
 export const findOffer = (s, id) => s.data.offers.find((o) => o.id === id) ?? null
 export const findBeneficiary = (s, id) => s.data.beneficiaries.find((b) => b.id === id) ?? null
@@ -23,7 +25,7 @@ export function recordExists(s, path, params) {
     case '/beneficiaries/:id/edit':
       return Boolean(findBeneficiary(s, params.id))
     case '/payments/invoices/:id':
-      return Boolean(findInvoice(s, params.id))
+      return Boolean(findDocument(s, params.id)) // receipts derived from payouts too
     case '/team/users/:id':
       return Boolean(findUser(s, params.id))
     case '/settings/:section':

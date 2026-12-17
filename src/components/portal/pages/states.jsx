@@ -73,6 +73,19 @@ export function ModuleEmpty({ moduleKey, className }) {
   )
 }
 
+/**
+ * No access (not drawn, review #4): a page whose ability the user lacks (e.g. Payments without `seePayments`). Same
+ * state card + DS Empty with the lock icon; copy from `<ns>.noAccess.{title,body}`. The caller hides the page actions.
+ */
+export function NoAccess({ ns }) {
+  const t = useTranslations(ns)
+  return (
+    <StateCard>
+      <Empty role="status" icon="lock" title={t('noAccess.title')} description={t('noAccess.body')} data-testid="no-access" />
+    </StateCard>
+  )
+}
+
 /** The designed Error state (§3) with the destructive-soft circle. onRetry = error.jsx `retry`. */
 export function ModuleError({ moduleKey, onRetry }) {
   const mod = MODULES[moduleKey]

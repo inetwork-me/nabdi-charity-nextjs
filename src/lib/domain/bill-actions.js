@@ -21,10 +21,21 @@ export function sendToFinance(invoiceId) {
   return out
 }
 
-/** A bills file was generated and downloaded (invoice / receipt / monthly statement / print copy). Logged only. */
+/** Can the signed-in user see / download bills files (seePayments: admin · finance · viewer)? */
+export const canSeeBills = (s) => userCan(s, 'seePayments')
+
+/**
+ * A bills file was generated and downloaded (invoice / receipt / monthly statement / print copy). Logged only.
+ * → { ok } | { ok: false, reason: 'role' } (seePayments).
+ */
 export function logBillFile(file) {
-  write((s) => void logEvent(s, { type: 'billFile', file, by: s.session.userId }))
-  return { ok: true }
+  let out
+  write((s) => {
+    if (!canSeeBills(s)) return void (out = { ok: false, reason: 'role' })
+    logEvent(s, { type: 'billFile', file, by: s.session.userId })
+    out = { ok: true }
+  })
+  return out
 }
 
 /** A custom statement export ({ from, to, include, format }). → { ok } | { ok: false, reason: 'role' | 'empty' | 'range' } */

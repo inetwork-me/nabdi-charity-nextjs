@@ -33,9 +33,13 @@ export const offers = [
     distanceKm: 8,
     items: items(3200, 2100, 2400, 600, 600),
     lens: tx('ممتازة أحادية البؤرة', 'Premium monofocal'),
+    lensShort: tx('ممتازة', 'premium'), // Nabdi summary wording (B 2015:2106)
     followUps: 3,
     stay: 'day',
     note: tx('نجري العملية بالموجات فوق الصوتية، والمستفيدة ترجع بيتها نفس اليوم.', 'We use phacoemulsification, and she goes home the same day.'),
+    // «يشمل وما يشمل» (B 2015:3202): as drawn. The extras-cap line is built from the cap, not stored.
+    includes: [tx('الجراح والتخدير وغرفة العمليات', 'Surgeon, anaesthesia and theatre'), tx('عدسة ممتازة أحادية البؤرة', 'Premium monofocal lens'), tx('الفحوصات قبل العملية و3 زيارات متابعة', 'Pre-op tests and 3 follow-up visits')],
+    excludes: [tx('النظارة بعد العملية', 'Glasses after surgery')],
   },
   {
     id: 'OF-0321-baseera',
@@ -48,9 +52,13 @@ export const offers = [
     distanceKm: 14,
     items: items(3000, 2300, 2900, 550, 600),
     lens: tx('توريك تصحّح الاستجماتيزم', 'Toric, corrects astigmatism'),
+    lensShort: tx('توريك تصحّح الاستجماتيزم', 'toric (corrects astigmatism)'),
     followUps: 2,
     stay: 'day',
     note: tx('عدسة التوريك تقلّل حاجتها للنظارة، لأن التقرير فيه استجماتيزم بسيط.', 'The toric lens reduces her need for glasses, as the report shows mild astigmatism.'),
+    // Not drawn (only Al-Ruya's detail is): written in the same pattern from this offer's items.
+    includes: [tx('الجراح والتخدير وغرفة العمليات', 'Surgeon, anaesthesia and theatre'), tx('عدسة توريك تصحّح الاستجماتيزم', 'Toric lens that corrects astigmatism'), tx('الفحوصات قبل العملية وزيارتين متابعة', 'Pre-op tests and 2 follow-up visits')],
+    excludes: [tx('النظارة بعد العملية', 'Glasses after surgery')],
   },
   {
     id: 'OF-0321-nahar',
@@ -63,9 +71,12 @@ export const offers = [
     distanceKm: 5,
     items: items(2800, 2250, 1500, 800, 600),
     lens: tx('أساسية أحادية البؤرة', 'Standard monofocal'),
+    lensShort: tx('أساسية', 'standard'),
     followUps: 1,
     stay: 'day',
     note: tx('الزيارات الزيادة بعد الأولى بـ 200 ر.س للزيارة.', 'Extra visits after the first are SAR 200 each.'),
+    includes: [tx('الجراح والتخدير وغرفة العمليات', 'Surgeon, anaesthesia and theatre'), tx('عدسة أساسية أحادية البؤرة', 'Standard monofocal lens'), tx('الفحوصات قبل العملية وزيارة متابعة وحدة', 'Pre-op tests and 1 follow-up visit')],
+    excludes: [tx('النظارة بعد العملية', 'Glasses after surgery'), tx('زيارات المتابعة بعد الأولى', 'Follow-up visits after the first')],
   },
 
   // CH-0322: with the committee

@@ -2,9 +2,9 @@
 import { tx } from './h'
 
 export const providers = [
-  { id: 'P-RUYA', name: tx('مستشفى عيون الرؤية التخصصي', 'Al-Ruya Eye Specialist Hospital'), short: tx('عيون الرؤية', 'Al-Ruya'), rating: 4.8, reviews: 212, city: tx('الرياض', 'Riyadh'), district: tx('الملقا', 'Al-Malqa'), phone: '011 482 9100', contact: tx('ريم الزهراني', 'Reem Al-Zahrani'), sinceHijriYear: 1446 },
-  { id: 'P-BASEERA', name: tx('مركز بصيرة لطب العيون', 'Baseera Eye Centre'), short: tx('بصيرة', 'Baseera'), rating: 4.6, reviews: 148, city: tx('الرياض', 'Riyadh') },
-  { id: 'P-NAHAR', name: tx('مستشفى النهار العام', 'Al-Nahar General Hospital'), short: tx('النهار', 'Al-Nahar'), rating: 4.2, reviews: 96, city: tx('الرياض', 'Riyadh') },
+  { id: 'P-RUYA', name: tx('مستشفى عيون الرؤية التخصصي', 'Al-Ruya Eye Specialist Hospital'), short: tx('عيون الرؤية', 'Al-Ruya'), rating: 4.8, reviews: 212, city: tx('الرياض', 'Riyadh'), district: tx('الملقا', 'Al-Malqa'), phone: '011 482 9100', contact: tx('ريم الزهراني', 'Reem Al-Zahrani'), sinceHijriYear: 1446, completedBefore: 2 },
+  { id: 'P-BASEERA', name: tx('مركز بصيرة لطب العيون', 'Baseera Eye Centre'), short: tx('بصيرة', 'Baseera'), rating: 4.6, reviews: 148, city: tx('الرياض', 'Riyadh'), sinceHijriYear: 1447 },
+  { id: 'P-NAHAR', name: tx('مستشفى النهار العام', 'Al-Nahar General Hospital'), short: tx('النهار', 'Al-Nahar'), rating: 4.2, reviews: 96, city: tx('الرياض', 'Riyadh'), sinceHijriYear: 1445 },
   { id: 'P-WATEEN', name: tx('مركز وتين للقلب', 'Wateen Heart Centre'), short: tx('وتين', 'Wateen'), rating: 4.7, reviews: 180, city: tx('الرياض', 'Riyadh') },
   { id: 'P-SAMA', name: tx('مستشفى سما الطبي', 'Sama Medical Hospital'), short: tx('سما', 'Sama'), rating: 4.4, reviews: 131, city: tx('الرياض', 'Riyadh') },
   { id: 'P-RAWA', name: tx('مستشفى رواء التخصصي', 'Rawa Specialist Hospital'), short: tx('رواء', 'Rawa'), rating: 4.6, reviews: 301, city: tx('الرياض', 'Riyadh'), district: tx('الصحافة', 'Al-Sahafa'), phone: '011 506 3300', contact: tx('د. منصور الحربي', 'Dr Mansour Al-Harbi'), vatNo: '310987654300003' },

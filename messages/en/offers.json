@@ -25,5 +25,36 @@
   "error": {
     "title": "We couldn’t load the offers",
     "body": "Check your connection and try again. The offers are safe and sealed with Nabdi."
-  }
+  },
+  "summary": {
+    "price": "Lowest price: {low} at {lowTotal}. Highest: {high} at {highTotal}. {diff} apart.",
+    "priceTwo": "{low} is {diff} less ({lowAmount} vs {highAmount}).",
+    "date": "Earliest date: {early} on {earlyDate}. Latest: {late} on {lateDate}.",
+    "dateSame": "Every offer is on {earlyDate}.",
+    "dateTwo": "{early} is {days, plural, one {# day} other {# days}} sooner ({earlyDate} vs {lateDate}).",
+    "lens": "Lenses differ: {list}.",
+    "lensItem": "{provider} {lens}",
+    "followUps": "Follow-up: {list}.",
+    "followUpItem": "{provider} {n, plural, one {# visit} other {# visits}}",
+    "stayItem": "{provider} {stay, select, night {includes one night’s stay after the procedure} day {is day surgery} other {has no overnight stay}}",
+    "stay": "{list}.",
+    "budgetAll": "All offers are within your estimated budget of {budget}.",
+    "budgetOver": "{list} above your estimated budget of {budget}.",
+    "sep": ", ",
+    "sepLast": "; "
+  },
+  "chooseBlocked": {
+    "voting": "You can’t choose an offer until voting ends.",
+    "committeeRequired": "This offer is over SAR 50,000: send it to the committee before you choose.",
+    "notApproved": "The committee approved another offer.",
+    "notDeciding": "The offers haven’t opened yet."
+  },
+  "stayLabel": {
+    "day": "Day surgery",
+    "night": "One night after the procedure",
+    "none": "No overnight stay"
+  },
+  "visits": "{n, plural, one {# visit} other {# visits}}",
+  "offersCount": "{n, plural, one {# offer} other {# offers}}",
+  "sealedCount": "{n, plural, one {# sealed offer} other {# sealed offers}}"
 }

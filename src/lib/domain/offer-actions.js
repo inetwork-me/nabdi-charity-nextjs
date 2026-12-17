@@ -1,0 +1,149 @@
+// Offer actions (Wave 4, brief §6c; docs/WAVE4_OFFERS_MAP.md §4). Browser only: every action writes the store and
+// refuses a case that isn't in the right state (the UI guards too, but these are the contract later waves call).
+//   sendToCommittee · castVote · chooseOffer (reveal: the beneficiary's details go to THIS provider only; the other
+//   offers close; hold funding) · noneSuit (reopen with a new deadline | cancel; the reason stays private) ·
+//   openDueOffers (sealed → open after the deadline or when every invited provider replied).
+import { write, logEvent } from '@/lib/store/store'
+import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
+import { committeeView, canChooseOffer, shouldOpen } from './offers'
+import { providersFor } from './case-actions'
+
+const nowIso = () => DEMO_NOW
+const findCase = (s, id) => s.data.cases.find((c) => c.id === id) ?? null
+const nextTxId = (s) => {
+  const max = Math.max(0, ...s.data.transactions.map((t) => Number(/^TR-48-(\d+)$/.exec(t.id)?.[1] ?? 0)))
+  return `TR-48-${max + 1}`
+}
+
+/** Send the opened offers to the committee. → { ok } | { ok: false, reason: 'notDeciding' | 'noMembers' | 'badDeadline' } */
+export function sendToCommittee(caseId, { memberIds, closesAt, note = '' } = {}) {
+  let out
+  write((s) => {
+    const c = findCase(s, caseId)
+    if (!c || c.status !== 'deciding') return void (out = { ok: false, reason: 'notDeciding' })
+    const sender = s.session.userId
+    const members = [...new Set([...(memberIds ?? s.data.charity.committee?.memberIds ?? []), sender])]
+    if (members.length < 2) return void (out = { ok: false, reason: 'noMembers' })
+    if (!closesAt || closesAt <= DEMO_TODAY) return void (out = { ok: false, reason: 'badDeadline' })
+    c.status = 'committee'
+    c.committee = { sentAt: nowIso(), sentBy: sender, closesAt: `${closesAt}T${nowIso().slice(11)}`, memberIds: members, note: note || null }
+    c.log = [...(c.log ?? []), { type: 'sentToCommittee', at: nowIso(), by: sender, members: members.length }]
+    s.data.votes = s.data.votes.filter((v) => v.caseId !== caseId)
+    logEvent(s, { type: 'sentToCommittee', caseId })
+    out = { ok: true }
+  })
+  return out
+}
+
+/**
+ * Cast (or change) the signed-in member's vote. offerId null = «ما يناسبنا أي عرض».
+ * → { ok, outcome } | { ok: false, reason: 'notVoting' | 'notMember' | 'closed' }
+ */
+export function castVote(caseId, offerId, comment = '') {
+  let out
+  write((s) => {
+    const c = findCase(s, caseId)
+    if (!c || c.status !== 'committee') return void (out = { ok: false, reason: 'notVoting' })
+    const me = s.session.userId
+    const members = c.committee?.memberIds ?? s.data.charity.committee?.memberIds ?? []
+    if (!members.includes(me)) return void (out = { ok: false, reason: 'notMember' })
+    const before = committeeView(s, c)
+    if (before.outcome.status !== 'open') return void (out = { ok: false, reason: 'closed' })
+    const text = comment ? { ar: comment, en: comment } : null
+    s.data.votes = [...s.data.votes.filter((v) => !(v.caseId === caseId && v.userId === me)), { caseId, userId: me, offerId: offerId ?? null, at: nowIso(), comment: text }]
+    const after = committeeView(s, c)
+    c.log = [...(c.log ?? []), { type: 'voted', at: nowIso(), by: me }]
+    if (after.outcome.status !== 'open') {
+      c.committee = { ...c.committee, closedAt: nowIso(), result: after.outcome.status, approvedOfferId: after.outcome.offerId ?? null }
+      c.log.push({ type: after.outcome.status === 'approved' ? 'committeeApproved' : 'committeeNoMajority', at: nowIso(), offerId: after.outcome.offerId ?? null })
+    }
+    logEvent(s, { type: 'voted', caseId })
+    out = { ok: true, outcome: after.outcome, tally: after.tally, voted: after.voted, size: after.size }
+  })
+  return out
+}
+
+/**
+ * Choose an offer. The beneficiary's name, mobile and ID are revealed to THIS provider only (`revealedTo`); every
+ * other open offer closes (`notChosen`) and its provider is told. With the hold on, the full total is funded into the
+ * Nabdi hold (TR-48-…); the deposit is released only after the provider confirms the date (Wave 5).
+ * → { ok } | { ok: false, reason } (see canChooseOffer)
+ */
+export function chooseOffer(caseId, offerId) {
+  let out
+  write((s) => {
+    const c = findCase(s, caseId)
+    const o = s.data.offers.find((x) => x.id === offerId && x.caseId === caseId)
+    const check = canChooseOffer(s, c, o)
+    if (!check.ok) return void (out = check)
+    for (const x of s.data.offers) if (x.caseId === caseId && x.status === 'open') x.status = x.id === offerId ? 'chosen' : 'notChosen'
+    o.chosenOn = DEMO_TODAY
+    Object.assign(c, {
+      status: 'awaitingDeposit',
+      providerId: o.providerId,
+      offerId: o.id,
+      total: o.total,
+      chosenOn: DEMO_TODAY,
+      chosenBy: s.session.userId,
+      viaCommittee: Boolean(c.committee),
+      revealedTo: o.providerId,
+      updatedOn: DEMO_TODAY,
+    })
+    if (c.hold !== false) {
+      s.data.transactions.unshift({ id: nextTxId(s), kind: 'holdFunding', caseId, providerId: o.providerId, direction: 'in', amount: o.total, status: 'received', at: nowIso() })
+    }
+    const closed = s.data.offers.filter((x) => x.caseId === caseId && x.status === 'notChosen').length
+    c.log = [...(c.log ?? []), { type: 'chosen', at: nowIso(), by: s.session.userId, offerId, closed }]
+    logEvent(s, { type: 'offerChosen', caseId, offerId })
+    out = { ok: true }
+  })
+  return out
+}
+
+/**
+ * None suit us (B 2017:5829). mode 'reopen' → the opened offers close, the case goes out again (sealed) to more
+ * providers with a new deadline; 'cancel' → cancelled (Drafts & cancelled). The reason is the charity's only.
+ * → { ok } | { ok: false, reason: 'notDeciding' | 'badDeadline' }
+ */
+export function noneSuit(caseId, { mode, deadline, reason = '' }) {
+  let out
+  write((s) => {
+    const c = findCase(s, caseId)
+    if (!c || !['deciding', 'committee'].includes(c.status)) return void (out = { ok: false, reason: 'notDeciding' })
+    if (mode === 'reopen' && (!deadline || deadline <= DEMO_TODAY)) return void (out = { ok: false, reason: 'badDeadline' })
+    const closed = s.data.offers.filter((o) => o.caseId === caseId && o.status === 'open').length
+    for (const o of s.data.offers) if (o.caseId === caseId && o.status === 'open') o.status = 'closed'
+    s.data.votes = s.data.votes.filter((v) => v.caseId !== caseId)
+    const priv = reason ? { ar: reason, en: reason } : null
+    if (mode === 'reopen') {
+      // "to more providers": the specialty's network in the city plus the nearby cities' (demo: the Riyadh count + 2).
+      const sent = providersFor(s, c.specialty, c.city) + 2
+      Object.assign(c, { status: 'receiving', deadline, publishedAt: nowIso(), sentAt: nowIso(), sentToProviders: sent, reopenedOn: DEMO_TODAY, offersOpenedOn: null, committee: null, privateReason: priv, updatedOn: DEMO_TODAY })
+      c.log = [...(c.log ?? []), { type: 'reopened', at: nowIso(), by: s.session.userId, closed, to: deadline }, { type: 'sent', at: nowIso(), count: sent }]
+    } else {
+      Object.assign(c, { status: 'cancelled', cancelledOn: DEMO_TODAY, committee: null, privateReason: priv, updatedOn: DEMO_TODAY })
+      c.log = [...(c.log ?? []), { type: 'cancelled', at: nowIso(), by: s.session.userId, deleted: 0, closed }]
+    }
+    logEvent(s, { type: mode === 'reopen' ? 'caseReopened' : 'caseCancelled', caseId })
+    out = { ok: true }
+  })
+  return out
+}
+
+/** Open every case whose sealed offers are due (after the deadline / all replied). Returns the opened case ids. */
+export function openDueOffers(nowIso_ = DEMO_NOW) {
+  const opened = []
+  write((s) => {
+    for (const c of s.data.cases) {
+      if (!shouldOpen(c, s.data.offers, nowIso_)) continue
+      // An offer opens with its provider and price; a sealed record without them (seed CH-0318) can't open yet.
+      if (s.data.offers.some((o) => o.caseId === c.id && o.status === 'sealed' && (!o.providerId || o.total == null))) continue
+      for (const o of s.data.offers) if (o.caseId === c.id && o.status === 'sealed' && o.providerId) o.status = 'open'
+      c.status = 'deciding'
+      c.offersOpenedOn = nowIso_.slice(0, 10)
+      c.log = [...(c.log ?? []), { type: 'offersOpened', at: nowIso_ }]
+      opened.push(c.id)
+    }
+  })
+  return opened
+}

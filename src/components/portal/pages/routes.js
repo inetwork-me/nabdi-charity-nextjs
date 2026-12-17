@@ -97,6 +97,15 @@ const A = {
   noneSuit: { label: 'actions.noneSuit', icon: 'close-circle', ability: 'chooseProvider' },
 }
 
+/** Action specs for views whose actions depend on state (use with <RouteTop actionSpecs>). ns = 'offers'. */
+export const OFFER_ACTIONS = {
+  compare: { label: 'actions.compare', icon: 'arrow-swap-horizontal', href: '/cases/:id/compare', ability: 'viewOffers' },
+  sendToCommittee: A.sendToCommittee,
+  noneSuit: A.noneSuit,
+  choose: { label: 'actions.choose', icon: 'tick-circle', ability: 'chooseProvider' },
+  vote: { label: 'actions.vote', icon: 'tick-square', ability: 'vote' },
+}
+
 export const ROUTES = [
   // Dashboard (A 28:5616): greeting row instead of tabs; crumb «الرئيسية» only.
   {

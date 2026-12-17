@@ -99,6 +99,7 @@ export const cases = [
     total: sar(62400),
     chosenOn: h(JUM2, 20),
     viaCommittee: true,
+    committeeDecision: { result: 'approved', votes: 4, of: 4 }, // «اعتمدته اللجنة 4 من 4» (B 2015:1060)
     dates: { surgery: h(JUM2, 28), discharged: h(RAJAB, 1), invoice: h(RAJAB, 2) },
     invoiceId: 'INV-RW-1448-0912',
   },

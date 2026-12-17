@@ -18,6 +18,7 @@ const u = (id, ar, en, iniAr, iniEn, role, committee, title, extra = {}) => ({
 
 export const users = [
   u('U-01', 'نورة القحطاني', 'Noura Al-Qahtani', 'نق', 'NQ', 'admin', true, tx('مديرة الجمعية', 'Charity admin'), {
+    committeeTitle: tx('مديرة الجمعية', 'Charity admin'), // as drawn on the committee (B 2016:4359)
     email: 'noura@wasl.org.sa',
     mobile: '0551 234 876',
     lastSignIn: ht(RAJAB, 6, '16:30'),
@@ -31,16 +32,19 @@ export const users = [
     twoStep: true,
   }),
   u('U-03', 'فهد العتيبي', 'Fahad Al-Otaibi', 'فع', 'FO', 'caseManager', true, tx('مسؤول حالات', 'Case manager'), {
+    committeeTitle: tx('عضو اللجنة', 'Committee member'), // as drawn on the committee (B 2016:4359)
     email: 'fahad@wasl.org.sa',
     lastSignIn: ht(RAJAB, 5, '18:20'),
     twoStep: true,
   }),
   u('U-04', 'سارة المطيري', 'Sarah Al-Mutairi', 'سم', 'SM', 'finance', true, tx('مسؤولة مالية', 'Finance officer'), {
+    committeeTitle: tx('المسؤولة المالية', 'Finance officer'), // as drawn on the committee (B 2016:4359)
     email: 'sarah@wasl.org.sa',
     lastSignIn: ht(RAJAB, 6, '08:15'),
     twoStep: true,
   }),
   u('U-05', 'عبدالرحمن الشهري', 'Abdulrahman Al-Shehri', 'عش', 'AS', null, true, tx('عضو اللجنة', 'Committee member'), {
+    committeeTitle: tx('عضو اللجنة', 'Committee member'), // as drawn on the committee (B 2016:4359)
     email: 'abdulrahman@wasl.org.sa',
     lastSignIn: ht(RAJAB, 3, '12:00'),
     twoStep: true,

@@ -25,5 +25,36 @@
   "error": {
     "title": "ما قدرنا نجيب العروض",
     "body": "تأكدوا من الاتصال وجرّبوا مرة ثانية. العروض محفوظة ومغلقة عند نبضي."
-  }
+  },
+  "summary": {
+    "price": "الأقل سعر {low} بـ {lowTotal}، والأعلى {high} بـ {highTotal}. الفرق {diff}.",
+    "priceTwo": "{low} أقل بـ {diff} ({lowAmount} مقابل {highAmount}).",
+    "date": "أقرب موعد عند {early} {earlyDate}، وأبعد موعد عند {late} {lateDate}.",
+    "dateSame": "كل العروض موعدها {earlyDate}.",
+    "dateTwo": "{early} أقرب بـ {days, plural, one {يوم} two {يومين} few {# أيام} other {# يوم}} ({earlyDate} مقابل {lateDate}).",
+    "lens": "العدسة تختلف: {list}.",
+    "lensItem": "{provider} {lens}",
+    "followUps": "المتابعة: {list}.",
+    "followUpItem": "{provider} {n, plural, one {زيارة وحدة} two {زيارتين} few {# زيارات} other {# زيارة}}",
+    "stayItem": "{provider} {stay, select, night {فيها ليلة تنويم بعد الإجراء} day {يوم واحد بدون تنويم} other {بدون تنويم}}",
+    "stay": "{list}.",
+    "budgetAll": "كل العروض داخل ميزانيتكم التقديرية {budget}.",
+    "budgetOver": "{list} فوق ميزانيتكم التقديرية {budget}.",
+    "sep": "، ",
+    "sepLast": "، و"
+  },
+  "chooseBlocked": {
+    "voting": "ما تقدرون تختارون عرض قبل ما يخلص التصويت.",
+    "committeeRequired": "العرض فوق 50,000 ر.س، أرسلوه للجنة قبل ما تختارون.",
+    "notApproved": "اللجنة اعتمدت عرض ثاني.",
+    "notDeciding": "العروض ما انفتحت للحين."
+  },
+  "stayLabel": {
+    "day": "يوم واحد بدون تنويم",
+    "night": "ليلة تنويم بعد الإجراء",
+    "none": "بدون تنويم"
+  },
+  "visits": "{n, plural, one {زيارة وحدة} two {زيارتين} few {# زيارات} other {# زيارة}}",
+  "offersCount": "{n, plural, one {عرض واحد} two {2 عروض} few {# عروض} other {# عرض}}",
+  "sealedCount": "{n, plural, one {عرض مغلق} two {عرضين مغلقين} few {# عروض مغلقة} other {# عرض مغلق}}"
 }

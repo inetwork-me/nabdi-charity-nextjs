@@ -133,11 +133,22 @@ export function applyActionOverrides(actions, overrides) {
  * The page top. noActions: states that drop the page action (Payments / Notifications Empty, Dashboard Loading).
  * actionOverrides: see applyActionOverrides (module pages wire their dialogs here).
  */
-export function RouteTop({ crumbLabels, noActions = false, greeting, actionOverrides }) {
+export function RouteTop({ crumbLabels, noActions = false, greeting, actionOverrides, actionSpecs }) {
   const top = useRouteTop({ crumbLabels })
+  const resolveSpec = useResolveAction(actionSpecs?.ns ?? top?.ns ?? 'common')
   if (!top) return null
   const { route, params, ns, crumbs, tabLabel } = top
-  const actions = noActions ? undefined : applyActionOverrides(top.actions, actionOverrides)
+  // actionSpecs ({ ns?, export?, secondary?, primary?, moreOnly? }, same shape as routes.js actions) replaces the
+  // route's action set for this view, e.g. the case page's opened Offers tab (Compare · Send · None suit us).
+  const base = actionSpecs
+    ? {
+        export: actionSpecs.export && withExportIcon(resolveSpec(actionSpecs.export, params)),
+        secondary: resolveSpec(actionSpecs.secondary, params),
+        primary: resolveSpec(actionSpecs.primary, params),
+        moreOnly: actionSpecs.moreOnly,
+      }
+    : top.actions
+  const actions = noActions ? undefined : applyActionOverrides(base, actionOverrides)
   if (route.module === 'dashboard') {
     return (
       <>

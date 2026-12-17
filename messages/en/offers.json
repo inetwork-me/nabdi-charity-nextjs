@@ -41,7 +41,7 @@
     "budgetAll": "All offers are within your estimated budget of {budget}.",
     "budgetOver": "{list} above your estimated budget of {budget}.",
     "sep": ", ",
-    "sepLast": "; "
+    "sepLast": ", "
   },
   "chooseBlocked": {
     "voting": "You can’t choose an offer until voting ends.",

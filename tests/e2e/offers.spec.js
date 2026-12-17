@@ -38,7 +38,7 @@ test('pending offers: stats and groups come from the store', async ({ page }) =>
   expect(errors).toEqual([])
 })
 
-test('opened offers tab: summary is facts only, three offer cards, no beneficiary name', async ({ page }) => {
+test('opened offers tab: summary is facts only, three offer cards, no beneficiary name', async ({ page }, info) => {
   const errors = watchErrors(page)
   await page.goto('ar/cases/CH-0321/?tab=offers')
   const main = page.locator('main')
@@ -49,7 +49,8 @@ test('opened offers tab: summary is facts only, three offer cards, no beneficiar
   await expect(main).not.toContainText('هيلة')
   await expect(main).not.toContainText(/أفضل|ننصح|نرشّح/)
   // The crumb and the sidebar sit under «عروض بانتظار القرار» (B 2015:2106).
-  await expect(page.locator('header nav[aria-label] li').nth(1)).toContainText('عروض بانتظار القرار')
+  await expect(page.getByRole('navigation', { name: 'breadcrumb' })).toContainText('عروض بانتظار القرار')
+  if (desktop(info)) await expect(page.getByRole('link', { name: /عروض بانتظار القرار/ }).first()).toHaveAttribute('aria-current', 'page')
   expect(errors).toEqual([])
 })
 
@@ -134,12 +135,16 @@ test('send CH-0321 to the committee → With committee tab, choose blocked', asy
   const s = await state(page)
   expect(s.data.cases.find((x) => x.id === 'CH-0321').status).toBe('committee')
   await page.goto('ar/cases/CH-0321/?tab=offers')
-  await expect(page.getByRole('button', { name: 'اختر العرض', exact: true }).first()).toBeDisabled()
+  await expect(page.getByRole('button', { name: /^اختر العرض: / }).first()).toBeDisabled()
 })
 
-test('none suit us → reopen with a new deadline', async ({ page }) => {
+test('none suit us → reopen with a new deadline', async ({ page }, info) => {
   await page.goto('ar/cases/CH-0321/compare/')
-  await page.getByRole('button', { name: 'ما ناسبنا أي عرض' }).first().click()
+  if (desktop(info)) await page.getByRole('button', { name: 'ما ناسبنا أي عرض' }).first().click()
+  else {
+    await page.getByRole('button', { name: 'المزيد', exact: true }).last().click()
+    await page.getByRole('menuitem', { name: 'ما ناسبنا أي عرض' }).click()
+  }
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('ما ناسبكم أي عرض؟')
   await dialog.getByRole('button', { name: 'أكّد' }).click()
@@ -150,5 +155,5 @@ test('none suit us → reopen with a new deadline', async ({ page }) => {
 
 test('viewer: choose and send are disabled', async ({ page }) => {
   await page.goto('ar/cases/CH-0321/?tab=offers&as=viewer')
-  await expect(page.getByRole('button', { name: 'اختر العرض', exact: true }).first()).toBeDisabled()
+  await expect(page.getByRole('button', { name: /^اختر العرض: / }).first()).toBeDisabled()
 })

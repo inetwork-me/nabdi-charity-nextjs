@@ -1,1 +1,84 @@
-{}
+{
+  "form": {
+    "groups": {
+      "personal": "Personal details",
+      "contact": "Contact",
+      "address": "Address",
+      "social": "Social assessment",
+      "socialDesc": "Internal to the charity. Never shared with providers."
+    },
+    "fields": {
+      "fullName": "Full name",
+      "nationalId": "National ID or Iqama",
+      "dob": "Date of birth",
+      "dobHint": "{date} · {age} years",
+      "sex": "Sex",
+      "nationality": "Nationality",
+      "mobile": "Mobile",
+      "prefers": "Preferred channel",
+      "alt": "Alternative contact (optional)",
+      "altPlaceholder": "e.g. Her son Turki · 05xx xxx xxx",
+      "city": "City",
+      "cityPlaceholder": "Choose a city",
+      "district": "District",
+      "districtPlaceholder": "Choose a district",
+      "address": "Short national address",
+      "income": "Monthly household income",
+      "household": "Household size",
+      "insurance": "Health insurance",
+      "insurancePlaceholder": "Choose"
+    },
+    "options": {
+      "sex": {
+        "m": "Male",
+        "f": "Female"
+      },
+      "nationality": {
+        "saudi": "Saudi",
+        "other": "Non-Saudi"
+      },
+      "prefers": {
+        "whatsappSms": "WhatsApp, then SMS",
+        "smsWhatsapp": "SMS, then WhatsApp",
+        "sms": "SMS",
+        "whatsapp": "WhatsApp"
+      },
+      "insurance": {
+        "none": "No insurance",
+        "has": "Has insurance"
+      }
+    },
+    "consent": "The beneficiary agrees we keep their data and share it only with the provider we choose for their case",
+    "consentHint": "Tick the beneficiary’s consent to save.",
+    "actions": {
+      "cancel": "Cancel",
+      "saveNew": "Save beneficiary",
+      "saveEdit": "Save changes"
+    },
+    "side": {
+      "title": "Why we ask",
+      "name": "Name and ID",
+      "nameDesc": "Only the chosen provider gets them, to book the date",
+      "mobile": "Mobile",
+      "mobileDesc": "We send appointments and the attendance code by SMS or WhatsApp",
+      "social": "Social assessment",
+      "socialDesc": "Internal, for the support decision"
+    },
+    "errorsAlert": "{count, plural, one {One field needs fixing} =2 {Two fields need fixing} other {# fields need fixing}}",
+    "errors": {
+      "nameRequired": "Enter the beneficiary’s full name",
+      "idFormat": "An ID has 10 digits and starts with 1 or 2",
+      "idDuplicate": "This number is already on your list",
+      "dobRequired": "Choose the date of birth",
+      "dobFuture": "The date of birth can’t be after today",
+      "mobileRequired": "We need a mobile to send appointments",
+      "mobileFormat": "A mobile has 9 digits after +966 and starts with 5",
+      "income": "Enter an amount in numbers, like 3,500",
+      "household": "Enter a number, like 4"
+    },
+    "refusal": {
+      "role": "You don’t have permission for this.",
+      "generic": "We couldn’t save. Try again shortly."
+    }
+  }
+}

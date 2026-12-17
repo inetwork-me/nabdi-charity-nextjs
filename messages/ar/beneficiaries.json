@@ -10,7 +10,9 @@
     "add": "أضف مستفيد",
     "archive": "أرشف الملف",
     "edit": "عدّل البيانات",
-    "send": "أرسل له"
+    "send": "أرسل له",
+    "sendTo": "{gender, select, female {أرسل لها} other {أرسل له}}",
+    "restore": "رجّع الملف"
   },
   "crumbs": {
     "new": "أضف مستفيد",
@@ -27,5 +29,121 @@
     "title": "ما أضفتوا مستفيدين للحين",
     "body": "أضيفوا أول مستفيد، وبعدها تقدرون تنشرون له حالة. بياناته تبقى عندكم، واسمه ما يوصل إلا للمزود اللي تختارونه.",
     "action": "أضف مستفيد"
+  },
+  "error": {
+    "title": "ما قدرنا نجيب المستفيدين",
+    "body": "تأكدوا من الاتصال وجرّبوا مرة ثانية. ملفات المستفيدين محفوظة."
+  },
+  "dash": "—",
+  "count": "{count, plural, one {مستفيد واحد} two {مستفيدين} few {# مستفيدين} other {# مستفيد}}",
+  "status": {
+    "active": "حالة نشطة",
+    "inTreatment": "في التنفيذ",
+    "none": "بدون حالة",
+    "archived": "مؤرشف"
+  },
+  "caseState": {
+    "sealed": "العروض مغلقة",
+    "waiting": "عروض تنتظركم",
+    "committee": "عند اللجنة",
+    "awaitingDeposit": "ينتظر العربون",
+    "booked": "محجوز {date}",
+    "invoice": "الفاتورة النهائية",
+    "dispute": "فيه اعتراض",
+    "completed": "اكتملت {date}",
+    "draft": "مسودة",
+    "cancelled": "ملغاة",
+    "noOffers": "ما وصلت عروض",
+    "other": "—"
+  },
+  "completedCount": "{count, plural, one {حالة مكتملة} two {حالتين مكتملة} few {# حالات مكتملة} other {# حالة مكتملة}}",
+  "noCases": "{gender, select, female {ما عندها حالات} other {ما عنده حالات}}",
+  "person": {
+    "age": "{age, plural, one {سنة وحدة} two {سنتين} few {# سنوات} other {# سنة}}",
+    "ageEn": "{age}",
+    "sex": {
+      "m": "ذكر",
+      "f": "أنثى"
+    },
+    "guardian": "{gender, select, female {وليّها {name}} other {وليّه {name}}}"
+  },
+  "archiveReasons": {
+    "insurance": "{gender, select, female {صار عندها تأمين} other {صار عنده تأمين}}",
+    "moved": "{gender, select, female {انتقلت خارج منطقة الجمعية} other {انتقل خارج منطقة الجمعية}}",
+    "stopped": "{gender, select, female {طلبت إيقاف الدعم} other {طلب إيقاف الدعم}}",
+    "other": "سبب ثاني"
+  },
+  "menu": {
+    "trigger": "خيارات {name}",
+    "open": "افتح الملف",
+    "edit": "عدّل البيانات",
+    "send": "{gender, select, female {أرسل لها} other {أرسل له}}",
+    "archive": "أرشف الملف",
+    "restore": "رجّع الملف"
+  },
+  "sendNoCase": "{gender, select, female {ما عندها حالة حالية نرسل عنها} other {ما عنده حالة حالية نرسل عنها}}",
+  "sendNoAppointment": "{gender, select, female {ما فيه موعد مؤكد نرسله لها للحين} other {ما فيه موعد مؤكد نرسله له للحين}}",
+  "archiveDialog": {
+    "title": "تأرشفون ملف {name}؟",
+    "body": "{gender, select, female {ملفها وحالاتها تبقى محفوظة، بس ما تطلع لكم لما تنشرون حالة جديدة.} other {ملفه وحالاته تبقى محفوظة، بس ما يطلع لكم لما تنشرون حالة جديدة.}}",
+    "bodyCase": "{gender, select, female {حالتها {id} تكمل عادي لين تخلص.} other {حالته {id} تكمل عادي لين تخلص.}}",
+    "reason": "سبب الأرشفة",
+    "reasonPlaceholder": "اختاروا السبب",
+    "keep": "لا، خلّه",
+    "confirm": "أرشف الملف"
+  },
+  "channelNames": {
+    "sms": "SMS",
+    "whatsapp": "واتساب",
+    "email": "الإيميل",
+    "app": "تطبيق نبضي"
+  },
+  "toasts": {
+    "saved": {
+      "title": "انحفظ المستفيد",
+      "body": "{gender, select, female {{name} صارت في قائمتكم برقم {id}‏.} other {{name} صار في قائمتكم برقم {id}‏.}}"
+    },
+    "edited": {
+      "title": "انحفظت التعديلات",
+      "body": "بيانات {name} محدّثة."
+    },
+    "sent": {
+      "title": "انرسلت الرسالة ل{name}",
+      "body": "{gender, select, female {وصلتها على {channels}.} other {وصلته على {channels}.}}",
+      "bodyPrint": "{gender, select, female {وصلتها على {channels}، والنسخة المطبوعة نزلت على جهازكم.} other {وصلته على {channels}، والنسخة المطبوعة نزلت على جهازكم.}}",
+      "printOnly": "جهّزنا النسخة المطبوعة، نزلت على جهازكم."
+    },
+    "sendFailed": "ما قدرنا نرسل",
+    "actionFailed": "ما قدرنا نكمّل",
+    "archived": {
+      "title": "انأرشف ملف {name}",
+      "body": "تلقونه في تبويب «مؤرشفون» وتقدرون ترجعونه أي وقت."
+    },
+    "restored": {
+      "title": "رجع ملف {name}",
+      "body": "{gender, select, female {رجعت لقائمتكم وتقدرون تنشرون لها حالة.} other {رجع لقائمتكم وتقدرون تنشرون له حالة.}}"
+    },
+    "exported": {
+      "title": "جهّزنا الملف",
+      "body": "{count} في ملف Excel، نزل على جهازكم."
+    },
+    "docAdded": {
+      "title": "انضاف المستند",
+      "body": "تلقونه في مستندات {name}."
+    },
+    "fileReady": "نزل الملف على جهازكم",
+    "fileFailed": "ما قدرنا ننزّل الملف"
+  },
+  "refusal": {
+    "role": "ما عندك صلاحية لهالإجراء.",
+    "noCase": "ما فيه حالة حالية نرسل عنها.",
+    "appOnly": "اختاروا قناة وحدة على الأقل غير التطبيق.",
+    "noReason": "اختاروا السبب.",
+    "notFound": "ما لقينا الملف.",
+    "archived": "الملف مؤرشف من قبل.",
+    "notArchived": "الملف مو مؤرشف.",
+    "consent": "لازم موافقة المستفيد قبل الحفظ.",
+    "invalid": "فيه حقول تحتاج تعديل.",
+    "generic": "ما قدرنا نكمّل، جرّبوا بعد شوي."
   }
 }

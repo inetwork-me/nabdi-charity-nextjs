@@ -1,5 +1,5 @@
-import { ModulePage } from '@/components/portal/pages/module-page'
+import { BeneficiaryFormPage } from '@/components/modules/beneficiaries/form/beneficiary-form'
 
 export default function Page() {
-  return <ModulePage />
+  return <BeneficiaryFormPage mode="new" />
 }

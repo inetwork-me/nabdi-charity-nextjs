@@ -1,1 +1,84 @@
-{}
+{
+  "form": {
+    "groups": {
+      "personal": "البيانات الشخصية",
+      "contact": "التواصل",
+      "address": "العنوان",
+      "social": "التقييم الاجتماعي",
+      "socialDesc": "داخلي للجمعية، ما يوصل لأي مزود."
+    },
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "nationalId": "رقم الهوية أو الإقامة",
+      "dob": "تاريخ الميلاد",
+      "dobHint": "{date} · {age, plural, one {سنة وحدة} two {سنتين} few {# سنوات} other {# سنة}}",
+      "sex": "الجنس",
+      "nationality": "الجنسية",
+      "mobile": "الجوال",
+      "prefers": "القناة المفضلة",
+      "alt": "رقم بديل (اختياري)",
+      "altPlaceholder": "مثلًا: ابنها تركي · 05xx xxx xxx",
+      "city": "المدينة",
+      "cityPlaceholder": "اختاروا المدينة",
+      "district": "الحي",
+      "districtPlaceholder": "اختاروا الحي",
+      "address": "العنوان الوطني المختصر",
+      "income": "دخل الأسرة الشهري",
+      "household": "أفراد الأسرة",
+      "insurance": "التأمين الصحي",
+      "insurancePlaceholder": "اختاروا"
+    },
+    "options": {
+      "sex": {
+        "m": "ذكر",
+        "f": "أنثى"
+      },
+      "nationality": {
+        "saudi": "{gender, select, female {سعودية} other {سعودي}}",
+        "other": "{gender, select, female {غير سعودية} other {غير سعودي}}"
+      },
+      "prefers": {
+        "whatsappSms": "واتساب ثم SMS",
+        "smsWhatsapp": "SMS ثم واتساب",
+        "sms": "SMS",
+        "whatsapp": "واتساب"
+      },
+      "insurance": {
+        "none": "{gender, select, female {ما عندها تأمين} other {ما عنده تأمين}}",
+        "has": "{gender, select, female {عندها تأمين} other {عنده تأمين}}"
+      }
+    },
+    "consent": "المستفيد موافق نحفظ بياناته ونشاركها مع المزود اللي نختاره لحالته بس",
+    "consentHint": "علّموا على موافقة المستفيد عشان تقدرون تحفظون.",
+    "actions": {
+      "cancel": "إلغاء",
+      "saveNew": "احفظ المستفيد",
+      "saveEdit": "احفظ التعديلات"
+    },
+    "side": {
+      "title": "ليش نطلب هالبيانات؟",
+      "name": "الاسم والهوية",
+      "nameDesc": "يوصلون للمزود اللي تختارونه بس، عشان يحجز الموعد",
+      "mobile": "الجوال",
+      "mobileDesc": "نرسل عليه المواعيد وكود الحضور برسالة أو واتساب",
+      "social": "التقييم الاجتماعي",
+      "socialDesc": "داخلي، عشان قرار الدعم"
+    },
+    "errorsAlert": "{count, plural, one {فيه حقل يحتاج تعديل} two {فيه حقلين يحتاجون تعديل} few {فيه # حقول تحتاج تعديل} other {فيه # حقل يحتاج تعديل}}",
+    "errors": {
+      "nameRequired": "اكتبوا اسم المستفيد الكامل",
+      "idFormat": "رقم الهوية 10 أرقام ويبدأ بـ 1 أو 2",
+      "idDuplicate": "هالرقم مسجّل لمستفيد عندكم من قبل",
+      "dobRequired": "اختاروا تاريخ الميلاد",
+      "dobFuture": "تاريخ الميلاد ما يكون بعد اليوم",
+      "mobileRequired": "{gender, select, female {نحتاج الجوال عشان نرسل لها المواعيد} other {نحتاج الجوال عشان نرسل له المواعيد}}",
+      "mobileFormat": "رقم الجوال 9 أرقام بعد ‎+966 ويبدأ بـ 5",
+      "income": "اكتبوا مبلغ بالأرقام، مثل 3,500",
+      "household": "اكتبوا رقم، مثل 4"
+    },
+    "refusal": {
+      "role": "ما عندك صلاحية لهالإجراء.",
+      "generic": "ما قدرنا نحفظ، جرّبوا بعد شوي."
+    }
+  }
+}

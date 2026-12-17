@@ -10,7 +10,9 @@
     "add": "Add beneficiary",
     "archive": "Archive file",
     "edit": "Edit details",
-    "send": "Send to him"
+    "send": "Send to him",
+    "sendTo": "{gender, select, female {Send to her} other {Send to him}}",
+    "restore": "Restore file"
   },
   "crumbs": {
     "new": "Add beneficiary",
@@ -27,5 +29,121 @@
     "title": "You haven’t added any beneficiaries yet",
     "body": "Add your first beneficiary, then you can publish a case for them. Their details stay with you, and only the provider you choose sees their name.",
     "action": "Add beneficiary"
+  },
+  "error": {
+    "title": "We couldn’t load your beneficiaries",
+    "body": "Check your connection and try again. Beneficiary files are saved."
+  },
+  "dash": "—",
+  "count": "{count, plural, one {# beneficiary} other {# beneficiaries}}",
+  "status": {
+    "active": "Active case",
+    "inTreatment": "In treatment",
+    "none": "No open case",
+    "archived": "Archived"
+  },
+  "caseState": {
+    "sealed": "offers sealed",
+    "waiting": "offers waiting",
+    "committee": "with committee",
+    "awaitingDeposit": "awaiting deposit",
+    "booked": "booked {date}",
+    "invoice": "final invoice",
+    "dispute": "in dispute",
+    "completed": "completed {date}",
+    "draft": "draft",
+    "cancelled": "cancelled",
+    "noOffers": "no offers",
+    "other": "—"
+  },
+  "completedCount": "{count, plural, one {1 completed case} other {# completed cases}}",
+  "noCases": "No cases",
+  "person": {
+    "age": "{age}",
+    "ageEn": "{age}",
+    "sex": {
+      "m": "male",
+      "f": "female"
+    },
+    "guardian": "guardian {name}"
+  },
+  "archiveReasons": {
+    "insurance": "Now has insurance",
+    "moved": "Moved out of the area",
+    "stopped": "Asked to stop support",
+    "other": "Another reason"
+  },
+  "menu": {
+    "trigger": "Options for {name}",
+    "open": "Open file",
+    "edit": "Edit details",
+    "send": "{gender, select, female {Send to her} other {Send to him}}",
+    "archive": "Archive file",
+    "restore": "Restore file"
+  },
+  "sendNoCase": "No current case to send about",
+  "sendNoAppointment": "No confirmed appointment to send yet",
+  "archiveDialog": {
+    "title": "Archive {name}’s file?",
+    "body": "{gender, select, female {Her file and cases stay saved, but she won’t show up when you publish a new case.} other {His file and cases stay saved, but he won’t show up when you publish a new case.}}",
+    "bodyCase": "{gender, select, female {Her case {id} carries on until it’s done.} other {His case {id} carries on until it’s done.}}",
+    "reason": "Reason",
+    "reasonPlaceholder": "Choose a reason",
+    "keep": "No, keep it",
+    "confirm": "Archive file"
+  },
+  "channelNames": {
+    "sms": "SMS",
+    "whatsapp": "WhatsApp",
+    "email": "email",
+    "app": "the Nabdi app"
+  },
+  "toasts": {
+    "saved": {
+      "title": "Beneficiary saved",
+      "body": "{name} is on your list as {id}."
+    },
+    "edited": {
+      "title": "Changes saved",
+      "body": "{name}’s details are up to date."
+    },
+    "sent": {
+      "title": "Message sent to {name}",
+      "body": "Sent by {channels}.",
+      "bodyPrint": "Sent by {channels}; the printed copy is downloaded to your device.",
+      "printOnly": "The printed copy is ready, downloaded to your device."
+    },
+    "sendFailed": "We couldn’t send it",
+    "actionFailed": "We couldn’t do that",
+    "archived": {
+      "title": "{name}’s file archived",
+      "body": "Find it under Archived. You can restore it any time."
+    },
+    "restored": {
+      "title": "{name}’s file restored",
+      "body": "{gender, select, female {She’s back on your list and you can publish a case for her.} other {He’s back on your list and you can publish a case for him.}}"
+    },
+    "exported": {
+      "title": "Your file is ready",
+      "body": "{count} in an Excel file, downloaded to your device."
+    },
+    "docAdded": {
+      "title": "Document added",
+      "body": "It’s in {name}’s documents."
+    },
+    "fileReady": "Downloaded to your device",
+    "fileFailed": "We couldn’t download the file"
+  },
+  "refusal": {
+    "role": "You don’t have permission for this.",
+    "noCase": "There’s no current case to send about.",
+    "appOnly": "Pick at least one channel other than the app.",
+    "noReason": "Choose a reason.",
+    "notFound": "We couldn’t find the file.",
+    "archived": "This file is already archived.",
+    "notArchived": "This file isn’t archived.",
+    "consent": "The beneficiary’s consent is needed before saving.",
+    "invalid": "Some fields need fixing.",
+    "generic": "We couldn’t finish that. Try again shortly."
   }
 }

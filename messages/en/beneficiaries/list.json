@@ -1,1 +1,64 @@
-{}
+{
+  "list": {
+    "filters": {
+      "search": "Search by name or file number",
+      "city": "City",
+      "allCities": "All cities",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "reset": "Clear filters",
+      "noResults": "No results"
+    },
+    "stats": {
+      "label": "Beneficiaries summary",
+      "all": "All beneficiaries",
+      "allCaption": "{count, plural, =0 {None new this month} other {# new this month}}",
+      "active": "With active cases",
+      "activeCaption": "{awaiting} awaiting offers · {inTreatment} in treatment",
+      "completed": "Treatment completed",
+      "completedCaption": "Since the start of {year}",
+      "archived": "Archived",
+      "archivedCaption": "Support ended or moved away"
+    },
+    "columns": {
+      "beneficiary": "Beneficiary",
+      "place": "City and district",
+      "reason": "Reason archived",
+      "cases": "Cases",
+      "status": "Status",
+      "actions": "Actions",
+      "updated": "Last update",
+      "archivedOn": "Archived on",
+      "id": "File number",
+      "name": "Name",
+      "age": "Age",
+      "sex": "Sex",
+      "city": "City",
+      "district": "District",
+      "nationalId": "National ID",
+      "mobile": "Mobile"
+    },
+    "table": {
+      "caption": "Beneficiaries · {tab}"
+    },
+    "noResults": {
+      "title": "No one matches that name",
+      "body": "Try the file number or ID number. If they’re new, add them.",
+      "action": "Add beneficiary"
+    },
+    "tabEmpty": {
+      "all": {
+        "title": "No beneficiaries here",
+        "body": "Add a beneficiary, then you can publish a case for them."
+      },
+      "active": {
+        "title": "No one has an active case right now",
+        "body": "When you publish a case for a beneficiary, they show here until it’s done."
+      },
+      "archived": {
+        "title": "You haven’t archived any file",
+        "body": "Files you archive show here, and you can restore them any time."
+      }
+    }
+  }
+}

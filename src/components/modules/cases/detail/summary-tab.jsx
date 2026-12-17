@@ -13,6 +13,7 @@ import { findBeneficiary, findUser } from '@/lib/domain/records'
 import { CaseCard, InfoRows } from '@/components/portal/compositions/cases/case-card'
 import { CountdownBanner } from '@/components/portal/compositions/cases/countdown-banner'
 import { DocList } from '@/components/portal/compositions/cases/documents'
+import { maskMobile } from '@/components/portal/compositions/records'
 import { TimelineCard } from '@/components/portal/compositions/money/timeline'
 import { fileIcon, fileMeta, gregorian, hijri, PersonRow, SideCardHead } from './parts'
 
@@ -114,6 +115,8 @@ function BeneficiaryCard({ state, c }) {
       {b.sex && b.age ? ` · ${t(`person.${b.sex}`, { age: String(b.age) })}` : null}
     </>
   ) : null
+  // A record edited since the seed keeps a real `mobile` (mobileMasked dropped): mask it like the Payment tab does.
+  const mobile = b?.mobile ? maskMobile(b.mobile) : (b?.mobileMasked ?? null)
   return (
     <CaseCard>
       <SideCardHead title={t('summary.beneficiary.title')} badge={t('summary.beneficiary.badge')} />
@@ -123,9 +126,9 @@ function BeneficiaryCard({ state, c }) {
           {
             key: 'mobile',
             label: t('summary.beneficiary.mobile'),
-            value: b?.mobileMasked ? (
+            value: mobile ? (
               <bdi dir="ltr" className="tabular-nums">
-                {b.mobileMasked}
+                {mobile}
               </bdi>
             ) : (
               dash

@@ -1,1 +1,126 @@
-{}
+{
+  "profile": {
+    "eligible": "{gender, select, female {مؤهلة لين {date}} other {مؤهل لين {date}}}",
+    "archivedNote": "{gender, select, female {انأرشف ملفها {date} · {reason}} other {انأرشف ملفه {date} · {reason}}}",
+    "personal": {
+      "title": "البيانات الشخصية",
+      "nationalId": "رقم الهوية",
+      "dob": "تاريخ الميلاد",
+      "dobValue": "{date} · {age, plural, one {سنة وحدة} two {سنتين} few {# سنوات} other {# سنة}}",
+      "gregorian": "بالميلادي",
+      "sex": "الجنس",
+      "nationality": "الجنسية",
+      "marital": "الحالة الاجتماعية"
+    },
+    "sexValue": {
+      "m": "ذكر",
+      "f": "أنثى"
+    },
+    "contact": {
+      "title": "التواصل",
+      "mobile": "الجوال",
+      "whatsapp": "واتساب",
+      "sameAsMobile": "نفس رقم الجوال",
+      "email": "الإيميل",
+      "none": "{gender, select, female {ما عندها} other {ما عنده}}",
+      "prefers": "{gender, select, female {تفضّل} other {يفضّل}}",
+      "alt": "رقم بديل",
+      "address": "العنوان الوطني"
+    },
+    "social": {
+      "title": "التقييم الاجتماعي",
+      "badge": "داخلي",
+      "desc": "للجمعية بس، ما يوصل لأي مزود.",
+      "income": "دخل الأسرة الشهري",
+      "household": "أفراد الأسرة",
+      "insurance": "التأمين الصحي",
+      "insuranceNone": "{gender, select, female {ما عندها} other {ما عنده}}",
+      "insuranceHas": "{gender, select, female {عندها تأمين} other {عنده تأمين}}",
+      "assessed": "آخر تقييم",
+      "assessedValue": "{date} · {name}"
+    },
+    "current": {
+      "title": "{gender, select, female {حالتها الحالية} other {حالته الحالية}}",
+      "open": "افتح الحالة {id}"
+    },
+    "notes": {
+      "title": "ملاحظات داخلية",
+      "by": "{name} · {date}"
+    },
+    "privacy": "{gender, select, female {اسمها وهويتها وجوالها ما يوصلون إلا للمزود اللي تختارونه لحالتها.} other {اسمه وهويته وجواله ما يوصلون إلا للمزود اللي تختارونه لحالته.}}",
+    "cases": {
+      "title": "{gender, select, female {حالاتها} other {حالاته}}",
+      "spent": "{gender, select, female {المجموع اللي صرفته الجمعية عليها: {amount}} other {المجموع اللي صرفته الجمعية عليه: {amount}}}",
+      "emptyTitle": "{gender, select, female {ما عندها حالات للحين} other {ما عنده حالات للحين}}",
+      "emptyBody": "{gender, select, female {لما تنشرون لها حالة، تطلع هنا مع مبالغها.} other {لما تنشرون له حالة، تطلع هنا مع مبالغها.}}",
+      "oldCase": "حالة قديمة",
+      "status": {
+        "active": "نشطة",
+        "inTreatment": "في التنفيذ",
+        "completed": "مكتملة",
+        "draft": "مسودة",
+        "cancelled": "ملغاة",
+        "noOffers": "ما وصلت عروض"
+      },
+      "summary": {
+        "title": "ملخص",
+        "count": "{count, plural, =0 {ما فيه حالات} one {حالة وحدة} two {حالتين} few {# حالات} other {# حالة}}",
+        "inTreatment": "{count, plural, one {وحدة في التنفيذ} two {ثنتين في التنفيذ} other {# في التنفيذ}}",
+        "active": "{count, plural, one {وحدة نشطة} two {ثنتين نشطة} other {# نشطة}}",
+        "completed": "{count, plural, one {وحدة مكتملة} two {ثنتين مكتملة} other {# مكتملة}}",
+        "since": "من {year} لين الحين",
+        "noSpend": "ما صرفت الجمعية شي للحين",
+        "first": "أول حالة {date}"
+      }
+    },
+    "docs": {
+      "title": "المستندات",
+      "add": "أضف مستند",
+      "view": "شوف",
+      "viewFor": "شوف: {name}",
+      "internal": "داخلي",
+      "shared": "للمزود بعد الإخفاء",
+      "pdf": "ملف PDF",
+      "image": "صورة",
+      "meta": "{date} · {type}",
+      "empty": "ما فيه مستندات في الملف للحين.",
+      "who": {
+        "title": "مين يشوف المستندات؟",
+        "internal": "داخلي",
+        "internalDesc": "فريق الجمعية بس",
+        "shared": "للمزود بعد الإخفاء",
+        "sharedDesc": "نخفي الاسم والهوية والجوال قبل ما يوصل"
+      },
+      "file": {
+        "subtitle": "{name} · {id}",
+        "type": "النوع",
+        "added": "انضاف",
+        "visibility": "مين يشوفه",
+        "case": "الحالة",
+        "demo": "نسخة تجريبية للعرض من بوابة الجمعيات في نبضي."
+      },
+      "dialog": {
+        "title": "أضف مستند",
+        "desc": "لملف {name}. ملف PDF أو صورة، لين 10 ميجا.",
+        "visibility": "مين يشوفه؟",
+        "internal": "داخلي، للجمعية بس",
+        "internalDesc": "ما يوصل لأي مزود.",
+        "shared": "للمزود بعد الإخفاء",
+        "sharedDesc": "{gender, select, female {يروح مع حالتها {id} بعد ما نخفي الاسم والهوية والجوال.} other {يروح مع حالته {id} بعد ما نخفي الاسم والهوية والجوال.}}",
+        "sharedNoCase": "{gender, select, female {يحتاج تكون لها حالة حالية.} other {يحتاج تكون له حالة حالية.}}",
+        "cancel": "إلغاء",
+        "submit": "أضف المستند",
+        "errType": "نوع الملف ما ينفع، ارفعوا PDF أو صورة.",
+        "errSize": "الملف أكبر من 10 ميجا."
+      }
+    },
+    "send": {
+      "print": {
+        "title": "رسالة ل{name}",
+        "subtitle": "{charity} · {date}",
+        "message": "الرسالة",
+        "case": "الحالة"
+      }
+    }
+  }
+}

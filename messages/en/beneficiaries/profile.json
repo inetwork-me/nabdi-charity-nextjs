@@ -1,1 +1,126 @@
-{}
+{
+  "profile": {
+    "eligible": "Eligible until {date}",
+    "archivedNote": "Archived on {date} · {reason}",
+    "personal": {
+      "title": "Personal details",
+      "nationalId": "National ID",
+      "dob": "Date of birth",
+      "dobValue": "{date} · {age} years",
+      "gregorian": "Gregorian",
+      "sex": "Sex",
+      "nationality": "Nationality",
+      "marital": "Marital status"
+    },
+    "sexValue": {
+      "m": "Male",
+      "f": "Female"
+    },
+    "contact": {
+      "title": "Contact",
+      "mobile": "Mobile",
+      "whatsapp": "WhatsApp",
+      "sameAsMobile": "Same as mobile",
+      "email": "Email",
+      "none": "None",
+      "prefers": "Prefers",
+      "alt": "Alternative contact",
+      "address": "National address"
+    },
+    "social": {
+      "title": "Social assessment",
+      "badge": "Internal",
+      "desc": "For the charity only. Never shared with providers.",
+      "income": "Monthly household income",
+      "household": "Household size",
+      "insurance": "Health insurance",
+      "insuranceNone": "None",
+      "insuranceHas": "Has insurance",
+      "assessed": "Last assessment",
+      "assessedValue": "{date} · {name}"
+    },
+    "current": {
+      "title": "Current case",
+      "open": "Open case {id}"
+    },
+    "notes": {
+      "title": "Internal notes",
+      "by": "{name} · {date}"
+    },
+    "privacy": "{gender, select, female {Her name, ID and mobile reach only the provider you choose for her case.} other {His name, ID and mobile reach only the provider you choose for his case.}}",
+    "cases": {
+      "title": "{gender, select, female {Her cases} other {His cases}}",
+      "spent": "{gender, select, female {Total spent by the charity on her: {amount}} other {Total spent by the charity on him: {amount}}}",
+      "emptyTitle": "No cases yet",
+      "emptyBody": "{gender, select, female {When you publish a case for her, it shows here with its amounts.} other {When you publish a case for him, it shows here with its amounts.}}",
+      "oldCase": "Older case",
+      "status": {
+        "active": "Active",
+        "inTreatment": "In treatment",
+        "completed": "Completed",
+        "draft": "Draft",
+        "cancelled": "Cancelled",
+        "noOffers": "No offers"
+      },
+      "summary": {
+        "title": "Summary",
+        "count": "{count, plural, =0 {No cases} one {1 case} other {# cases}}",
+        "inTreatment": "{count} in treatment",
+        "active": "{count} active",
+        "completed": "{count} completed",
+        "since": "Since {year}",
+        "noSpend": "Nothing spent yet",
+        "first": "First case {date}"
+      }
+    },
+    "docs": {
+      "title": "Documents",
+      "add": "Add document",
+      "view": "View",
+      "viewFor": "View: {name}",
+      "internal": "Internal",
+      "shared": "Shared, anonymised",
+      "pdf": "PDF",
+      "image": "Image",
+      "meta": "{type} · {date}",
+      "empty": "No documents on the file yet.",
+      "who": {
+        "title": "Who sees documents?",
+        "internal": "Internal",
+        "internalDesc": "Charity team only",
+        "shared": "Shared, anonymised",
+        "sharedDesc": "We hide name, ID and mobile first"
+      },
+      "file": {
+        "subtitle": "{name} · {id}",
+        "type": "Type",
+        "added": "Added",
+        "visibility": "Who sees it",
+        "case": "Case",
+        "demo": "Demo copy from the Nabdi charity portal."
+      },
+      "dialog": {
+        "title": "Add document",
+        "desc": "To {name}’s file. A PDF or an image, up to 10 MB.",
+        "visibility": "Who sees it?",
+        "internal": "Internal, charity only",
+        "internalDesc": "Never sent to a provider.",
+        "shared": "Shared, anonymised",
+        "sharedDesc": "{gender, select, female {Goes with her case {id} after we hide name, ID and mobile.} other {Goes with his case {id} after we hide name, ID and mobile.}}",
+        "sharedNoCase": "Needs a current case.",
+        "cancel": "Cancel",
+        "submit": "Add document",
+        "errType": "That file type won’t work. Upload a PDF or an image.",
+        "errSize": "The file is over 10 MB."
+      }
+    },
+    "send": {
+      "print": {
+        "title": "Message to {name}",
+        "subtitle": "{charity} · {date}",
+        "message": "Message",
+        "case": "Case"
+      }
+    }
+  }
+}

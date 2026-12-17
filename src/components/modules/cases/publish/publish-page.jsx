@@ -30,6 +30,7 @@ import { PageStack } from '@/components/portal/pages/module-page'
 import { StepDetails } from './step-details'
 import { StepReport } from './step-report'
 import { StepPayment } from './step-payment'
+import { isArchived } from '@/lib/domain/beneficiaries'
 
 const STEPS = ['details', 'report', 'payment']
 const STORE_KEY = 'nabdi-charity:publish:'
@@ -233,7 +234,7 @@ function Wizard({ source, urlStep }) {
             reason: forbidden,
           },
   }
-  const beneficiaries = state.data.beneficiaries.filter((b) => b.status !== 'archived' || b.id === form.beneficiaryId)
+  const beneficiaries = state.data.beneficiaries.filter((b) => !isArchived(b) || b.id === form.beneficiaryId)
   const beneficiary = state.data.beneficiaries.find((b) => b.id === form.beneficiaryId) ?? null
 
   return (

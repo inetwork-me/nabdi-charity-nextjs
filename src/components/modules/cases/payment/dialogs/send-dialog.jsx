@@ -7,13 +7,13 @@
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useStore } from '@/lib/store/use-store'
-import { pick, formatTime } from '@/lib/format'
-import { formatHijri, weekdayName } from '@/lib/dates'
+import { pick } from '@/lib/format'
 import { findBeneficiary, findProvider } from '@/lib/domain/records'
 import { sendToBeneficiary } from '@/lib/domain/payment-actions'
 import { notify } from '@/components/nabdi/notify'
 import { SendToBeneficiary } from '@/components/portal/compositions/records/send-to-beneficiary'
 import { useRefusal } from './shared'
+import { buildSendItems } from './send-items'
 
 /**
  * Seed beneficiary → the block's contact shape. A number stored only masked («05•• ••• 412») keeps its visible digits
@@ -48,30 +48,12 @@ export function SendBeneficiaryDialog({ c, open, onOpenChange }) {
   const m = useStore((s) => model(s, c), (a, b) => a?.b === b?.b && a?.provider === b?.provider && a?.charity === b?.charity)
   const beneficiary = React.useMemo(() => beneficiaryContacts(m?.b, locale), [m?.b, locale])
 
-  const iso = c?.appointment ?? null
-  const code = c?.attendanceCode ?? null
-  const status = c?.status
-  const title = c?.title
-  const items = React.useMemo(() => {
-    if (!iso || !m) return []
-    const vars = {
-      name: pick(m.b?.name, locale).split(' ')[0],
-      treatment: pick(title, locale),
-      date: `${weekdayName(iso.slice(0, 10), locale, 'long')} ${formatHijri(iso.slice(0, 10), locale, { year: false })}`,
-      time: formatTime(iso, locale),
-      provider: pick(m.provider, locale),
-      charity: pick(m.charity, locale),
-      gender: m.b?.sex === 'f' ? 'female' : 'male',
-    }
-    const appointment = (label) => ({ value: 'appointment', label, message: t('send.messageAppointment', vars) })
-    if (status === 'booked' && code) {
-      return [
-        { value: 'appointmentCode', label: t('send.itemAppointmentCode'), message: t('send.messageAppointmentCode', { ...vars, code: `\u2066${code}\u2069` }) },
-        appointment(t('send.itemAppointmentOnly')),
-      ]
-    }
-    return [appointment(t('send.itemAppointment'))]
-  }, [iso, code, status, title, m, locale, t])
+  const items = React.useMemo(
+    () => (m ? buildSendItems({ c, b: m.b, provider: m.provider, charity: m.charity, locale, t }) : []),
+    // The items follow the case's appointment / code / status / title, not every case field.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [c?.appointment, c?.attendanceCode, c?.status, c?.title, m, locale, t],
+  )
 
   if (!c || !beneficiary || !items.length) return null
 

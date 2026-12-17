@@ -2,6 +2,7 @@
 // src/lib/id-fallback.js). Records created in the browser reach their page through the placeholder.
 import { SEED } from '@/data/seed'
 import { PLACEHOLDER } from '@/lib/id-fallback'
+import { receiptFor } from '@/lib/domain/bills'
 
 const d = SEED.data
 const withPlaceholder = (list) => [...list, PLACEHOLDER]
@@ -13,5 +14,7 @@ export const offerParams = () => [
   { id: PLACEHOLDER, offerId: PLACEHOLDER },
 ]
 export const beneficiaryParams = () => withPlaceholder(d.beneficiaries.map((b) => b.id)).map((id) => ({ id }))
-export const invoiceParams = () => withPlaceholder(d.invoices.map((i) => i.id)).map((id) => ({ id }))
+// Invoices + every Nabdi receipt (seeded, or derived from a seeded payout: RC-RW-1448-0790 …).
+export const invoiceParams = () =>
+  withPlaceholder([...new Set([...d.invoices.map((i) => i.id), ...d.transactions.map((t) => receiptFor(SEED, t)?.id).filter(Boolean)])]).map((id) => ({ id }))
 export const userParams = () => withPlaceholder(d.users.map((u) => u.id)).map((id) => ({ id }))

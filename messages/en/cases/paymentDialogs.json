@@ -22,7 +22,8 @@
       "badSubject": "Pick a subject.",
       "appOnly": "Pick at least one channel other than the app.",
       "noCase": "We couldn’t find this case.",
-      "generic": "We couldn’t finish that. Try again shortly."
+      "generic": "We couldn’t finish that. Try again shortly.",
+      "overCap": "The extras are over the 5% cap, so they can’t be approved with the invoice. Open a dispute on the excess."
     },
     "release": {
       "title": "Release the deposit to {provider}?",
@@ -96,14 +97,38 @@
       "messageAppointmentCode": "Hi {name}, your {treatment} appointment is on {date} at {time} at {provider}. Your attendance code is {code}; show it at reception with your ID. {charity}."
     },
     "toasts": {
-      "released": { "title": "Deposit released", "body": "It reaches {provider} within a working day." },
-      "approved": { "title": "Invoice approved", "body": "{extras, select, yes {We released {amount}; the extras follow once your transfer arrives.} other {We released {amount} to the provider.}}" },
-      "disputed": { "title": "Dispute {id} opened", "body": "{kind, select, hospital {We released the undisputed amount to the hospital.} other {We released the undisputed amount to the provider.}}" },
-      "sent": { "title": "Message sent", "body": "We’ll let you know when they reply." },
-      "replied": { "title": "Reply added", "body": "We’ll tell you Nabdi’s decision." },
-      "downloaded": { "title": "File downloaded", "body": "Find it in your downloads." },
-      "downloadFailed": { "title": "We couldn’t download the file", "body": "Try again shortly." },
-      "sentToBeneficiary": { "title": "Sent to {name}", "body": "On the channels you picked; it’s saved in the case log." },
+      "released": {
+        "title": "Deposit released",
+        "body": "It reaches {provider} within a working day."
+      },
+      "approved": {
+        "title": "Invoice approved",
+        "body": "{extras, select, yes {We released {amount}; the extras follow once your transfer arrives.} other {We released {amount} to the provider.}}"
+      },
+      "disputed": {
+        "title": "Dispute {id} opened",
+        "body": "{kind, select, hospital {We released the undisputed amount to the hospital.} other {We released the undisputed amount to the provider.}}"
+      },
+      "sent": {
+        "title": "Message sent",
+        "body": "We’ll let you know when they reply."
+      },
+      "replied": {
+        "title": "Reply added",
+        "body": "We’ll tell you Nabdi’s decision."
+      },
+      "downloaded": {
+        "title": "File downloaded",
+        "body": "Find it in your downloads."
+      },
+      "downloadFailed": {
+        "title": "We couldn’t download the file",
+        "body": "Try again shortly."
+      },
+      "sentToBeneficiary": {
+        "title": "Sent to {name}",
+        "body": "On the channels you picked; it’s saved in the case log."
+      },
       "sendFailed": "We couldn’t send it"
     },
     "files": {

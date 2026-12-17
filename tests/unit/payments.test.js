@@ -184,6 +184,36 @@ describe('messages and sends', () => {
   })
 })
 
+describe('review fixes', () => {
+  it('uses the case deposit % (20% of 8,900 = 1,780)', () => {
+    write((s) => void (s.data.cases.find((c) => c.id === 'CH-0321').depositPct = 20))
+    X.chooseOffer('CH-0321', 'OF-0321-ruya')
+    expect(view('CH-0321').split).toEqual({ deposit: sar(1780), rest: sar(7120) })
+    expect(PA.releaseDeposit('CH-0321').amount).toBe(sar(1780))
+  })
+  it('refuses to approve extras over the 5% cap; the extras transfer follows the invoice', () => {
+    write((s) => s.data.invoices.find((i) => i.id === 'INV-RW-1448-0912').lines.push({ label: { ar: 'x', en: 'x' }, extra: 'notPreApproved', amount: sar(5000) }))
+    expect(P.canApproveInvoice(getState(), find('CH-0309'))).toEqual({ ok: false, reason: 'overCap' })
+    expect(PA.approveInvoice('CH-0309', { confirmed: true })).toEqual({ ok: false, reason: 'overCap' })
+    write((s) => s.data.invoices.find((i) => i.id === 'INV-RW-1448-0912').lines.pop())
+    write((s) => void (s.data.transactions.find((t) => t.id === 'CH-0309-EXT').amount = sar(1)))
+    expect(PA.approveInvoice('CH-0309', { confirmed: true }).extras).toBe(sar(2750))
+  })
+  it('a dispute without a note posts no empty message', () => {
+    PA.openDispute('CH-0309', { items: [2], reason: 'notApproved', note: '  ' })
+    expect(P.caseDispute(getState(), 'CH-0309').thread.map((m) => m.from)).toEqual(['provider', 'nabdi'])
+  })
+  it('a no-hold case funds each payout as it goes: nothing is held, funded = paid', () => {
+    write((s) => void (s.data.cases.find((c) => c.id === 'CH-0321').hold = false))
+    X.chooseOffer('CH-0321', 'OF-0321-ruya')
+    PA.releaseDeposit('CH-0321')
+    expect(caseHold(getState(), 'CH-0321')).toEqual({ funded: sar(2670), paidOut: sar(2670), held: 0 })
+    PA.simulateTreatment('CH-0321')
+    PA.approveInvoice('CH-0321', { confirmed: true })
+    expect(caseHold(getState(), 'CH-0321')).toEqual({ funded: sar(8900), paidOut: sar(8900), held: 0 })
+  })
+})
+
 describe('stage and seed', () => {
   it('stage per status', () => {
     expect(['awaitingDeposit', 'booked', 'invoice', 'dispute', 'completed'].map((status) => P.paymentStage({ status, dateConfirmedAt: 'x' }))).toEqual([2, 3, 4, 4, 5])

@@ -97,6 +97,12 @@ export async function documentPdf({ dir = 'rtl', title, subtitle, sections = [],
     ctx.textAlign = align
     ctx.fillText(String(s ?? ''), x, y)
   }
+  const fit = (s, maxW) => {
+    let out = String(s ?? '')
+    if (ctx.measureText(out).width <= maxW) return out
+    while (out.length > 1 && ctx.measureText(`${out}…`).width > maxW) out = out.slice(0, -1)
+    return `${out.trimEnd()}…`
+  }
   const wrap = (s, maxW) => {
     const words = String(s ?? '').split(/\s+/)
     const lines = []
@@ -136,6 +142,7 @@ export async function documentPdf({ dir = 'rtl', title, subtitle, sections = [],
         font(10, 400)
         for (const line of wrap(row.text, W - 2 * M)) {
           room(16 * SCALE)
+          font(10, 400) // a new page sets the footer font
           y += 15 * SCALE
           text(line, start, 'start')
         }
@@ -144,7 +151,8 @@ export async function documentPdf({ dir = 'rtl', title, subtitle, sections = [],
       room(24 * SCALE)
       y += 20 * SCALE
       font(10, row.strong ? 700 : 400)
-      text(row.label, start, 'start', row.strong ? '#1d1b26' : '#4a4858')
+      // Long labels are cut to 60% of the width so they never run into the value.
+      text(fit(row.label, (W - 2 * M) * 0.6), start, 'start', row.strong ? '#1d1b26' : '#4a4858')
       text(row.value, end, 'end')
       ctx.strokeStyle = '#e7e5ee'
       ctx.lineWidth = 1

@@ -52,7 +52,7 @@ export function StepIndicator({ steps, current = 0, connector = 'line', compactL
               (connector === 'line' ? (
                 <span aria-hidden="true" className={cn('h-0.5 min-w-4 flex-1 rounded-full', i < current ? 'bg-primary' : 'bg-border')} />
               ) : (
-                <span aria-hidden="true" className={cn('h-0.5 w-4 shrink-0 rounded-full lg:w-auto lg:min-w-1.5 lg:flex-1', i < current ? 'bg-primary' : 'bg-border')} />
+                <span aria-hidden="true" className={cn('h-0.5 w-2.5 shrink-0 rounded-full lg:w-auto lg:min-w-1.5 lg:flex-1', i < current ? 'bg-primary' : 'bg-border')} />
               ))}
           </li>
         )

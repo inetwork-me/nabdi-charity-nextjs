@@ -23,8 +23,8 @@ export const invoices = [
   { id: 'INV-RW-1448-0912', kind: 'taxInvoice', caseId: 'CH-0309', providerId: 'P-RAWA', issuedOn: h(RAJAB, 2), amount: sar(65150), status: 'awaitingApproval',
     lines: [
       { label: tx('جراحة التثبيت والتنويم 3 ليالي', 'Fusion surgery and a 3-night stay'), sub: tx('العرض المتفق عليه', 'Agreed offer'), offer: true, amount: sar(62400) },
-      { label: tx('ليلة تنويم إضافية', 'Extra night’s stay'), extra: 'approved', approvedBy: 'U-01', approvedOn: h(JUM2, 29), amount: sar(1800) },
-      { label: tx('دعامة ظهر طبية', 'Medical back brace'), extra: 'notPreApproved', amount: sar(950),
+      { label: tx('ليلة تنويم إضافية', 'Extra night’s stay'), short: tx('الليلة الإضافية', 'extra night'), extra: 'approved', approvedBy: 'U-01', approvedOn: h(JUM2, 29), amount: sar(1800) },
+      { label: tx('دعامة ظهر طبية', 'Medical back brace'), short: tx('دعامة الظهر', 'Back brace'), extra: 'notPreApproved', amount: sar(950),
         // The hospital's reply if the charity disputes it (simulated, B 2021:2940).
         disputeReply: tx('طلبها الجراح بعد العملية عشان ثبات الفقرات، ومرفق التقرير الطبي.', 'The surgeon prescribed it after surgery to stabilise the spine; the medical report is attached.') },
     ] },

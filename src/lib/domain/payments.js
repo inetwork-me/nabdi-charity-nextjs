@@ -4,7 +4,7 @@
 //   stage     0 offer chosen · 1 date confirmed · 2 deposit · 3 treatment · 4 final invoice · 5 = all done
 import { addDays } from '@/lib/dates'
 import { DEMO_TODAY } from '@/lib/clock'
-import { depositSplit, extrasCap, releasableDuringDispute } from './money'
+import { DEPOSIT_PCT, depositSplit, extrasCap, releasableDuringDispute } from './money'
 import { caseHold } from './money-state'
 import { userCan } from './offers'
 
@@ -19,6 +19,11 @@ export const DISPUTE_ID_FLOOR = 46 // the first dispute opened in the demo is DP
 export const RELEASE_ID_FLOOR = 871 // releases after the seed start at RL-48-0872
 export const DISPUTE_REASONS = ['notApproved', 'notInOffer', 'wrongAmount', 'notDone', 'other']
 export const MESSAGE_SUBJECTS = ['datePrep', 'documents', 'payment', 'other']
+
+/** The case's deposit % (chosen when publishing: 20/30/40/50), else the charity policy, else 30. */
+export const caseDepositPct = (state, c) => c?.depositPct ?? state?.data?.charity?.policy?.depositPct ?? DEPOSIT_PCT
+/** Deposit / rest of a case at its own deposit %. */
+export const caseSplit = (state, c) => depositSplit(c.total, caseDepositPct(state, c))
 
 /** Stage index for the 5-step indicator (5 = every step done). */
 export function paymentStage(c) {
@@ -74,7 +79,7 @@ export const caseDispute = (state, caseId) => (state.data.disputes ?? []).find((
  */
 export function paymentView(state, c) {
   if (!c || c.total == null) return null
-  const split = depositSplit(c.total)
+  const split = caseSplit(state, c)
   const txs = txOf(state, c.id)
   const depTx = txs.find((t) => t.kind === 'deposit' && t.direction === 'out')
   const finals = txs.filter((t) => t.kind === 'final' && t.direction === 'out' && t.status === 'paid')
@@ -112,8 +117,11 @@ export function canReleaseDeposit(state, c) {
 }
 
 export function canApproveInvoice(state, c) {
-  if (!c || c.status !== 'invoice' || !invoiceView(state, c)) return { ok: false, reason: 'noInvoice' }
+  const iv = c?.status === 'invoice' ? invoiceView(state, c) : null
+  if (!iv) return { ok: false, reason: 'noInvoice' }
   if (!userCan(state, 'approveInvoices')) return { ok: false, reason: 'role' }
+  // Extras over the 5% cap can't be approved with the invoice: they go to a dispute.
+  if (!iv.cap.within) return { ok: false, reason: 'overCap' }
   return { ok: true }
 }
 

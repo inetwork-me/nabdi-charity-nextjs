@@ -7,7 +7,7 @@ import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { pick } from '@/lib/format'
 import { caseLog } from '@/lib/domain/cases'
-import { findOffer, findProvider, findUser } from '@/lib/domain/records'
+import { findBeneficiary, findOffer, findProvider, findUser } from '@/lib/domain/records'
 import { formatMoney } from '@/lib/money'
 import { useCan } from '@/lib/domain/session'
 import { Icon } from '@/components/icons'
@@ -94,7 +94,7 @@ function useLogTitle(state, c) {
       case 'committeeApproved':
         return t('log.committeeApproved', { provider: providerName(e.offerId ? findOffer(state, e.offerId)?.providerId : c.providerId) })
       case 'beneficiaryShared':
-        return t('log.beneficiaryShared', { provider: providerName(e.providerId ?? c.providerId) })
+        return t('log.beneficiaryShared', { provider: providerName(e.providerId ?? c.providerId), sex: findBeneficiary(state, c.beneficiaryId)?.sex ?? 'm' })
       case 'dateConfirmed':
         return t('log.dateConfirmed', { provider: providerName(c.providerId), date: hijri(e.appointment, locale) })
       case 'reopened':
@@ -106,7 +106,7 @@ function useLogTitle(state, c) {
       case 'extrasArrived':
         return t(`log.${e.type}`, { amount: money(e.amount) })
       case 'attended':
-        return t('log.attended', { code: e.code ?? t('dash') })
+        return t('log.attended', { code: e.code ?? t('dash'), sex: findBeneficiary(state, c.beneficiaryId)?.sex ?? 'm' })
       case 'disputeOpened':
         return t('log.disputeOpened', { name: user(), gender: who?.gender ?? 'f', id: e.disputeId })
       case 'committeeNoMajority':

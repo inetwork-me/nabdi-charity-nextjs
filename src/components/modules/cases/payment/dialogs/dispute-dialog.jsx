@@ -83,7 +83,7 @@ function DisputeBody({ c, onOpenChange }) {
               checked={items.includes(l.index)}
               onCheckedChange={(v) => toggle(l.index, v === true)}
               disabled={Boolean(blocked)}
-              className="max-md:min-h-11"
+              className="max-lg:min-h-11"
             />
           ))}
         </fieldset>

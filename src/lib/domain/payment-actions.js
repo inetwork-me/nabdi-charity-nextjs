@@ -10,7 +10,6 @@ import { DEMO_NOW, DEMO_TODAY } from '@/lib/clock'
 import { formatHijri } from '@/lib/dates'
 import { formatTime } from '@/lib/format'
 import { formatMoney } from '@/lib/money'
-import { depositSplit } from './money'
 import { userCan } from './offers'
 import {
   ARRIVE_BEFORE_MIN,
@@ -22,6 +21,7 @@ import {
   canOpenDispute,
   canReleaseDeposit,
   canReplyDispute,
+  caseSplit,
   confirmedAppointment,
   depositDueBy,
   invoiceView,
@@ -68,7 +68,7 @@ export function applyDateConfirmation(s, c) {
   pushLog(c, { type: 'dateConfirmed', appointment })
   const channels = noticeBeneficiary(s, c, 'appointment')
   c.beneficiaryNotified = { what: 'appointment', channels, at: DEMO_NOW }
-  const { deposit } = depositSplit(c.total)
+  const { deposit } = caseSplit(s, c)
   const short = p?.short ?? { ar: '', en: '' }
   addNotification(s, {
     icon: 'calendar-tick',
@@ -107,6 +107,13 @@ export function confirmDueDates() {
   return ids
 }
 
+/** No hold (c.hold === false): the charity funds each payout through Nabdi as it is made, so nothing sits held. */
+function fundDirect(s, c, amount) {
+  if (c.hold !== false || amount <= 0) return
+  const max = Math.max(2212, ...s.data.transactions.map((t) => Number(/^TR-48-(\d+)$/.exec(t.id)?.[1] ?? 0)))
+  s.data.transactions.unshift({ id: `TR-48-${max + 1}`, kind: 'directFunding', caseId: c.id, providerId: c.providerId, direction: 'in', amount, status: 'received', at: DEMO_NOW })
+}
+
 /** A 4-digit attendance code for the case (stable per case id). */
 const attendanceCodeFor = (id) => String(1000 + ((Number(String(id).replace(/\D/g, '')) * 7919) % 9000))
 
@@ -124,8 +131,9 @@ export function releaseDeposit(caseId, { fail = false } = {}) {
     const c = findCase(s, caseId)
     const check = canReleaseDeposit(s, c)
     if (!check.ok) return void (out = check)
-    const { deposit } = depositSplit(c.total)
+    const { deposit } = caseSplit(s, c)
     const id = nextReleaseId(s)
+    fundDirect(s, c, deposit)
     s.data.transactions.unshift({ id, kind: 'deposit', caseId, providerId: c.providerId, direction: 'out', amount: deposit, status: 'paid', at: DEMO_NOW, approvedBy: s.session.userId })
     Object.assign(c, { status: 'booked', attendanceCode: c.attendanceCode ?? attendanceCodeFor(c.id), updatedOn: DEMO_TODAY })
     c.dates = { ...(c.dates ?? {}), depositReleased: DEMO_TODAY }
@@ -200,9 +208,18 @@ export function approveExtra(caseId, lineIndex) {
   return out
 }
 
-/** The charity's extras transfer arrives in the Nabdi hold (demo: at once). Mutates the draft. */
+/**
+ * The charity's extras transfer arrives in the Nabdi hold (demo: at once). Its amount is the invoice's extras
+ * (CH-xxxx-EXT is created, or corrected, from the extra lines). Mutates the draft.
+ */
 function receiveExtras(s, c) {
-  const ext = s.data.transactions.find((t) => t.caseId === c.id && t.kind === 'extras' && t.direction === 'in')
+  const used = invoiceView(s, c)?.used ?? 0
+  let ext = s.data.transactions.find((t) => t.caseId === c.id && t.kind === 'extras' && t.direction === 'in')
+  if (!ext && used > 0) {
+    ext = { id: `${c.id}-EXT`, kind: 'extras', caseId: c.id, providerId: c.providerId, direction: 'in', amount: used, status: 'awaitingTransfer', at: DEMO_NOW }
+    s.data.transactions.unshift(ext)
+  }
+  if (ext && ext.status !== 'received' && ext.amount !== used) ext.amount = used
   if (!ext || ext.status === 'received') return ext ?? null
   Object.assign(ext, { status: 'received', at: DEMO_NOW })
   pushLog(c, { type: 'extrasArrived', amount: ext.amount, txId: ext.id })
@@ -228,6 +245,7 @@ export function approveInvoice(caseId, { confirmed = false } = {}) {
     Object.assign(inv, { status: 'paid', approvedBy: s.session.userId, approvedOn: DEMO_TODAY })
     const me = s.session.userId
     if (view.approve.fromHold > 0) {
+      fundDirect(s, c, view.approve.fromHold)
       s.data.transactions.unshift({ id: nextReleaseId(s), kind: 'final', caseId, providerId: c.providerId, direction: 'out', amount: view.approve.fromHold, status: 'paid', at: DEMO_NOW, approvedBy: me })
     }
     const ext = receiveExtras(s, c)
@@ -264,17 +282,18 @@ export function openDispute(caseId, { items = [], reason, note = '' } = {}) {
     receiveExtras(s, c)
     const view = paymentView(s, c)
     const released = view.split.rest + (view.extras?.amount ?? 0) - amount
+    if (released > 0) fundDirect(s, c, released - (view.extras?.amount ?? 0))
     if (released > 0) s.data.transactions.unshift({ id: nextReleaseId(s), kind: 'final', caseId, providerId: c.providerId, direction: 'out', amount: released, status: 'paid', at: DEMO_NOW, approvedBy: me, partial: true })
     // The provider's reply and Nabdi's acknowledgement are simulated when the seed carries them (B 2021:2940).
     const replies = picked.find((l) => l.disputeReply)
-    const thread = [{ from: 'charity', userId: me, text: bi(note), at: DEMO_NOW }]
+    const thread = String(note ?? '').trim() ? [{ from: 'charity', userId: me, text: bi(note.trim()), at: DEMO_NOW }] : []
     if (replies) {
       thread.push({ from: 'provider', providerId: c.providerId, text: replies.disputeReply, at: DEMO_NOW })
       thread.push({ from: 'nabdi', text: s.data.nabdi?.disputes?.ack ?? null, at: DEMO_NOW })
     }
     s.data.disputes = [
       ...(s.data.disputes ?? []),
-      { id, caseId, invoiceId: iv.invoice.id, items: picked.map((l) => ({ index: l.index, label: l.label, amount: l.amount })), amount, reason, note: bi(note), openedBy: me, openedAt: DEMO_NOW, status: 'review', thread },
+      { id, caseId, invoiceId: iv.invoice.id, items: picked.map((l) => ({ index: l.index, label: l.label, short: l.short ?? null, amount: l.amount })), amount, reason, note: bi(note), openedBy: me, openedAt: DEMO_NOW, status: 'review', thread },
     ]
     Object.assign(c, { status: 'dispute', disputeId: id, updatedOn: DEMO_TODAY })
     pushLog(c, { type: 'disputeOpened', by: me, disputeId: id, amount })

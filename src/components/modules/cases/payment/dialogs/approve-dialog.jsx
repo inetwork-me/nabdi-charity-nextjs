@@ -104,7 +104,7 @@ function ApproveBody({ c, onOpenChange }) {
               setConfirmed(v === true)
               setError(null)
             }}
-            className="max-md:min-h-11"
+            className="max-lg:min-h-11"
           />
         )}
         <RefusalAlert id={errId}>{notice}</RefusalAlert>

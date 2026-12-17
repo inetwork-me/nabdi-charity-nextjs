@@ -40,7 +40,8 @@ function Columns({ main, side }) {
   )
 }
 
-const disputeItem = (d, locale) => (d?.items ?? []).map((i) => pick(i.label, locale)).join(locale === 'ar' ? '، ' : ', ')
+// The short name where the seed has one (B 2021:2940 «دعامة الظهر», «الليلة الإضافية»).
+const disputeItem = (d, locale, { full = false } = {}) => (d?.items ?? []).map((i) => pick(full ? i.label : (i.short ?? i.label), locale)).join(locale === 'ar' ? '، ' : ', ')
 
 /* ---------------- stage card ---------------- */
 
@@ -176,7 +177,7 @@ function Payments({ state, c, view, iv, dispute }) {
       const disputed = new Set((dispute?.items ?? []).map((i) => i.index))
       const others = (iv?.extras ?? []).filter((l) => !disputed.has(l.index))
       const restLabel =
-        others.length === 1 ? t('payments.restAndItem', { item: midNoun(pick(others[0].label, locale), locale) }) : others.length > 1 ? t('payments.restAndExtras') : rest.label
+        others.length === 1 ? t('payments.restAndItem', { item: midNoun(pick(others[0].short ?? others[0].label, locale), locale) }) : others.length > 1 ? t('payments.restAndExtras') : rest.label
       rows = [
         { ...deposit, sub: date(view.deposit.at), status: 'released' },
         { key: 'released', label: restLabel, sub: date(view.rest.at), status: 'released', amount: view.releasedDuringDispute },
@@ -238,7 +239,7 @@ function DisputeCard({ state, dispute }) {
   const contact = state.data.nabdi?.disputes
   const review = dispute.status === 'review'
   const rows = [
-    { key: 'item', label: t('dispute.item'), value: disputeItem(dispute, locale) },
+    { key: 'item', label: t('dispute.item'), value: disputeItem(dispute, locale, { full: true }) }, // the card names the invoice line in full (B 2021:2940)
     { key: 'amount', label: t('dispute.amount'), value: money(dispute.amount, locale) },
     { key: 'reason', label: t('dispute.reason'), value: t(`dispute.reasons.${dispute.reason}`) },
     { key: 'openedBy', label: t('dispute.openedBy'), value: t('dispute.openedByValue', { name: who?.name ?? '', date: hijri(dispute.openedAt, locale) }) },

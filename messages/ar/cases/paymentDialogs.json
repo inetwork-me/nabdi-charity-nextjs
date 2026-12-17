@@ -1,1 +1,192 @@
-{}
+{
+  "paymentDialogs": {
+    "cancel": "إلغاء",
+    "top": {
+      "send": "أرسل للمستفيد",
+      "releaseNotConfirmed": "ينتظر المزود يأكد الموعد",
+      "sendNotConfirmed": "ما تأكد الموعد للحين",
+      "disputeNoExtras": "ما في الفاتورة إضافات تعترضون عليها"
+    },
+    "refusal": {
+      "role": "ما عندك صلاحية لهالإجراء.",
+      "notAwaiting": "العربون ما عاد ينتظر التحرير.",
+      "notConfirmed": "المزود ما أكد الموعد للحين، تحررون العربون بعد ما يأكده.",
+      "approveNotConfirmed": "أكدوا أول إن العلاج انتهى والإضافات صحيحة.",
+      "noInvoice": "ما فيه فاتورة تنتظر اعتمادكم.",
+      "noExtras": "ما في الفاتورة إضافات تعترضون عليها.",
+      "noItems": "اختاروا بند واحد على الأقل.",
+      "noReason": "اختاروا السبب.",
+      "noDispute": "ما فيه اعتراض مفتوح على الحالة.",
+      "noProvider": "الحالة ما لها مزود للحين.",
+      "empty": "اكتبوا الرسالة أول.",
+      "badSubject": "اختاروا الموضوع.",
+      "appOnly": "اختاروا قناة وحدة على الأقل غير التطبيق.",
+      "noCase": "ما لقينا الحالة.",
+      "generic": "ما قدرنا نكمّل، جرّبوا بعد شوي."
+    },
+    "release": {
+      "title": "تحرر العربون ل{provider}؟",
+      "desc": "{amount} من المبلغ المحجوز في نبضي، يوصلهم خلال يوم عمل.",
+      "held": "المحجوز الحين",
+      "released": "يتحرر الحين",
+      "stays": "يبقى محجوز",
+      "info": "يرجع لكم العربون كامل لو ألغى المزود الموعد.",
+      "submit": "حرّر العربون"
+    },
+    "approve": {
+      "title": "تعتمدون الفاتورة النهائية؟",
+      "desc": "{total} شامل الضريبة · الفاتورة {id}",
+      "fromHold": "نحرر من المحجوز",
+      "extras": "الإضافات تحوّلونها",
+      "toProvider": "{kind, select, hospital {يوصل المستشفى} other {يوصل المزود}}",
+      "transferTitle": "حوّلوا الإضافات {amount} لحساب نبضي",
+      "bank": "البنك",
+      "iban": "الآيبان",
+      "reference": "المرجع",
+      "confirm": "تأكدنا إن العلاج انتهى والإضافات صحيحة",
+      "submit": "اعتمد الفاتورة"
+    },
+    "dispute": {
+      "title": "افتح اعتراض على الفاتورة",
+      "desc": "{kind, select, hospital {نوقف المبلغ المعترض عليه بس، والباقي نحرره للمستشفى عادي.} other {نوقف المبلغ المعترض عليه بس، والباقي نحرره للمزود عادي.}}",
+      "items": "البنود المعترض عليها",
+      "item": "{label} · {amount}",
+      "approvedOn": "وافقتوا عليها {date}",
+      "approved": "وافقتوا عليها",
+      "notPreApproved": "ما انطلبت موافقتكم",
+      "reason": "السبب",
+      "reasonPlaceholder": "اختاروا السبب",
+      "reasons": {
+        "notApproved": "إضافة ما انطلبت موافقتنا عليها",
+        "notInOffer": "البند داخل في العرض أصلًا",
+        "wrongAmount": "المبلغ أكثر من المتفق عليه",
+        "notDone": "البند ما انعمل للمستفيد",
+        "other": "سبب ثاني"
+      },
+      "note": "وضّحوا لنا",
+      "notePlaceholder": "وش المشكلة في البند؟",
+      "info": "يرد عليكم فريق حل النزاعات في نبضي خلال 3 أيام عمل.",
+      "submit": "افتح الاعتراض"
+    },
+    "message": {
+      "title": "رسالة للمزود",
+      "desc": "توصلهم في بوابة المزودين وبالإيميل، والرد يجيكم في الإشعارات.",
+      "subject": "الموضوع",
+      "subjects": {
+        "datePrep": "الموعد والتجهيز",
+        "documents": "التقارير والمستندات",
+        "payment": "الدفع والفاتورة",
+        "other": "موضوع ثاني"
+      },
+      "text": "رسالتك",
+      "placeholder": "{gender, select, female {هل تحتاج المستفيدة توقف أي أدوية قبل الموعد؟} other {هل يحتاج المستفيد يوقف أي أدوية قبل الموعد؟}}",
+      "submit": "أرسل"
+    },
+    "reply": {
+      "title": "ردك على الاعتراض {id}",
+      "desc": "{kind, select, hospital {يشوفه المستشفى وفريق حل النزاعات في نبضي.} other {يشوفه المزود وفريق حل النزاعات في نبضي.}}",
+      "text": "ردك",
+      "submit": "أرسل الرد"
+    },
+    "send": {
+      "itemAppointment": "الموعد",
+      "itemAppointmentOnly": "الموعد بس",
+      "itemAppointmentCode": "الموعد وكود الحضور",
+      "messageAppointment": "هلا {name}، موعد {treatment} يوم {date} الساعة {time} في {provider}. {charity}.",
+      "messageAppointmentCode": "هلا {name}، موعد {treatment} يوم {date} الساعة {time} في {provider}. كود الحضور {code}، {gender, select, female {ورّيه} other {ورّه}} للاستقبال مع هويتك. {charity}."
+    },
+    "toasts": {
+      "released": { "title": "انحرر العربون", "body": "يوصل {provider} خلال يوم عمل." },
+      "approved": { "title": "اعتمدتوا الفاتورة", "body": "{extras, select, yes {حررنا {amount}، ونحرر الإضافات أول ما توصل حوالتكم.} other {حررنا {amount} للمزود.}}" },
+      "disputed": { "title": "انفتح الاعتراض {id}", "body": "{kind, select, hospital {حررنا المبلغ غير المعترض عليه للمستشفى.} other {حررنا المبلغ غير المعترض عليه للمزود.}}" },
+      "sent": { "title": "انرسلت رسالتك", "body": "نبلغك أول ما يردون." },
+      "replied": { "title": "انضاف ردك", "body": "نبلغك بقرار نبضي." },
+      "downloaded": { "title": "نزل الملف", "body": "تلقونه في التنزيلات." },
+      "downloadFailed": { "title": "ما قدرنا ننزّل الملف", "body": "جرّبوا مرة ثانية بعد شوي." },
+      "sentToBeneficiary": { "title": "انرسلت ل{name}", "body": "على القنوات اللي اخترتوها، وانحفظت في سجل الحالة." },
+      "sendFailed": "ما قدرنا نرسل"
+    },
+    "files": {
+      "footer": "{charity} · من بوابة الجمعيات في نبضي · {date}",
+      "case": "الحالة",
+      "caseId": "رقم الحالة",
+      "treatment": "العلاج",
+      "beneficiary": "المستفيد",
+      "status": "وين وصلت",
+      "statuses": {
+        "awaitingDeposit": "تنتظر العربون",
+        "booked": "محجوزة",
+        "invoice": "الفاتورة تنتظر الاعتماد",
+        "dispute": "اعتراض تحت المراجعة",
+        "completed": "مكتملة"
+      },
+      "provider": "المزود",
+      "providerName": "الاسم",
+      "location": "المكان",
+      "phone": "الجوال",
+      "vatNo": "الرقم الضريبي",
+      "invoice": {
+        "title": "الفاتورة {id}",
+        "subtitle": "{provider} · {date}",
+        "details": "البيانات",
+        "invoiceNo": "رقم الفاتورة",
+        "issued": "تاريخ الفاتورة",
+        "lines": "البنود",
+        "extraApproved": "إضافة · وافقتوا عليها",
+        "extraNotPreApproved": "إضافة · ما انطلبت موافقتكم",
+        "extraWithInvoice": "إضافة · اعتمدتوها مع الفاتورة",
+        "totals": "المجموع",
+        "net": "المبلغ قبل الضريبة",
+        "vat": "ضريبة القيمة المضافة 15%",
+        "total": "الإجمالي شامل الضريبة"
+      },
+      "report": {
+        "title": "تقرير الحالة {id}",
+        "subtitle": "{treatment} · {date}",
+        "payments": "الدفعات",
+        "deposit": "العربون 30%",
+        "rest": "الباقي 70%",
+        "extras": "الإضافات",
+        "total": "الإجمالي",
+        "stillHeld": "باقي محجوز في نبضي",
+        "released": "انحرر",
+        "waiting": "ينتظر التحرير",
+        "held": "محجوز في نبضي",
+        "due": "مطلوب منكم",
+        "arrived": "وصلت الحوالة",
+        "timeline": "سير الحالة",
+        "chosen": "اخترتوا العرض",
+        "dateConfirmed": "أكد المزود الموعد",
+        "appointment": "الموعد",
+        "depositReleased": "انحرر العربون",
+        "surgery": "العلاج",
+        "discharged": "الخروج",
+        "invoiceArrived": "وصلت الفاتورة النهائية",
+        "disputeOpened": "فتحتوا اعتراض {id}",
+        "approved": "اعتمدتوا الفاتورة",
+        "completed": "اكتملت الحالة"
+      },
+      "discharge": {
+        "title": "تقرير الخروج · {id}",
+        "subtitle": "{provider} · {date}",
+        "note": "ملخص",
+        "body": "{gender, select, female {طلعت {name} من {provider} يوم {date} بعد {treatment}. التقرير الطبي الكامل عند المزود، ويرسله لكم لو طلبتوه.} other {طلع {name} من {provider} يوم {date} بعد {treatment}. التقرير الطبي الكامل عند المزود، ويرسله لكم لو طلبتوه.}}",
+        "dischargedOn": "تاريخ الخروج"
+      },
+      "receipt": {
+        "title": "إيصال تحويل الإضافات {id}",
+        "subtitle": "{charity} · {date}",
+        "transfer": "التحويل",
+        "amount": "المبلغ",
+        "from": "من",
+        "to": "إلى",
+        "toValue": "حساب نبضي · {bank}",
+        "iban": "الآيبان",
+        "reference": "المرجع",
+        "status": "الحوالة",
+        "arrived": "وصلت",
+        "pending": "ما وصلت للحين"
+      }
+    }
+  }
+}

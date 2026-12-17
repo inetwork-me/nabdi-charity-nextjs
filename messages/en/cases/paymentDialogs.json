@@ -1,1 +1,192 @@
-{}
+{
+  "paymentDialogs": {
+    "cancel": "Cancel",
+    "top": {
+      "send": "Send to beneficiary",
+      "releaseNotConfirmed": "Waiting for the provider to confirm the date",
+      "sendNotConfirmed": "The date isn’t confirmed yet",
+      "disputeNoExtras": "The invoice has no extras to dispute"
+    },
+    "refusal": {
+      "role": "You don’t have permission for this action.",
+      "notAwaiting": "The deposit isn’t waiting for release any more.",
+      "notConfirmed": "The provider hasn’t confirmed the date yet. You can release the deposit once they do.",
+      "approveNotConfirmed": "First confirm the treatment is done and the extras are correct.",
+      "noInvoice": "There’s no invoice waiting for your approval.",
+      "noExtras": "The invoice has no extras to dispute.",
+      "noItems": "Pick at least one item.",
+      "noReason": "Pick a reason.",
+      "noDispute": "There’s no open dispute on this case.",
+      "noProvider": "This case has no provider yet.",
+      "empty": "Write your message first.",
+      "badSubject": "Pick a subject.",
+      "appOnly": "Pick at least one channel other than the app.",
+      "noCase": "We couldn’t find this case.",
+      "generic": "We couldn’t finish that. Try again shortly."
+    },
+    "release": {
+      "title": "Release the deposit to {provider}?",
+      "desc": "{amount} from the amount held in Nabdi. It reaches them within a working day.",
+      "held": "Held now",
+      "released": "Released now",
+      "stays": "Stays held",
+      "info": "You get the deposit back in full if the provider cancels.",
+      "submit": "Release deposit"
+    },
+    "approve": {
+      "title": "Approve the final invoice?",
+      "desc": "{total} incl. VAT · invoice {id}",
+      "fromHold": "We release from the held amount",
+      "extras": "Extras you transfer",
+      "toProvider": "{kind, select, hospital {The hospital receives} other {The provider receives}}",
+      "transferTitle": "Transfer the {amount} extras to Nabdi",
+      "bank": "Bank",
+      "iban": "IBAN",
+      "reference": "Reference",
+      "confirm": "We confirm treatment is done and the extras are correct",
+      "submit": "Approve invoice"
+    },
+    "dispute": {
+      "title": "Open an invoice dispute",
+      "desc": "{kind, select, hospital {We hold only the disputed amount and release the rest to the hospital as usual.} other {We hold only the disputed amount and release the rest to the provider as usual.}}",
+      "items": "Disputed items",
+      "item": "{label} · {amount}",
+      "approvedOn": "You approved it on {date}",
+      "approved": "You approved it",
+      "notPreApproved": "Not sent for your approval",
+      "reason": "Reason",
+      "reasonPlaceholder": "Pick a reason",
+      "reasons": {
+        "notApproved": "Extra added without our approval",
+        "notInOffer": "The item is already part of the offer",
+        "wrongAmount": "The amount is higher than agreed",
+        "notDone": "The item wasn’t provided",
+        "other": "Another reason"
+      },
+      "note": "Tell us more",
+      "notePlaceholder": "What’s wrong with the item?",
+      "info": "Nabdi’s disputes team replies within 3 working days.",
+      "submit": "Open dispute"
+    },
+    "message": {
+      "title": "Message the provider",
+      "desc": "It reaches them in the provider portal and by email; replies come to your notifications.",
+      "subject": "Subject",
+      "subjects": {
+        "datePrep": "Date and preparation",
+        "documents": "Reports and documents",
+        "payment": "Payment and invoice",
+        "other": "Something else"
+      },
+      "text": "Your message",
+      "placeholder": "Does the beneficiary need to stop any medicines before the date?",
+      "submit": "Send"
+    },
+    "reply": {
+      "title": "Your reply on dispute {id}",
+      "desc": "{kind, select, hospital {The hospital and Nabdi’s disputes team see it.} other {The provider and Nabdi’s disputes team see it.}}",
+      "text": "Your reply",
+      "submit": "Send reply"
+    },
+    "send": {
+      "itemAppointment": "Appointment",
+      "itemAppointmentOnly": "Appointment only",
+      "itemAppointmentCode": "Appointment and attendance code",
+      "messageAppointment": "Hi {name}, your {treatment} appointment is on {date} at {time} at {provider}. {charity}.",
+      "messageAppointmentCode": "Hi {name}, your {treatment} appointment is on {date} at {time} at {provider}. Your attendance code is {code}; show it at reception with your ID. {charity}."
+    },
+    "toasts": {
+      "released": { "title": "Deposit released", "body": "It reaches {provider} within a working day." },
+      "approved": { "title": "Invoice approved", "body": "{extras, select, yes {We released {amount}; the extras follow once your transfer arrives.} other {We released {amount} to the provider.}}" },
+      "disputed": { "title": "Dispute {id} opened", "body": "{kind, select, hospital {We released the undisputed amount to the hospital.} other {We released the undisputed amount to the provider.}}" },
+      "sent": { "title": "Message sent", "body": "We’ll let you know when they reply." },
+      "replied": { "title": "Reply added", "body": "We’ll tell you Nabdi’s decision." },
+      "downloaded": { "title": "File downloaded", "body": "Find it in your downloads." },
+      "downloadFailed": { "title": "We couldn’t download the file", "body": "Try again shortly." },
+      "sentToBeneficiary": { "title": "Sent to {name}", "body": "On the channels you picked; it’s saved in the case log." },
+      "sendFailed": "We couldn’t send it"
+    },
+    "files": {
+      "footer": "{charity} · from the Nabdi charity portal · {date}",
+      "case": "Case",
+      "caseId": "Case number",
+      "treatment": "Treatment",
+      "beneficiary": "Beneficiary",
+      "status": "Where it stands",
+      "statuses": {
+        "awaitingDeposit": "Waiting for the deposit",
+        "booked": "Booked",
+        "invoice": "Invoice waiting for approval",
+        "dispute": "Dispute under review",
+        "completed": "Completed"
+      },
+      "provider": "Provider",
+      "providerName": "Name",
+      "location": "Location",
+      "phone": "Phone",
+      "vatNo": "VAT number",
+      "invoice": {
+        "title": "Invoice {id}",
+        "subtitle": "{provider} · {date}",
+        "details": "Details",
+        "invoiceNo": "Invoice number",
+        "issued": "Invoice date",
+        "lines": "Items",
+        "extraApproved": "Extra · you approved it",
+        "extraNotPreApproved": "Extra · not sent for your approval",
+        "extraWithInvoice": "Extra · approved with the invoice",
+        "totals": "Totals",
+        "net": "Amount before VAT",
+        "vat": "VAT 15%",
+        "total": "Total incl. VAT"
+      },
+      "report": {
+        "title": "Case report {id}",
+        "subtitle": "{treatment} · {date}",
+        "payments": "Payments",
+        "deposit": "Deposit 30%",
+        "rest": "The rest 70%",
+        "extras": "Extras",
+        "total": "Total",
+        "stillHeld": "Still held in Nabdi",
+        "released": "Released",
+        "waiting": "Waiting for release",
+        "held": "Held in Nabdi",
+        "due": "Due from you",
+        "arrived": "Transfer arrived",
+        "timeline": "Case progress",
+        "chosen": "You chose the offer",
+        "dateConfirmed": "The provider confirmed the date",
+        "appointment": "Appointment",
+        "depositReleased": "Deposit released",
+        "surgery": "Treatment",
+        "discharged": "Discharge",
+        "invoiceArrived": "Final invoice arrived",
+        "disputeOpened": "You opened dispute {id}",
+        "approved": "You approved the invoice",
+        "completed": "Case completed"
+      },
+      "discharge": {
+        "title": "Discharge report · {id}",
+        "subtitle": "{provider} · {date}",
+        "note": "Summary",
+        "body": "{name} left {provider} on {date} after {treatment}. The provider keeps the full medical report and sends it to you on request.",
+        "dischargedOn": "Discharge date"
+      },
+      "receipt": {
+        "title": "Extras transfer receipt {id}",
+        "subtitle": "{charity} · {date}",
+        "transfer": "Transfer",
+        "amount": "Amount",
+        "from": "From",
+        "to": "To",
+        "toValue": "Nabdi account · {bank}",
+        "iban": "IBAN",
+        "reference": "Reference",
+        "status": "Transfer",
+        "arrived": "Arrived",
+        "pending": "Not arrived yet"
+      }
+    }
+  }
+}

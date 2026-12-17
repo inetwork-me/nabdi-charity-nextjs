@@ -7,5 +7,187 @@
     "approve": "Approve invoice",
     "reply": "Add a reply",
     "caseReport": "Download case report"
+  },
+  "paymentTab": {
+    "procedure": {
+      "default": "Surgery",
+      "dental": "Implant surgery",
+      "physio": "Session",
+      "audio": "Appointment"
+    },
+    "dateTime": "{date}, {time}",
+    "stage": {
+      "depositTitle": "Date confirmed · release the deposit",
+      "depositText": "{provider} confirmed the {what} for {date} at {time}. Release the deposit to secure the booking; the rest stays held in Nabdi.",
+      "depositChip": "Release by {date}",
+      "waitTitle": "Waiting for the provider to confirm the date",
+      "waitText": "You chose {provider}’s offer. Once they confirm the date you can release the deposit; the full amount is held in Nabdi.",
+      "waitChip": "Waiting for provider",
+      "bookedTitle": "{what} {date} · {time}",
+      "bookedText": "The deposit went to {provider}; the rest is held in Nabdi until you approve the final invoice.",
+      "bookedChip": "{count, plural, =0 {Today} one {Tomorrow} other {In # days}}",
+      "bookedPast": "Date passed",
+      "invoiceTitle": "The final invoice is waiting for your approval",
+      "invoiceText": "{what} was on {surgery} and {name} went home on {discharged}. Review and approve the invoice so we release the rest to the hospital.",
+      "invoiceTextShort": "Treatment was done on {date}. Review and approve the invoice so we release the rest to {provider}.",
+      "invoiceChip": "Arrived {date}",
+      "disputeTitle": "Invoice dispute · under Nabdi review",
+      "disputeText": "You disputed the {item} ({amount}). We released the undisputed amount and will reply within {days} working days.",
+      "completedTitle": "Case completed",
+      "completedText": "You approved the invoice on {date} and we released the rest to {provider}. Total {total}.",
+      "completedTextPlain": "The full amount was released to {provider}. Total {total}.",
+      "completedChip": "Completed"
+    },
+    "payments": {
+      "depositDesc": "The full amount has been held with us since you chose the offer.",
+      "deposit": "Deposit {pct}%",
+      "rest": "The rest {pct}%",
+      "depositSubWaiting": "Goes to the provider once you release it",
+      "restSubHeld": "Released after you approve the final invoice",
+      "releasedBy": "Released by {name} on {date}",
+      "releasedOn": "Released {date}",
+      "restSubInvoice": "We release it when you approve",
+      "extras": "Extras",
+      "extrasSubDue": "You transfer it to Nabdi",
+      "extrasSubArrived": "Your transfer arrived {date}",
+      "restAndItem": "The rest and the {item}",
+      "restAndExtras": "The rest and the extras",
+      "onHoldSub": "Until the dispute is decided"
+    },
+    "invoice": {
+      "agreedOffer": "Agreed offer",
+      "approvedBy": "Approved by {name} on {date}",
+      "notPreApproved": "Added by the hospital without an approval request",
+      "approvedWithInvoice": "Approved with the invoice"
+    },
+    "plan": {
+      "title": "Treatment plan",
+      "desc": "The provider updates it after each visit.",
+      "done": "{date} · done",
+      "finalTitle": "Final invoice and the rest",
+      "finalSub": "After the fitting"
+    },
+    "progress": {
+      "chosen": "You chose {provider}’s offer",
+      "chosenBy": "{date} · {name}",
+      "chosenCommittee": "{date} · committee {votes} of {of}",
+      "shared": "We shared the beneficiary’s details with the provider",
+      "sharedSub": "Name, mobile and ID · {date}",
+      "confirmed": "The provider confirmed the date",
+      "confirmedSub": "{date} · {what} {appt}, {time}",
+      "waitConfirm": "Waiting for the provider to confirm the date",
+      "waitConfirmSub": "We’ll tell you once they confirm",
+      "releaseNow": "Release the deposit",
+      "releaseNowSub": "By {date}, or the booking is released",
+      "releaseLaterSub": "After the provider confirms the date",
+      "depositReleased": "Deposit released",
+      "depositReleasedSub": "{date} · {name}",
+      "confirmedAndDeposit": "Date confirmed and deposit released",
+      "codeSub": "{date} · attendance code {code}",
+      "attended": "The beneficiary attended with code {code}",
+      "attendedPlain": "The beneficiary attended",
+      "surgeryDone": "{what} done",
+      "treatmentDone": "Treatment done",
+      "reportPosted": "The post-treatment report arrived",
+      "extraApproved": "You approved the {item}",
+      "extraApprovedSub": "{date} · {amount}",
+      "discharged": "{name} went home",
+      "approveNow": "Approve the final invoice",
+      "arrived": "Arrived {date}",
+      "finalTodo": "Final invoice and the rest",
+      "afterWhat": "After the {what}",
+      "approvedDone": "You approved the invoice; we released the rest"
+    },
+    "provider": {
+      "title": "Provider",
+      "location": "Location",
+      "locationValue": "{city} · {district}",
+      "phone": "Phone",
+      "roles": {
+        "coordinator": "Coordinator",
+        "dentist": "Dentist",
+        "surgeon": "Surgeon",
+        "contact": "Contact"
+      }
+    },
+    "appointment": {
+      "title": "Appointment",
+      "date": "Date",
+      "gregorian": "Gregorian",
+      "beneficiary": "Beneficiary",
+      "arrive": "Arrive",
+      "arriveValue": "{hours, plural, one {1 hour before} other {# hours before}}",
+      "code": "Attendance code"
+    },
+    "beneficiary": {
+      "title": "Beneficiary",
+      "name": "Name",
+      "mobile": "Phone",
+      "shownTo": "Name shown to",
+      "shownToValue": "{provider} only",
+      "code": "Attendance code"
+    },
+    "alerts": {
+      "notified": "We told {name} about the date by {channels}.",
+      "remind": "We remind {name} a day before by {channels}.",
+      "and": "and",
+      "channels": {
+        "sms": "SMS",
+        "whatsapp": "WhatsApp",
+        "email": "email"
+      }
+    },
+    "dispute": {
+      "title": "Dispute <ltr>{id}</ltr>",
+      "review": "Under review",
+      "decided": "Decided",
+      "item": "Item",
+      "amount": "Amount on hold",
+      "reason": "Reason",
+      "openedBy": "Opened by",
+      "openedByValue": "{name} · {date}",
+      "contact": "Nabdi contact",
+      "contactValue": "{name} · {team}",
+      "nabdiOrg": "Nabdi · {team}",
+      "reasons": {
+        "notApproved": "Extra added without our approval",
+        "notInOffer": "Not in the offer",
+        "wrongAmount": "Wrong amount",
+        "notDone": "Not done",
+        "other": "Another reason"
+      },
+      "steps": {
+        "opened": "You opened the dispute",
+        "replied": "The hospital replied",
+        "waitingReply": "Waiting for their reply",
+        "review": "Nabdi review",
+        "reviewSub": "Within {days} working days",
+        "decision": "Decision",
+        "decisionSub": "We tell you and the hospital by SMS and email"
+      }
+    },
+    "documents": {
+      "title": "Documents",
+      "discharge": "Discharge report",
+      "report": "Post-treatment report",
+      "invoice": "Invoice {id}",
+      "receipt": "Extras transfer receipt",
+      "meta": "PDF · {date}",
+      "view": "View",
+      "viewAria": "View {name}"
+    },
+    "releaseFailed": {
+      "title": "We couldn’t release the deposit",
+      "body": "The bank didn’t respond. The amount is still held in Nabdi and nothing was deducted. Try again shortly.",
+      "retry": "Try again"
+    },
+    "empty": {
+      "title": "Payment hasn’t started yet",
+      "body": "Payment starts once you choose an offer.",
+      "draftBody": "Payment starts once you publish the case and choose an offer.",
+      "closedTitle": "No payment for this case",
+      "cancelledBody": "The case was cancelled before an offer was chosen.",
+      "noOffersBody": "No offers came in for this case."
+    }
   }
 }

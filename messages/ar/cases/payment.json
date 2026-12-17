@@ -7,5 +7,187 @@
     "approve": "اعتمد الفاتورة",
     "reply": "أضف رد",
     "caseReport": "نزّل تقرير الحالة"
+  },
+  "paymentTab": {
+    "procedure": {
+      "default": "العملية",
+      "dental": "الزراعة",
+      "physio": "الجلسة",
+      "audio": "الموعد"
+    },
+    "dateTime": "{date} · {time}",
+    "stage": {
+      "depositTitle": "تأكد الموعد · حرّروا العربون",
+      "depositText": "أكد {provider} {what} {date} الساعة {time}. حرّروا العربون عشان يثبت الحجز، والباقي يبقى محجوز في نبضي.",
+      "depositChip": "حرّروه قبل {date}",
+      "waitTitle": "ننتظر المزود يأكد الموعد",
+      "waitText": "اخترتوا عرض {provider}. أول ما يأكد الموعد تقدرون تحررون العربون، والمبلغ كله محجوز في نبضي.",
+      "waitChip": "بانتظار المزود",
+      "bookedTitle": "{what} {date} · {time}",
+      "bookedText": "انحرر العربون ل{provider}، والباقي محجوز في نبضي لين تعتمدون الفاتورة النهائية.",
+      "bookedChip": "{count, plural, =0 {اليوم} one {بكرة} two {بعد يومين} few {بعد # أيام} other {بعد # يوم}}",
+      "bookedPast": "فات الموعد",
+      "invoiceTitle": "الفاتورة النهائية تنتظر اعتمادكم",
+      "invoiceText": "تمت {what} {surgery} و{gender, select, f {طلعت} other {طلع}} {name} {discharged}. راجعوا الفاتورة واعتمدوها عشان نحرر الباقي للمستشفى.",
+      "invoiceTextShort": "خلص العلاج {date}. راجعوا الفاتورة واعتمدوها عشان نحرر الباقي ل{provider}.",
+      "invoiceChip": "وصلت {date}",
+      "disputeTitle": "اعتراض على الفاتورة · تحت مراجعة نبضي",
+      "disputeText": "فتحتوا اعتراض على {item} {amount}. حررنا المبلغ غير المعترض عليه، ونرد عليكم خلال {days} أيام عمل.",
+      "completedTitle": "اكتملت الحالة",
+      "completedText": "اعتمدتوا الفاتورة {date}، وحررنا الباقي ل{provider}. المجموع {total}.",
+      "completedTextPlain": "انحرر المبلغ كله ل{provider}. المجموع {total}.",
+      "completedChip": "مكتملة"
+    },
+    "payments": {
+      "depositDesc": "المبلغ كله محجوز عندنا من يوم اخترتوا العرض.",
+      "deposit": "العربون {pct}%",
+      "rest": "الباقي {pct}%",
+      "depositSubWaiting": "يروح للمزود أول ما تحررونه",
+      "restSubHeld": "يتحرر بعد ما تعتمدون الفاتورة النهائية",
+      "releasedBy": "{gender, select, m {حرّره {name} {date}} other {حرّرته {name} {date}}}",
+      "releasedOn": "انحرر {date}",
+      "restSubInvoice": "نحرره أول ما تعتمدون الفاتورة",
+      "extras": "الإضافات",
+      "extrasSubDue": "تحوّلونها لحساب نبضي",
+      "extrasSubArrived": "وصلت حوالتكم {date}",
+      "restAndItem": "الباقي و{item}",
+      "restAndExtras": "الباقي والإضافات",
+      "onHoldSub": "لين قرار الاعتراض"
+    },
+    "invoice": {
+      "agreedOffer": "العرض المتفق عليه",
+      "approvedBy": "{gender, select, m {وافق عليها {name} {date}} other {وافقت عليها {name} {date}}}",
+      "notPreApproved": "أضافها المستشفى بدون طلب موافقة",
+      "approvedWithInvoice": "اعتمدتوها مع الفاتورة"
+    },
+    "plan": {
+      "title": "خطة العلاج",
+      "desc": "يحدّثها المزود بعد كل زيارة.",
+      "done": "{date} · تم",
+      "finalTitle": "الفاتورة النهائية وتحرير الباقي",
+      "finalSub": "بعد التركيب"
+    },
+    "progress": {
+      "chosen": "اخترتوا عرض {provider}",
+      "chosenBy": "{date} · {name}",
+      "chosenCommittee": "{date} · اعتمدته اللجنة {votes} من {of}",
+      "shared": "{gender, select, f {شاركنا بيانات المستفيدة مع المزود} other {شاركنا بيانات المستفيد مع المزود}}",
+      "sharedSub": "الاسم والجوال ورقم الهوية · {date}",
+      "confirmed": "أكد المزود الموعد",
+      "confirmedSub": "{date} · {what} {appt}، {time}",
+      "waitConfirm": "ننتظر المزود يأكد الموعد",
+      "waitConfirmSub": "نبلغكم أول ما يأكد",
+      "releaseNow": "حرّروا العربون",
+      "releaseNowSub": "قبل {date} عشان ما ينلغي الحجز",
+      "releaseLaterSub": "بعد ما يأكد المزود الموعد",
+      "depositReleased": "انحرر العربون",
+      "depositReleasedSub": "{date} · {name}",
+      "confirmedAndDeposit": "تأكد الموعد وانحرر العربون",
+      "codeSub": "{date} · رمز الحضور {code}",
+      "attended": "{gender, select, f {حضرت المستفيدة بالرمز {code}} other {حضر المستفيد بالرمز {code}}}",
+      "attendedPlain": "{gender, select, f {حضرت المستفيدة} other {حضر المستفيد}}",
+      "surgeryDone": "تمت {what}",
+      "treatmentDone": "خلص العلاج",
+      "reportPosted": "وصل تقرير ما بعد العلاج",
+      "extraApproved": "وافقتوا على {item}",
+      "extraApprovedSub": "{date} · {amount}",
+      "discharged": "{gender, select, f {طلعت {name} من المستشفى} other {طلع {name} من المستشفى}}",
+      "approveNow": "اعتمدوا الفاتورة النهائية",
+      "arrived": "وصلت {date}",
+      "finalTodo": "الفاتورة النهائية وتحرير الباقي",
+      "afterWhat": "بعد {what}",
+      "approvedDone": "اعتمدتوا الفاتورة وحررنا الباقي"
+    },
+    "provider": {
+      "title": "المزود",
+      "location": "المكان",
+      "locationValue": "{city} · حي {district}",
+      "phone": "الجوال",
+      "roles": {
+        "coordinator": "المنسقة",
+        "dentist": "الطبيب",
+        "surgeon": "الجراح",
+        "contact": "المسؤول"
+      }
+    },
+    "appointment": {
+      "title": "الموعد",
+      "date": "التاريخ",
+      "gregorian": "بالميلادي",
+      "beneficiary": "{gender, select, f {المستفيدة} other {المستفيد}}",
+      "arrive": "الحضور",
+      "arriveValue": "{hours, plural, one {قبلها بساعة} two {قبلها بساعتين} few {قبلها بـ# ساعات} other {قبلها بـ# ساعة}}",
+      "code": "رمز الحضور"
+    },
+    "beneficiary": {
+      "title": "{gender, select, f {المستفيدة} other {المستفيد}}",
+      "name": "الاسم",
+      "mobile": "الجوال",
+      "shownTo": "{gender, select, f {يعرف اسمها} other {يعرف اسمه}}",
+      "shownToValue": "{provider} بس",
+      "code": "رمز الحضور"
+    },
+    "alerts": {
+      "notified": "بلغنا {name} بالموعد برسالة {channels}.",
+      "remind": "نذكّر {name} قبل الموعد بيوم برسالة {channels}.",
+      "and": "و",
+      "channels": {
+        "sms": "SMS",
+        "whatsapp": "واتساب",
+        "email": "الإيميل"
+      }
+    },
+    "dispute": {
+      "title": "الاعتراض <ltr>{id}</ltr>",
+      "review": "تحت المراجعة",
+      "decided": "انحسم",
+      "item": "البند",
+      "amount": "المبلغ الموقوف",
+      "reason": "السبب",
+      "openedBy": "فتحته",
+      "openedByValue": "{name} · {date}",
+      "contact": "يتابعه في نبضي",
+      "contactValue": "{name} · {team}",
+      "nabdiOrg": "نبضي · {team}",
+      "reasons": {
+        "notApproved": "إضافة ما انطلبت موافقتنا عليها",
+        "notInOffer": "ما كانت في العرض",
+        "wrongAmount": "المبلغ غلط",
+        "notDone": "ما انعملت",
+        "other": "سبب ثاني"
+      },
+      "steps": {
+        "opened": "فتحتوا الاعتراض",
+        "replied": "رد المستشفى",
+        "waitingReply": "ننتظر ردهم",
+        "review": "مراجعة نبضي",
+        "reviewSub": "خلال {days} أيام عمل",
+        "decision": "القرار",
+        "decisionSub": "نبلغكم والمستشفى برسالة وإيميل"
+      }
+    },
+    "documents": {
+      "title": "المستندات",
+      "discharge": "تقرير الخروج",
+      "report": "تقرير ما بعد العلاج",
+      "invoice": "الفاتورة {id}",
+      "receipt": "إيصال تحويل الإضافات",
+      "meta": "{date} · ملف PDF",
+      "view": "عرض",
+      "viewAria": "عرض {name}"
+    },
+    "releaseFailed": {
+      "title": "ما قدرنا نحرر العربون",
+      "body": "البنك ما رد علينا. المبلغ باقي محجوز في نبضي وما انخصم شي، جرّبوا بعد شوي.",
+      "retry": "جرّبوا مرة ثانية"
+    },
+    "empty": {
+      "title": "ما بدأ الدفع للحين",
+      "body": "يبدأ الدفع بعد ما تختارون العرض.",
+      "draftBody": "يبدأ الدفع بعد ما تنشرون الحالة وتختارون عرض.",
+      "closedTitle": "ما فيه دفع لهالحالة",
+      "cancelledBody": "انلغت الحالة قبل ما تختارون عرض.",
+      "noOffersBody": "ما وصلت عروض لهالحالة."
+    }
   }
 }

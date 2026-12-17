@@ -161,6 +161,17 @@ function Block({ className, lines = 3 }) {
   )
 }
 
+/** Card of full-width 32 px skeleton lines (Payment tab loading, B 2022:3047). */
+function SkeletonCard({ lines }) {
+  return (
+    <Card className="gap-3 shadow-none md:py-5">
+      {Array.from({ length: lines }, (_, i) => (
+        <Skeleton key={i} className="h-8 w-full" />
+      ))}
+    </Card>
+  )
+}
+
 function FormCard() {
   return (
     <Card className="gap-5">
@@ -231,6 +242,20 @@ const SKELETONS = {
       <FormCard />
       <FormCard />
     </>
+  ),
+  // Case Payment tab (B 2022:3047): Main 3 cards × 4 lines of 32 + Side 1 card × 5 lines; two columns at 1440 (Main
+  // 736 + Side 360, gap 24), one column below lg (Main first).
+  payment: () => (
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        {Array.from({ length: 3 }, (_, i) => (
+          <SkeletonCard key={i} lines={4} />
+        ))}
+      </div>
+      <div className="flex flex-col gap-4 lg:w-[360px] lg:shrink-0">
+        <SkeletonCard lines={5} />
+      </div>
+    </div>
   ),
   cards: () => (
     <div className="grid gap-4 md:grid-cols-2">

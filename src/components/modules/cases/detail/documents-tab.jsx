@@ -7,7 +7,8 @@ import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { pick } from '@/lib/format'
 import { caseLog } from '@/lib/domain/cases'
-import { findUser } from '@/lib/domain/records'
+import { findOffer, findProvider, findUser } from '@/lib/domain/records'
+import { formatMoney } from '@/lib/money'
 import { useCan } from '@/lib/domain/session'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
@@ -28,6 +29,29 @@ const LOG_ICON = {
   cancelled: 'close-circle',
   docAdded: 'document-upload',
   edited: 'edit-2',
+  // Waves 4–5: choosing, committee, payment and execution events.
+  sentToCommittee: 'profile-2-user',
+  voted: 'tick-square',
+  committeeApproved: 'security-user',
+  committeeNoMajority: 'security-user',
+  chosen: 'tick-circle',
+  reopened: 'refresh',
+  offersOpened: 'ticket-discount',
+  beneficiaryShared: 'user-tick',
+  dateConfirmed: 'calendar-tick',
+  depositReleased: 'wallet-money',
+  attended: 'user-tick',
+  treatmentDone: 'health',
+  reportPosted: 'document-text',
+  invoiceArrived: 'receipt-2',
+  extraApproved: 'tick-circle',
+  extrasArrived: 'wallet-money',
+  invoiceApproved: 'tick-circle',
+  completed: 'tick-circle',
+  disputeOpened: 'warning-2',
+  disputeReplied: 'message',
+  messageSent: 'message',
+  sentToBeneficiary: 'send-2',
 }
 
 /** One log event → its title (cases.log.*). */
@@ -37,6 +61,8 @@ function useLogTitle(state, c) {
   return (e) => {
     const who = e.by ? findUser(state, e.by) : null
     const user = () => (who ? pick(who.name, locale) : t('dash'))
+    const providerName = (id) => pick(findProvider(state, id)?.short, locale) || t('dash')
+    const money = (h) => (h == null ? t('dash') : formatMoney(h, locale, { decimals: 'auto' }))
     switch (e.type) {
       case 'filesChecked':
         return t('log.filesChecked')
@@ -55,6 +81,40 @@ function useLogTitle(state, c) {
       case 'docAdded':
         // «انضاف مستند: {name}» — the document's name (the event keeps who added it in `by`).
         return t('log.docAdded', { name: pick(e.name, locale) || user() })
+      // Waves 4–5 (undrawn titles): who did it, the provider, the amount or the date the event carries.
+      case 'sentToCommittee':
+      case 'voted':
+      case 'invoiceApproved':
+      case 'disputeReplied':
+      case 'messageSent':
+      case 'sentToBeneficiary':
+        return t(`log.${e.type}`, { name: user(), gender: who?.gender ?? 'f' })
+      case 'chosen':
+        return t('log.chosen', { name: user(), gender: who?.gender ?? 'f', provider: providerName(e.offerId ? findOffer(state, e.offerId)?.providerId : c.providerId) })
+      case 'committeeApproved':
+        return t('log.committeeApproved', { provider: providerName(e.offerId ? findOffer(state, e.offerId)?.providerId : c.providerId) })
+      case 'beneficiaryShared':
+        return t('log.beneficiaryShared', { provider: providerName(e.providerId ?? c.providerId) })
+      case 'dateConfirmed':
+        return t('log.dateConfirmed', { provider: providerName(c.providerId), date: hijri(e.appointment, locale) })
+      case 'reopened':
+        return t('log.reopened', { date: hijri(e.to, locale) })
+      case 'depositReleased':
+      case 'extraApproved':
+        return t(`log.${e.type}`, { name: user(), gender: who?.gender ?? 'f', amount: money(e.amount) })
+      case 'invoiceArrived':
+      case 'extrasArrived':
+        return t(`log.${e.type}`, { amount: money(e.amount) })
+      case 'attended':
+        return t('log.attended', { code: e.code ?? t('dash') })
+      case 'disputeOpened':
+        return t('log.disputeOpened', { name: user(), gender: who?.gender ?? 'f', id: e.disputeId })
+      case 'committeeNoMajority':
+      case 'offersOpened':
+      case 'treatmentDone':
+      case 'reportPosted':
+      case 'completed':
+        return t(`log.${e.type}`)
       default:
         return e.type
     }

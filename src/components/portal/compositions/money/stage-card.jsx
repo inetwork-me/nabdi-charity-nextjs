@@ -4,7 +4,7 @@
 // 5-step payment indicator (§4.2). Card gap 16, px 24 py 20, no shadow. Top row gap 12: icon tile 40 (tone by variant),
 // text (Title + Body sm muted), status chip at the end (warning-soft, radius full, px 10 py 4, Label xs, icon 14).
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Card } from '@/components/ui/card'
@@ -17,6 +17,8 @@ export const PAYMENT_STEPS = ['offerChosen', 'dateConfirmed', 'deposit', 'treatm
 export const MONEY_CARD = 'gap-4 shadow-none md:py-5'
 
 const VARIANT = {
+  // booked (CH-0312, B 2021:1437): `calendar-tick` on a primary tile.
+  booked: { icon: 'calendar-tick', tone: 'primary' },
   deposit: { icon: 'wallet-money', tone: 'warning' },
   invoice: { icon: 'receipt-2', tone: 'warning' },
   dispute: { icon: 'warning-2', tone: 'warning' },
@@ -47,27 +49,39 @@ export function StageChip({ label, icon = 'timer', ltr = false, tone = 'warning'
   )
 }
 
-/** The 5-step payment indicator. step: key from PAYMENT_STEPS (or index). Below md only the current label shows. */
-export function PaymentSteps({ step = 'deposit', className }) {
+/**
+ * The 5-step payment indicator. step: key from PAYMENT_STEPS, or an index (5 = every step done, the completed case).
+ * Labels (map §3 / §9.4): English hides the non-current labels below lg (EN 768 2023:4738 shows only the current one);
+ * Arabic keeps all 5 labels at 768 (AR 2021:831) and compacts only below md. compactLabels: 'auto' (default, by
+ * locale) | true (below lg, the old behaviour) | false (never).
+ */
+export function PaymentSteps({ step = 'deposit', compactLabels = 'auto', className }) {
   const t = useTranslations('portal.money.steps')
+  const locale = useLocale()
   const current = typeof step === 'number' ? step : Math.max(0, PAYMENT_STEPS.indexOf(step))
   const steps = PAYMENT_STEPS.map((key) => ({ key, label: t(key) }))
+  const rtlAuto = compactLabels === 'auto' && locale === 'ar'
   return (
     <StepIndicator
       steps={steps}
       current={current}
       connector="dash"
-      compactLabels
+      compactLabels={rtlAuto ? false : Boolean(compactLabels)}
       label={t('label')}
-      className={cn('flex-wrap gap-y-2', className)}
+      className={cn(
+        'flex-wrap gap-y-2',
+        // Arabic: the non-current labels go screen-reader-only below md only.
+        rtlAuto && 'max-md:[&_li:not([data-state=current])_.truncate]:sr-only',
+        className,
+      )}
     />
   )
 }
 
 /**
- * StageCard. variant: 'deposit' | 'invoice' | 'dispute' | 'completed' (icon + tone; override with icon / tone).
+ * StageCard. variant: 'booked' | 'deposit' | 'invoice' | 'dispute' | 'completed' (icon + tone; override with icon / tone).
  * title, text: strings (data copy). chip: { label, icon: 'timer'|'shield'|null, ltr } | null.
- * step: current payment step key (PAYMENT_STEPS) — pass `null` to hide the indicator. Extra content via children.
+ * step: current payment step key (PAYMENT_STEPS) or index (5 = all done) — pass `null` to hide the indicator. Extra content via children.
  */
 export function StageCard({ variant = 'deposit', icon, tone, title, text, chip, step = 'deposit', as: Heading = 'h3', children, className }) {
   const v = VARIANT[variant] ?? VARIANT.deposit

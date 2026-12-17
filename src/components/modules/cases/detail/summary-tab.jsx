@@ -120,7 +120,17 @@ function BeneficiaryCard({ state, c }) {
   return (
     <CaseCard>
       <SideCardHead title={t('summary.beneficiary.title')} badge={t('summary.beneficiary.badge')} />
-      {b ? <PersonRow initials={pick(b.initials, locale)} name={pick(b.name, locale)} caption={caption} /> : <p className="type-body-sm text-muted-foreground">{dash}</p>}
+      {b ? (
+        <PersonRow
+          initials={pick(b.initials, locale)}
+          name={pick(b.name, locale)}
+          caption={caption}
+          href={`/beneficiaries/${encodeURIComponent(b.id)}`}
+          linkLabel={t('summary.beneficiary.openProfile', { name: pick(b.name, locale) })}
+        />
+      ) : (
+        <p className="type-body-sm text-muted-foreground">{dash}</p>
+      )}
       <InfoRows
         rows={[
           {

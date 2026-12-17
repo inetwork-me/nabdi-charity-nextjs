@@ -5,6 +5,7 @@ import { routing, DIR } from '@/i18n/routing'
 import { inter, plexArabic } from '@/lib/fonts'
 import { Providers } from '@/components/providers'
 import { StoreBoot } from '@/components/portal/boot/store-boot'
+import { TourProvider } from '@/components/portal/tours/tour-host'
 import '../globals.css'
 
 export function generateStaticParams() {
@@ -29,7 +30,8 @@ export default async function LocaleLayout({ children, params }) {
         <NextIntlClientProvider>
           <Providers dir={dir}>
             <StoreBoot />
-            {children}
+            {/* Guided tours (Wave 8): above both route groups, so the register / sign-in tours run on the auth pages. */}
+            <TourProvider>{children}</TourProvider>
           </Providers>
         </NextIntlClientProvider>
       </body>

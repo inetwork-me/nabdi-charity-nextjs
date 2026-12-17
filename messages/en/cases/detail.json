@@ -30,7 +30,8 @@
       "badge": "Hidden from providers",
       "mobile": "Mobile",
       "nameShownTo": "Name shown to",
-      "chosenOnly": "Chosen provider only"
+      "chosenOnly": "Chosen provider only",
+      "openProfile": "Open {name}’s profile"
     },
     "payment": {
       "title": "Payment",

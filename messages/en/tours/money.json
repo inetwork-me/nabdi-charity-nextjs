@@ -1,0 +1,265 @@
+{
+  "pay-deposit": {
+    "title": "Release the deposit",
+    "summary": "The deposit secures the date; the rest stays held in Nabdi.",
+    "done": "You released the deposit and the case is booked.",
+    "steps": {
+      "stage": {
+        "title": "The stage",
+        "text": "The provider confirmed the date. The deposit secures it; the rest stays held in Nabdi. Press \"Next\".",
+        "missing": "No case is waiting for a deposit. Someone has to choose an offer first: see the \"Choose a provider\" tour."
+      },
+      "release": {
+        "title": "Release",
+        "text": "This tour releases the deposit on the demo data. Press \"Release deposit\".",
+        "missing": "No case is waiting for a deposit. Someone has to choose an offer first: see the \"Choose a provider\" tour."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Check the amount and press \"Release deposit\"."
+      },
+      "paid": {
+        "title": "Paid",
+        "text": "The deposit went to the provider and the case is booked. Press \"Finish\"."
+      }
+    }
+  },
+  "send-to-beneficiary": {
+    "title": "Send the appointment and code",
+    "summary": "The appointment and code reach the beneficiary by SMS, WhatsApp, email or print.",
+    "done": "You sent the appointment to the beneficiary.",
+    "steps": {
+      "card": {
+        "title": "Attendance code",
+        "text": "This is the attendance code; the beneficiary gives it to the provider on the day. Press \"Next\".",
+        "missing": "No case is booked right now."
+      },
+      "open": {
+        "title": "Send to beneficiary",
+        "text": "Press \"Send to beneficiary\"."
+      },
+      "what": {
+        "title": "What to send",
+        "text": "Choose what to send: appointment and code, or the appointment only. Press \"Next\"."
+      },
+      "channels": {
+        "title": "Channels",
+        "text": "Choose channels: SMS, WhatsApp, email or printed. Never the app alone. Press \"Next\"."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Press \"Send\"."
+      }
+    }
+  },
+  "follow-execution": {
+    "title": "Follow the execution",
+    "summary": "The stage, the treatment plan, and where every riyal went.",
+    "done": "You know how to follow a case from booking to completion.",
+    "steps": {
+      "list": {
+        "title": "Cases in progress",
+        "text": "Cases in progress are here. Press the case.",
+        "missing": "No case is in progress right now."
+      },
+      "tab": {
+        "title": "Payment & execution",
+        "text": "Everything about the execution is on the \"Payment & execution\" tab. Press \"Next\"."
+      },
+      "stage": {
+        "title": "The stage",
+        "text": "The current stage and what's needed from you. Press \"Next\"."
+      },
+      "timeline": {
+        "title": "Treatment plan",
+        "text": "The treatment plan; the provider updates it after each visit. Press \"Next\"."
+      },
+      "money": {
+        "title": "The money",
+        "text": "Every riyal: what's held, what's paid and when. Press \"Finish\"."
+      }
+    }
+  },
+  "approve-extra": {
+    "title": "Review the extras",
+    "summary": "Extras on the invoice, the 5% cap, and how they are approved.",
+    "done": "You know how to review extras; they are approved with the invoice.",
+    "steps": {
+      "lines": {
+        "title": "The final invoice",
+        "text": "The final invoice: the agreed offer, then the extras. Press \"Next\".",
+        "missing": "No invoice with extras right now."
+      },
+      "unapproved": {
+        "title": "Not pre-approved",
+        "text": "An extra marked \"Not pre-approved\" was added without asking you. Press \"Next\"."
+      },
+      "cap": {
+        "title": "The 5% cap",
+        "text": "Extras can't exceed 5% of the offer; the meter shows how much is used. Press \"Next\"."
+      },
+      "open": {
+        "title": "Approve invoice",
+        "text": "Extras are approved with the invoice. Press \"Approve invoice\" to see."
+      },
+      "transfer": {
+        "title": "The transfer",
+        "text": "The extras you transfer to Nabdi's account, with the reference. Press \"Next\"."
+      },
+      "back": {
+        "title": "Not now",
+        "text": "Don't approve yet. Press \"Cancel\"; approving is in the \"Pay the final payment\" tour."
+      }
+    }
+  },
+  "review-report": {
+    "title": "Review the post-treatment report",
+    "summary": "The discharge report and invoice, and how to check treatment is done.",
+    "done": "You reviewed the post-treatment report.",
+    "steps": {
+      "docs": {
+        "title": "Documents",
+        "text": "After treatment the provider uploads the discharge report and the invoice. Press \"Next\".",
+        "missing": "No case has a post-treatment report right now."
+      },
+      "view": {
+        "title": "View the report",
+        "text": "Press \"View\" on the discharge report."
+      },
+      "check": {
+        "title": "Check",
+        "text": "Check the report matches the offer and the beneficiary attended. Press \"Next\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "If all is well, confirm it in \"Approve invoice\" by ticking \"We confirm treatment is done\". Press \"Finish\"."
+      },
+      "tell": {
+        "title": "If something is off",
+        "text": "If something doesn't add up, open a dispute or tell finance. Press \"Finish\"."
+      }
+    }
+  },
+  "pay-final": {
+    "title": "Pay the final payment",
+    "summary": "Approving the invoice pays the rest and completes the case.",
+    "done": "You approved the invoice and the case is complete.",
+    "steps": {
+      "invoice": {
+        "title": "The final invoice",
+        "text": "This tour approves the invoice and pays the rest on the demo data. This is the final invoice. Press \"Next\".",
+        "missing": "No invoice is waiting for your approval right now."
+      },
+      "simulated": {
+        "title": "A demo invoice",
+        "text": "No invoice was left, so we let the provider finish treatment and send one. This tour approves it on the demo data. Press \"Next\".",
+        "missing": "No invoice is waiting for your approval right now."
+      },
+      "approve": {
+        "title": "Approve",
+        "text": "Press \"Approve invoice\"."
+      },
+      "kv": {
+        "title": "What happens",
+        "text": "We release the rest from the hold, you transfer any extras, and the hospital gets the full amount. Press \"Next\"."
+      },
+      "tick": {
+        "title": "Confirm",
+        "text": "Tick \"We confirm treatment is done and the extras are correct\"."
+      },
+      "send": {
+        "title": "Approve",
+        "text": "Press \"Approve invoice\"."
+      },
+      "done": {
+        "title": "Complete",
+        "text": "The case is complete and the hospital is paid. Press \"Finish\"."
+      }
+    }
+  },
+  "dispute": {
+    "title": "Open and follow a dispute",
+    "summary": "Dispute an invoice item; only the disputed amount stays held.",
+    "done": "You opened a dispute and replied to it.",
+    "steps": {
+      "money": {
+        "title": "A money dispute",
+        "text": "Extras are money, so finance or the admin opens that dispute. You can reply to it. Press \"Next\".",
+        "missing": "No invoice with extras to dispute right now."
+      },
+      "open": {
+        "title": "Open a dispute",
+        "text": "This tour opens a dispute on the demo data. Press \"Open a dispute\".",
+        "missing": "No invoice with extras to dispute right now."
+      },
+      "items": {
+        "title": "The item",
+        "text": "Tick the item you dispute. Press \"Next\"."
+      },
+      "reason": {
+        "title": "The reason",
+        "text": "Pick a reason and add a short note. Press \"Next\"."
+      },
+      "send": {
+        "title": "Open it",
+        "text": "Press \"Open dispute\". Only the disputed amount stays held."
+      },
+      "card": {
+        "title": "Dispute status",
+        "text": "The dispute reached Nabdi and the hospital; its status is here. Press \"Next\".",
+        "missing": "No invoice with extras to dispute right now."
+      },
+      "reply": {
+        "title": "Reply",
+        "text": "When the hospital replies you can answer. Press \"Add a reply\"."
+      },
+      "text": {
+        "title": "Your reply",
+        "text": "Write your reply."
+      },
+      "sendReply": {
+        "title": "Send",
+        "text": "Press \"Send reply\"."
+      }
+    }
+  },
+  "payments": {
+    "title": "Payments, held amounts and invoices",
+    "summary": "Paid, held and invoices, plus a statement for any period.",
+    "done": "You know where payments, held amounts and invoices are.",
+    "steps": {
+      "stats": {
+        "title": "Your money",
+        "text": "Your money at a glance: paid, held and due. Press \"Next\"."
+      },
+      "row": {
+        "title": "A payment",
+        "text": "Press any payment to see its details."
+      },
+      "close": {
+        "title": "Close",
+        "text": "Press \"Close\"."
+      },
+      "held": {
+        "title": "Held amounts",
+        "text": "Open \"Held amounts\": each case's money in Nabdi until treatment ends."
+      },
+      "invoices": {
+        "title": "Invoices and receipts",
+        "text": "Open \"Invoices and receipts\"."
+      },
+      "invoice": {
+        "title": "An invoice",
+        "text": "Press the first invoice."
+      },
+      "export": {
+        "title": "A statement",
+        "text": "Need a statement? Press \"Export statement\"."
+      },
+      "format": {
+        "title": "Period and format",
+        "text": "Choose the period and format, then press \"Export\"."
+      }
+    }
+  }
+}

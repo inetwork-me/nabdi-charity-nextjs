@@ -75,7 +75,7 @@ function Cards({ rows, renderMenu }) {
   return (
     <ul className="flex flex-col gap-3 lg:hidden" aria-label={t('columns.caption')}>
       {rows.map((r) => (
-        <li key={r.id}>
+        <li key={r.id} data-row={r.id}>
           <CaseCard className="relative gap-3 p-4 hover:bg-muted/50 md:p-4">
             <div className="flex items-center gap-3">
               <Avatar initials={pick(r.user.initials, x.locale)} aria-hidden="true" />
@@ -165,6 +165,7 @@ export function UsersTab({ state, on, quick }) {
         ]}
         slotClassNames={['w-[180px]', 'w-[160px]']}
         onReset={reset}
+        resetDisabled={!filtered}
         labels={{ reset: tf('reset') }}
         activeCount={(filters.role !== ALL ? 1 : 0) + (filters.status !== ALL ? 1 : 0)}
         results={rows.length ? t('count', { count: rows.length }) : tf('noResults')}

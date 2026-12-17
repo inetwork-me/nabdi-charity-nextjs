@@ -64,7 +64,7 @@ function Range({ prices }) {
 }
 
 /** Disabled-with-tooltip when `reason` is set; otherwise a Link button (href) or a plain button (onClick). */
-function Action({ href, onClick, reason, label, icon, variant = 'outline' }) {
+function Action({ href, onClick, reason, label, icon, variant = 'outline', tour }) {
   const body = (
     <>
       {icon && <Icon name={icon} size={16} />}
@@ -74,19 +74,19 @@ function Action({ href, onClick, reason, label, icon, variant = 'outline' }) {
   let el
   if (reason) {
     el = (
-      <GuardedButton variant={variant} size="sm" reason={reason} label={label}>
+      <GuardedButton variant={variant} size="sm" reason={reason} label={label} data-tour={tour}>
         {body}
       </GuardedButton>
     )
   } else if (href) {
     el = (
       <Button asChild variant={variant} size="sm">
-        <Link href={href}>{body}</Link>
+        <Link href={href} data-tour={tour}>{body}</Link>
       </Button>
     )
   } else {
     el = (
-      <Button variant={variant} size="sm" onClick={onClick}>
+      <Button variant={variant} size="sm" onClick={onClick} data-tour={tour}>
         {body}
       </Button>
     )
@@ -111,6 +111,7 @@ export function DecidingCard({ g, providers, can, forbidden, onSend, onNoneSuit 
       title={pick(g.c.title, locale)}
       meta={<GroupMeta g={g} />}
       href={`/cases/${id}?tab=offers`}
+      data-row={g.c.id}
       badge={
         <Badge variant="offer" tone="soft">
           {t('offersCount', { n: g.offers.length })}
@@ -132,7 +133,7 @@ export function DecidingCard({ g, providers, can, forbidden, onSend, onNoneSuit 
         <Actions>
           <Action label={t('actions.noneSuit')} reason={can.choose ? null : forbidden} onClick={() => onNoneSuit(g.c.id)} />
           <Action icon="profile-2-user" label={t('actions.sendToCommittee')} reason={can.send ? null : forbidden} onClick={() => onSend(g.c.id)} />
-          <Action variant="default" icon="arrow-swap-horizontal" label={t('actions.compare')} href={`/cases/${id}/compare`} />
+          <Action variant="default" icon="arrow-swap-horizontal" label={t('actions.compare')} href={`/cases/${id}/compare`} tour="offers-compare" />
         </Actions>
       }
     />
@@ -149,6 +150,7 @@ export function SoonCard({ g }) {
       title={pick(g.c.title, locale)}
       meta={<GroupMeta g={g} />}
       href={href}
+      data-row={g.c.id}
       badge={
         <Badge variant="offer" tone="soft">
           {t('sealedCount', { n: g.sealed })}
@@ -189,6 +191,7 @@ export function CommitteeCard({ g, providers, user, canVote, forbidden }) {
       title={pick(g.c.title, locale)}
       meta={<GroupMeta g={g} />}
       href={href}
+      data-row={g.c.id}
       badge={
         <Badge variant="primary" tone="soft">
           {t('list.badges.committee')}
@@ -223,6 +226,7 @@ export function ChosenCard({ g, decision }) {
       title={pick(g.c.title, locale)}
       meta={<GroupMeta g={g} city={false} />}
       href={href}
+      data-row={g.c.id}
       badge={
         <Badge variant="success" tone="soft">
           {t('list.badges.chosen')}

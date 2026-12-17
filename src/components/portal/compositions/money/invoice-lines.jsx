@@ -27,7 +27,7 @@ export function ExtrasCap({ offer, used, capPct = 5, className }) {
   const x = extrasCap(offer, used, capPct)
   const n = (h) => formatAmount(h, { decimals: 'auto' })
   return (
-    <div data-slot="extras-cap" className={cn('flex flex-col gap-2 pt-2', className)}>
+    <div data-slot="extras-cap" data-tour="extras-cap" className={cn('flex flex-col gap-2 pt-2', className)}>
       <div className="flex items-center gap-3">
         <span className="flex-1 type-body-sm text-muted-foreground">{t('cap', { pct: capPct })}</span>
         <span className="type-label-sm text-foreground tabular-nums">{t('used', { used: n(x.used), cap: n(x.cap) })}</span>
@@ -47,12 +47,12 @@ const LINE_BADGE = { offer: null, extra: { variant: 'secondary', key: 'extra' },
  * 'offer' | 'extra' | 'unapproved' }]. total: halalas (defaults to the sum). extras: { offer, capPct } shows the cap
  * under the total, counting every non-offer line as used.
  */
-export function InvoiceLines({ invoiceId, title, lines = [], total, extras, className }) {
+export function InvoiceLines({ invoiceId, title, lines = [], total, extras, className, ...props }) {
   const t = useTranslations('portal.money')
   const sum = total ?? lines.reduce((s, l) => s + l.amount, 0)
   const used = lines.filter((l) => l.kind && l.kind !== 'offer').reduce((s, l) => s + l.amount, 0)
   return (
-    <Card data-slot="invoice-lines" className={cn(MONEY_CARD, 'h-full gap-0', className)}>
+    <Card data-slot="invoice-lines" className={cn(MONEY_CARD, 'h-full gap-0', className)} {...props}>
       <div className="flex items-center gap-3 pb-2">
         <CardTitle as="h3" className="flex-1">
           {title ?? t('invoice.title')}

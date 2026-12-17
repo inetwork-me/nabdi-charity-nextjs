@@ -41,9 +41,9 @@ export function SealedOfferCard({ n, arrival, className }) {
 }
 
 /** Grid of sealed cards: 4 per row at ≥ lg, 2 below; equal height. offers: [{ n, arrival }]. */
-export function SealedOfferGrid({ offers, className }) {
+export function SealedOfferGrid({ offers, className, ...props }) {
   return (
-    <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4', className)}>
+    <div className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4', className)} {...props}>
       {offers.map((o) => (
         <SealedOfferCard key={o.n} {...o} />
       ))}

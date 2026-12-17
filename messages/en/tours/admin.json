@@ -1,0 +1,191 @@
+{
+  "reports": {
+    "title": "Reports",
+    "summary": "Hijri-year reports, a custom period, and export.",
+    "done": "You know how to read and export reports.",
+    "steps": {
+      "year": {
+        "title": "The Hijri year",
+        "text": "Reports follow the Hijri year; \"1447\" is last year. Press \"Next\"."
+      },
+      "charts": {
+        "title": "Charts",
+        "text": "Spending by month, how you chose providers, and specialties. Press \"Next\"."
+      },
+      "custom": {
+        "title": "Custom period",
+        "text": "Another period? Press \"Custom period\"."
+      },
+      "range": {
+        "title": "From and to",
+        "text": "Pick from and to, then press \"Show report\"."
+      },
+      "export": {
+        "title": "Export",
+        "text": "Press \"Export report\"."
+      },
+      "file": {
+        "title": "Format",
+        "text": "Pick the report and format, then press \"Export\"."
+      }
+    }
+  },
+  "invite-user": {
+    "title": "Invite, change roles, pause",
+    "summary": "Invite a teammate, change a role, pause and restore an account.",
+    "done": "You invited a user, changed a role, and paused and restored an account.",
+    "steps": {
+      "invite": {
+        "title": "Invite a user",
+        "text": "This tour invites a user on the demo data. Press \"Invite a user\"."
+      },
+      "who": {
+        "title": "Name and email",
+        "text": "Type the name and email."
+      },
+      "role": {
+        "title": "Role",
+        "text": "Pick the role; tick \"Committee member\" if they vote on large cases. Press \"Next\"."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Press \"Send invite\"."
+      },
+      "user": {
+        "title": "Change a role",
+        "text": "Now change someone's role. Press their name.",
+        "missing": "No other user whose role we can change right now."
+      },
+      "changeRole": {
+        "title": "Change role",
+        "text": "Press \"Change role\"."
+      },
+      "pickRole": {
+        "title": "The new role",
+        "text": "Pick the role; permissions change from their next sign-in. Press \"Next\"."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save role\"."
+      },
+      "pause": {
+        "title": "Pause",
+        "text": "If someone leaves, pause their account. Press \"Pause account\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Pause account\"."
+      },
+      "restore": {
+        "title": "Restore",
+        "text": "Now bring them back: press \"Restore account\"."
+      }
+    }
+  },
+  "committee-rule": {
+    "title": "The committee rule",
+    "summary": "The amount above which a case needs the committee, and how it decides.",
+    "done": "You set the committee rule; it applies to new cases.",
+    "steps": {
+      "rule": {
+        "title": "The rule",
+        "text": "Cases above this amount go to the committee before choosing. Press \"Next\"."
+      },
+      "edit": {
+        "title": "Edit",
+        "text": "Press \"Edit rule\"."
+      },
+      "threshold": {
+        "title": "The amount",
+        "text": "The amount above which a case needs the committee. Press \"Next\"."
+      },
+      "how": {
+        "title": "How it decides",
+        "text": "How the decision is made, hours to vote, and who decides if it's incomplete. Press \"Next\"."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save rule\". It applies to new cases only."
+      }
+    }
+  },
+  "charity-profile": {
+    "title": "Charity profile and documents",
+    "summary": "Edit the charity's details and renew a document that's expiring.",
+    "done": "You edited the charity's details and renewed a document.",
+    "steps": {
+      "info": {
+        "title": "The charity's details",
+        "text": "This tour edits the charity's details on the demo data. Change any field, like the phone."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save changes\"."
+      },
+      "docs": {
+        "title": "Documents",
+        "text": "Open \"Documents & accreditation\"."
+      },
+      "renew": {
+        "title": "Renew",
+        "text": "This document is about to expire. Press \"Renew\".",
+        "missing": "All documents are valid right now; nothing needs renewing."
+      },
+      "upload": {
+        "title": "File and date",
+        "text": "Upload the file and pick the new expiry date. Press \"Next\"."
+      },
+      "send": {
+        "title": "Upload",
+        "text": "Press \"Upload document\"."
+      }
+    }
+  },
+  "bank-policy": {
+    "title": "Bank account and case policy",
+    "summary": "The charity's account, changing it with a code, and the default deposit.",
+    "done": "You know where the bank account and case policy are.",
+    "steps": {
+      "bank": {
+        "title": "Bank account",
+        "text": "The charity's paying account, and Nabdi's hold account. Press \"Next\"."
+      },
+      "change": {
+        "title": "Change account",
+        "text": "Press \"Change account\"."
+      },
+      "iban": {
+        "title": "IBAN",
+        "text": "Choose the bank, type the IBAN and upload proof of account."
+      },
+      "code": {
+        "title": "Code",
+        "text": "Press \"Send code\"; it goes to the admin's mobile."
+      },
+      "otp": {
+        "title": "Enter the code",
+        "text": "Enter the code (any 6 digits in the demo)."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Confirm change\"."
+      },
+      "policy": {
+        "title": "Case policy",
+        "text": "Open \"Case policy\"."
+      },
+      "deposit": {
+        "title": "Deposit",
+        "text": "The default deposit for each new case."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save changes\"."
+      },
+      "readOnly": {
+        "title": "Read only",
+        "text": "The default deposit for each new case. The charity admin changes it. Press \"Finish\"."
+      }
+    }
+  }
+}

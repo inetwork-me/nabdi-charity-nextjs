@@ -70,8 +70,9 @@ function CompareBody({ state, c, onChoose }) {
   const rows = useCompareRows(state, c, model)
   return (
     <>
-      {points.length > 0 && <NabdiSummary points={points} />}
+      {points.length > 0 && <NabdiSummary points={points} data-tour="nabdi-summary" />}
       <CompareTable
+        data-tour="compare-table"
         compact
         offers={model.offers.map((o, i) => ({
           id: o.id,

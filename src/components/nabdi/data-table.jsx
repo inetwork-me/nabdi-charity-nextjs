@@ -127,6 +127,7 @@ export function DataTable({
               return (
                 <TableRow
                   key={keyOf(r)}
+                  data-row={keyOf(r)}
                   data-state={isSel(r) ? 'selected' : undefined}
                   aria-selected={selectedKeys ? isSel(r) : undefined}
                   {...cp}
@@ -163,6 +164,7 @@ export function DataTable({
           return (
             <li
               key={keyOf(r)}
+              data-row={keyOf(r)}
               data-state={isSel(r) ? 'selected' : undefined}
               {...cp}
               className={cn(

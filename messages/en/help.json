@@ -1,7 +1,8 @@
 {
   "title": "Help",
   "actions": {
-    "contact": "Contact us"
+    "contact": "Contact us",
+    "quickTour": "Quick tour"
   },
   "search": {
     "label": "What do you want to know?",

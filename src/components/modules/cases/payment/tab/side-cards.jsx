@@ -101,7 +101,7 @@ export function BeneficiaryCard({ c, beneficiary, gender, providerShort }) {
     c.attendanceCode && { key: 'code', label: t('beneficiary.code'), value: <Ltr>{c.attendanceCode}</Ltr> },
   ].filter(Boolean)
   return (
-    <TabCard title={t('beneficiary.title', { gender })} data-slot="payment-beneficiary">
+    <TabCard title={t('beneficiary.title', { gender })} data-slot="payment-beneficiary" data-tour="payment-beneficiary">
       <InfoRows rows={rows} />
     </TabCard>
   )
@@ -113,16 +113,16 @@ export function DocumentsCard({ docs }) {
   const locale = useLocale()
   if (!docs.length) return null
   return (
-    <TabCard title={t('documents.title')} data-slot="payment-documents">
+    <TabCard title={t('documents.title')} data-slot="payment-documents" data-tour="payment-documents">
       <ul className="flex flex-col divide-y divide-border">
-        {docs.map((d) => (
+        {docs.map((d, i) => (
           <li key={d.key} className="flex items-center gap-3 py-3">
             <Icon name="document-text" size={20} aria-hidden="true" className="shrink-0 text-primary" />
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="truncate type-label-sm text-foreground">{d.name}</span>
               {d.date && <span className="type-caption text-muted-foreground">{t('documents.meta', { date: hijri(d.date, locale) })}</span>}
             </div>
-            <Button type="button" variant="outline" size="sm" className="max-lg:min-h-11" aria-label={t('documents.viewAria', { name: d.name })} onClick={d.onView}>
+            <Button type="button" variant="outline" size="sm" className="max-lg:min-h-11" aria-label={t('documents.viewAria', { name: d.name })} onClick={d.onView} data-tour={i === 0 ? 'doc-view' : undefined}>
               {t('documents.view')}
             </Button>
           </li>

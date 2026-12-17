@@ -78,7 +78,7 @@ function ForgotStep({ initial, onSent }) {
       <AuthTitle title={t('title')} sub={t('sub')} />
       <AuthCard>
         <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
-          <Field data-invalid={error || undefined}>
+          <Field data-invalid={error || undefined} data-tour="forgot-identifier">
             <FieldLabel htmlFor="forgot-identifier">{t('identifier')}</FieldLabel>
             <Input
               id="forgot-identifier"
@@ -96,7 +96,7 @@ function ForgotStep({ initial, onSent }) {
             />
             {error ? <FieldError id="forgot-identifier-error">{t('required')}</FieldError> : null}
           </Field>
-          <Button type="submit" className="w-full">
+          <Button type="submit" className="w-full" data-tour="forgot-send">
             {t('send')}
           </Button>
         </form>
@@ -142,7 +142,7 @@ function VerifyStep({ identifier, sentAt, onVerified, onBack }) {
     <>
       <AuthTitle title={t('title')} sub={sub} />
       <AuthCard>
-        <form className="flex flex-col items-center gap-5" onSubmit={onSubmit} noValidate>
+        <form className="flex flex-col items-center gap-5" onSubmit={onSubmit} noValidate data-tour="forgot-code">
           <OtpField value={code} onChange={setCode} autoFocus aria-label={t('codeLabel')} />
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
             {left > 0 ? (
@@ -206,7 +206,7 @@ function NewPasswordStep({ onSaved }) {
       <AuthTitle title={t('title')} sub={t('sub')} />
       <AuthCard>
         <form className="flex flex-col gap-5" onSubmit={onSubmit} noValidate>
-          <Field>
+          <Field data-tour="forgot-password-new">
             <FieldLabel htmlFor="new-password">{t('password')}</FieldLabel>
             <PasswordInput
               id="new-password"
@@ -238,7 +238,7 @@ function NewPasswordStep({ onSaved }) {
               </Rule>
             ))}
           </ul>
-          <Button type="submit" className="w-full" disabled={!ready}>
+          <Button type="submit" className="w-full" disabled={!ready} data-tour="forgot-save">
             {t('save')}
           </Button>
         </form>

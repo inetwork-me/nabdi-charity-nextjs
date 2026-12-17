@@ -8,10 +8,8 @@
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { userStatus } from '@/lib/domain/team'
-import { Icon } from '@/components/icons'
-import { Button } from '@/components/ui/button'
-import { SimpleTooltip } from '@/components/ui/tooltip'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
+import { RowMenuTrigger } from '@/components/portal/row-menu-trigger'
 
 const PAUSE_REFUSALS = ['self', 'lastAdmin', 'committeeTooSmall']
 const pauseReasonOf = (t, key) => (PAUSE_REFUSALS.includes(key) ? t(`refusal.${key}`) : null)
@@ -54,13 +52,7 @@ export function UserRowMenu({ row, can, selfId, pauseBlock = null, on }) {
       showLabel
       contentClassName="min-w-56"
       items={items}
-      trigger={
-        <SimpleTooltip label={label}>
-          <Button variant="ghost" size="icon-sm" aria-label={label} className="max-lg:size-11">
-            <Icon name="more" size={16} />
-          </Button>
-        </SimpleTooltip>
-      }
+      trigger={<RowMenuTrigger label={label} />}
     />
   )
 }

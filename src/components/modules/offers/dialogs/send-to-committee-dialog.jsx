@@ -87,7 +87,7 @@ function SendBody({ c, onOpenChange, onDone }) {
         <ResponsiveDialogDescription>{t('dialogs.send.desc', { count: m.offers })}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <div role="group" aria-labelledby={ids.legend} aria-describedby={enough ? undefined : ids.few} className="flex flex-col gap-3">
+        <div role="group" aria-labelledby={ids.legend} aria-describedby={enough ? undefined : ids.few} className="flex flex-col gap-3" data-tour="committee-members">
           <span id={ids.legend} className="type-label-sm text-foreground">
             {t('dialogs.send.members')}
           </span>
@@ -112,7 +112,7 @@ function SendBody({ c, onOpenChange, onDone }) {
             </p>
           )}
         </div>
-        <Field data-invalid={dateError ? true : undefined}>
+        <Field data-invalid={dateError ? true : undefined} data-tour="committee-deadline">
           <FieldLabel htmlFor={ids.date}>{t('dialogs.send.deadline')}</FieldLabel>
           <DateField
             id={ids.date}

@@ -15,11 +15,11 @@ import { CaseCard, StatusPill } from './case-card'
  * Props: { title, text, chip ({ label, tone: 'warning' | 'success' | 'primary', icon }), icon ('lock'), tone ('primary'),
  * progress (0–100; omit for the no-progress variant), startLabel / endLabel (under the bar), progressLabel, className }.
  */
-export function StatusBanner({ title, text, chip, icon = 'lock', tone = 'primary', progress, startLabel, endLabel, progressLabel, as: Heading = 'h3', className }) {
+export function StatusBanner({ title, text, chip, icon = 'lock', tone = 'primary', progress, startLabel, endLabel, progressLabel, as: Heading = 'h3', className, ...props }) {
   const t = useTranslations('portal.cases.countdown')
   const withProgress = progress != null
   return (
-    <CaseCard data-slot="status-banner" className={cn(withProgress ? 'gap-3' : 'gap-2', className)}>
+    <CaseCard data-slot="status-banner" className={cn(withProgress ? 'gap-3' : 'gap-2', className)} {...props}>
       <div className="flex flex-wrap items-center gap-3">
         <IconTile icon={icon} tone={tone} />
         <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
@@ -52,7 +52,7 @@ export function StatusBanner({ title, text, chip, icon = 'lock', tone = 'primary
  * «انتشرت …» / «تنفتح …». Pass progress={null} for the offers-tab variant (no bar, gap 8).
  * Props: { title, text, timeLeft, progress, publishedLabel, opensLabel, className }.
  */
-export function CountdownBanner({ title, text, timeLeft, progress = null, publishedLabel, opensLabel, className }) {
+export function CountdownBanner({ title, text, timeLeft, progress = null, publishedLabel, opensLabel, className, ...props }) {
   return (
     <StatusBanner
       icon="lock"
@@ -63,6 +63,7 @@ export function CountdownBanner({ title, text, timeLeft, progress = null, publis
       startLabel={publishedLabel}
       endLabel={opensLabel}
       className={className}
+      {...props}
     />
   )
 }
@@ -77,7 +78,7 @@ export function CountdownBanner({ title, text, timeLeft, progress = null, publis
  * from the caller (offers.committee.noMajority.*) — the admin decides.
  * The page action («صوّت» / «اختر عرض وتين») sits on the page actions row, as drawn.
  */
-export function CommitteeStatusBanner({ state = 'open', until, voted, total, majority, youVoted = false, provider, votes, title, text, chipLabel, as, className }) {
+export function CommitteeStatusBanner({ state = 'open', until, voted, total, majority, youVoted = false, provider, votes, title, text, chipLabel, as, className, ...props }) {
   const t = useTranslations('portal.cases.committee')
   const s = (v) => String(v ?? '')
   if (state === 'noMajority') {
@@ -90,6 +91,7 @@ export function CommitteeStatusBanner({ state = 'open', until, voted, total, maj
         text={text}
         chip={chipLabel ? { label: chipLabel, tone: 'warning', icon: 'info-circle' } : undefined}
         className={className}
+        {...props}
       />
     )
   }
@@ -103,6 +105,7 @@ export function CommitteeStatusBanner({ state = 'open', until, voted, total, maj
         text={text ?? t('closedText', { votes: s(votes), total: s(total) })}
         chip={{ label: chipLabel ?? t('closedChip'), tone: 'success', icon: 'tick-circle' }}
         className={className}
+        {...props}
       />
     )
   }
@@ -114,6 +117,7 @@ export function CommitteeStatusBanner({ state = 'open', until, voted, total, maj
       text={text ?? t(youVoted ? 'openTextVoted' : 'openText', { majority: s(majority), total: s(total), voted: s(voted) })}
       chip={{ label: chipLabel ?? t('votedChip', { voted: s(voted), total: s(total) }), tone: 'warning', icon: 'timer-1' }}
       className={className}
+      {...props}
     />
   )
 }

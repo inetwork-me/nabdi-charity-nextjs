@@ -48,9 +48,9 @@ export function Timeline({ steps = [], label, className }) {
  * Timeline in a card with a Title («سير الحالة», «خطوات الاعتراض»). description: optional line under the title
  * («يحدّثها المزود بعد كل زيارة.», treatment plan B 2021:1437).
  */
-export function TimelineCard({ title, description, steps, className }) {
+export function TimelineCard({ title, description, steps, className, ...props }) {
   return (
-    <Card data-slot="timeline-card" className={cn(MONEY_CARD, 'h-full', className)}>
+    <Card data-slot="timeline-card" className={cn(MONEY_CARD, 'h-full', className)} {...props}>
       {description ? (
         <div className="flex flex-col gap-1">
           <CardTitle as="h3">{title}</CardTitle>

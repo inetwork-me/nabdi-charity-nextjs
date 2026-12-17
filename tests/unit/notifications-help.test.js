@@ -64,7 +64,7 @@ describe('links: every notification goes to its item', () => {
     expect(href('N-0106')).toBe('/cases/CH-0309?tab=payment')
     expect(href('N-0104')).toBe('/team/users/U-08')
     expect(href('N-0101')).toBe('/cases/CH-0312?tab=payment')
-    expect(href('N-0099')).toBe('/settings/documents')
+    expect(href('N-0099')).toBe('/settings/documents?renew=authLetter')
   })
   it('runtime rows: chosen / date confirmed → the case Payment tab; payouts with an invoice → the invoice', () => {
     X.chooseOffer('CH-0321', 'OF-0321-ruya')

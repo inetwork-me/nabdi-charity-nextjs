@@ -64,7 +64,12 @@ export function ModuleEmpty({ moduleKey, className }) {
       </Button>
     )
   } else {
-    action = <Button onClick={() => notify.info(tc('comingSoon'))}>{label}</Button>
+    const soon = () => {
+      // Wave 8: a drawn empty-state action without a target is a wiring gap → dev warning (users still get the toast).
+      if (process.env.NODE_ENV !== 'production') console.warn(`[ModuleEmpty] "${mod.ns}.empty.action" has no href → coming-soon toast`)
+      notify.info(tc('comingSoon'))
+    }
+    action = <Button onClick={soon}>{label}</Button>
   }
   return (
     <StateCard>

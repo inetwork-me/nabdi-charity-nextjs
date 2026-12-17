@@ -154,7 +154,7 @@ const DOC_STATE = {
  * 'failed' has no default copy: pass badgeLabel + actionLabel. Its meta (the reason) is destructive and describes the button.
  * File names stay in their own direction (<bdi>).
  */
-export function DocRow({ name, meta, icon = 'document-text', state = 'uploaded', onAction, actionLabel, badgeLabel, dense = false, className }) {
+export function DocRow({ name, meta, icon = 'document-text', state = 'uploaded', onAction, actionLabel, actionTour, badgeLabel, dense = false, className }) {
   const t = useTranslations('portal.cases.docs')
   const metaId = React.useId()
   const cfg = DOC_STATE[state] ?? DOC_STATE.uploaded
@@ -186,6 +186,7 @@ export function DocRow({ name, meta, icon = 'document-text', state = 'uploaded',
             aria-label={t('actionFor', { action: label, name })}
             aria-describedby={describe}
             onClick={onAction}
+            data-tour={actionTour}
           >
             <Icon name={cfg.action.icon} size={16} aria-hidden="true" />
             <span aria-hidden="true">{label}</span>

@@ -102,10 +102,10 @@ function FormStep({ form, setForm, errors, setErrors, admin, onClose, onNext }) 
         </Alert>
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('cancel')}
         </Button>
-        <Button type="button" onClick={onNext}>
+        <Button type="button" onClick={onNext} data-tour="bank-send-code">
           {t('bankDialog.sendCode')}
         </Button>
       </ResponsiveDialogFooter>
@@ -138,6 +138,7 @@ function OtpStep({ admin, sentAt, onResend, onBack, onConfirm }) {
       <ResponsiveDialogBody>
         <form
           id="bank-otp"
+          data-tour="bank-otp"
           className="flex flex-col items-center gap-3"
           onSubmit={(e) => {
             e.preventDefault()
@@ -183,7 +184,7 @@ function OtpStep({ admin, sentAt, onResend, onBack, onConfirm }) {
         <Button type="button" variant="outline" onClick={onBack}>
           {t('bankDialog.back')}
         </Button>
-        <Button type="submit" form="bank-otp" disabled={code.length !== 6}>
+        <Button type="submit" form="bank-otp" disabled={code.length !== 6} data-tour="dialog-confirm">
           {t('bankDialog.confirm')}
         </Button>
       </ResponsiveDialogFooter>
@@ -274,12 +275,13 @@ export function BankSection() {
       <GroupCard
         title={tb('title')}
         description={tb('desc')}
+        data-tour="bank-account"
         action={
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Badge variant="success" tone="soft">
               {tb('verified')}
             </Badge>
-            <MaybeBlocked variant="outline" size="sm" reason={can ? null : t('adminOnly')} label={label} onClick={() => setOpen(true)}>
+            <MaybeBlocked variant="outline" size="sm" reason={can ? null : t('adminOnly')} label={label} onClick={() => setOpen(true)} data-tour="bank-change">
               <Icon name="edit-2" size={16} aria-hidden="true" />
               {label}
             </MaybeBlocked>

@@ -117,6 +117,7 @@ export function StepPayment({ form, update, nav, beneficiary, threshold, primary
         <ChoiceRow
           control="switch"
           id={fid('hold')}
+          data-tour="case-hold"
           className="max-lg:min-h-11"
           label={tp('hold')}
           description={tp('holdDesc')}
@@ -193,6 +194,7 @@ export function StepPayment({ form, update, nav, beneficiary, threshold, primary
 
       <ChoiceRow
         id={fid('consent')}
+        data-tour="case-consent"
         className="max-lg:min-h-11"
         label={tp('consent')}
         checked={Boolean(form.consent)}

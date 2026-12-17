@@ -53,10 +53,10 @@ export function ArticleDialog({ articleId, open, onOpenChange }) {
               </div>
             </ResponsiveDialogBody>
             <ResponsiveDialogFooter>
-              <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+              <Button type="button" variant="outline" onClick={() => onOpenChange(false)} data-tour="dialog-cancel">
                 {t('article.close')}
               </Button>
-              <Button type="button" onClick={helpful}>
+              <Button type="button" onClick={helpful} data-tour-fallback="dialog-cancel">
                 {t('article.helpful')}
               </Button>
             </ResponsiveDialogFooter>

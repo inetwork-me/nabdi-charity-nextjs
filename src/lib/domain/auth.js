@@ -8,6 +8,7 @@
 import { write, logEvent } from '@/lib/store/store'
 import { SEED } from '@/data/seed'
 import { DEMO_NOW } from '@/lib/clock'
+import { addDays } from '@/lib/dates'
 
 export const MAX_TRIES = 3
 export const LOCK_MINUTES = 15
@@ -240,6 +241,8 @@ export function enterFreshPortal() {
           ...clone(doc),
           ...(doc.key === 'licence' ? { no: d.licence ?? doc.no, expires: d.licenceExpiry ?? doc.expires } : {}),
           ...(doc.key === 'vat' ? { no: d.vat ?? doc.no } : {}),
+          // Uploaded today: a fresh authorisation letter runs a year (no «جدّد» item right after approval).
+          ...(doc.key === 'authLetter' ? { expires: addDays(DEMO_NOW.slice(0, 10), 365), review: null } : {}),
           file: r.documents?.[doc.key]?.name ?? null,
         })),
       },

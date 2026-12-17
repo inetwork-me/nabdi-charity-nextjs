@@ -84,7 +84,7 @@ function FieldBlock({ name, label, error, hint, control }) {
   const errId = error ? `${id}-error` : undefined
   const hintId = !error && hint ? `${id}-hint` : undefined
   return (
-    <Field data-invalid={error ? true : undefined}>
+    <Field data-invalid={error ? true : undefined} data-tour={`field-${name}`}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       {control({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': errId ?? hintId })}
       {error ? <FieldError id={errId}>{error}</FieldError> : hint ? <FieldDescription id={hintId}>{hint}</FieldDescription> : null}
@@ -267,7 +267,7 @@ function FormBody({ mode, b, initial }) {
         </Row>
       </GroupCard>
 
-      <GroupCard title={t('groups.address')}>
+      <GroupCard title={t('groups.address')} data-tour="beneficiary-groups">
         <Row two>
           <FieldBlock
             name="city"
@@ -340,7 +340,7 @@ function FormBody({ mode, b, initial }) {
       ) : null}
 
       <Card className="gap-2 md:px-6 md:py-5">
-        <ChoiceRow id={fid('consent')} label={t('consent')} checked={form.consent} onCheckedChange={(v) => set('consent')(v === true)} className="max-lg:min-h-11" />
+        <ChoiceRow id={fid('consent')} data-tour="beneficiary-consent" label={t('consent')} checked={form.consent} onCheckedChange={(v) => set('consent')(v === true)} className="max-lg:min-h-11" />
         {!form.consent ? (
           <p id={consentHintId} className="type-caption text-muted-foreground">
             {t('consentHint')}
@@ -361,6 +361,7 @@ function FormBody({ mode, b, initial }) {
           <MaybeBlocked
             key="save"
             type="button"
+            data-tour="beneficiary-save"
             label={saveLabel}
             reason={canSave ? null : tc('errors.forbidden')}
             disabled={!form.consent}

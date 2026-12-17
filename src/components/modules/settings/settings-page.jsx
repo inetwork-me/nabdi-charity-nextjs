@@ -45,7 +45,7 @@ export function SettingsPage() {
     <PageStack>
       <RouteTop />
       <div className="grid items-start gap-6 max-lg:gap-4 lg:grid-cols-[248px_minmax(0,1fr)]">
-        <SectionNav items={items} value={key} label={t('sectionLabel')} className="lg:sticky lg:top-4" />
+        <SectionNav items={items} value={key} label={t('sectionLabel')} className="lg:sticky lg:top-4" data-tour="settings-nav" />
         <div className="flex min-w-0 flex-col gap-4" data-section={key}>
           <React.Suspense fallback={<StateSkeleton kind="settings" />}>
             <DevState>{hydrated ? <Section /> : <StateSkeleton kind="settings" />}</DevState>

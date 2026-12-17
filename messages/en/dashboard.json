@@ -8,5 +8,151 @@
   "actions": {
     "addBeneficiary": "Add a beneficiary",
     "publish": "Publish a case"
+  },
+  "loading": "Loading Home…",
+  "stats": {
+    "label": "Cases and amounts at a glance",
+    "receiving": {
+      "label": "Receiving offers",
+      "caption": "{id} · opens {date}",
+      "none": "No case is receiving offers now"
+    },
+    "committee": {
+      "label": "With committee",
+      "caption": "{id} · voting closes {date}",
+      "none": "No case is with the committee"
+    },
+    "inProgress": {
+      "label": "In treatment",
+      "caption": "Next appointment {date}",
+      "none": "No upcoming appointments"
+    },
+    "held": {
+      "label": "Held in Nabdi",
+      "caption": "{count, plural, =0 {Nothing held} one {For # case} other {For # cases}}"
+    }
+  },
+  "todo": {
+    "title": "Needs your decision",
+    "count": "{count, plural, one {# item needs your decision} other {# items need your decision}}",
+    "empty": "Nothing needs your decision.",
+    "vote": {
+      "title": "The committee needs your vote on {id}",
+      "body": "{count, plural, =0 {No one has voted yet. Voting closes on {date}.} other {{names} voted. Voting closes on {date}.}}",
+      "meta": "{days, plural, =0 {Closes today} one {# day left} other {# days left}}",
+      "action": "Vote"
+    },
+    "review": {
+      "title": "{id}’s final invoice needs your approval",
+      "body": "{amount} including {extras} extras.",
+      "bodyNoExtras": "{amount}, no extras.",
+      "metaToday": "Arrived today {time}",
+      "metaYesterday": "Arrived yesterday {time}",
+      "metaDate": "Arrived {date}",
+      "action": "Review"
+    },
+    "release": {
+      "title": "{provider} confirmed the {id} date",
+      "body": "Release the {amount} deposit before {date}.",
+      "meta": "Appointment {date}, {time}",
+      "metaNoDate": "No appointment date yet",
+      "action": "Release deposit"
+    },
+    "renew": {
+      "title": "{doc} expires on {date}",
+      "titleExpired": "{doc} expired on {date}",
+      "body": "Renew it so publishing doesn’t stop.",
+      "meta": "{days, plural, =0 {Expires today} one {# day left} other {# days left}}",
+      "metaExpired": "Expired",
+      "action": "Renew"
+    }
+  },
+  "appointments": {
+    "title": "Upcoming appointments",
+    "desc": "We send the beneficiary a reminder and code a day before.",
+    "empty": "No upcoming appointments.",
+    "row": "{id} · {title}",
+    "meta": "{provider} · {time} · {date}"
+  },
+  "openCases": {
+    "title": "Your open cases",
+    "all": "All cases",
+    "empty": "You have no open cases.",
+    "row": "{id} · {title}",
+    "meta": {
+      "receiving": "Offers sealed until {date} · {count, plural, =0 {no offers yet} one {# offer in} other {# offers in}}",
+      "draft": "Draft · last edited {date}",
+      "deciding": "{count, plural, =0 {No offers} one {# offer in} other {# offers in}} · opened {date}",
+      "committee": "{voted} of {size} voted · closes {date}",
+      "appointment": "{provider} · appointment {date}",
+      "awaitingDate": "{provider} · waiting for the date",
+      "invoice": "{provider} · invoice in",
+      "dispute": "{provider} · invoice disputed"
+    },
+    "badges": {
+      "receiving": "Receiving offers",
+      "draft": "Draft",
+      "deciding": "Offers waiting",
+      "committee": "With committee",
+      "depositDue": "Deposit to release",
+      "awaitingDate": "Waiting for the date",
+      "booked": "Booked",
+      "invoice": "Final invoice",
+      "dispute": "Disputed"
+    }
+  },
+  "spend": {
+    "title": "Spending in {year}",
+    "desc": "{amount} on {count, plural, one {# case} other {# cases}} · in thousands",
+    "open": "Open reports",
+    "chartLabel": "Spending by month, open reports",
+    "monthHeader": "Month",
+    "valueHeader": "Spent, in thousands of SAR"
+  },
+  "firstRun": {
+    "title": "Start here",
+    "progress": "{done} of {total}",
+    "progressLabel": "Your first steps: {done} of {total}",
+    "done": "Done",
+    "steps": {
+      "approved": {
+        "title": "Your charity is approved",
+        "metaToday": "Today · {date}",
+        "meta": "{date}"
+      },
+      "team": {
+        "title": "Invite your team",
+        "meta": "Case managers, finance and committee members.",
+        "action": "Invite a user"
+      },
+      "beneficiary": {
+        "title": "Add your first beneficiary",
+        "meta": "Their details stay with you, never shared with providers.",
+        "action": "Add a beneficiary"
+      },
+      "case": {
+        "title": "Publish your first case",
+        "meta": "A medical report without the name; providers send sealed offers.",
+        "action": "Publish a case"
+      }
+    }
+  },
+  "how": {
+    "title": "How Nabdi works for you",
+    "guide": "Read the guide",
+    "rows": {
+      "publish": {
+        "title": "You publish the case",
+        "body": "With a medical report, without the beneficiary’s name."
+      },
+      "offers": {
+        "title": "Sealed offers arrive",
+        "body": "They all open together after the deadline."
+      },
+      "pay": {
+        "title": "You choose and pay through the hold",
+        "body": "Nabdi pays nothing without your approval."
+      }
+    }
   }
 }

@@ -86,10 +86,10 @@ function AddBody({ caseId, onOpenChange, onDone }) {
         )}
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+        <Button type="button" variant="outline" onClick={() => onOpenChange(false)} data-tour="dialog-cancel">
           {t('dialogs.addDoc.cancel')}
         </Button>
-        <Button type="button" onClick={() => submit()} disabled={!picked}>
+        <Button type="button" onClick={() => submit()} disabled={!picked} data-tour="dialog-confirm">
           {t('dialogs.addDoc.submit')}
         </Button>
       </ResponsiveDialogFooter>

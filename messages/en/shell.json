@@ -21,5 +21,16 @@
   "header": {
     "search": "Search cases or people",
     "loading": "Loading the page…"
+  },
+  "search": {
+    "title": "Search",
+    "description": "Search cases, beneficiaries, team members or bills, or jump to a page",
+    "open": "Open search",
+    "empty": "Nothing matches your search",
+    "goTo": "Go to",
+    "cases": "Cases",
+    "beneficiaries": "Beneficiaries",
+    "team": "Team",
+    "bills": "Invoices & receipts"
   }
 }

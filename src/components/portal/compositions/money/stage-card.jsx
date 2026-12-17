@@ -83,10 +83,10 @@ export function PaymentSteps({ step = 'deposit', compactLabels = 'auto', classNa
  * title, text: strings (data copy). chip: { label, icon: 'timer'|'shield'|null, ltr } | null.
  * step: current payment step key (PAYMENT_STEPS) or index (5 = all done) — pass `null` to hide the indicator. Extra content via children.
  */
-export function StageCard({ variant = 'deposit', icon, tone, title, text, chip, step = 'deposit', as: Heading = 'h3', children, className }) {
+export function StageCard({ variant = 'deposit', icon, tone, title, text, chip, step = 'deposit', as: Heading = 'h3', children, className, ...props }) {
   const v = VARIANT[variant] ?? VARIANT.deposit
   return (
-    <Card data-slot="stage-card" data-variant={variant} className={cn(MONEY_CARD, className)}>
+    <Card data-slot="stage-card" data-variant={variant} className={cn(MONEY_CARD, className)} {...props}>
       <div className="flex items-start gap-3">
         <IconTile icon={icon ?? v.icon} tone={tone ?? v.tone} />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">

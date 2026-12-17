@@ -58,13 +58,15 @@ export function OpenedOffers({ state, c }) {
   const points = useSummaryPoints(c.id)
   const reasonFor = useChooseReason(state, c)
   const rowsFor = useCardRows()
+  // Tour anchors (offer-details / offer-choose) on the first offer the user can choose, else the first one.
+  const tourAt = Math.max(0, offers.findIndex((o) => !reasonFor(o)))
   const { openChoose, dialogs } = useOfferDialogs(c.id)
   const policyPct = state.data.charity?.policy?.depositPct
 
   return (
     <div className="flex flex-col gap-6 max-md:gap-4">
       <OpenedCaseStrip c={c} count={offers.length} />
-      {points.length > 0 && <NabdiSummary points={points} />}
+      {points.length > 0 && <NabdiSummary points={points} data-tour="nabdi-summary" />}
       <section aria-label={t('gridLabel')}>
         <OfferGrid className="md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
           {offers.map((o, i) => {
@@ -83,6 +85,7 @@ export function OpenedOffers({ state, c }) {
                 detailsHref={`/cases/${encodeURIComponent(c.id)}/offers/${encodeURIComponent(o.id)}`}
                 onChoose={() => openChoose(o.id)}
                 chooseDisabledReason={reason}
+                tour={i === tourAt}
               />
             )
           })}

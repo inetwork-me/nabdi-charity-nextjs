@@ -6,9 +6,10 @@
 // check once every file is anonymised. «شوف» opens the picked file (a local object URL) in a new tab; files restored from
 // a draft / reload have no local copy, so their row shows no «شوف».
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { scanFile, anonymise, DOC_MAX_BYTES } from '@/lib/domain/case-actions'
 import { caseReportErrors } from '@/lib/domain/cases'
+import { pick } from '@/lib/format'
 import { notify } from '@/components/nabdi/notify'
 import { useFileSize } from '@/components/nabdi/file-upload'
 import { Input } from '@/components/ui/input'
@@ -36,6 +37,7 @@ export function StepReport({ form, update, nav, fileUrls }) {
   const tr = useTranslations('cases.publish.report')
   const th = useTranslations('cases.publish.side.hide')
   const td = useTranslations('portal.cases.docs')
+  const locale = useLocale()
   const size = useFileSize()
   const [errors, setErrors] = React.useState({})
   const [queue, setQueue] = React.useState([]) // [{ record, findings }] waiting for the personal-data dialog
@@ -106,7 +108,8 @@ export function StepReport({ form, update, nav, fileUrls }) {
     const url = urls[f.id]
     return {
       id: f.id,
-      name: f.name,
+      // Seed files carry { ar, en } names (an edited case restores them); uploads are plain strings.
+      name: pick(f.name, locale),
       icon: f.kind === 'pdf' ? 'document-text' : 'gallery',
       state: f.anonymised ? 'anonymised' : 'uploaded',
       meta: [tr(`kinds.${kind}`), f.kind === 'pdf' && f.pages ? tr('pages', { n: f.pages }) : null, size(f.size)].filter(Boolean).join(' · '),
@@ -143,7 +146,7 @@ export function StepReport({ form, update, nav, fileUrls }) {
     <>
       <GroupCard title={td('reportTitle')} description={td('reportDesc')}>
         {/* Capture the File objects before the Dropzone reads them (it passes metadata only and resets its input). */}
-        <div id={fid('files')} onChangeCapture={(e) => capture(e.target.files)} onDropCapture={(e) => capture(e.dataTransfer?.files)}>
+        <div id={fid('files')} data-tour="case-dropzone" onChangeCapture={(e) => capture(e.target.files)} onDropCapture={(e) => capture(e.dataTransfer?.files)}>
           <Dropzone onFiles={onFiles} maxBytes={DOC_MAX_BYTES} error={err('files')} />
         </div>
         {docs.length > 0 && (

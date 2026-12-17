@@ -128,7 +128,7 @@ export function DetailsStep({ reg, go }) {
 
   return (
     <>
-      <form noValidate onSubmit={onSubmit} className="flex flex-col gap-6">
+      <form noValidate onSubmit={onSubmit} className="flex flex-col gap-6" data-tour="register-form">
         <GroupCard title={t('details.charity')}>
           <Row>{text('name')}</Row>
           <Separator />
@@ -218,7 +218,9 @@ export function DetailsStep({ reg, go }) {
           <Button type="button" variant="outline" onClick={onSaveLater}>
             {t('saveLater')}
           </Button>
-          <Button type="submit">{t('continue')}</Button>
+          <Button type="submit" data-tour="register-continue">
+            {t('continue')}
+          </Button>
         </ActionRow>
 
         <div className="flex justify-end">

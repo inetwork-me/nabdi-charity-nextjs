@@ -14,10 +14,10 @@ import { IconTile } from '@/components/portal/icon-tile'
 import { CaseCard } from './case-card'
 
 /** Props: { points: [{ icon ('wallet-money' | 'calendar' | 'eye' | 'calendar-tick' | 'tick-circle' | 'hospital'), text }], className }. */
-export function NabdiSummary({ points = [], as: Heading = 'h3', className }) {
+export function NabdiSummary({ points = [], as: Heading = 'h3', className, ...props }) {
   const t = useTranslations('portal.cases.summary')
   return (
-    <CaseCard data-slot="nabdi-summary" className={className}>
+    <CaseCard data-slot="nabdi-summary" className={className} {...props}>
       <div className="flex items-center gap-3">
         <IconTile icon="note-text" />
         <Heading className="min-w-0 flex-1 type-title text-foreground">{t('title')}</Heading>

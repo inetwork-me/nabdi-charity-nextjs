@@ -6,7 +6,9 @@
 // below 1024 (topics 2 × 3). The list card shows «الأكثر قراءة», or a topic's articles (topic card pressed,
 // «ارجع للأكثر قراءة»), or the search results (titles + text, every word); no match → Empty «ما لقينا مقالة
 // بهالكلمة» + Outline «تواصلوا معنا». A row opens the Article dialog (720). `/help?support=1&topic=…&case=…` opens
-// Contact support prefilled. Tours (Wave 8) are not built here.
+// Contact support prefilled. Wave 8 (brief §6h): the side column's «جولات تعرّفك على البوابة» card (the user's 4
+// suggested tours + «كل الجولات (N)» Sheet) and the page action «جولة سريعة» (D2: the first suggested tour not done).
+// Tour anchors: help-search · help-topics · help-article (first row) · help-tours; «جولة سريعة» = page-secondary.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
@@ -22,7 +24,11 @@ import { IconTile } from '@/components/portal/icon-tile'
 import { RouteTop } from '@/components/portal/pages/route-top'
 import { PageStack } from '@/components/portal/pages/module-page'
 import { StateSkeleton } from '@/components/portal/pages/states'
-import { useHydrated } from '@/lib/store/use-store'
+import { useHydrated, useStore } from '@/lib/store/use-store'
+import { currentUser } from '@/lib/domain/session'
+import { quickTourFor, tourCard } from '@/lib/domain/tours'
+import { TourRow, ToursSheet } from '@/components/portal/tours/tours-sheet'
+import { useTourStart } from '@/components/portal/tours/use-tour-start'
 import { pick } from '@/lib/format'
 import { HELP_TOPICS, articlesFor, mostRead, searchArticles, topicByKey, topicCount } from '@/lib/domain/help'
 import { ArticleDialog } from './article-dialog'
@@ -49,7 +55,7 @@ function TopicCard({ topic, selected, onSelect }) {
   )
 }
 
-function ArticleRow({ article, onOpen }) {
+function ArticleRow({ article, onOpen, tour }) {
   const t = useTranslations('help')
   const locale = useLocale()
   return (
@@ -58,6 +64,7 @@ function ArticleRow({ article, onOpen }) {
         type="button"
         onClick={() => onOpen(article.id)}
         data-article={article.id}
+        data-tour={tour}
         className="flex w-full items-center gap-3 rounded-lg py-2 text-start outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50 max-lg:min-h-11"
       >
         <IconTile icon="document-text" />
@@ -94,8 +101,8 @@ function ArticlesCard({ query, topic, onClearTopic, onOpen, onContact }) {
       </CardHeader>
       {list.length ? (
         <ul aria-labelledby={id} className="flex flex-col divide-y divide-border">
-          {list.map((a) => (
-            <ArticleRow key={a.id} article={a} onOpen={onOpen} />
+          {list.map((a, i) => (
+            <ArticleRow key={a.id} article={a} onOpen={onOpen} tour={i === 0 ? 'help-article' : undefined} />
           ))}
         </ul>
       ) : (
@@ -142,6 +149,44 @@ function SupportCard({ onContact }) {
   )
 }
 
+const tourCardOf = (s) => tourCard(s, currentUser(s))
+
+/** «جولات تعرّفك على البوابة» (brief §6h): the user's 4 suggested tours (role badges, done state) + all tours Sheet. */
+function ToursCard() {
+  const t = useTranslations('tours.card')
+  const card = useStore(tourCardOf)
+  const start = useTourStart()
+  const [open, setOpen] = React.useState(false)
+  const id = React.useId()
+  const onStart = (key) => {
+    setOpen(false)
+    start?.(key)
+  }
+  if (!card.total) return null
+  return (
+    <Card className="gap-3 p-5 md:p-5" data-tour="help-tours" aria-labelledby={id}>
+      <div className="flex flex-col gap-1">
+        <CardTitle as="h2" id={id}>
+          {t('title')}
+        </CardTitle>
+        <p className="type-body-sm text-muted-foreground">{t('desc')}</p>
+      </div>
+      <ul className="flex flex-col divide-y divide-border">
+        {card.suggested.map((row) => (
+          <li key={row.key}>
+            <TourRow row={row} onStart={onStart} disabled={!start} />
+          </li>
+        ))}
+      </ul>
+      <Button variant="outline" onClick={() => setOpen(true)} className="self-start max-lg:min-h-11">
+        <Icon name="video" size={16} />
+        {t('allTours', { n: String(card.total) })}
+      </Button>
+      <ToursSheet open={open} onOpenChange={setOpen} groups={card.groups} total={card.total} onStart={onStart} disabled={!start} />
+    </Card>
+  )
+}
+
 /** `/help?support=1&topic=billing&case=CH-0309` → open Contact support prefilled (once). */
 function useSupportParam(open) {
   const search = useSearchParams()
@@ -163,7 +208,16 @@ export function HelpPage() {
   const openContact = React.useCallback((prefill = null) => setContact({ open: true, prefill }), [])
   const openArticle = React.useCallback((id) => setArticle({ open: true, id }), [])
   useSupportParam(openContact)
-  const actionOverrides = React.useMemo(() => ({ primary: { onClick: () => openContact() } }), [openContact])
+  const startTour = useTourStart()
+  const quickTour = useStore(quickTourFor)
+  const actionOverrides = React.useMemo(
+    () => ({
+      primary: { onClick: () => openContact() },
+      // D2 «جولة سريعة»: the user's first suggested tour not done yet.
+      secondary: { onClick: () => quickTour && startTour?.(quickTour), disabled: !quickTour || !startTour },
+    }),
+    [openContact, quickTour, startTour],
+  )
   const searchId = React.useId()
 
   return (
@@ -174,7 +228,7 @@ export function HelpPage() {
       ) : (
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
           <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-6">
-            <Field>
+            <Field data-tour="help-search">
               <FieldLabel htmlFor={searchId}>{t('search.label')}</FieldLabel>
               <SearchInput
                 id={searchId}
@@ -189,7 +243,7 @@ export function HelpPage() {
                 className="w-full"
               />
             </Field>
-            <section aria-label={t('topicsLabel')} className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+            <section aria-label={t('topicsLabel')} data-tour="help-topics" className="grid grid-cols-2 gap-4 lg:grid-cols-3">
               {HELP_TOPICS.map((x) => (
                 <TopicCard
                   key={x.key}
@@ -206,6 +260,7 @@ export function HelpPage() {
           </div>
           <aside className="flex flex-col gap-4 lg:w-[360px] lg:shrink-0">
             <SupportCard onContact={() => openContact()} />
+            <ToursCard />
             <Alert variant="success" icon="tick-circle">
               <AlertTitle>{t('status')}</AlertTitle>
             </Alert>

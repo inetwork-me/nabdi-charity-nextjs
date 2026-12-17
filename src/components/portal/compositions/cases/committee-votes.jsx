@@ -57,10 +57,10 @@ export function MemberVoteRow({ member, className }) {
 }
 
 /** Props: { members: [{ id, ...member }], description (sent by / date), title, className }. Card gap 8. */
-export function VotesCard({ members, description, title, className }) {
+export function VotesCard({ members, description, title, className, ...props }) {
   const t = useTranslations('portal.cases.committee')
   return (
-    <CaseCard data-slot="votes-card" className={cn('gap-2', className)}>
+    <CaseCard data-slot="votes-card" className={cn('gap-2', className)} {...props}>
       <CardTitle>{title ?? t('votesTitle')}</CardTitle>
       {description && <CardDescription>{description}</CardDescription>}
       <div className="flex flex-col divide-y divide-border">

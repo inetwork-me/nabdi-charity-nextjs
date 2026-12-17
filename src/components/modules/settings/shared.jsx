@@ -21,7 +21,7 @@ export function FieldBlock({ name, label, error, hint, control }) {
   const errId = error ? `${id}-error` : undefined
   const hintId = !error && hint ? `${id}-hint` : undefined
   return (
-    <Field data-invalid={error ? true : undefined}>
+    <Field data-invalid={error ? true : undefined} data-tour={`field-${name}`}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       {control({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': errId ?? hintId })}
       {error ? <FieldError id={errId}>{error}</FieldError> : hint ? <FieldDescription id={hintId}>{hint}</FieldDescription> : null}
@@ -50,7 +50,7 @@ export function SaveRow({ onCancel, onSave, canSave = true, dirty = true }) {
       <Button type="button" variant="outline" onClick={onCancel} disabled={!canSave || !dirty}>
         {t('cancel')}
       </Button>
-      <MaybeBlocked type="button" reason={canSave ? null : t('adminOnly')} label={label} onClick={onSave}>
+      <MaybeBlocked type="button" reason={canSave ? null : t('adminOnly')} label={label} onClick={onSave} data-tour="settings-save">
         {label}
       </MaybeBlocked>
     </ActionRow>

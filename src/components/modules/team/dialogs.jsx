@@ -66,7 +66,7 @@ function FieldBlock({ id, label, error, hint, control }) {
   const errId = error ? `${id}-error` : undefined
   const hintId = !error && hint ? `${id}-hint` : undefined
   return (
-    <Field data-invalid={error ? true : undefined}>
+    <Field data-invalid={error ? true : undefined} data-tour={`field-${id}`}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       {control({ id, 'aria-invalid': error ? true : undefined, 'aria-describedby': errId ?? hintId })}
       {error ? <FieldError id={errId}>{error}</FieldError> : hint ? <FieldDescription id={hintId}>{hint}</FieldDescription> : null}
@@ -202,10 +202,10 @@ function InviteBody({ committee: committeeDefault, onClose }) {
         </form>
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('cancel')}
         </Button>
-        <Button type="submit" form="invite-form">
+        <Button type="submit" form="invite-form" data-tour="dialog-confirm">
           {t('invite.submit')}
         </Button>
       </ResponsiveDialogFooter>
@@ -247,7 +247,7 @@ function RoleBody({ user, onClose }) {
           <span id={legendId} className="sr-only">
             {t('role.legend')}
           </span>
-          <RadioGroup value={role} onValueChange={setRole} className="gap-3">
+          <RadioGroup value={role} onValueChange={setRole} className="gap-3" data-tour="role-options">
             {ASSIGNABLE_ROLES.map((k) => (
               <ChoiceRow key={k} control="radio" value={k} label={pick(ROLE_BY_KEY[k].label, locale)} description={pick(ROLE_BY_KEY[k].desc, locale)} />
             ))}
@@ -256,10 +256,10 @@ function RoleBody({ user, onClose }) {
         <ChoiceRow control="checkbox" label={t('role.committee')} description={t('role.committeeDesc', { gender })} checked={committee} onCheckedChange={(v) => setCommittee(Boolean(v))} />
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('cancel')}
         </Button>
-        <Button type="button" onClick={submit} disabled={!role && !committee}>
+        <Button type="button" onClick={submit} disabled={!role && !committee} data-tour="dialog-confirm">
           {t('role.submit')}
         </Button>
       </ResponsiveDialogFooter>
@@ -300,7 +300,7 @@ function RuleBody({ onClose }) {
   }
 
   const select = (id, label, value, onChange, options) => (
-    <Field>
+    <Field data-tour={id}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <ResponsiveSelect id={id} title={label} value={value} onValueChange={onChange} options={options} />
     </Field>
@@ -353,10 +353,10 @@ function RuleBody({ onClose }) {
         )}
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('cancel')}
         </Button>
-        <Button type="button" onClick={submit}>
+        <Button type="button" onClick={submit} data-tour="dialog-confirm">
           {t('rule.submit')}
         </Button>
       </ResponsiveDialogFooter>
@@ -391,8 +391,9 @@ function ConfirmBody({ user, kind, onClose, onDone }) {
         <AlertDialogDescription>{t(`${kind}.desc`, { gender })}</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>{t(`${kind}.keep`)}</AlertDialogCancel>
+        <AlertDialogCancel data-tour="dialog-cancel">{t(`${kind}.keep`)}</AlertDialogCancel>
         <AlertDialogAction
+          data-tour="dialog-confirm"
           onClick={(e) => {
             e.preventDefault()
             confirm()

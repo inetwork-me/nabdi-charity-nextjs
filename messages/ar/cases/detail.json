@@ -30,7 +30,8 @@
       "badge": "مخفي عن المزودين",
       "mobile": "الجوال",
       "nameShownTo": "يوصل اسمه",
-      "chosenOnly": "المزود اللي تختارونه بس"
+      "chosenOnly": "المزود اللي تختارونه بس",
+      "openProfile": "افتح ملف {name}"
     },
     "payment": {
       "title": "الدفع",

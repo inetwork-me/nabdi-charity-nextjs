@@ -35,8 +35,14 @@ export function useResolveAction(ns) {
         icon: spec.icon ?? spec.compactIcon,
         compactIcon: spec.compactIcon,
         href: ok ? href : undefined,
-        // Wave 1: the dialogs / flows behind these buttons arrive with their module wave.
-        onClick: href ? undefined : () => notify.info(t('common.comingSoon')),
+        // Wave 1: the dialogs / flows behind these buttons arrive with their module wave. Wave 8: every drawn action has
+        // its target, so a spec reaching this fallback is a wiring gap → warn in dev (the toast stays for users).
+        onClick: href
+          ? undefined
+          : () => {
+              if (process.env.NODE_ENV !== 'production') console.warn(`[route-top] action "${ns}.${spec.label}" has no href or handler → coming-soon toast`)
+              notify.info(t('common.comingSoon'))
+            },
         disabledReason: ok ? undefined : t('common.errors.forbidden'),
       }
     },

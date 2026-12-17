@@ -40,12 +40,14 @@ function SealedOffers({ state, c }) {
   return (
     <div className="flex flex-col gap-6 max-md:gap-4">
       <CountdownBanner
+        data-tour="countdown-banner"
         title={t('offersTab.title', { count: sealed.length, date: deadline })}
         text={t('offersTab.text')}
         timeLeft={t('summary.banner.daysLeft', { days: daysLeft })}
         progress={null}
       />
       <SealedOfferGrid
+        data-tour="sealed-offers"
         offers={sealed.map((o, i) => ({
           n: i + 1,
           arrival: o.receivedAt ? t('offersTab.arrived', { date: hijri(o.receivedAt, locale, { year: false }), time: formatTime(o.receivedAt, locale) }) : undefined,

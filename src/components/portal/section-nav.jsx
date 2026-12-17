@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 
 const T = { section: { ar: 'القسم', en: 'Section' } }
 
-export function SectionNav({ items = [], value, onValueChange, label, className }) {
+export function SectionNav({ items = [], value, onValueChange, label, className, ...props }) {
   const locale = useLocale()
   const router = useRouter()
   const id = React.useId()
@@ -22,7 +22,7 @@ export function SectionNav({ items = [], value, onValueChange, label, className 
     onValueChange?.(key)
   }
   return (
-    <div data-slot="section-nav" className={className}>
+    <div data-slot="section-nav" className={className} {...props}>
       <nav
         aria-label={label ?? T.section[locale]}
         className="flex flex-col gap-0.5 rounded-xl border border-border bg-card p-2 shadow-sm max-lg:hidden"

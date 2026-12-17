@@ -130,7 +130,7 @@ export function ReviewStep({ reg, go, leave }) {
         <Button type="button" variant="outline" onClick={() => go(2)}>
           {t('back')}
         </Button>
-        <Button type="button" disabled={!declared} onClick={submit}>
+        <Button type="button" disabled={!declared} onClick={submit} data-tour="register-submit">
           <Icon name="send-2" size={16} aria-hidden="true" />
           {t('review.submit')}
         </Button>

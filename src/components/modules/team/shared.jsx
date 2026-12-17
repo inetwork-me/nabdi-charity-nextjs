@@ -84,11 +84,11 @@ export function UserCell({ user, size = 'sm', className }) {
 }
 
 /** A button blocked by role / a rule: visible, disabled, the reason as a tooltip (brief §6h). */
-export function MaybeBlocked({ reason, label, children, ...props }) {
-  if (!reason) return <Button {...props}>{children}</Button>
+export function MaybeBlocked({ reason, label, children, 'data-tour': tour, ...props }) {
+  if (!reason) return <Button data-tour={tour} {...props}>{children}</Button>
   return (
     <SimpleTooltip label={reason}>
-      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+      <span tabIndex={0} role="button" aria-disabled="true" aria-label={`${label}. ${reason}`} data-tour={tour} className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <Button {...props} type="button" disabled tabIndex={-1} aria-hidden="true" onClick={undefined}>
           {children}
         </Button>

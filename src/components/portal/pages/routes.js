@@ -221,7 +221,8 @@ export const ROUTES = [
   { path: '/settings', module: 'settings' },
   { path: '/settings/:section', module: 'settings', crumbs: [{ label: 'sections.:section' }] },
   { path: '/notifications', module: 'notifications', tabs: NOTE_TABS, actions: { primary: { label: 'actions.markAllRead', icon: 'tick-square' } } },
-  { path: '/help', module: 'help', actions: { primary: { label: 'actions.contact', icon: 'headphone' } } },
+  // Wave 8: «جولة سريعة» starts the user's first suggested tour not done yet (help-page.jsx onClick, D2).
+  { path: '/help', module: 'help', actions: { secondary: { label: 'actions.quickTour', icon: 'video' }, primary: { label: 'actions.contact', icon: 'headphone' } } },
 ]
 
 export const SETTINGS_SECTIONS = ['info', 'documents', 'bank', 'policy', 'notifications']

@@ -1,0 +1,932 @@
+// Guided tours registry (brief §6h, docs/WAVE8_TOURS_MAP.md §2). Pure: the client runner (components/portal/tours/**),
+// tour-actions.js (start / step / end, through write()) and the unit tests read it.
+//
+// TOURS = 25 entries, one per flow (id = the DESIGN_LOG flow number, flow = the FLOWS key in roles.js, key = the tour id
+// used by entry points and copy: messages/<loc>/tours*.json › <key>.{title, summary, done, steps.<step>.{title,text,missing?}}).
+//   { id, key, flow, module, ability, seed? (needs seed-like data: a step whose token is gone offers «رجّعوا بيانات
+//     التجربة», decision D4), pages? (quick-tour patterns), steps: [Step] }
+// Step (provider v2 format, docs/TOURS_PROVIDER_REF.md):
+//   { key, route? (may hold :tokens), target? (a data-tour id or a raw CSS selector; may hold :tokens), advanceOn
+//     ('click'|'input'|'route'|'open'|'gone'|'manual'), path? (route: the URL to wait for, may hold :tokens; a trailing
+//     '*' = prefix match), selector? (open), match? (input: RegExp source), optional?, needs? (an ability key from
+//     roles.js, 'full' = the tour's ability, '!<ability>' = only for users WITHOUT it), when? (a fact name from
+//     tourTokens: the step is planned only when that fact is true; '!fact' = when false), waitFor?, avoid?, placement? }
+import { FLOW_BY_KEY, FLOWS, can, flowForUser, rolesOf } from './roles'
+import { currentUser } from './session'
+import { canEdit } from './cases'
+import { canChooseOffer, caseOffers, sealedOffers } from './offers'
+import { caseCommittee, pauseRefusal, userStatus } from './team'
+import { invoiceView, caseDispute } from './payments'
+
+/* ------------------------------------------------------------------ the 25 tours */
+
+const S = (key, advanceOn, rest = {}) => ({ key, advanceOn, ...rest })
+
+export const TOURS = [
+  {
+    id: 1,
+    key: 'register',
+    flow: 'register',
+    module: 'account',
+    ability: null,
+    pages: ['/register', '/register/status'],
+    steps: [
+      S('intro', 'manual', {
+        route: '/register?step=1',
+        target: 'register-form',
+      }),
+      S('details', 'route', {
+        target: 'register-continue',
+        path: '/register?step=2',
+      }),
+      S('upload', 'click', { target: 'register-doc-upload' }),
+      S('file', 'gone', { target: 'dialog-confirm' }),
+      S('docsDone', 'route', {
+        target: 'register-continue',
+        path: '/register?step=3',
+      }),
+      S('submit', 'route', {
+        target: 'register-submit',
+        path: '/register/status',
+      }),
+      S('review', 'manual', {
+        route: '/register/status',
+        target: 'register-status',
+      }),
+      S('enter', 'route', {
+        target: 'register-enter',
+        path: '/',
+        waitFor: 20000,
+      }),
+      S('checklist', 'manual', {
+        route: '/',
+        target: 'firstrun-checklist',
+        optional: true,
+      }),
+    ],
+  },
+  {
+    id: 2,
+    key: 'sign-in',
+    flow: 'signIn',
+    module: 'account',
+    ability: null,
+    pages: ['/sign-in', '/forgot-password'],
+    steps: [
+      S('identifier', 'input', {
+        route: '/forgot-password',
+        target: 'forgot-identifier',
+      }),
+      S('send', 'open', { target: 'forgot-send', selector: '[data-tour="forgot-code"]' }),
+      S('code', 'open', { target: 'forgot-code', selector: '[data-tour="forgot-password-new"]' }),
+      S('password', 'input', { target: 'forgot-password-new' }),
+      S('save', 'route', { target: 'forgot-save', path: '/sign-in' }),
+      S('signIn', 'route', {
+        route: '/sign-in',
+        target: 'signin-submit',
+        path: '/',
+      }),
+    ],
+  },
+  {
+    id: 3,
+    key: 'add-beneficiary',
+    flow: 'addBeneficiary',
+    module: 'beneficiaries',
+    ability: 'editBeneficiaries',
+    pages: ['/beneficiaries', '/beneficiaries/new'],
+    steps: [
+      S('open', 'route', {
+        route: '/beneficiaries',
+        target: 'page-primary',
+        path: '/beneficiaries/new',
+      }),
+      S('name', 'input', { target: 'field-fullName' }),
+      S('id', 'input', { target: 'field-nationalId', match: '^\\d{10}$' }),
+      S('mobile', 'input', { target: 'field-mobile' }),
+      S('rest', 'manual', { target: 'beneficiary-groups' }),
+      S('consent', 'input', { target: 'beneficiary-consent' }),
+      S('save', 'route', {
+        target: 'beneficiary-save',
+        path: '/beneficiaries/B-*',
+      }),
+    ],
+  },
+  {
+    id: 4,
+    key: 'publish-case',
+    flow: 'publishCase',
+    module: 'cases',
+    ability: 'publishCase',
+    pages: ['/cases', '/cases/new'],
+    steps: [
+      S('open', 'route', {
+        route: '/cases',
+        target: 'page-primary',
+        path: '/cases/new',
+      }),
+      S('beneficiary', 'input', { target: 'field-beneficiaryId' }),
+      S('what', 'input', { target: 'field-specialty' }),
+      S('budget', 'input', { target: 'field-budget' }),
+      S('next1', 'route', {
+        target: 'wizard-primary',
+        path: '/cases/new?step=2',
+      }),
+      S('files', 'manual', { target: 'case-dropzone' }),
+      S('medical', 'input', { target: 'field-diagnosis' }),
+      S('next2', 'route', {
+        target: 'wizard-primary',
+        path: '/cases/new?step=3',
+      }),
+      S('hold', 'manual', { target: 'case-hold' }),
+      S('consent', 'input', { target: 'case-consent' }),
+      S('publish', 'route', { target: 'wizard-primary', path: '/cases/CH-*' }),
+      S('sealed', 'manual', { target: 'tab-summary' }),
+    ],
+  },
+  {
+    id: 5,
+    key: 'edit-case',
+    flow: 'editCase',
+    module: 'cases',
+    ability: 'publishCase',
+    seed: true,
+    pages: ['/cases/:id'],
+    steps: [
+      S('edit', 'route', {
+        route: '/cases/:editableCase',
+        target: 'page-primary',
+        path: '/cases/new',
+      }),
+      S('change', 'input', { target: 'field-description' }),
+      S('save', 'route', {
+        target: 'wizard-primary',
+        path: '/cases/:editableCase',
+        waitFor: 60000,
+      }),
+      S('extend', 'click', {
+        route: '/cases/:editableCase',
+        target: 'page-secondary',
+      }),
+      S('date', 'manual', { target: 'extend-date' }),
+      S('confirm', 'gone', { target: 'dialog-confirm' }),
+      S('cancel', 'click', { target: 'page-export' }),
+      S('keep', 'click', { target: 'dialog-cancel' }),
+    ],
+  },
+  {
+    id: 6,
+    key: 'read-offers',
+    flow: 'readOffers',
+    module: 'offers',
+    ability: 'viewOffers',
+    pages: ['/cases/:id/offers/:offerId'],
+    steps: [
+      S('sealed', 'manual', {
+        route: '/cases/:sealedCase?tab=offers',
+        target: 'countdown-banner',
+        optional: true,
+      }),
+      S('cards', 'manual', { target: 'sealed-offers', optional: true }),
+      S('list', 'click', {
+        route: '/offers',
+        target: '[data-row=":openCase"]',
+      }),
+      S('summary', 'manual', {
+        route: '/cases/:openCase?tab=offers',
+        target: 'nabdi-summary',
+      }),
+      S('details', 'route', {
+        target: 'offer-details',
+        path: '/cases/:openCase/offers/*',
+      }),
+      S('offer', 'manual', { target: 'offer-detail' }),
+    ],
+  },
+  {
+    id: 7,
+    key: 'compare-offers',
+    flow: 'compareOffers',
+    module: 'offers',
+    ability: 'viewOffers',
+    pages: ['/cases/:id/compare'],
+    steps: [
+      S('compare', 'route', {
+        route: '/offers',
+        target: 'offers-compare',
+        path: '/cases/:decidingCase/compare',
+      }),
+      S('summary', 'manual', { target: 'nabdi-summary' }),
+      S('table', 'manual', { target: 'compare-table' }),
+      S('actions', 'manual', {
+        target: 'page-secondary',
+        needs: 'sendToCommittee',
+        optional: true,
+      }),
+    ],
+  },
+  {
+    id: 8,
+    key: 'send-to-committee',
+    flow: 'sendToCommittee',
+    module: 'offers',
+    ability: 'sendToCommittee',
+    seed: true,
+    steps: [
+      S('open', 'click', {
+        route: '/cases/:decidingCase/compare',
+        target: 'page-secondary',
+      }),
+      S('members', 'manual', { target: 'committee-members' }),
+      S('deadline', 'manual', { target: 'committee-deadline' }),
+      S('send', 'gone', { target: 'dialog-confirm' }),
+      S('tab', 'manual', {
+        route: '/offers?tab=committee',
+        target: '[data-row=":decidingCase"]',
+      }),
+    ],
+  },
+  {
+    id: 9,
+    key: 'vote',
+    flow: 'vote',
+    module: 'offers',
+    ability: 'vote',
+    seed: true,
+    pages: ['/cases/:id/committee'],
+    steps: [
+      S('card', 'route', {
+        route: '/offers?tab=committee',
+        target: '[data-row=":votingCase"]',
+        path: '/cases/:votingCase/committee',
+      }),
+      S('votes', 'manual', { target: 'committee-votes' }),
+      S('vote', 'click', { target: 'page-primary' }),
+      S('pick', 'input', { target: 'vote-options' }),
+      S('send', 'gone', { target: 'dialog-confirm' }),
+      S('result', 'manual', { target: 'committee-banner' }),
+    ],
+  },
+  {
+    id: 10,
+    key: 'choose-provider',
+    flow: 'chooseProvider',
+    module: 'offers',
+    ability: 'chooseProvider',
+    seed: true,
+    steps: [
+      S('offers', 'click', {
+        route: '/cases/:chooseCase?tab=offers',
+        target: 'offer-choose',
+        when: '!chooseViaCommittee',
+      }),
+      S('approved', 'click', {
+        route: '/cases/:chooseCase/committee',
+        target: 'page-primary',
+        when: 'chooseViaCommittee',
+      }),
+      S('reveal', 'manual', { target: 'choose-reveal' }),
+      S('choose', 'gone', { target: 'dialog-confirm' }),
+      S('payment', 'manual', {
+        route: '/cases/:chooseCase?tab=payment',
+        target: 'payment-stage',
+      }),
+    ],
+  },
+  {
+    id: 11,
+    key: 'pay-deposit',
+    flow: 'payDeposit',
+    module: 'money',
+    ability: 'releasePayments',
+    // Not `seed`: the seed has no case awaiting a deposit, so a reset can't help. The explained step points to T10 (D5).
+    steps: [
+      S('stage', 'manual', {
+        route: '/cases/:depositCase?tab=payment',
+        target: 'payment-stage',
+      }),
+      S('release', 'click', { target: 'page-primary' }),
+      S('confirm', 'gone', { target: 'dialog-confirm' }),
+      S('paid', 'manual', { target: 'payments-card' }),
+    ],
+  },
+  {
+    id: 12,
+    key: 'send-to-beneficiary',
+    flow: 'sendToBeneficiary',
+    module: 'money',
+    ability: 'sendToBeneficiary',
+    steps: [
+      S('card', 'manual', {
+        route: '/cases/:bookedCase?tab=payment',
+        target: 'payment-beneficiary',
+      }),
+      S('open', 'click', { target: 'page-secondary' }),
+      S('what', 'manual', { target: 'send-item' }),
+      S('channels', 'manual', { target: 'send-channels' }),
+      S('send', 'gone', { target: 'dialog-confirm' }),
+    ],
+  },
+  {
+    id: 13,
+    key: 'follow-execution',
+    flow: 'followExecution',
+    module: 'money',
+    ability: 'followExecution',
+    steps: [
+      S('list', 'route', {
+        route: '/cases?tab=in-progress',
+        target: '[data-row=":execCase"]',
+        path: '/cases/:execCase',
+      }),
+      S('tab', 'manual', {
+        route: '/cases/:execCase?tab=payment',
+        target: 'tab-payment',
+      }),
+      S('stage', 'manual', { target: 'payment-stage' }),
+      S('timeline', 'manual', { target: 'payment-timeline' }),
+      S('money', 'manual', { target: 'payments-card' }),
+    ],
+  },
+  {
+    id: 14,
+    key: 'approve-extra',
+    flow: 'approveExtra',
+    module: 'money',
+    ability: 'approveInvoices',
+    seed: true,
+    steps: [
+      S('lines', 'manual', {
+        route: '/cases/:extrasCase?tab=payment',
+        target: 'invoice-lines',
+      }),
+      S('unapproved', 'manual', { target: 'invoice-lines' }),
+      S('cap', 'manual', { target: 'extras-cap' }),
+      S('open', 'click', { target: 'page-primary' }),
+      S('transfer', 'manual', { target: 'approve-transfer' }),
+      S('back', 'click', { target: 'dialog-cancel' }),
+    ],
+  },
+  {
+    id: 15,
+    key: 'review-report',
+    flow: 'reviewReport',
+    module: 'money',
+    ability: 'reviewReport',
+    seed: true,
+    steps: [
+      S('docs', 'manual', {
+        route: '/cases/:reportCase?tab=payment',
+        target: 'payment-documents',
+      }),
+      S('view', 'click', { target: 'doc-view' }),
+      S('check', 'manual', { target: 'payment-timeline' }),
+      S('confirm', 'manual', {
+        target: 'page-primary',
+        needs: 'approveInvoices',
+      }),
+      S('tell', 'manual', {
+        target: 'page-secondary',
+        needs: '!approveInvoices',
+      }),
+    ],
+  },
+  {
+    id: 16,
+    key: 'pay-final',
+    flow: 'payFinal',
+    module: 'money',
+    ability: 'approveInvoices',
+    seed: true,
+    steps: [
+      S('invoice', 'manual', {
+        route: '/cases/:finalCase?tab=payment',
+        target: 'invoice-lines',
+        when: '!finalSim',
+      }),
+      S('simulated', 'manual', {
+        route: '/cases/:finalCase?tab=payment&sim=treatment',
+        target: 'invoice-lines',
+        when: 'finalSim',
+      }),
+      S('approve', 'click', { target: 'page-primary' }),
+      S('kv', 'manual', { target: 'approve-kv' }),
+      S('tick', 'input', { target: 'approve-confirm' }),
+      S('send', 'gone', { target: 'dialog-confirm' }),
+      S('done', 'manual', { target: 'payment-stage' }),
+    ],
+  },
+  {
+    id: 17,
+    key: 'dispute',
+    flow: 'dispute',
+    module: 'money',
+    ability: 'replyDispute',
+    seed: true,
+    steps: [
+      S('money', 'manual', {
+        route: '/cases/:disputeTarget?tab=payment',
+        target: 'payment-stage',
+        needs: '!openDispute',
+      }),
+      S('open', 'click', {
+        route: '/cases/:disputeTarget?tab=payment',
+        target: 'page-secondary',
+        needs: 'openDispute',
+        when: '!disputeOpen',
+      }),
+      S('items', 'manual', {
+        target: 'dispute-items',
+        needs: 'openDispute',
+        when: '!disputeOpen',
+      }),
+      S('reason', 'manual', {
+        target: 'dispute-reason',
+        needs: 'openDispute',
+        when: '!disputeOpen',
+      }),
+      S('send', 'gone', {
+        target: 'dialog-confirm',
+        needs: 'openDispute',
+        when: '!disputeOpen',
+      }),
+      S('card', 'manual', {
+        route: '/cases/:disputeTarget?tab=payment',
+        target: 'dispute-card',
+      }),
+      S('reply', 'click', { target: 'page-primary' }),
+      S('text', 'input', { target: 'reply-text' }),
+      S('sendReply', 'gone', { target: 'dialog-confirm' }),
+    ],
+  },
+  {
+    id: 18,
+    key: 'payments',
+    flow: 'payments',
+    module: 'money',
+    ability: 'seePayments',
+    pages: ['/payments'],
+    steps: [
+      S('stats', 'manual', { route: '/payments', target: 'pay-stats' }),
+      S('row', 'open', {
+        target: '[data-row]',
+        selector: '[role=dialog] [data-tour="dialog-cancel"]',
+      }),
+      S('close', 'click', { target: 'dialog-cancel' }),
+      S('held', 'route', { target: 'tab-held', path: '/payments?tab=held' }),
+      S('invoices', 'route', {
+        target: 'tab-invoices',
+        path: '/payments?tab=invoices',
+      }),
+      S('invoice', 'route', {
+        target: '[data-row]',
+        path: '/payments/invoices/*',
+      }),
+      S('export', 'click', {
+        route: '/payments',
+        target: 'page-primary',
+        needs: 'exportPayments',
+      }),
+      S('format', 'gone', {
+        target: 'dialog-confirm',
+        needs: 'exportPayments',
+      }),
+    ],
+  },
+  {
+    id: 19,
+    key: 'reports',
+    flow: 'reports',
+    module: 'reports',
+    ability: 'reports',
+    pages: ['/reports'],
+    steps: [
+      S('year', 'manual', { route: '/reports', target: 'tab-1448' }),
+      S('charts', 'manual', { target: 'report-charts' }),
+      S('custom', 'open', { target: 'tab-custom', selector: '[role=dialog] [data-tour="dialog-confirm"]' }),
+      S('range', 'gone', { target: 'dialog-confirm' }),
+      S('export', 'click', { target: 'page-primary' }),
+      S('file', 'gone', { target: 'dialog-confirm' }),
+    ],
+  },
+  {
+    id: 20,
+    key: 'invite-user',
+    flow: 'manageTeam',
+    module: 'team',
+    ability: 'manageTeam',
+    pages: ['/team', '/team/users/:id'],
+    steps: [
+      S('invite', 'click', { route: '/team', target: 'page-primary' }),
+      S('who', 'input', { target: 'field-invite-name' }),
+      S('role', 'manual', { target: 'field-invite-role' }),
+      S('send', 'gone', { target: 'dialog-confirm' }),
+      S('user', 'route', {
+        route: '/team',
+        target: '[data-row=":teamUser"]',
+        path: '/team/users/:teamUser',
+      }),
+      S('changeRole', 'click', { target: 'page-primary' }),
+      S('pickRole', 'manual', { target: 'role-options' }),
+      S('save', 'gone', { target: 'dialog-confirm' }),
+      S('pause', 'click', { target: 'page-secondary' }),
+      S('confirm', 'gone', { target: 'dialog-confirm' }),
+      S('restore', 'click', { target: 'page-secondary' }),
+    ],
+  },
+  {
+    id: 21,
+    key: 'committee-rule',
+    flow: 'committeeRule',
+    module: 'team',
+    ability: 'committeeRule',
+    pages: ['/team?tab=committee'],
+    steps: [
+      S('rule', 'manual', {
+        route: '/team?tab=committee',
+        target: 'committee-rule',
+      }),
+      S('edit', 'click', { target: 'committee-rule-edit' }),
+      S('threshold', 'manual', { target: 'field-rule-threshold' }),
+      S('how', 'manual', { target: 'rule-decision' }),
+      S('save', 'gone', { target: 'dialog-confirm' }),
+    ],
+  },
+  {
+    id: 22,
+    key: 'charity-profile',
+    flow: 'charityProfile',
+    module: 'settings',
+    ability: 'editCharity',
+    pages: ['/settings/info', '/settings/documents'],
+    steps: [
+      S('info', 'input', { route: '/settings/info', target: 'field-phone' }),
+      S('save', 'click', { target: 'settings-save' }),
+      S('docs', 'route', {
+        target: 'settings-nav',
+        path: '/settings/documents',
+      }),
+      S('renew', 'click', { target: 'doc-renew' }),
+      S('upload', 'manual', { target: 'renew-expires' }),
+      S('send', 'gone', { target: 'dialog-confirm' }),
+    ],
+  },
+  {
+    id: 23,
+    key: 'bank-policy',
+    flow: 'bankPolicy',
+    module: 'settings',
+    ability: 'casePolicy',
+    pages: ['/settings/bank', '/settings/policy'],
+    steps: [
+      S('bank', 'manual', { route: '/settings/bank', target: 'bank-account' }),
+      S('change', 'click', { target: 'bank-change', needs: 'editCharity' }),
+      S('iban', 'input', {
+        target: 'field-iban',
+        match: '^SA',
+        needs: 'editCharity',
+      }),
+      S('code', 'open', { target: 'bank-send-code', selector: '[data-tour="bank-otp"]', needs: 'editCharity' }),
+      S('otp', 'input', {
+        target: 'bank-otp',
+        match: '^\\d{6}$',
+        needs: 'editCharity',
+      }),
+      S('confirm', 'gone', { target: 'dialog-confirm', needs: 'editCharity' }),
+      S('policy', 'route', {
+        target: 'settings-nav',
+        path: '/settings/policy',
+      }),
+      S('deposit', 'input', { target: 'field-deposit', needs: 'casePolicy' }),
+      S('save', 'click', { target: 'settings-save', needs: 'casePolicy' }),
+      S('readOnly', 'manual', {
+        target: 'field-deposit',
+        needs: '!casePolicy',
+      }),
+    ],
+  },
+  {
+    id: 24,
+    key: 'notification-prefs',
+    flow: 'notificationPrefs',
+    module: 'settings',
+    ability: 'ownNotificationPrefs',
+    pages: ['/settings/notifications'],
+    steps: [
+      S('matrix', 'manual', {
+        route: '/settings/notifications',
+        target: 'prefs-matrix',
+      }),
+      S('toggle', 'click', { target: 'prefs-toggle' }),
+      S('quiet', 'manual', { target: 'field-quiet' }),
+      S('save', 'click', { target: 'settings-save' }),
+      S('wide', 'manual', {
+        target: 'prefs-scope',
+        needs: 'charityNotificationPrefs',
+        optional: true,
+      }),
+    ],
+  },
+  {
+    id: 25,
+    key: 'help',
+    flow: 'help',
+    module: 'help',
+    ability: 'help',
+    pages: ['/help'],
+    steps: [
+      S('search', 'input', { route: '/help', target: 'help-search' }),
+      S('article', 'open', {
+        target: 'help-article',
+        selector: '[role=dialog] [data-tour="dialog-cancel"]',
+      }),
+      S('close', 'click', { target: 'dialog-cancel' }),
+      S('topics', 'manual', { target: 'help-topics' }),
+      S('contact', 'click', { target: 'page-primary' }),
+      S('message', 'input', { target: 'contact-message' }),
+      S('send', 'gone', { target: 'dialog-confirm' }),
+      S('tours', 'manual', { target: 'help-tours' }),
+    ],
+  },
+].map((t) => ({
+  ...t,
+  start: t.steps[0]?.route ?? '/',
+  // Help shows minutes: ≤ 4 steps → 2, 5–7 → 3, more → 4.
+  minutes: t.minutes ?? (t.steps.length <= 4 ? 2 : t.steps.length <= 7 ? 3 : 4),
+}))
+
+export const TOUR_BY_KEY = Object.fromEntries(TOURS.map((t) => [t.key, t]))
+export const TOUR_KEYS = TOURS.map((t) => t.key)
+/** FLOWS key → tour key (flow 20 manageTeam → 'invite-user'). */
+export const TOUR_BY_FLOW = Object.fromEntries(TOURS.map((t) => [t.flow, t.key]))
+
+/** Module order of the «كل الجولات» Sheet (map §1.4). */
+export const TOUR_MODULES = ['account', 'beneficiaries', 'cases', 'offers', 'money', 'reports', 'team', 'settings', 'help']
+
+/* ------------------------------------------------------------------ who sees a tour (map §1.4) */
+
+/** Roles that only READ a tour's flow (they get the steps without `needs`). */
+const READ_SCOPES = {
+  'read-offers': ['viewer'],
+  payments: ['viewer'],
+  'bank-policy': ['finance'],
+}
+
+/**
+ * 'full' | 'read' | 'nonMoney' | 'own' | 'none'. Flow 1 (public, before sign-up) is listed for charity admins (D1).
+ */
+export function tourAccess(user, tourOrKey) {
+  const tour = typeof tourOrKey === 'string' ? TOUR_BY_KEY[tourOrKey] : tourOrKey
+  if (!user || !tour) return 'none'
+  const roles = rolesOf(user)
+  if (tour.key === 'register') return roles.includes('admin') ? 'full' : 'none'
+  const flow = FLOW_BY_KEY[tour.flow]
+  if (!flow || !flowForUser(flow, user)) return 'none'
+  if (READ_SCOPES[tour.key]?.includes(user.role) && !(tour.key === 'payments' && can(user, 'exportPayments'))) return 'read'
+  if (tour.key === 'dispute' && !can(user, 'openDispute')) return 'nonMoney'
+  if (tour.key === 'notification-prefs' && !can(user, 'charityNotificationPrefs')) return 'own'
+  return 'full'
+}
+
+/** The tours this user can run (registry order). */
+export const toursFor = (user) => TOURS.filter((t) => tourAccess(user, t) !== 'none')
+export const tourKeysFor = (user) => toursFor(user).map((t) => t.key)
+
+/** May this user run the step? needs = ability ('full' = the tour's) or '!ability' (only users without it). */
+export function stepAllowed(step, user, tour) {
+  if (!step.needs) return true
+  if (step.needs.startsWith('!')) return !can(user, step.needs.slice(1))
+  const ability = step.needs === 'full' ? tour?.ability : step.needs
+  return ability ? can(user, ability) : true
+}
+/** The steps a user runs (role-limited users get the shorter list), before tokens. */
+export const stepsFor = (tour, user, facts = {}) =>
+  tour ? tour.steps.filter((st) => stepAllowed(st, user, tour) && (!st.when || (st.when.startsWith('!') ? !facts[st.when.slice(1)] : !!facts[st.when]))) : []
+
+/**
+ * Role badges (map §1.4): [{ role, scope }] — role 'all' = everyone, 'public' = before sign-up; scope null | 'read' |
+ * 'nonMoney' | 'own' | 'charityWide'.
+ */
+export function tourRoles(key) {
+  const t = TOUR_BY_KEY[key]
+  if (!t) return []
+  if (t.key === 'register')
+    return [
+      { role: 'admin', scope: null },
+      { role: 'public', scope: null },
+    ]
+  if (t.key === 'notification-prefs')
+    return [
+      { role: 'all', scope: 'own' },
+      { role: 'admin', scope: 'charityWide' },
+    ]
+  const f = FLOW_BY_KEY[t.flow]
+  const reads = READ_SCOPES[t.key] ?? []
+  if (f.roles.includes('all')) return [{ role: 'all', scope: null }, ...reads.map((role) => ({ role, scope: 'read' }))]
+  return f.roles.map((role) => ({
+    role,
+    scope: reads.includes(role) ? 'read' : t.key === 'dispute' && role === 'caseManager' ? 'nonMoney' : null,
+  }))
+}
+
+/**
+ * The Help card's 4 suggested tours per role (map §1.4; topped up from the user's other tours in registry order).
+ * The committee add-on (?as=committee, or the seed admin who sits on the committee) leads with the vote.
+ */
+export const SUGGESTED = {
+  admin: ['publish-case', 'choose-provider', 'pay-final', 'invite-user'],
+  caseManager: ['add-beneficiary', 'publish-case', 'compare-offers', 'send-to-beneficiary'],
+  finance: ['pay-deposit', 'pay-final', 'dispute', 'payments'],
+  viewer: ['read-offers', 'follow-execution', 'payments', 'reports'],
+  committee: ['vote', 'compare-offers', 'read-offers', 'follow-execution'],
+}
+export function suggestedFor(user) {
+  if (!user) return []
+  const mine = toursFor(user)
+  const keys = new Set(mine.map((t) => t.key))
+  const list = user.role === 'caseManager' && user.committee ? SUGGESTED.committee : (SUGGESTED[user.role ?? 'committee'] ?? [])
+  const picked = list.filter((k) => keys.has(k))
+  for (const t of mine) if (picked.length < 4 && !picked.includes(t.key)) picked.push(t.key)
+  return picked.slice(0, 4).map((k) => TOUR_BY_KEY[k])
+}
+
+/* ------------------------------------------------------------------ tokens (map §1.5) */
+
+export const TOUR_TOKENS = [
+  'sealedCase',
+  'editableCase',
+  'openCase',
+  'decidingCase',
+  'chooseCase',
+  'votingCase',
+  'depositCase',
+  'bookedCase',
+  'execCase',
+  'reportCase',
+  'extrasCase',
+  'finalCase',
+  'disputeTarget',
+  'teamUser',
+]
+const first = (list, fn) => list.find(fn)?.id ?? null
+
+/**
+ * Token values + facts for this user, read from the live store at tour-start. Tokens: { name: id | null }; facts:
+ * booleans the steps' `when` reads (chooseViaCommittee, finalSim, disputeOpen).
+ */
+export function tourTokens(state, user = currentUser(state)) {
+  const cases = state.data.cases ?? []
+  const st = (s) => (c) => c.status === s
+  const sealedCase = first(cases, (c) => c.status === 'receiving' && sealedOffers(state, c.id).length > 0)
+  const editableCase = first(cases, (c) => c.status === 'receiving' && canEdit(c))
+  const decidingCase = first(cases, st('deciding'))
+  const committeeCase = first(cases, st('committee'))
+  const openCase = decidingCase ?? committeeCase
+  // Choose: a deciding case whose first open offer needs no committee, else a committee case that approved an offer.
+  const direct = cases.find((c) => c.status === 'deciding' && caseOffers(state, c.id).some((o) => canChooseOffer(state, c, o).ok))
+  const approved = cases.find((c) => c.status === 'committee' && caseCommittee(state, c).outcome.status === 'approved')
+  const chooseCase = direct?.id ?? approved?.id ?? null
+  const votingCase = first(cases, (c) => {
+    if (c.status !== 'committee' || !user) return false
+    const v = caseCommittee(state, c)
+    return v.outcome.status === 'open' && v.memberIds.includes(user.id) && !v.votes.some((x) => x.userId === user.id)
+  })
+  const depositCase = first(cases, st('awaitingDeposit'))
+  const bookedCase = first(cases, st('booked'))
+  const execCase = first(cases, (c) => ['booked', 'awaitingDeposit', 'invoice', 'dispute'].includes(c.status))
+  const invoiceCase = first(cases, st('invoice'))
+  const reportCase = invoiceCase ?? first(cases, st('dispute')) ?? first(cases, st('completed'))
+  const extrasCase = first(cases, (c) => c.status === 'invoice' && (invoiceView(state, c)?.extras.length ?? 0) > 0)
+  const disputeCase = first(cases, (c) => c.status === 'dispute' && !!caseDispute(state, c.id))
+  const finalCase = invoiceCase ?? bookedCase
+  const teamUser = first(
+    state.data.users ?? [],
+    (u) => userStatus(u) === 'active' && u.id !== state.session.userId && !u.committee && !pauseRefusal(state, u.id),
+  )
+  return {
+    tokens: {
+      sealedCase,
+      editableCase,
+      openCase,
+      decidingCase,
+      chooseCase,
+      votingCase,
+      depositCase,
+      bookedCase,
+      execCase,
+      reportCase,
+      extrasCase,
+      finalCase,
+      disputeTarget: disputeCase ?? extrasCase,
+      teamUser,
+    },
+    facts: {
+      chooseViaCommittee: !direct && !!approved,
+      finalSim: !invoiceCase && !!bookedCase,
+      disputeOpen: !!disputeCase,
+    },
+  }
+}
+
+const TOKEN_RE = /:([a-zA-Z]+)/g
+export const tokensOf = (s) => [...String(s ?? '').matchAll(TOKEN_RE)].map((m) => m[1]).filter((k) => TOUR_TOKENS.includes(k))
+/** Fill the :tokens of `s` (a route, a path or a target) from `values`; a token without a value → null. */
+export function fillTokens(s, values, { encode = true } = {}) {
+  if (s == null) return s
+  let missing = false
+  const out = String(s).replace(TOKEN_RE, (m, k) => {
+    if (!TOUR_TOKENS.includes(k)) return m
+    const v = values?.[k]
+    if (v == null) missing = true
+    return v == null ? '' : encode ? encodeURIComponent(v) : String(v)
+  })
+  return missing ? null : out
+}
+
+/**
+ * The plan of a tour for this user: its steps with tokens filled. A step whose route / path / target names a row that
+ * isn't there gets `noRow` (explained at once; the runner offers «رجّعوا بيانات التجربة» on a `seed` tour).
+ */
+export function planTour(tour, user, { tokens = {}, facts = {} } = {}) {
+  return stepsFor(tour, user, facts).map((st) => {
+    const out = { ...st }
+    delete out.when
+    let noRow = false
+    for (const f of ['route', 'path', 'target']) {
+      if (out[f] == null || !tokensOf(out[f]).length) continue
+      const v = fillTokens(out[f], tokens, { encode: f !== 'target' })
+      if (v == null) noRow = true
+      out[f] = v
+    }
+    if (noRow) out.noRow = true
+    return out
+  })
+}
+
+/* ------------------------------------------------------------------ progress (map §1.3) */
+
+/** Progress key: the signed-in user + the ?as= view (each view keeps its own runs). */
+export const tourUserKey = (state) => `${state.session?.userId ?? 'anon'}:${state.session?.asRole ?? 'me'}`
+
+/** { pending, step, steps, startedAt, runId, done, dismissed } for the current user key. */
+export function tourProgress(state, key = tourUserKey(state)) {
+  const t = state.tours?.[key] ?? {}
+  const pending = t.pending && TOUR_BY_KEY[t.pending] ? t.pending : null
+  return {
+    pending,
+    step: pending && Number.isInteger(t.step) ? t.step : pending ? 0 : null,
+    steps: pending && Array.isArray(t.steps) ? t.steps : null,
+    startedAt: t.startedAt ?? null,
+    runId: t.runId ?? null,
+    done: t.done ?? {},
+    dismissed: t.dismissed ?? {},
+  }
+}
+
+/** The running tour of the current user ({ tour, step, steps, startedAt, runId }) or null. */
+export function activeTour(state) {
+  const p = tourProgress(state)
+  return p.pending && p.steps?.length
+    ? {
+        tour: p.pending,
+        step: p.step,
+        steps: p.steps,
+        startedAt: p.startedAt,
+        runId: p.runId,
+      }
+    : null
+}
+
+/**
+ * The Help card model for this user: { suggested: Row[], groups: [{ module, tours: Row[] }], total }.
+ * Row = { key, minutes, steps (their step count), roles, done, pending }.
+ */
+export function tourCard(state, user = currentUser(state)) {
+  const p = tourProgress(state)
+  const row = (t) => ({
+    key: t.key,
+    minutes: t.minutes,
+    steps: stepsFor(t, user).length,
+    roles: tourRoles(t.key),
+    done: !!p.done[t.key],
+    pending: p.pending === t.key,
+  })
+  const mine = toursFor(user)
+  return {
+    suggested: suggestedFor(user).map(row),
+    groups: TOUR_MODULES.map((module) => ({
+      module,
+      tours: mine.filter((t) => t.module === module).map(row),
+    })).filter((g) => g.tours.length),
+    total: mine.length,
+  }
+}
+
+/** D2 «جولة سريعة»: the user's first suggested tour not done yet (else the first suggested). */
+export function quickTourFor(state, user = currentUser(state)) {
+  const p = tourProgress(state)
+  const list = suggestedFor(user)
+  return (list.find((t) => !p.done[t.key]) ?? list[0])?.key ?? null
+}
+
+export { FLOWS }

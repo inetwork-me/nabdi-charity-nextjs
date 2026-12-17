@@ -739,6 +739,48 @@
       "en": "29:5405",
       "en768": "29:6342"
     },
+    "/ (first run · after Approved «ادخلوا البوابة»)": {
+      "file": "A",
+      "ar": "28:6816",
+      "ar768": "28:7225",
+      "en": "29:7075",
+      "en768": "29:7717"
+    },
+    "/ (loading)": {
+      "file": "A",
+      "ar": "28:7570",
+      "en": "29:8236"
+    },
+    "shell · sidebar expanded (1440, every app page)": {
+      "file": "A",
+      "ar": "8:54",
+      "en": "11:2014"
+    },
+    "shell · sidebar collapsed (1440)": {
+      "file": "A",
+      "ar": "8:2202",
+      "en": "11:2865"
+    },
+    "shell · rail tooltip (collapsed, hover)": {
+      "file": "A",
+      "ar": "8:2610",
+      "en": "11:3469"
+    },
+    "shell · tablet rail (768, every app page)": {
+      "file": "A",
+      "ar768": "8:2870",
+      "en768": "11:3934"
+    },
+    "shell · tablet sidebar open (768, rail brand → overlay)": {
+      "file": "A",
+      "ar768": "8:3131",
+      "en768": "11:4375"
+    },
+    "shell · user menu (header avatar · sidebar user card · rail avatar)": {
+      "file": "A",
+      "ar": "8:3623",
+      "en": "11:5261"
+    },
     "/cases?tab=active": {
       "file": "B",
       "ar": "2008:3172",
@@ -990,6 +1032,36 @@
       "en": "24:10972",
       "en768": "24:11513"
     },
+    "/sign-in (loading)": {
+      "file": "A",
+      "ar": "20:8188",
+      "en": "24:11698"
+    },
+    "/sign-in (error)": {
+      "file": "A",
+      "ar": "20:8697",
+      "en": "24:12248"
+    },
+    "/register?step=2 (documents empty)": {
+      "file": "A",
+      "ar": "20:8385",
+      "en": "24:11929"
+    },
+    "/register?step=2 (upload failed)": {
+      "file": "A",
+      "ar": "20:8909",
+      "en": "24:12482"
+    },
+    "dialog · Upload document · Saved for later alert · Terms": {
+      "file": "A",
+      "ar": "21:9198 · 21:9351 · 21:9451",
+      "en": "24:12976 · 24:13041 · 24:13065"
+    },
+    "toasts · auth (saved, uploaded, sent, code, password)": {
+      "file": "A",
+      "ar": "21:9577 · 21:9600 · 21:9623 · 21:9652 · 21:9675",
+      "en": "24:13098 · 24:13125 · 24:13141 · 24:13157 · 24:13184"
+    },
     "/cases?tab=active (row menu)": {
       "file": "B",
       "ar": "2011:7688",
@@ -1036,6 +1108,36 @@
       "ar768": "2017:22563",
       "en": "2019:30783",
       "en768": "2019:31478"
+    },
+    "/cases (loading)": {
+      "file": "B",
+      "ar": "2009:10108",
+      "en": "2013:21402"
+    },
+    "/cases (empty)": {
+      "file": "B",
+      "ar": "2009:10527",
+      "en": "2013:22046"
+    },
+    "/cases (error)": {
+      "file": "B",
+      "ar": "2009:10887",
+      "en": "2013:22643"
+    },
+    "/cases/new?step=1 (errors)": {
+      "file": "B",
+      "ar": "2009:11219",
+      "en": "2013:23232"
+    },
+    "dialog · Extend deadline · Cancel case · Personal data found · Add document": {
+      "file": "B",
+      "ar": "2011:7072 · 2011:7217 · 2011:7299 · 2011:7407",
+      "en": "2013:23927 · 2013:23986 · 2013:24014 · 2013:24058"
+    },
+    "toasts · cases (published, draft, extended, cancelled, hidden, doc added, exported)": {
+      "file": "B",
+      "ar": "2011:7565 · 2011:7588 · 2011:7611 · 2011:7640 · 2011:7663 · 2011:7686 · 2012:7515",
+      "en": "2013:24120 · 2013:24147 · 2013:24163 · 2013:24179 · 2013:24206 · 2013:24222 · 2013:24238"
     },
     "/offers?tab=committee": {
       "file": "B",

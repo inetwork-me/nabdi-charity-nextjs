@@ -133,10 +133,10 @@ function AddDocBody({ state, b, onOpenChange }) {
         </fieldset>
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+        <Button type="button" variant="outline" onClick={() => onOpenChange(false)} data-tour="dialog-cancel">
           {td('cancel')}
         </Button>
-        <Button type="button" onClick={submit} disabled={!picked}>
+        <Button type="button" onClick={submit} disabled={!picked} data-tour="dialog-confirm">
           {td('submit')}
         </Button>
       </ResponsiveDialogFooter>

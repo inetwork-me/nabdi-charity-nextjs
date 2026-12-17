@@ -1,7 +1,8 @@
 {
   "title": "المساعدة",
   "actions": {
-    "contact": "تواصلوا معنا"
+    "contact": "تواصلوا معنا",
+    "quickTour": "جولة سريعة"
   },
   "search": {
     "label": "وش تبي تعرف؟",

@@ -28,7 +28,7 @@ export function CaseListCards({ rows, tab, renderMenu, className }) {
   return (
     <ul className={className} aria-label={t(`tabs.${tab === 'in-progress' ? 'inProgress' : tab}`)}>
       {rows.map((r) => (
-        <li key={r.id}>
+        <li key={r.id} data-row={r.id}>
           <CaseCard className="relative gap-3 p-4 hover:bg-muted/50 md:p-4">
             <div className="flex items-start gap-2">
               <Link

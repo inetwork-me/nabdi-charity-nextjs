@@ -8,5 +8,151 @@
   "actions": {
     "addBeneficiary": "أضف مستفيد",
     "publish": "انشر حالة"
+  },
+  "loading": "نحمّل الرئيسية…",
+  "stats": {
+    "label": "ملخص الحالات والمبالغ",
+    "receiving": {
+      "label": "تستقبل عروض",
+      "caption": "‏{id} · تنفتح {date}",
+      "none": "ما فيه حالة تستقبل عروض الحين"
+    },
+    "committee": {
+      "label": "عند اللجنة",
+      "caption": "‏{id} · يقفل التصويت {date}",
+      "none": "ما فيه حالة عند اللجنة"
+    },
+    "inProgress": {
+      "label": "في التنفيذ",
+      "caption": "أقرب موعد {date}",
+      "none": "ما فيه مواعيد جاية"
+    },
+    "held": {
+      "label": "محجوز في نبضي",
+      "caption": "{count, plural, =0 {ما فيه مبالغ محجوزة} =1 {لحالة وحدة} =2 {لحالتين} few {لـ # حالات} other {لـ # حالة}}"
+    }
+  },
+  "todo": {
+    "title": "يحتاج قراركم",
+    "count": "{count, plural, =1 {شي واحد ينتظر قراركم} =2 {شيئين ينتظرون قراركم} few {# أشياء تنتظر قراركم} other {# شي ينتظر قراركم}}",
+    "empty": "ما فيه شي ينتظر قراركم.",
+    "vote": {
+      "title": "اللجنة تنتظر صوتك على {id}",
+      "body": "{count, plural, =0 {ما أحد صوّت للحين. التصويت يقفل {date}.} =1 {{gender, select, female {{names} صوّتت.} other {{names} صوّت.}} التصويت يقفل {date}.} other {{names} صوّتوا. التصويت يقفل {date}.}}",
+      "meta": "{days, plural, =0 {يقفل اليوم} =1 {باقي يوم} =2 {باقي يومين} few {باقي # أيام} other {باقي # يوم}}",
+      "action": "صوّت"
+    },
+    "review": {
+      "title": "فاتورة {id} النهائية تنتظر اعتمادكم",
+      "body": "{amount} ومنها {extras} إضافات.",
+      "bodyNoExtras": "{amount} بدون إضافات.",
+      "metaToday": "وصلت اليوم {time}",
+      "metaYesterday": "وصلت أمس {time}",
+      "metaDate": "وصلت {date}",
+      "action": "راجع"
+    },
+    "release": {
+      "title": "{provider} أكّد موعد {id}",
+      "body": "اصرفوا العربون {amount} قبل {date}.",
+      "meta": "الموعد {date} {time}",
+      "metaNoDate": "الموعد ما تحدد للحين",
+      "action": "اصرف العربون"
+    },
+    "renew": {
+      "title": "{doc} ينتهي {date}",
+      "titleExpired": "{doc} انتهى {date}",
+      "body": "جدّدوه عشان ما يوقف نشر الحالات.",
+      "meta": "{days, plural, =0 {ينتهي اليوم} =1 {باقي يوم} =2 {باقي يومين} few {باقي # أيام} other {باقي # يوم}}",
+      "metaExpired": "انتهى",
+      "action": "جدّد"
+    }
+  },
+  "appointments": {
+    "title": "المواعيد الجاية",
+    "desc": "نرسل للمستفيد التذكير والرمز قبل الموعد بيوم.",
+    "empty": "ما فيه مواعيد جاية.",
+    "row": "‏{id} · {title}",
+    "meta": "{provider} · {time} · {date}"
+  },
+  "openCases": {
+    "title": "حالاتكم المفتوحة",
+    "all": "كل الحالات",
+    "empty": "ما عندكم حالات مفتوحة.",
+    "row": "‏{id} · {title}",
+    "meta": {
+      "receiving": "العروض مغلقة لين {date} · {count, plural, =0 {ما وصلت عروض للحين} =1 {عرض واحد وصل} =2 {عرضين وصلوا} few {# عروض وصلت} other {# عرض وصل}}",
+      "draft": "مسودة · آخر تعديل {date}",
+      "deciding": "{count, plural, =0 {ما فيه عروض} =1 {عرض واحد وصل} =2 {عرضين وصلوا} few {# عروض وصلت} other {# عرض وصل}} · انفتحت {date}",
+      "committee": "صوّت {voted} من {size} · يقفل {date}",
+      "appointment": "{provider} · الموعد {date}",
+      "awaitingDate": "{provider} · ينتظر تأكيد الموعد",
+      "invoice": "{provider} · الفاتورة وصلت",
+      "dispute": "{provider} · فيه اعتراض على الفاتورة"
+    },
+    "badges": {
+      "receiving": "تستقبل عروض",
+      "draft": "مسودة",
+      "deciding": "عروض تنتظركم",
+      "committee": "عند اللجنة",
+      "depositDue": "العربون ينتظر الصرف",
+      "awaitingDate": "ينتظر تأكيد الموعد",
+      "booked": "محجوز",
+      "invoice": "الفاتورة النهائية",
+      "dispute": "فيه اعتراض"
+    }
+  },
+  "spend": {
+    "title": "الصرف في {year}",
+    "desc": "{amount} على {count, plural, =0 {0 حالة} =1 {حالة وحدة} =2 {حالتين} few {# حالات} other {# حالة}} · بالألف ريال",
+    "open": "افتح التقارير",
+    "chartLabel": "الصرف حسب الشهر، افتح التقارير",
+    "monthHeader": "الشهر",
+    "valueHeader": "المصروف بالألف ريال"
+  },
+  "firstRun": {
+    "title": "ابدؤوا من هنا",
+    "progress": "{done} من {total}",
+    "progressLabel": "خطواتكم الأولى: {done} من {total}",
+    "done": "جاهز",
+    "steps": {
+      "approved": {
+        "title": "اعتمدنا جمعيتكم",
+        "metaToday": "اليوم · {date}",
+        "meta": "{date}"
+      },
+      "team": {
+        "title": "ادعوا فريقكم",
+        "meta": "مسؤولي الحالات والمالية وأعضاء اللجنة.",
+        "action": "ادعُ مستخدم"
+      },
+      "beneficiary": {
+        "title": "أضيفوا أول مستفيد",
+        "meta": "بياناته تبقى عندكم وما تطلع للمزودين.",
+        "action": "أضف مستفيد"
+      },
+      "case": {
+        "title": "انشروا أول حالة",
+        "meta": "التقرير الطبي بدون اسم، والمزودون يرسلون عروض مغلقة.",
+        "action": "انشر حالة"
+      }
+    }
+  },
+  "how": {
+    "title": "كيف تشتغل نبضي معكم",
+    "guide": "اقرأ الدليل",
+    "rows": {
+      "publish": {
+        "title": "تنشرون الحالة",
+        "body": "بتقرير طبي بدون اسم المستفيد."
+      },
+      "offers": {
+        "title": "تجيكم عروض مغلقة",
+        "body": "تنفتح كلها مع بعض بعد الموعد."
+      },
+      "pay": {
+        "title": "تختارون وتدفعون عبر الحجز",
+        "body": "نبضي ما تصرف شي بدون موافقتكم."
+      }
+    }
   }
 }

@@ -277,6 +277,7 @@ function ListBody({ state, tab, filters, setFilters, rows, page, setPage }) {
         ]}
         slotClassNames={['w-[180px]', 'w-[160px]']}
         onReset={reset}
+        resetDisabled={!filtered}
         labels={{ reset: t('list.filters.reset') }}
         activeCount={(filters.city !== ALL ? 1 : 0) + (status !== ALL ? 1 : 0)}
         results={rows.length ? t('count', { count: rows.length }) : t('list.filters.noResults')}

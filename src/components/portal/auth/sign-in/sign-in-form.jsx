@@ -114,7 +114,7 @@ export function SignInForm() {
               <Link href="/forgot-password">{t('forgot')}</Link>
             </Button>
           </div>
-          <Button type="submit" className="w-full" loading={loading} disabled={locked}>
+          <Button type="submit" className="w-full" loading={loading} disabled={locked} data-tour="signin-submit">
             {t('submit')}
           </Button>
         </form>

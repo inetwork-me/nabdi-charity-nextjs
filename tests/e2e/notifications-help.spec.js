@@ -51,7 +51,7 @@ test('groups, rows and the drawn copy (post-choice: 7 rows, 4 unread)', async ({
 for (const [label, id, url, setup] of [
   ['صوّت', 'N-0107', /\/ar\/cases\/CH-0322\/committee\/?$/],
   ['راجعها', 'N-0106', /\/ar\/cases\/CH-0309\/?\?tab=payment$/],
-  ['جدّد', 'N-0099', /\/ar\/settings\/documents\/?$/],
+  ['جدّد', 'N-0099', /\/ar\/settings\/documents\/?\?renew=authLetter$/],
   ['اصرف العربون', 'N-0109', /\/ar\/cases\/CH-0321\/?\?tab=payment$/, chooseRuya],
 ]) {
   test(`action «${label}» lands on its item and marks the row read`, async ({ page }) => {

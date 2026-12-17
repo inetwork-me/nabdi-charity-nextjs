@@ -84,7 +84,7 @@ function ChooseBody({ c, offerId, onOpenChange, onDone }) {
             <AlertTitle>{notice}</AlertTitle>
           </Alert>
         ) : (
-          <Alert variant="warning">
+          <Alert variant="warning" data-tour="choose-reveal">
             <AlertTitle>{t('dialogs.choose.reveal', { sex: m.sex })}</AlertTitle>
             <AlertDescription>{t('dialogs.choose.revealBody', { others: m.others })}</AlertDescription>
           </Alert>

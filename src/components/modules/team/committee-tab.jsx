@@ -41,8 +41,9 @@ function RuleCard({ state, onEdit }) {
   return (
     <GroupCard
       title={t('title')}
+      data-tour="committee-rule"
       action={
-        <MaybeBlocked variant="outline" size="sm" reason={can ? null : tt('adminOnly')} label={label} onClick={onEdit}>
+        <MaybeBlocked variant="outline" size="sm" reason={can ? null : tt('adminOnly')} label={label} onClick={onEdit} data-tour="committee-rule-edit">
           <Icon name="edit-2" size={16} aria-hidden="true" />
           {label}
         </MaybeBlocked>

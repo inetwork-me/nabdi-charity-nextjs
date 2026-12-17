@@ -220,7 +220,7 @@ export function ReportBody({ report, onDownload }) {
         <Stats stats={report.stats} />
         {report.partialYears?.length ? <p className="type-caption text-muted-foreground">{t('stats.partialYears')}</p> : null}
       </div>
-      <div className="grid items-stretch gap-6 max-md:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid items-stretch gap-6 max-md:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]" data-tour="report-charts">
         <MonthsCard report={report} />
         <PathCard report={report} />
       </div>

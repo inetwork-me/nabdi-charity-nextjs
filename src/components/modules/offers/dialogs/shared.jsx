@@ -43,10 +43,10 @@ export function useFrozen(live) {
 export function DialogActions({ cancelLabel, submitLabel, onCancel, onSubmit, disabled, describedBy }) {
   return (
     <ResponsiveDialogFooter>
-      <Button type="button" variant="outline" onClick={onCancel}>
+      <Button type="button" variant="outline" onClick={onCancel} data-tour="dialog-cancel">
         {cancelLabel}
       </Button>
-      <Button type="button" onClick={onSubmit} disabled={disabled} aria-describedby={describedBy}>
+      <Button type="button" onClick={onSubmit} disabled={disabled} aria-describedby={describedBy} data-tour="dialog-confirm">
         {submitLabel}
       </Button>
     </ResponsiveDialogFooter>

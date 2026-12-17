@@ -116,10 +116,10 @@ function ExportBody({ onClose }) {
         )}
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('cancel')}
         </Button>
-        <Button type="button" onClick={submit} disabled={disabled}>
+        <Button type="button" onClick={submit} disabled={disabled} data-tour="dialog-confirm">
           {t('submit')}
         </Button>
       </ResponsiveDialogFooter>

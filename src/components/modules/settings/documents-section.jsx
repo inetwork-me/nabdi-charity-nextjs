@@ -8,6 +8,7 @@
 // Primary disabled until both → renewDocument → «وصلنا الخطاب». Renewing needs `editCharity`.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
 import { formatGregorian, formatHijri, addDays } from '@/lib/dates'
 import { DEMO_TODAY } from '@/lib/clock'
 import { pick } from '@/lib/format'
@@ -103,7 +104,7 @@ function RenewDialog({ doc, open, onOpenChange }) {
         <ResponsiveDialogBody>
           <Dropzone multiple={false} onFiles={(m) => setFile(m[0])} onReject={() => setFile(null)} />
           <div aria-live="polite">{file ? <DocRow dense name={file.name} state="uploaded" /> : null}</div>
-          <Field data-invalid={error ? true : undefined}>
+          <Field data-invalid={error ? true : undefined} data-tour="renew-expires">
             <FieldLabel htmlFor="renew-expires">{t('renew.expires')}</FieldLabel>
             <DateField
               id="renew-expires"
@@ -124,10 +125,10 @@ function RenewDialog({ doc, open, onOpenChange }) {
           </Field>
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
-          <Button type="button" variant="outline" onClick={() => close(false)}>
+          <Button type="button" variant="outline" onClick={() => close(false)} data-tour="dialog-cancel">
             {t('cancel')}
           </Button>
-          <Button type="button" disabled={!file || !expires} onClick={submit}>
+          <Button type="button" disabled={!file || !expires} onClick={submit} data-tour="dialog-confirm">
             {t(letter ? 'renew.submitLetter' : 'renew.submit')}
           </Button>
         </ResponsiveDialogFooter>
@@ -147,6 +148,13 @@ export function DocumentsSection() {
   const warn = React.useMemo(() => expiringDocument(state), [state])
   const [renewKey, setRenewKey] = React.useState(null)
   const [lastKey, setLastKey] = React.useState(null)
+  // `?renew=<docKey>` (Needs-action rows on Notifications / Dashboard) opens that document's Renew dialog once.
+  const renewParam = useSearchParams().get('renew')
+  const [paramUsed, setParamUsed] = React.useState(false)
+  if (renewParam && !paramUsed && can && docs.some((d) => d.key === renewParam && (d.status === 'expiring' || d.status === 'expired'))) {
+    setParamUsed(true)
+    setRenewKey(renewParam)
+  }
   if (renewKey && renewKey !== lastKey) setLastKey(renewKey)
   const renewDoc = docs.find((d) => d.key === (renewKey ?? lastKey)) ?? null
   const charity = state.data.charity
@@ -195,7 +203,7 @@ export function DocumentsSection() {
                     {td(`status.${d.status}`)}
                   </Badge>
                   {d.status === 'review' ? null : renew ? (
-                    <MaybeBlocked size="sm" reason={can ? null : t('adminOnly')} label={td('actionFor', { action: actionLabel, name })} onClick={() => setRenewKey(d.key)} aria-label={td('actionFor', { action: actionLabel, name })}>
+                    <MaybeBlocked size="sm" reason={can ? null : t('adminOnly')} label={td('actionFor', { action: actionLabel, name })} onClick={() => setRenewKey(d.key)} aria-label={td('actionFor', { action: actionLabel, name })} data-tour="doc-renew">
                       <Icon name="refresh" size={16} aria-hidden="true" />
                       <span aria-hidden="true">{actionLabel}</span>
                     </MaybeBlocked>

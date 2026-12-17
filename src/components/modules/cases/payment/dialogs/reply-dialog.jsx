@@ -50,7 +50,7 @@ function ReplyBody({ c, onOpenChange }) {
         <ResponsiveDialogDescription>{t('reply.desc', { kind: m.kind })}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <Field>
+        <Field data-tour="reply-text">
           <FieldLabel htmlFor={ids.text}>{t('reply.text')}</FieldLabel>
           <Textarea
             id={ids.text}

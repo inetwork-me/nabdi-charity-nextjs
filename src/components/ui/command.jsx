@@ -18,14 +18,14 @@ function Command({ className, ...props }) {
   )
 }
 
-/** ⌘K dialog: title/description are visually hidden but read by screen readers. */
-function CommandDialog({ title, description, children, className, showCloseButton = false, ...props }) {
+/** ⌘K dialog: title/description are visually hidden but read by screen readers. commandProps → cmdk root (e.g. shouldFilter). */
+function CommandDialog({ title, description, children, className, showCloseButton = false, commandProps, ...props }) {
   return (
     <Dialog {...props}>
       <DialogContent size="default" className={cn('gap-0 overflow-hidden p-0', className)} showCloseButton={showCloseButton}>
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group]]:px-1 [&_[data-slot=command-input-wrapper]]:h-12">
+        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group]]:px-1 [&_[data-slot=command-input-wrapper]]:h-12" {...commandProps}>
           {children}
         </Command>
       </DialogContent>

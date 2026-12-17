@@ -118,7 +118,7 @@ export function DocumentsStep({ reg, go }) {
         <RequiredDocsHead done={done} total={total} title={t('documents.head')} description={t('documents.desc')} />
         <Separator />
         <div ref={listRef}>
-          <DocList docs={docs} onAction={(d) => open(d.id)} />
+          <DocList docs={docs.map((d, i) => (i === docs.findIndex((x) => x.state !== 'uploaded') ? { ...d, actionTour: 'register-doc-upload' } : d))} onAction={(d) => open(d.id)} />
         </div>
       </Card>
 
@@ -144,6 +144,7 @@ export function DocumentsStep({ reg, go }) {
           </Button>
           <Button
             type="button"
+            data-tour="register-continue"
             aria-disabled={!complete || undefined}
             aria-describedby={hint ? hintId : undefined}
             className="aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-primary"

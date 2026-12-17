@@ -8,7 +8,10 @@
 // The DS sidebar toggle is removed (the sidebar has its own collapse button). No 1×20 divider (the Portal Header 8:1267
 // has none). Portal additions (all optional, backwards-compatible): `statusSlot` (Bookings status pill, between the
 // breadcrumb spacer and the search), `accountMenu` (replaces the default avatar menu, e.g. the portal User menu),
-// `searchPlaceholder`.
+// `searchPlaceholder`, `searchResults(query) → [{ key, heading, items: [{ key, icon, label, meta, href }] }]` (record
+// results above the nav pages; the dialog then filters itself, cmdk's fuzzy match off) and `searchCopy` (searchTitle,
+// searchDesc, empty, goTo, open overrides). Below 1024 a Search Icon Button (44px) opens the same dialog (tablets
+// have no ⌘K).
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -18,7 +21,7 @@ import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { SimpleTooltip } from '@/components/ui/tooltip'
 import { Breadcrumb, BreadcrumbEllipsis, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb'
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from '@/components/ui/command'
 import { SearchInput } from '@/components/nabdi/search-input'
 import { LanguageSwitch } from '@/components/nabdi/language-switch'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
@@ -31,6 +34,7 @@ const T = {
   searchDesc: { ar: 'دوّر على مريض، حجز أو فاتورة، أو روح لأي صفحة', en: 'Search patients or bookings, or jump to a page' },
   goTo: { ar: 'روح إلى', en: 'Go to' },
   empty: { ar: 'ما لقينا شي يطابق بحثك', en: 'Nothing matches your search' },
+  open: { ar: 'افتح البحث', en: 'Open search' },
   notifications: { ar: 'الإشعارات', en: 'Notifications' },
   unread: { ar: 'فيه إشعارات جديدة', en: 'You have new notifications' },
   account: { ar: 'حسابي', en: 'My account' },
@@ -64,9 +68,11 @@ export function DashboardHeader({
   statusSlot,
   accountMenu,
   searchPlaceholder,
+  searchResults,
+  searchCopy,
 }) {
   const locale = useLocale()
-  const t = (k) => T[k][locale]
+  const t = (k) => searchCopy?.[k] ?? T[k][locale]
   const pick = (v) => (v && typeof v === 'object' ? v[locale] : v)
   const fallbackCrumbs = useDefaultCrumbs(locale)
   const items = crumbs ?? fallbackCrumbs
@@ -79,6 +85,12 @@ export function DashboardHeader({
     setOpen(false)
     router.push(href)
   }
+  const navItems = NAV_GROUPS.flatMap((g) => g.items)
+  // Record search: our own matching (ids like CH-0318 must not fuzzy-match CH-0312); without it cmdk filters the pages.
+  const custom = Boolean(searchResults)
+  const needle = query.trim().toLowerCase()
+  const groups = custom ? searchResults(query) : []
+  const pages = custom && needle ? navItems.filter((i) => `${i.label.ar} ${i.label.en}`.toLowerCase().includes(needle)) : navItems
 
   return (
     <header
@@ -136,6 +148,11 @@ export function DashboardHeader({
           }}
         />
       </div>
+      <SimpleTooltip label={t('open')}>
+        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t('open')} aria-haspopup="dialog" onClick={openCommand} data-slot="header-search-button">
+          <Icon name="search-normal-1" size={16} />
+        </Button>
+      </SimpleTooltip>
       <LanguageSwitch />
 
       <SimpleTooltip label={t('notifications')}>
@@ -171,18 +188,41 @@ export function DashboardHeader({
       />
       )}
 
-      <CommandDialog open={open} onOpenChange={setOpen} title={t('searchTitle')} description={t('searchDesc')}>
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        title={t('searchTitle')}
+        description={t('searchDesc')}
+        commandProps={custom ? { shouldFilter: false } : undefined}
+      >
         <CommandInput placeholder={searchPlaceholder ?? t('search')} value={query} onValueChange={setQuery} />
         <CommandList>
           <CommandEmpty>{t('empty')}</CommandEmpty>
+          {groups.map((g) => (
+            <CommandGroup key={g.key} heading={g.heading} data-group={g.key}>
+              {g.items.map((r) => (
+                <CommandItem key={r.key} value={`${g.key}:${r.key}`} onSelect={() => go(r.href)}>
+                  <Icon name={r.icon} size={16} />
+                  <span className="min-w-0 flex-1 truncate">{r.label}</span>
+                  {r.meta && (
+                    <CommandShortcut className="tracking-normal">
+                      <bdi>{r.meta}</bdi>
+                    </CommandShortcut>
+                  )}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          ))}
+          {pages.length > 0 && (
           <CommandGroup heading={t('goTo')}>
-            {NAV_GROUPS.flatMap((g) => g.items).map((i) => (
+            {pages.map((i) => (
               <CommandItem key={i.module} value={`${i.label.en} ${i.label.ar}`} onSelect={() => go(i.href)}>
                 <Icon name={i.icon} size={16} />
                 {i.label[locale]}
               </CommandItem>
             ))}
           </CommandGroup>
+          )}
         </CommandList>
       </CommandDialog>
     </header>

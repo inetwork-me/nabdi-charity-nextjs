@@ -57,6 +57,7 @@ function Stage({ state, c, view, iv, dispute }) {
         // Not drawn: the provider hasn't confirmed the date yet (current step = 2nd).
         return (
           <StageCard
+            data-tour="payment-stage"
             variant="deposit"
             icon="calendar-2"
             tone="info"
@@ -69,6 +70,7 @@ function Stage({ state, c, view, iv, dispute }) {
       }
       return (
         <StageCard
+            data-tour="payment-stage"
           variant="deposit"
           title={t('stage.depositTitle')}
           text={t('stage.depositText', { provider: providerName, what: midNoun(noun, locale), date: hijri(c.appointment, locale), time: time(c.appointment, locale) })}
@@ -81,6 +83,7 @@ function Stage({ state, c, view, iv, dispute }) {
       const chip = days == null ? null : { label: days < 0 ? t('stage.bookedPast') : t('stage.bookedChip', { count: days }), icon: 'calendar-tick', tone: 'info' }
       return (
         <StageCard
+            data-tour="payment-stage"
           variant="booked"
           title={c.appointment ? t('stage.bookedTitle', { what: noun, date: hijri(c.appointment, locale), time: time(c.appointment, locale) }) : noun}
           text={t('stage.bookedText', { provider: providerShort, toProvider: arTo(providerShort) })}
@@ -98,6 +101,7 @@ function Stage({ state, c, view, iv, dispute }) {
       const arrived = d.invoice ?? iv?.invoice.issuedOn
       return (
         <StageCard
+            data-tour="payment-stage"
           variant="invoice"
           title={t('stage.invoiceTitle')}
           text={text}
@@ -109,6 +113,7 @@ function Stage({ state, c, view, iv, dispute }) {
     case 'dispute':
       return (
         <StageCard
+            data-tour="payment-stage"
           variant="dispute"
           title={t('stage.disputeTitle')}
           text={t('stage.disputeText', { item: midNoun(disputeItem(dispute, locale), locale), amount: money(dispute?.amount ?? view.onHold?.amount ?? 0, locale), days: String(DISPUTE_REPLY_DAYS) })}
@@ -123,6 +128,7 @@ function Stage({ state, c, view, iv, dispute }) {
       const provider = locale === 'ar' ? providerFull : providerShort
       return (
         <StageCard
+            data-tour="payment-stage"
           variant="completed"
           title={t('stage.completedTitle')}
           text={approvedOn ? t('stage.completedText', { date: hijri(approvedOn, locale, false), provider, toProvider: arTo(provider), total }) : t('stage.completedTextPlain', { provider, toProvider: arTo(provider), total })}
@@ -195,7 +201,7 @@ function Payments({ state, c, view, iv, dispute }) {
       ]
     }
   }
-  return <PaymentsCard description={description} rows={rows.filter(Boolean)} total={view.total} className="h-auto" />
+  return <PaymentsCard description={description} rows={rows.filter(Boolean)} total={view.total} className="h-auto" data-tour="payments-card" />
 }
 
 /* ---------------- final invoice ---------------- */
@@ -221,6 +227,7 @@ function FinalInvoice({ state, c, iv }) {
   })
   return (
     <InvoiceLines
+      data-tour="invoice-lines"
       invoiceId={iv.invoice.id}
       lines={lines}
       total={iv.total}
@@ -254,7 +261,7 @@ function DisputeCard({ state, dispute }) {
     </div>
   )
   return (
-    <TabCard title={title} data-slot="payment-dispute">
+    <TabCard title={title} data-slot="payment-dispute" data-tour="dispute-card">
       <InfoRows rows={rows} />
     </TabCard>
   )
@@ -351,7 +358,7 @@ function PaymentBody({ state, c }) {
 
   const stage = <Stage state={state} c={c} view={view} iv={iv} dispute={dispute} />
   const payments = <Payments state={state} c={c} view={view} iv={iv} dispute={dispute} />
-  const progress = <TimelineCard title={tm('caseProgress')} steps={progressSteps(state, c, view, iv, t, locale)} className="h-auto" />
+  const progress = <TimelineCard data-tour="payment-timeline" title={tm('caseProgress')} steps={progressSteps(state, c, view, iv, t, locale)} className="h-auto" />
   const providerCard = <ProviderCard provider={provider} />
 
   if (c.status === 'awaitingDeposit') {
@@ -379,7 +386,7 @@ function PaymentBody({ state, c }) {
 
   if (c.status === 'booked') {
     const line = channelsLine(t, beneficiary?.channels ?? beneficiary?.prefers ?? ['sms', 'whatsapp'])
-    const plan = c.treatmentPlan?.length ? <TimelineCard title={t('plan.title')} description={t('plan.desc')} steps={planSteps(c, t, locale)} className="h-auto" /> : progress
+    const plan = c.treatmentPlan?.length ? <TimelineCard data-tour="payment-timeline" title={t('plan.title')} description={t('plan.desc')} steps={planSteps(c, t, locale)} className="h-auto" /> : progress
     return (
       <Columns
         main={

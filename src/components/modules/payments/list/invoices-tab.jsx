@@ -6,14 +6,12 @@
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
-import { Icon } from '@/components/icons'
-import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { SimpleTooltip } from '@/components/ui/tooltip'
 import { DataTable } from '@/components/nabdi/data-table'
 import { FilterBar } from '@/components/nabdi/filter-bar'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
+import { RowMenuTrigger } from '@/components/portal/row-menu-trigger'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { IconTile } from '@/components/portal/icon-tile'
 import { PayStatusBadge } from '@/components/portal/compositions/money'
@@ -45,13 +43,7 @@ function DocMenu({ doc, title, onDownload }) {
       showLabel
       contentClassName="min-w-56"
       items={items}
-      trigger={
-        <SimpleTooltip label={label}>
-          <Button variant="ghost" size="icon-sm" aria-label={label} className="max-lg:size-11">
-            <Icon name="more" size={16} />
-          </Button>
-        </SimpleTooltip>
-      }
+      trigger={<RowMenuTrigger label={label} />}
     />
   )
 }
@@ -62,7 +54,7 @@ function DocCards({ rows, title, meta, renderMenu }) {
   return (
     <ul className="flex flex-col gap-3 lg:hidden" aria-label={t('caption')}>
       {rows.map((d) => (
-        <li key={d.id}>
+        <li key={d.id} data-row={d.id}>
           <Card className="relative gap-3 p-4 hover:bg-muted/50 md:p-4">
             <div className="flex items-start gap-3">
               <IconTile icon={d.kind === 'receipt' ? 'receipt-2' : 'document-text'} />
@@ -158,6 +150,7 @@ export function InvoicesTab({ state, filters, setFilters, stats }) {
         ]}
         slotClassNames={['w-[200px]', 'w-[170px]']}
         onReset={reset}
+        resetDisabled={!filtered}
         labels={{ reset: t('filters.reset') }}
         activeCount={(provider !== ALL ? 1 : 0) + (filters.status !== ALL ? 1 : 0)}
         results={t('filters.results', { count: rows.length })}

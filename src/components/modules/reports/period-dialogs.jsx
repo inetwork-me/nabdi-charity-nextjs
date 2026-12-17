@@ -147,10 +147,10 @@ function ExportBody({ initial, onClose }) {
         )}
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('export.cancel')}
         </Button>
-        <Button type="button" onClick={submit} disabled={busy || !rangeOk(range)} loading={busy}>
+        <Button type="button" onClick={submit} disabled={busy || !rangeOk(range)} loading={busy} data-tour="dialog-confirm">
           {t('export.submit')}
         </Button>
       </ResponsiveDialogFooter>
@@ -183,10 +183,10 @@ function CustomBody({ initial, onSubmit, onClose }) {
         <DateRange ns="reports.customDialog" range={range} setRange={setRange} stacked />
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('cancel')}
         </Button>
-        <Button type="button" disabled={!rangeOk(range)} onClick={() => onSubmit(range)}>
+        <Button type="button" disabled={!rangeOk(range)} onClick={() => onSubmit(range)} data-tour="dialog-confirm">
           {t('submit')}
         </Button>
       </ResponsiveDialogFooter>

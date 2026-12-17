@@ -23,6 +23,7 @@ export function ChoiceRow({
   disabled,
   className,
   controlProps,
+  ...props
 }) {
   const auto = useId()
   const cid = id ?? auto
@@ -40,6 +41,7 @@ export function ChoiceRow({
       data-slot="choice-row"
       data-disabled={disabled || undefined}
       className={cn('flex min-h-[42px] w-full items-start gap-3', className)}
+      {...props}
     >
       {!trailing && <span className="flex h-(--lh-label-sm) items-center">{ctrl}</span>}
       <span className={cn('flex min-w-0 flex-1 flex-col gap-0.5', disabled && 'opacity-50')}>

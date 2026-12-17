@@ -126,7 +126,7 @@ function DetailBody({ state, c, o }) {
   const note = f.pick(o.note)
   return (
     <div className="grid grid-cols-1 items-start gap-6 max-md:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-      <div className="flex min-w-0 flex-col gap-4">
+      <div className="flex min-w-0 flex-col gap-4" data-tour="offer-detail">
         <ItemsCard o={o} />
         {note && (
           <CaseCard>

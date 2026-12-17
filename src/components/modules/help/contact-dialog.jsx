@@ -88,7 +88,7 @@ function ContactBody({ prefill, onClose }) {
             className="w-full"
           />
         </Field>
-        <Field>
+        <Field data-tour="contact-message">
           <FieldLabel htmlFor={ids.message}>{t('message')}</FieldLabel>
           <Textarea
             id={ids.message}

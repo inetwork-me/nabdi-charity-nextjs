@@ -23,7 +23,7 @@ function PrefsMatrix({ events, onToggle }) {
   const t = useTranslations('settings.notifications')
   const sticky = 'max-lg:sticky max-lg:start-0 max-lg:z-10 max-lg:bg-card'
   return (
-    <div data-slot="prefs-matrix" className="rounded-xl border border-border bg-card px-6 py-2 max-md:px-4">
+    <div data-slot="prefs-matrix" data-tour="prefs-matrix" className="rounded-xl border border-border bg-card px-6 py-2 max-md:px-4">
       <div className="overflow-x-auto" role="region" aria-label={t('matrixCaption')} tabIndex={0}>
         <table className="w-full min-w-[560px] border-collapse lg:table-fixed">
           <caption className="sr-only">{t('matrixCaption')}</caption>
@@ -56,6 +56,7 @@ function PrefsMatrix({ events, onToggle }) {
                     <span className="inline-flex min-h-11 items-center justify-center lg:min-h-0">
                       <Switch
                         size="sm"
+                        data-tour={i === 0 && c === CHANNELS[0] ? 'prefs-toggle' : undefined}
                         checked={Boolean(events[e]?.[c])}
                         onCheckedChange={(v) => onToggle(e, c, Boolean(v))}
                         aria-label={t('toggle', { event: t(`events.${e}`), channel: t(`channels.${c}`) })}
@@ -97,7 +98,7 @@ export function NotificationsSection() {
   const admin = me?.role === 'admin'
   return (
     <>
-      <Alert variant="info">
+      <Alert variant="info" data-tour="prefs-scope">
         <AlertDescription>{tn(admin ? 'alertAdmin' : 'alert', { gender })}</AlertDescription>
       </Alert>
       <PrefsMatrix events={form.events} onToggle={toggle} />

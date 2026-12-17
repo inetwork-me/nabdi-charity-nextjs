@@ -71,7 +71,7 @@ function DisputeBody({ c, onOpenChange }) {
         <ResponsiveDialogDescription>{t('dispute.desc', { kind: m.kind })}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <fieldset className="flex flex-col gap-3">
+        <fieldset className="flex flex-col gap-3" data-tour="dispute-items">
           <legend id={ids.legend} className="mb-3 type-label-sm text-foreground">
             {t('dispute.items')}
           </legend>
@@ -87,7 +87,7 @@ function DisputeBody({ c, onOpenChange }) {
             />
           ))}
         </fieldset>
-        <Field>
+        <Field data-tour="dispute-reason">
           <FieldLabel htmlFor={ids.reason}>{t('dispute.reason')}</FieldLabel>
           <ResponsiveSelect
             id={ids.reason}

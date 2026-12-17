@@ -94,11 +94,11 @@ export function SeparatedRows({ children }) {
  * PaymentsCard. rows: [{ key, label, sub, status, amount, direction }]. total: halalas (defaults to the sum of rows).
  * description: optional line under the title. title / totalLabel default to «الدفعات» / «الإجمالي».
  */
-export function PaymentsCard({ title, description, rows = [], total, totalLabel, className }) {
+export function PaymentsCard({ title, description, rows = [], total, totalLabel, className, ...props }) {
   const t = useTranslations('portal.money.payments')
   const sum = total ?? rows.reduce((s, r) => s + r.amount, 0)
   return (
-    <Card data-slot="payments-card" className={cn(MONEY_CARD, 'h-full gap-0', className)}>
+    <Card data-slot="payments-card" className={cn(MONEY_CARD, 'h-full gap-0', className)} {...props}>
       <div className="flex flex-col gap-1 pb-2">
         <CardTitle as="h3">{title ?? t('title')}</CardTitle>
         {description && <CardDescription>{description}</CardDescription>}

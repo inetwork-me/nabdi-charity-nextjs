@@ -94,7 +94,7 @@ function SendFields({ s, items, size }) {
   const current = items.find((i) => i.value === s.item)
   return (
     <>
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-1.5" data-tour="send-item">
         <Label htmlFor={`${id}-what`} className="type-label-sm text-foreground">
           {t('send.what')}
         </Label>
@@ -114,7 +114,7 @@ function SendFields({ s, items, size }) {
           <p className="type-body-sm text-foreground">{current.message}</p>
         </div>
       )}
-      <fieldset className="flex flex-col gap-3">
+      <fieldset className="flex flex-col gap-3" data-tour="send-channels">
         <legend className="mb-3 type-label-sm text-foreground">{t('send.channels')}</legend>
         {s.channels.map((c) => (
           <ChoiceRow
@@ -150,9 +150,12 @@ function DialogInner({ s, items, onSend, onDone, name }) {
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
         <ResponsiveDialogClose asChild>
-          <Button variant="outline">{s.t('send.cancel')}</Button>
+          <Button variant="outline" data-tour="dialog-cancel">
+            {s.t('send.cancel')}
+          </Button>
         </ResponsiveDialogClose>
         <Button
+          data-tour="dialog-confirm"
           disabled={!s.canSend}
           onClick={() => {
             onSend?.({ item: items.find((i) => i.value === s.item), channels: s.ticked })

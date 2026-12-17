@@ -20,9 +20,11 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { DEMO_USER } from '@/components/portal/nav-config'
+import { useCurrentUser } from '@/lib/domain/session'
 
-/** Default targets; onSelect(key) replaces the routing when given. Profile = the signed-in user's Team page (Wave 7). */
+/** Default targets; onSelect(key) replaces the routing when given. Profile = the signed-in user's own page (Wave 8). */
 const TARGETS = { profile: '/team', settings: '/settings', help: '/help', logout: '/sign-in' }
+const profileHref = (id) => (id ? `/team/users/${encodeURIComponent(id)}` : TARGETS.profile)
 const OTHER = { ar: { locale: 'en', label: 'English' }, en: { locale: 'ar', label: 'العربية' } }
 
 export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraItems = [], align = 'end', side }) {
@@ -31,7 +33,8 @@ export function UserMenu({ trigger, user = DEMO_USER, onLogout, onSelect, extraI
   const router = useRouter()
   const pathname = usePathname()
   const desktop = useMediaQuery('(min-width: 768px)')
-  const go = (key) => () => (onSelect ? onSelect(key) : router.push(TARGETS[key]))
+  const selfId = useCurrentUser()?.id ?? user.id
+  const go = (key) => () => (onSelect ? onSelect(key) : router.push(key === 'profile' ? profileHref(selfId) : TARGETS[key]))
   const other = OTHER[locale] ?? OTHER.ar
   const switchLanguage = () => {
     const query = Object.fromEntries(new URLSearchParams(window.location.search))

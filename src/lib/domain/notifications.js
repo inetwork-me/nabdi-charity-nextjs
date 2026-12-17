@@ -65,7 +65,7 @@ export function actionHref(n) {
   if (!n?.action) return null
   if (n.action === 'vote' && n.caseId) return `/cases/${enc(n.caseId)}/committee`
   if ((n.action === 'review' || n.action === 'release') && n.caseId) return `/cases/${enc(n.caseId)}?tab=payment`
-  if (n.action === 'renew') return '/settings/documents'
+  if (n.action === 'renew') return `/settings/documents?renew=${enc(n.docKey ?? 'authLetter')}`
   return n.href ?? null
 }
 

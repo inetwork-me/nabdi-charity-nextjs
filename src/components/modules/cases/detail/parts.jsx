@@ -6,6 +6,7 @@
 // Formatting helpers for dates, file metas and the case log.
 import * as React from 'react'
 import { cn } from '@/lib/utils'
+import { Link } from '@/i18n/navigation'
 import { formatGregorian, formatHijri } from '@/lib/dates'
 import { formatTime, pick } from '@/lib/format'
 import { Avatar } from '@/components/ui/avatar'
@@ -75,12 +76,23 @@ export function SideCardHead({ title, badge, badgeVariant = 'secondary', as = 'h
 }
 
 /** Person row (GAP: composed). initials · name (Label) · caption (Caption muted). */
-export function PersonRow({ initials, name, caption, className }) {
+/** href (+ linkLabel): the name opens that page; the whole row is the target (stretched link, ≥44px). */
+export function PersonRow({ initials, name, caption, href, linkLabel, className }) {
   return (
-    <div data-slot="person-row" className={cn('flex items-center gap-3', className)}>
+    <div data-slot="person-row" className={cn('flex items-center gap-3', href && 'relative min-h-11 rounded-lg hover:bg-muted/50', className)}>
       <Avatar initials={initials} aria-hidden="true" />
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate type-label text-foreground">{name}</span>
+        {href ? (
+          <Link
+            href={href}
+            aria-label={linkLabel}
+            className="truncate type-label text-foreground underline decoration-border underline-offset-4 outline-none hover:decoration-current after:absolute after:inset-0 after:rounded-lg after:content-[''] focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50"
+          >
+            {name}
+          </Link>
+        ) : (
+          <span className="truncate type-label text-foreground">{name}</span>
+        )}
         {caption && <span className="type-caption text-muted-foreground">{caption}</span>}
       </div>
     </div>

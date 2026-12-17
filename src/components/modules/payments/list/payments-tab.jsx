@@ -7,15 +7,13 @@
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
-import { Icon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { SimpleTooltip } from '@/components/ui/tooltip'
 import { DataTable } from '@/components/nabdi/data-table'
 import { FilterBar } from '@/components/nabdi/filter-bar'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
+import { RowMenuTrigger } from '@/components/portal/row-menu-trigger'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { IconTile } from '@/components/portal/icon-tile'
 import { PAY_STATUS } from '@/components/portal/compositions/money'
@@ -49,25 +47,19 @@ function RowMenu({ row, title, onReceipt }) {
       showLabel
       contentClassName="min-w-56"
       items={items}
-      trigger={
-        <SimpleTooltip label={label}>
-          <Button variant="ghost" size="icon-sm" aria-label={label} className="max-lg:size-11">
-            <Icon name="more" size={16} />
-          </Button>
-        </SimpleTooltip>
-      }
+      trigger={<RowMenuTrigger label={label} />}
     />
   )
 }
 
-function TxCards({ rows, onOpen, title }) {
+function TxCards({ rows, onOpen, title, renderMenu }) {
   const t = useTranslations('payments.list')
   const tm = useTranslations('portal.money.direction')
   const { day, pick } = useFmt()
   return (
     <ul className="flex flex-col gap-3 lg:hidden" aria-label={t('caption', { days: PAYMENT_WINDOW_DAYS })}>
       {rows.map((r) => (
-        <li key={r.id}>
+        <li key={r.id} data-row={r.id}>
           <Card className="relative gap-3 p-4 hover:bg-muted/50 md:p-4">
             <div className="flex items-start gap-3">
               <IconTile icon={r.direction === 'toNabdi' ? 'wallet-money' : 'money'} />
@@ -82,6 +74,8 @@ function TxCards({ rows, onOpen, title }) {
                 <MetaLine parts={[day(r.at)]} id={r.id} />
               </div>
               <TxStatus status={r.status} className="mt-1 shrink-0" />
+              {/* Wave 8 (links audit 7.8): the ⋯ on the cards too, so «افتح الحالة» is reachable below 1024. */}
+              <div className="relative z-10 -my-1 -me-2 shrink-0">{renderMenu(r)}</div>
             </div>
             <Separator />
             <div className="flex flex-col gap-2">
@@ -166,6 +160,7 @@ export function PaymentsTab({ state, filters, setFilters, stats, onOpen }) {
         ]}
         slotClassNames={['w-[180px]', 'w-[170px]']}
         onReset={reset}
+        resetDisabled={!filtered}
         labels={{ reset: t('filters.reset') }}
         activeCount={(filters.type !== ALL ? 1 : 0) + (filters.status !== ALL ? 1 : 0)}
         results={t('filters.results', { count: rows.length, days: PAYMENT_WINDOW_DAYS })}
@@ -192,7 +187,7 @@ export function PaymentsTab({ state, filters, setFilters, stats, onOpen }) {
             caption={t('caption', { days: PAYMENT_WINDOW_DAYS })}
             cellClassName="h-15"
           />
-          <TxCards rows={rows} onOpen={onOpen} title={title} />
+          <TxCards rows={rows} onOpen={onOpen} title={title} renderMenu={(r) => <RowMenu row={r} title={title(r)} onReceipt={onReceipt} />} />
         </>
       )}
     </>

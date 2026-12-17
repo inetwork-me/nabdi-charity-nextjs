@@ -55,7 +55,7 @@ const LABEL_W_COMPACT = 130
  * An offer's chooseDisabledReason keeps its «اختر هالعرض» visible but disabled with that tooltip.
  * Use moneyCell(halalas) for money values so they stay LTR inside Arabic.
  */
-export function CompareTable({ offers, rows, onChoose, label, compact = false, className }) {
+export function CompareTable({ offers, rows, onChoose, label, compact = false, className, ...props }) {
   const t = useTranslations('portal.cases.compare')
   const wide = `${LABEL_W}px repeat(${offers.length}, minmax(${COL_MIN}px, 1fr))`
   const minWidth = LABEL_W + offers.length * COL_MIN
@@ -70,7 +70,7 @@ export function CompareTable({ offers, rows, onChoose, label, compact = false, c
   const valueCell = cn('min-w-0 py-3 pe-4 last:pe-5', compact && 'max-xl:pe-3 max-xl:last:pe-4')
 
   return (
-    <div data-slot="compare-table" className={cn('overflow-hidden rounded-xl border border-border bg-card', className)}>
+    <div data-slot="compare-table" className={cn('overflow-hidden rounded-xl border border-border bg-card', className)} {...props}>
       <div className="overflow-x-auto">
         <div role="table" aria-label={label ?? t('label')} style={gridVars} className={compact ? 'xl:min-w-[var(--cmp-min-xl)]' : undefined}>
           <div role="rowgroup">

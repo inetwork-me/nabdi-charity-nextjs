@@ -80,7 +80,7 @@ function ExtendBody({ c, sealed, onOpenChange, onDone }) {
         <ResponsiveDialogDescription>{t('dialogs.extend.desc')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <Field data-invalid={error ? true : undefined}>
+        <Field data-invalid={error ? true : undefined} data-tour="extend-date">
           <FieldLabel htmlFor={dateId}>{t('dialogs.extend.date')}</FieldLabel>
           <DateField
             id={dateId}
@@ -115,10 +115,10 @@ function ExtendBody({ c, sealed, onOpenChange, onDone }) {
         </Alert>
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+        <Button type="button" variant="outline" onClick={() => onOpenChange(false)} data-tour="dialog-cancel">
           {t('dialogs.extend.cancel')}
         </Button>
-        <Button type="button" onClick={submit} disabled={!date}>
+        <Button type="button" onClick={submit} disabled={!date} data-tour="dialog-confirm">
           {t('dialogs.extend.submit')}
         </Button>
       </ResponsiveDialogFooter>
@@ -161,8 +161,9 @@ export function CancelCaseDialog({ caseId, open, onOpenChange, onDone }) {
           <AlertDialogDescription>{draft ? t('dialogs.cancel.descDraft') : t('dialogs.cancel.desc', { count: sealed })}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t('dialogs.cancel.keep')}</AlertDialogCancel>
+          <AlertDialogCancel data-tour="dialog-cancel">{t('dialogs.cancel.keep')}</AlertDialogCancel>
           <AlertDialogAction
+            data-tour="dialog-confirm"
             onClick={(e) => {
               e.preventDefault()
               confirm()

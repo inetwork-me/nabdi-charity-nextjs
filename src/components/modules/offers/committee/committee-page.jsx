@@ -61,7 +61,7 @@ function buildModel(state, c) {
 function SummaryCard({ caseId }) {
   const points = useSummaryPoints(caseId, { include: ['price', 'date', 'stay'] })
   if (!points.length) return null
-  return <NabdiSummary points={points} />
+  return <NabdiSummary points={points} data-tour="nabdi-summary" />
 }
 
 export function CommitteePage() {
@@ -117,9 +117,10 @@ export function CommitteePage() {
   const left = view.size - view.voted
   const banner =
     status === 'approved' ? (
-      <CommitteeStatusBanner as="h2" state="closed" total={view.size} provider={name(approved?.p)} votes={approved?.votes ?? 0} />
+      <CommitteeStatusBanner data-tour="committee-banner" as="h2" state="closed" total={view.size} provider={name(approved?.p)} votes={approved?.votes ?? 0} />
     ) : status === 'noMajority' ? (
       <CommitteeStatusBanner
+        data-tour="committee-banner"
         as="h2"
         state="noMajority"
         title={to('committee.noMajority.title')}
@@ -128,6 +129,7 @@ export function CommitteePage() {
       />
     ) : (
       <CommitteeStatusBanner
+        data-tour="committee-banner"
         as="h2"
         state="open"
         until={day(view.closesAt, locale)}
@@ -202,7 +204,7 @@ export function CommitteePage() {
           </section>
           <SummaryCard caseId={c.id} />
         </div>
-        <VotesCard members={members} description={sentBy} />
+        <VotesCard members={members} description={sentBy} data-tour="committee-votes" />
       </div>
       <VoteDialog caseId={c.id} open={dialog === 'vote'} onOpenChange={close} />
       <ChooseOfferDialog

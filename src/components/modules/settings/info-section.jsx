@@ -67,10 +67,10 @@ function LogoDialog({ open, onOpenChange }) {
           <div aria-live="polite">{picked ? <DocRow dense name={picked.name} icon="gallery" state="uploaded" /> : null}</div>
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
-          <Button type="button" variant="outline" onClick={() => close(false)}>
+          <Button type="button" variant="outline" onClick={() => close(false)} data-tour="dialog-cancel">
             {t('cancel')}
           </Button>
-          <Button type="button" disabled={!picked} onClick={submit}>
+          <Button type="button" disabled={!picked} onClick={submit} data-tour="dialog-confirm">
             {t('logoDialog.submit')}
           </Button>
         </ResponsiveDialogFooter>

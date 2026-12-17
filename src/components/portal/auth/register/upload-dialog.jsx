@@ -100,10 +100,10 @@ export function UploadDialog({ docKey, open, onOpenChange, onUpload, onCloseAuto
           )}
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)} data-tour="dialog-cancel">
             {t('upload.cancel')}
           </Button>
-          <Button type="button" disabled={!picked || (bad && replacing)} onClick={() => picked && onUpload(picked)}>
+          <Button type="button" disabled={!picked || (bad && replacing)} onClick={() => picked && onUpload(picked)} data-tour="dialog-confirm">
             {t('upload.upload')}
           </Button>
         </ResponsiveDialogFooter>

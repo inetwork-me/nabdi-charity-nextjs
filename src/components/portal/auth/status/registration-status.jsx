@@ -84,7 +84,7 @@ function UnderReview({ reg, result }) {
     <>
       <StatusTile icon="search-status" tone="primary" />
       <AuthTitle center title={t('review.title')} sub={t('review.sub')} />
-      <AuthCard>
+      <AuthCard data-tour="register-status">
         <RequestNumber id={reg.requestId} />
         <MeterBar value={60} label={t('review.title')} />
         <ol className="flex flex-col gap-4">
@@ -119,7 +119,7 @@ function Approved({ reg }) {
     <>
       <StatusTile icon="tick-circle" tone="success" />
       <AuthTitle center title={t('title')} sub={t('sub', { name: pick(reg.details?.name, locale) })} />
-      <AuthCard>
+      <AuthCard data-tour="register-status">
         <h2 className="type-title text-foreground">{t('next')}</h2>
         <ul className="flex flex-col gap-4">
           {NEXT.map(([icon, key], i) => (
@@ -136,7 +136,7 @@ function Approved({ reg }) {
           ))}
         </ul>
       </AuthCard>
-      <Button className="w-full" onClick={enter}>
+      <Button className="w-full" onClick={enter} data-tour="register-enter">
         {t('enter')}
       </Button>
     </>

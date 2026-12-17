@@ -49,6 +49,7 @@ const T = {
  * labels: optional copy overrides { reset, clearAll } (e.g. the page's own "Reset filters").
  * activeCount: the number on the compact Filters button (default = chips.length; pass the non-default filters when
  *   the chips start all selected). compactChipsOnly: the compact active row shows the chips only (Bookings List 768).
+ * resetDisabled: disable Reset when no filter is set (nothing to clear).
  */
 export function FilterBar({
   search,
@@ -63,6 +64,7 @@ export function FilterBar({
   labels,
   activeCount,
   compactChipsOnly = false,
+  resetDisabled = false,
   className,
 }) {
   const locale = useLocale()
@@ -96,7 +98,7 @@ export function FilterBar({
             </div>
           ))}
           {onReset && (
-            <Button variant="outline" onClick={onReset} className="shrink-0">
+            <Button variant="outline" onClick={onReset} disabled={resetDisabled} className="shrink-0">
               <Icon name="refresh" size={16} />
               {t('reset')}
             </Button>
@@ -146,7 +148,7 @@ export function FilterBar({
               </ResponsiveDialogBody>
               <ResponsiveDialogFooter>
                 {onReset && (
-                  <Button variant="outline" onClick={onReset}>
+                  <Button variant="outline" onClick={onReset} disabled={resetDisabled}>
                     <Icon name="refresh" size={16} />
                     {t('reset')}
                   </Button>

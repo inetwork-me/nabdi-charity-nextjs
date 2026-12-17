@@ -46,8 +46,8 @@ export function OfferHead({ n, name, rating, reviews, badge, className }) {
  * the tooltip of a focusable wrapper (disabled buttons get no events) — same pattern as the page-top actions (§6h).
  * label = accessible name of the action (the wrapper reads «label. reason»). wrapperClassName sizes the wrapper.
  */
-export function ReasonButton({ reason, label, wrapperClassName, children, ...props }) {
-  if (!reason) return <Button {...props}>{children}</Button>
+export function ReasonButton({ reason, label, wrapperClassName, children, 'data-tour': tour, ...props }) {
+  if (!reason) return <Button data-tour={tour} {...props}>{children}</Button>
   return (
     <SimpleTooltip label={reason}>
       <span
@@ -56,6 +56,7 @@ export function ReasonButton({ reason, label, wrapperClassName, children, ...pro
         aria-disabled="true"
         aria-label={`${label}. ${reason}`}
         data-disabled-reason={reason}
+        data-tour={tour}
         className={cn('inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring', wrapperClassName)}
       >
         <Button {...props} type="button" disabled tabIndex={-1} aria-hidden="true" onClick={undefined}>
@@ -70,7 +71,8 @@ export function ReasonButton({ reason, label, wrapperClassName, children, ...pro
  * Props: { n, name, rating, reviews, total (halalas, incl. VAT), rows ([{ key, label, value }]), note,
  * votes (number → vote badge replaces the offer badge, committee version), showVatCaption (true),
  * onDetails | detailsHref (a link to the offer page), onChoose (actions show when any is given), chooseLabel,
- * chooseDisabledReason (keeps «اختر العرض» visible but disabled with this tooltip), className }.
+ * chooseDisabledReason (keeps «اختر العرض» visible but disabled with this tooltip), tour (true → the guided-tour anchors
+ * offer-details / offer-choose on its buttons; one card per page), className }.
  */
 export function OfferCard({
   n,
@@ -87,6 +89,7 @@ export function OfferCard({
   onChoose,
   chooseLabel,
   chooseDisabledReason,
+  tour = false,
   className,
 }) {
   const locale = useLocale()
@@ -107,13 +110,13 @@ export function OfferCard({
             [
               detailsHref ? (
                 <Button key="details" variant="outline" asChild>
-                  <Link href={detailsHref} aria-label={`${t('details')}: ${name}`}>
+                  <Link href={detailsHref} aria-label={`${t('details')}: ${name}`} data-tour={tour ? 'offer-details' : undefined}>
                     {t('details')}
                   </Link>
                 </Button>
               ) : (
                 onDetails && (
-                  <Button key="details" type="button" variant="outline" onClick={onDetails}>
+                  <Button key="details" type="button" variant="outline" onClick={onDetails} data-tour={tour ? 'offer-details' : undefined}>
                     {t('details')}
                   </Button>
                 )
@@ -123,6 +126,7 @@ export function OfferCard({
                   key="choose"
                   type="button"
                   onClick={onChoose}
+                  data-tour={tour ? 'offer-choose' : undefined}
                   reason={chooseDisabledReason}
                   label={`${chooseLabel ?? t('choose')}: ${name}`}
                   wrapperClassName="flex-1"

@@ -67,13 +67,13 @@ function ApproveBody({ c, onOpenChange }) {
         <ResponsiveDialogDescription>{t('approve.desc', { total: money(m.total), id: ltr(m.invoiceId) })}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <dl className="flex flex-col divide-y divide-border">
+        <dl className="flex flex-col divide-y divide-border" data-tour="approve-kv">
           <Kv label={t('approve.fromHold')} value={money(m.approve.fromHold)} />
           {extras && <Kv label={t('approve.extras')} value={money(m.approve.extras)} />}
           <Kv label={t('approve.toProvider', { kind: m.kind })} value={money(m.approve.toProvider)} />
         </dl>
         {extras && (
-          <div className="flex flex-col gap-1 rounded-lg bg-muted px-4 py-3">
+          <div className="flex flex-col gap-1 rounded-lg bg-muted px-4 py-3" data-tour="approve-transfer">
             <p className="type-label-sm text-foreground">{t('approve.transferTitle', { amount: money(m.approve.extras) })}</p>
             <dl className="flex flex-col">
               {m.bank && <Kv label={t('approve.bank')} value={pick(m.bank, locale)} />}
@@ -98,6 +98,7 @@ function ApproveBody({ c, onOpenChange }) {
         )}
         {!blocked && (
           <ChoiceRow
+            data-tour="approve-confirm"
             label={t('approve.confirm')}
             checked={confirmed}
             onCheckedChange={(v) => {

@@ -31,7 +31,7 @@ export function FieldBlock({ name, label, error, hint, control, extra }) {
   const extraId = !error && extra ? `${id}-extra` : undefined
   const describedBy = [errId, hintId, extraId].filter(Boolean).join(' ') || undefined
   return (
-    <Field data-invalid={error ? true : undefined}>
+    <Field data-invalid={error ? true : undefined} data-tour={`field-${name}`}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       {control({
         id,
@@ -99,8 +99,9 @@ export function SideCard({ title, items, className }) {
  * A Button that may be role-blocked: with `reason` it stays visible but disabled, the tooltip on a focusable wrapper
  * (same pattern as the page-top actions, brief §6h).
  */
-export function GuardedButton({ reason, label, children, ...props }) {
-  if (!reason) return <Button {...props}>{children}</Button>
+export function GuardedButton({ reason, label, children, 'data-tour': tour, ...props }) {
+  if (!reason) return <Button data-tour={tour} {...props}>{children}</Button>
+  // Blocked: the tour anchor moves to the aria-disabled wrapper (the engine explains a disabled target).
   return (
     <SimpleTooltip label={reason}>
       <span
@@ -108,6 +109,7 @@ export function GuardedButton({ reason, label, children, ...props }) {
         role="button"
         aria-disabled="true"
         aria-label={`${label}. ${reason}`}
+        data-tour={tour}
         className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Button {...props} type="button" disabled tabIndex={-1} aria-hidden="true" onClick={undefined}>
@@ -141,7 +143,7 @@ export function WizardActions({ primary, back, draft }) {
   const locale = useLocale()
   const outlines = [
     draft && (
-      <GuardedButton key="draft" type="button" variant="outline" label={draft.label} reason={draft.reason} onClick={draft.onClick}>
+      <GuardedButton key="draft" type="button" variant="outline" label={draft.label} reason={draft.reason} onClick={draft.onClick} data-tour="wizard-draft">
         {draft.label}
       </GuardedButton>
     ),
@@ -154,7 +156,7 @@ export function WizardActions({ primary, back, draft }) {
   return (
     <ActionRow>
       <div className="flex flex-wrap items-center gap-3">{primaryRightmost(outlines, locale)}</div>
-      <GuardedButton type="button" label={primary.label} reason={primary.reason} onClick={primary.onClick} disabled={primary.disabled}>
+      <GuardedButton type="button" label={primary.label} reason={primary.reason} onClick={primary.onClick} disabled={primary.disabled} data-tour="wizard-primary">
         {primary.icon ? <Icon name={primary.icon} size={16} aria-hidden="true" /> : null}
         {primary.label}
       </GuardedButton>

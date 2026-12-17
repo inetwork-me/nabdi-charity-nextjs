@@ -48,9 +48,9 @@ export function GregorianCaption({ iso, id, className, localized = false, suffix
  * Form / Group card: padding 20 × 24, gap 16; title + optional description + optional head `action`
  * (e.g. Outline sm «عدّل» on «راجعوا الحالة», at the logical end).
  */
-export function GroupCard({ title, description, titleId, action, children, className }) {
+export function GroupCard({ title, description, titleId, action, children, className, ...props }) {
   return (
-    <Card className={cn('gap-4 md:px-6 md:py-5', className)}>
+    <Card className={cn('gap-4 md:px-6 md:py-5', className)} {...props}>
       {(title || description || action) && (
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">

@@ -80,6 +80,7 @@ function VoteBody({ c, onOpenChange, onDone }) {
             {t('dialogs.vote.legend')}
           </span>
           <RadioGroup
+            data-tour="vote-options"
             value={choice}
             onValueChange={(v) => {
               setChoice(v)

@@ -15,7 +15,7 @@ export function PayStats({ stats }) {
   const kinds = stats.action.kinds.map((k) => t(`actionKinds.${k}`)).join(' · ')
   const actionCaption = stats.action.count ? (locale === 'en' ? kinds.charAt(0).toUpperCase() + kinds.slice(1) : kinds) : t('actionNone')
   return (
-    <section aria-label={t('label')} className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
+    <section aria-label={t('label')} data-tour="pay-stats" className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
       <StatCard
         label={t('held')}
         icon="lock"

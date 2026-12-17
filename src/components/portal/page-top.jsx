@@ -12,8 +12,8 @@
 //   ⋯ (`more`, aria + tooltip common.more «المزيد») sits next to the round primary: AR [⋯][+] primary rightmost, EN
 //   primary last (primaryRightmost). Its menu = the actions hidden below 1024 in desktop order: export → secondary → more.
 //   Without a primary, export / secondary stay full buttons (as before). Tour anchor: `<prefix>-more`.
-// GreetingRow (Dashboard only, 64:26474 / EN 61:6721): ~52 high; greeting (Title) + date line (Caption muted) at the
-//   start, page actions at the end (same rules).
+// GreetingRow (Dashboard only, Charity A 28:5616 / EN 29:5405): ~66 high; greeting (24 SemiBold, type-h3) + date line
+//   (14 Regular muted, type-body-sm) at the start, page actions at the end (same rules).
 // Role-only actions (brief §6g): `disabledReason` keeps the action visible but disabled, with the reason as a tooltip
 //   (a focusable wrapper carries the tooltip, since a disabled button gets no pointer or focus events).
 // Tour anchors (Wave 7, WAVE7_PLUMBING §5): every tab trigger is `data-tour="tab-<value>"`; page actions are
@@ -235,10 +235,10 @@ export function ActionsRow({ actions, className }) {
 /** Dashboard only. title: «صباح الخير يا سارة»; caption: the date line (Hijri · Gregorian · branch). */
 export function GreetingRow({ title, caption, actions, className }) {
   return (
-    <div data-slot="greeting-row" className={cn('flex min-h-13 items-center justify-between gap-4', className)}>
+    <div data-slot="greeting-row" className={cn('flex min-h-16 items-center justify-between gap-4', className)}>
       <div className="flex min-w-0 flex-col gap-0.5">
-        <h1 className="type-title text-foreground">{title}</h1>
-        {caption && <p className="type-caption text-muted-foreground">{caption}</p>}
+        <h1 className="type-h3 text-foreground">{title}</h1>
+        {caption && <p className="type-body-sm text-muted-foreground">{caption}</p>}
       </div>
       <PageActions actions={actions} tour="greeting" />
     </div>

@@ -132,7 +132,7 @@ function DetailBody({ row, onClose }) {
         )}
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
-        <Button type="button" variant="outline" onClick={onClose}>
+        <Button type="button" variant="outline" onClick={onClose} data-tour="dialog-cancel">
           {t('close')}
         </Button>
         {out && receipt && (

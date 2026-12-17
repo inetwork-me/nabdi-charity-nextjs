@@ -1,0 +1,280 @@
+{
+  "add-beneficiary": {
+    "title": "Add a beneficiary",
+    "summary": "Their details, how to reach them and their consent, ready for a case.",
+    "done": "You added a beneficiary; you can publish a case for them.",
+    "steps": {
+      "open": {
+        "title": "A new beneficiary",
+        "text": "This tour adds a beneficiary to the demo data. Press \"Add beneficiary\"."
+      },
+      "name": {
+        "title": "Full name",
+        "text": "Type the beneficiary's full name."
+      },
+      "id": {
+        "title": "ID number",
+        "text": "National ID or Iqama: 10 digits."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "text": "The beneficiary's mobile. The appointment and attendance code go to it."
+      },
+      "rest": {
+        "title": "The rest",
+        "text": "Fill in the address and social details; leave what you don't know. Press \"Next\"."
+      },
+      "consent": {
+        "title": "Consent",
+        "text": "Confirm the beneficiary agreed to share their data."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press \"Save beneficiary\"."
+      }
+    }
+  },
+  "publish-case": {
+    "title": "Publish a case",
+    "summary": "From the beneficiary and medical report to a case providers can bid on.",
+    "done": "You published a case; offers stay sealed until the deadline.",
+    "steps": {
+      "open": {
+        "title": "A new case",
+        "text": "This tour publishes a case on the demo data. Press \"Publish a case\".",
+        "missing": "Add a beneficiary first: see the \"Add a beneficiary\" tour."
+      },
+      "beneficiary": {
+        "title": "Beneficiary",
+        "text": "Pick the beneficiary. Providers never see the name."
+      },
+      "what": {
+        "title": "What is needed",
+        "text": "Choose the specialty and city, and type the procedure."
+      },
+      "budget": {
+        "title": "Budget and deadline",
+        "text": "Set the budget and the offers deadline."
+      },
+      "next1": {
+        "title": "Continue",
+        "text": "Press \"Continue\"."
+      },
+      "files": {
+        "title": "Medical report",
+        "text": "Upload the medical report. If we find personal details we hide them before providers see it. Press \"Next\"."
+      },
+      "medical": {
+        "title": "Diagnosis",
+        "text": "Write a short diagnosis."
+      },
+      "next2": {
+        "title": "Continue",
+        "text": "Press \"Continue\"."
+      },
+      "hold": {
+        "title": "Hold in Nabdi",
+        "text": "\"Hold the amount in Nabdi\" keeps the money safe until treatment ends. Press \"Next\"."
+      },
+      "consent": {
+        "title": "Declaration",
+        "text": "Tick the declaration."
+      },
+      "publish": {
+        "title": "Publish",
+        "text": "Press \"Publish case\"."
+      },
+      "sealed": {
+        "title": "Sealed offers",
+        "text": "The case went to providers; offers stay sealed until the deadline. Press \"Finish\"."
+      }
+    }
+  },
+  "edit-case": {
+    "title": "Edit, extend or cancel a case",
+    "summary": "Edit the details, extend the offers deadline, and find cancel.",
+    "done": "You edited the case, extended its deadline, and know where cancel is.",
+    "steps": {
+      "edit": {
+        "title": "Edit the case",
+        "text": "This tour edits a case and extends its deadline. Press \"Edit case\".",
+        "missing": "No case is receiving offers right now."
+      },
+      "change": {
+        "title": "Change the description",
+        "text": "Change anything in the description."
+      },
+      "save": {
+        "title": "Save the edit",
+        "text": "Go to step 3 with \"Continue\" and press \"Save changes\"."
+      },
+      "extend": {
+        "title": "Extend the deadline",
+        "text": "Press \"Extend deadline\".",
+        "missing": "No case is receiving offers right now."
+      },
+      "date": {
+        "title": "A new date",
+        "text": "Pick a new date and the reason. Press \"Next\"."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press \"Extend deadline\"."
+      },
+      "cancel": {
+        "title": "Cancel",
+        "text": "To cancel, use \"Cancel case\". Press it to see what happens."
+      },
+      "keep": {
+        "title": "Keep it",
+        "text": "Cancelling can't be undone and the offers are deleted. This time press \"No, keep it\"."
+      }
+    }
+  },
+  "read-offers": {
+    "title": "Read the offers",
+    "summary": "How offers arrive sealed, and how to read them once opened.",
+    "done": "You know how offers arrive sealed and how to read them once opened.",
+    "steps": {
+      "sealed": {
+        "title": "Sealed offers",
+        "text": "Offers arrive sealed. No one sees a price before the deadline, so the competition is fair. Press \"Next\"."
+      },
+      "cards": {
+        "title": "One card per offer",
+        "text": "Each card is a sealed offer showing only when it arrived. Press \"Next\"."
+      },
+      "list": {
+        "title": "Opened offers",
+        "text": "After the deadline they all open together. Press the case.",
+        "missing": "No offers are open right now. They open after the deadline."
+      },
+      "summary": {
+        "title": "Nabdi's summary",
+        "text": "Nabdi's neutral summary compares offers without recommending one. Press \"Next\".",
+        "missing": "No offers are open right now. They open after the deadline."
+      },
+      "details": {
+        "title": "Offer details",
+        "text": "Press \"Details\" on the first offer."
+      },
+      "offer": {
+        "title": "Everything in the offer",
+        "text": "Everything in the offer: price incl. VAT, dates and extras. Press \"Finish\"."
+      }
+    }
+  },
+  "compare-offers": {
+    "title": "Compare offers",
+    "summary": "Offers side by side with Nabdi's neutral summary.",
+    "done": "You compared the offers side by side with Nabdi's summary.",
+    "steps": {
+      "compare": {
+        "title": "Compare",
+        "text": "Press \"Compare offers\" on the case.",
+        "missing": "No case with opened offers is waiting for you right now."
+      },
+      "summary": {
+        "title": "Nabdi's summary",
+        "text": "Nabdi's summary lists the differences only; the decision is yours. Press \"Next\"."
+      },
+      "table": {
+        "title": "The table",
+        "text": "One column per offer. Watch the price, earliest date, stay and the 5% extras cap. Press \"Next\"."
+      },
+      "actions": {
+        "title": "Next move",
+        "text": "From here you can send it to the committee or say none suit you. Press \"Finish\"."
+      }
+    }
+  },
+  "send-to-committee": {
+    "title": "Send offers to the committee",
+    "summary": "Pick the members and voting deadline; the case waits for the vote.",
+    "done": "You sent the case to the committee; it waits for the members' votes.",
+    "steps": {
+      "open": {
+        "title": "Send to committee",
+        "text": "This tour sends the case's offers to the committee on the demo data. Press \"Send to committee\".",
+        "missing": "No case with opened offers is waiting for your decision right now."
+      },
+      "members": {
+        "title": "Members",
+        "text": "All active members are ticked. Untick anyone who shouldn't vote. Press \"Next\"."
+      },
+      "deadline": {
+        "title": "Voting deadline",
+        "text": "The voting deadline; 48 hours by default. Press \"Next\"."
+      },
+      "send": {
+        "title": "Send",
+        "text": "Press \"Send to committee\"."
+      },
+      "tab": {
+        "title": "With the committee",
+        "text": "The case is now \"With committee\" until the vote is done. Press \"Finish\"."
+      }
+    }
+  },
+  "vote": {
+    "title": "Vote on offers",
+    "summary": "A committee member's vote, and how the majority decides.",
+    "done": "You voted; once the majority is reached the offer is approved.",
+    "steps": {
+      "card": {
+        "title": "A case waiting for you",
+        "text": "This tour records your vote on the demo data. Press the case waiting for your vote.",
+        "missing": "No vote is waiting for you right now."
+      },
+      "votes": {
+        "title": "The votes",
+        "text": "Who voted, for which offer, and how many are left. Press \"Next\"."
+      },
+      "vote": {
+        "title": "Vote",
+        "text": "Press \"Cast your vote\"."
+      },
+      "pick": {
+        "title": "Pick an offer",
+        "text": "Pick the offer you think fits best; you can add a reason."
+      },
+      "send": {
+        "title": "Submit",
+        "text": "Press \"Submit vote\"."
+      },
+      "result": {
+        "title": "The result",
+        "text": "Once the majority is reached the offer is approved and can be chosen. Press \"Finish\"."
+      }
+    }
+  },
+  "choose-provider": {
+    "title": "Choose a provider",
+    "summary": "Choose the offer; the provider confirms the date and the money is held.",
+    "done": "You chose the provider; next is releasing the deposit.",
+    "steps": {
+      "offers": {
+        "title": "Choose an offer",
+        "text": "This tour chooses a provider on the demo data. Press \"Choose this offer\" on the one that suits you.",
+        "missing": "No case is ready for you to choose a provider right now."
+      },
+      "approved": {
+        "title": "The committee approved",
+        "text": "This tour chooses a provider on the demo data. The committee approved an offer; press \"Choose …'s offer\".",
+        "missing": "No case is ready for you to choose a provider right now."
+      },
+      "reveal": {
+        "title": "Note",
+        "text": "The beneficiary's details are shown to this provider only, and the other offers close. Press \"Next\"."
+      },
+      "choose": {
+        "title": "Confirm",
+        "text": "Press \"Choose offer\"."
+      },
+      "payment": {
+        "title": "Payment",
+        "text": "The provider confirmed the date; next is releasing the deposit. Press \"Finish\"."
+      }
+    }
+  }
+}

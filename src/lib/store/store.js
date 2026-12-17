@@ -13,7 +13,7 @@ import { SEED } from '@/data/seed'
 import { DEMO_NOW } from '@/lib/clock'
 
 export const STORAGE_KEY = 'nabdi-charity:v1'
-export const SCHEMA = 8
+export const SCHEMA = 9
 
 const clone = (v) => (typeof structuredClone === 'function' ? structuredClone(v) : JSON.parse(JSON.stringify(v)))
 
@@ -101,7 +101,8 @@ export function reset() {
 
 /** Append to the demo log (mocked sends, messages). */
 export function logEvent(draft, event) {
-  draft.log.unshift({ at: DEMO_NOW, ...event })
+  // `by` = who acted (the signed-in user; ?as= views keep the real user id) unless the event names someone.
+  draft.log.unshift({ at: DEMO_NOW, by: draft.session?.userId ?? null, ...event })
   if (draft.log.length > 200) draft.log.length = 200
 }
 

@@ -33,7 +33,7 @@ function model(s, c) {
   const users = ordered.map((id) => s.data.users.find((u) => u.id === id)).filter(Boolean)
   const offers = openOffers(s, c.id)
   const validity = offers.map((o) => o.validUntil).filter(Boolean).sort()[0] ?? null
-  return { users, senderId, majority: committee.majority ?? 3, offers: offers.length, validity }
+  return { users, senderId, majority: committee.majority ?? 3, hours: committee.hours, offers: offers.length, validity }
 }
 
 function SendBody({ c, onOpenChange, onDone }) {
@@ -43,7 +43,7 @@ function SendBody({ c, onOpenChange, onDone }) {
   const m = useStore((s) => model(s, c), (a, b) => JSON.stringify(a) === JSON.stringify(b))
   const [selected, setSelected] = React.useState(() => new Set(m.users.map((u) => u.id)))
   const [deadline, setDeadline] = React.useState(() => {
-    const d = defaultVotingDeadline()
+    const d = defaultVotingDeadline(m.hours)
     return m.validity && d > m.validity ? m.validity : d
   })
   const [note, setNote] = React.useState('')

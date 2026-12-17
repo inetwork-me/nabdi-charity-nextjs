@@ -201,8 +201,8 @@ export function canNoneSuit(state, c) {
 /** The signed-in user (with ?as=) may do this ability. */
 export const userCan = (state, ability) => can(currentUser(state), ability)
 
-/** Default voting deadline (Send dialog): now + 48 h (drawn 8 Rajab). */
-export const defaultVotingDeadline = () => addDays(DEMO_TODAY, COMMITTEE_HOURS / 24)
+/** Default voting deadline (Send dialog): now + the rule's hours (48 h by default, drawn 8 Rajab). */
+export const defaultVotingDeadline = (hours = COMMITTEE_HOURS) => addDays(DEMO_TODAY, Math.max(1, Math.round((hours ?? COMMITTEE_HOURS) / 24)))
 export const defaultReopenDeadline = () => addDays(DEMO_TODAY, REOPEN_DEFAULT_DAYS)
 
 /**
@@ -221,7 +221,7 @@ export function canChooseOffer(state, c, o) {
     return { ok: true } // approved this offer, or no majority and the admin decides
   }
   if (c.status !== 'deciding') return { ok: false, reason: 'notDeciding' }
-  if (needsCommittee(o.total)) return { ok: false, reason: 'committeeRequired' }
+  if (needsCommittee(o.total, state.data.charity?.committee?.threshold ?? undefined)) return { ok: false, reason: 'committeeRequired' }
   return { ok: true }
 }
 

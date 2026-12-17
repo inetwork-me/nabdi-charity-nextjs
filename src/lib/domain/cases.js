@@ -219,7 +219,8 @@ export function caseReportErrors(f) {
 }
 
 /** The committee rule: required above the threshold (50,000 SAR), optional below (brief §6c). */
-export const committeeRequired = (budget) => budget != null && budget > COMMITTEE_THRESHOLD
+/** Over the charity's committee threshold (Settings › Committee rule; default 50,000)? */
+export const committeeRequired = (budget, threshold = COMMITTEE_THRESHOLD) => budget != null && budget > (threshold ?? COMMITTEE_THRESHOLD)
 
 /** Latest allowed new deadline when extending (EXTEND_MAX_DAYS after the current one). */
 export const extendLimit = (c) => addDays(c.deadline, EXTEND_MAX_DAYS)

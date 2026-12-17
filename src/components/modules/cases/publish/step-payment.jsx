@@ -37,7 +37,7 @@ export function StepPayment({ form, update, nav, beneficiary, threshold, primary
   const locale = useLocale()
   const set = (key) => (v) => update({ [key]: v })
 
-  const required = committeeRequired(form.budget)
+  const required = committeeRequired(form.budget, threshold)
   const amount = formatMoney(threshold, locale, { decimals: 'auto' })
   const committeeDesc = required
     ? tp('committeeRequired', { amount })

@@ -34,3 +34,43 @@ export function formatTime(isoDateTime, locale = 'ar') {
   if (!isoDateTime) return ''
   return new Intl.DateTimeFormat(`${locale}-u-nu-latn`, { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Riyadh' }).format(new Date(isoDateTime))
 }
+
+/** The Riyadh hour (0–23) and minute of an ISO datetime. */
+function riyadhClock(iso) {
+  const parts = new Intl.DateTimeFormat('en-u-nu-latn', { hour: 'numeric', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh' }).formatToParts(new Date(iso))
+  return { h: Number(parts.find((p) => p.type === 'hour').value) % 24, m: parts.find((p) => p.type === 'minute').value }
+}
+
+/** Spoken Saudi part of day for an hour: الصبح · الظهر · العصر · المغرب · الليل (as Figma writes «9:40 الصبح»). */
+export function dayPart(hour) {
+  if (hour >= 4 && hour < 12) return 'الصبح'
+  if (hour < 15 && hour >= 12) return 'الظهر'
+  if (hour < 18 && hour >= 15) return 'العصر'
+  if (hour < 20 && hour >= 18) return 'المغرب'
+  return 'الليل'
+}
+
+/** "9:40 AM" / «9:40 الصبح», «4:10 العصر» (Riyadh time, Latin digits). */
+export function formatClock(isoDateTime, locale = 'ar') {
+  if (!isoDateTime) return ''
+  if (locale !== 'ar') return formatTime(isoDateTime, locale)
+  const { h, m } = riyadhClock(isoDateTime)
+  return `${h % 12 || 12}:${m} ${dayPart(h)}`
+}
+
+/**
+ * When something happened, as the frames write it: «الحين» / "Just now" (under 5 min) · «اليوم 9:40 الصبح» /
+ * "Today 9:40 AM" · «أمس 6:20 المغرب» / "Yesterday 6:20 PM" · otherwise null (the caller shows the Hijri date).
+ * `now` = the demo clock (ISO with offset).
+ */
+export function relativeClock(isoDateTime, locale, now) {
+  if (!isoDateTime || !now) return null
+  const t = new Date(isoDateTime).getTime()
+  const n = new Date(now).getTime()
+  if (n - t >= 0 && n - t < 5 * 60000) return locale === 'ar' ? 'الحين' : 'Just now'
+  const day = (ms) => new Date(ms + 3 * 3600000).toISOString().slice(0, 10) // Riyadh calendar day
+  const clock = formatClock(isoDateTime, locale)
+  if (day(t) === day(n)) return locale === 'ar' ? `اليوم ${clock}` : `Today ${clock}`
+  if (day(t) === day(n - 86400000)) return locale === 'ar' ? `أمس ${clock}` : `Yesterday ${clock}`
+  return null
+}

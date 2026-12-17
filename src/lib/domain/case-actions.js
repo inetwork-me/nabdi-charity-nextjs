@@ -85,7 +85,7 @@ function formToCase(state, form, base = {}) {
     hold: Boolean(form.hold),
     depositPct: form.depositPct,
     paymentMethod: form.paymentMethod,
-    committeeRequested: Boolean(form.committee) || committeeRequired(form.budget),
+    committeeRequested: Boolean(form.committee) || committeeRequired(form.budget, state.data.charity?.committee?.threshold),
   }
 }
 

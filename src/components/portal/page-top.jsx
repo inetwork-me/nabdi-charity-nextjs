@@ -170,7 +170,7 @@ export function PageActions({ actions, collapse = true, tour = 'page', className
         exp && { key: 'export', ...exp, icon: exp.icon ?? 'export' },
         secondary && { key: 'secondary', ...secondary },
         ...(Array.isArray(more) ? more : []),
-      ].filter(Boolean)
+      ].filter((a) => a && !a.wideOnly) // wideOnly: shown ≥ 1024 only, never folded into ⋯ (Charity case offers 768, B 2016:3436)
     : []
   const full = [
     exp && <ActionButton key="export" variant="outline" action={{ ...exp, icon: exp.icon ?? 'export' }} tour={tour ? `${tour}-export` : undefined} />,

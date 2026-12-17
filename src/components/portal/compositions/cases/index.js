@@ -8,3 +8,4 @@ export { CompareTable, MoneyCell, compareTags, extremeIndex } from './compare-ta
 export { NabdiSummary } from './nabdi-summary'
 export { VotesCard, MemberVoteRow, voteTally } from './committee-votes'
 export { CaseStrip } from './case-strip'
+export { OfferGroupCard, FactsRow, MiniOfferRow, CardAction } from './offer-group-card'

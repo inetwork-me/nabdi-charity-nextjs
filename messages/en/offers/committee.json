@@ -1,1 +1,102 @@
-{}
+{
+  "committee": {
+    "voteAction": "{gender, select, f {Cast your vote} other {Cast your vote}}",
+    "chooseAction": "Choose {provider}’s offer",
+    "votedReason": "Your vote is in. We’re waiting for the other members.",
+    "notMemberReason": "{gender, select, f {You’re not on this case’s committee.} other {You’re not on this case’s committee.}}",
+    "sentBy": "{gender, select, f {Sent by {name} on {date}} other {Sent by {name} on {date}}}",
+    "you": "{gender, select, f {{name} (you)} other {{name} (you)}}",
+    "offersLabel": "Committee offers",
+    "rows": {
+      "earliest": "Earliest",
+      "stay": "Stay"
+    },
+    "noMajority": {
+      "title": "Voting ended without a majority",
+      "text": "{voted} of {total} voted and no offer reached {majority} votes. It’s your call: you can choose any offer.",
+      "chip": "Your call"
+    }
+  },
+  "dialogs": {
+    "cancel": "Cancel",
+    "send": {
+      "title": "Send {id}’s offers to the committee?",
+      "desc": "{count, plural, =1 {Each member sees the offer and the Nabdi summary, then votes.} =2 {Each member sees the two offers and the Nabdi summary, then votes.} =3 {Each member sees the three offers and the Nabdi summary, then votes.} =4 {Each member sees the four offers and the Nabdi summary, then votes.} =5 {Each member sees the five offers and the Nabdi summary, then votes.} =6 {Each member sees the six offers and the Nabdi summary, then votes.} =7 {Each member sees the seven offers and the Nabdi summary, then votes.} =8 {Each member sees the eight offers and the Nabdi summary, then votes.} =9 {Each member sees the nine offers and the Nabdi summary, then votes.} =10 {Each member sees the ten offers and the Nabdi summary, then votes.} other {Each member sees the # offers and the Nabdi summary, then votes.}} You can’t choose an offer until voting ends.",
+      "members": "Committee members",
+      "youVoteToo": "{role} · you vote too",
+      "tooFew": "Keep at least {majority} members so a majority is possible.",
+      "deadline": "Voting deadline",
+      "deadlineHint": "before the first offer expires",
+      "method": "How it’s decided",
+      "majority": "Majority · {majority} of {size}",
+      "note": "Note to the committee (optional)",
+      "submit": "Send to committee",
+      "errBadDeadline": "Pick a date after today.",
+      "errNotDeciding": "These offers aren’t waiting for your decision any more."
+    },
+    "vote": {
+      "title": "Your vote on {id}",
+      "descCompletes": "{voted} of {size} have voted. Your vote completes the majority.",
+      "descNeutral": "{voted} of {size} have voted. Majority decides: {majority} of {size}.",
+      "legend": "Your vote",
+      "option": "{provider} · {total}",
+      "optionMeta": "Earliest {date} · {stay}",
+      "stay": "{stay, select, night {one night after the procedure} day {day surgery, no overnight stay} other {no overnight stay}}",
+      "none": "Neither suits us",
+      "noneMeta": "We suggest reopening the case",
+      "comment": "Your comment (members see it)",
+      "submit": "Submit vote",
+      "errClosed": "Voting has ended, so a new vote can’t be counted.",
+      "errNotMember": "You’re not on this case’s committee."
+    },
+    "choose": {
+      "title": "Choose {provider}’s offer?",
+      "desc": "{total} · earliest date {date}",
+      "deposit": "Deposit {pct}%",
+      "depositValue": "{amount} · after the provider confirms the date",
+      "rest": "The rest",
+      "restHeld": "{amount} · held in Nabdi until treatment",
+      "restNoHold": "{amount} · paid to the provider after treatment",
+      "reveal": "{sex, select, f {We share the beneficiary’s details with this provider only} other {We share the beneficiary’s details with this provider only}}",
+      "revealBody": "{others, plural, =0 {Name, mobile and ID so they can book.} other {Name, mobile and ID so they can book. The other offers close and we tell their providers.}}",
+      "submit": "Choose offer"
+    },
+    "none": {
+      "title": "None of the offers suit you?",
+      "desc": "{count, plural, =1 {The offer closes and we tell the provider, without giving the reason.} =2 {The two offers close and we tell the providers, without giving the reason.} =3 {The three offers close and we tell the providers, without giving the reason.} =4 {The four offers close and we tell the providers, without giving the reason.} =5 {The five offers close and we tell the providers, without giving the reason.} =6 {The six offers close and we tell the providers, without giving the reason.} =7 {The seven offers close and we tell the providers, without giving the reason.} =8 {The eight offers close and we tell the providers, without giving the reason.} =9 {The nine offers close and we tell the providers, without giving the reason.} =10 {The ten offers close and we tell the providers, without giving the reason.} other {The # offers close and we tell the providers, without giving the reason.}}",
+      "legend": "What would you like to do?",
+      "reopen": "Reopen the case",
+      "reopenDesc": "It goes out again with a new deadline, to more providers",
+      "newDeadline": "New offers deadline",
+      "cancelCase": "Cancel case",
+      "cancelDesc": "It moves to Drafts & cancelled",
+      "reason": "Reason (only you see it)",
+      "submit": "Confirm",
+      "errBadDeadline": "Pick a date after today.",
+      "errNotDeciding": "These offers aren’t waiting for your decision any more."
+    }
+  },
+  "toasts": {
+    "sent": {
+      "title": "Offers sent to the committee",
+      "body": "We’re notifying members. Voting ends {date}."
+    },
+    "voted": {
+      "title": "Vote recorded",
+      "approved": "Voting closed: {n} of {size} for {provider}.",
+      "open": "{voted} of {size} have voted. We’ll tell you when voting closes.",
+      "noMajority": "Voting ended without a majority. It’s your call."
+    },
+    "chosen": {
+      "title": "Offer chosen",
+      "body": "We told the provider. They’ll send the date within a working day."
+    },
+    "reopened": {
+      "title": "{id} reopened",
+      "body": "New offers open on {date}."
+    },
+    "cancelled": {
+      "body": "We told the providers and closed the offers."
+    }
+  }
+}

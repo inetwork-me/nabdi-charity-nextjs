@@ -3,7 +3,8 @@
 // Case detail · Offers. Receiving = sealed (B 2017:22114 / 768 2017:22563 · EN 2019:30783 / 2019:31478;
 // WAVE3_CASES_MAP §3.5): banner without progress, one lock card per sealed offer (arrival time only — never the
 // provider or the price), the «ليش العروض مغلقة؟» explainer. No offers yet: an Empty card (copy not drawn).
-// Opened offers (deciding / committee) and every later state arrive with Wave 4: DS placeholder.
+// Opened offers (deciding / committee): modules/offers/case/opened-offers (Wave 4, WAVE4_OFFERS_MAP §3.2).
+// Every later state (chosen → payment & execution) arrives with Wave 5: DS placeholder.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { formatTime } from '@/lib/format'
@@ -13,6 +14,7 @@ import { Empty } from '@/components/ui/empty'
 import { CountdownBanner } from '@/components/portal/compositions/cases/countdown-banner'
 import { SealedExplainer, SealedOfferGrid } from '@/components/portal/compositions/cases/sealed-offer-card'
 import { PagePlaceholder } from '@/components/portal/pages/states'
+import { OpenedOffers } from '@/components/modules/offers/case/opened-offers'
 import { hijri } from './parts'
 
 function SealedOffers({ state, c }) {
@@ -57,7 +59,8 @@ function SealedOffers({ state, c }) {
 export function OffersTab({ state, c }) {
   const t = useTranslations('cases')
   if (c.status === 'receiving') return <SealedOffers state={state} c={c} />
-  return <PagePlaceholder icon="ticket-discount" title={c.status === 'deciding' || c.status === 'committee' ? t('offersTab.openedTitle') : t('detail.tabs.offers')} />
+  if (c.status === 'deciding' || c.status === 'committee') return <OpenedOffers state={state} c={c} />
+  return <PagePlaceholder icon="ticket-discount" title={t('detail.tabs.offers')} />
 }
 
 export function PaymentTab() {

@@ -1,1 +1,55 @@
-{}
+{
+  "case": {
+    "actions": {
+      "committee": "View committee vote"
+    },
+    "strip": {
+      "meta": "{id} · {specialty} · {city} · offers opened {date}",
+      "metaNoDate": "{id} · {specialty} · {city}"
+    },
+    "rows": {
+      "total": "Total",
+      "earliest": "Earliest date",
+      "rating": "Rating",
+      "lens": "Lens",
+      "lensType": "Lens type",
+      "followUp": "Follow-up",
+      "visits": "Follow-up visits",
+      "stay": "Stay",
+      "extrasCap": "Extras cap",
+      "valid": "Valid"
+    },
+    "capValue": "{pct}% · up to {amount}",
+    "until": "Until {date}",
+    "gridLabel": "Opened offers",
+    "detail": {
+      "items": {
+        "title": "Offer items",
+        "badge": "Incl. VAT",
+        "desc": "Each item is priced, and any extra needs your approval first.",
+        "total": "Total"
+      },
+      "note": "Provider note",
+      "included": {
+        "title": "Included and not included",
+        "yes": "Included",
+        "no": "Not included",
+        "capLine": "Any treatment beyond the {amount} extras cap"
+      },
+      "provider": {
+        "title": "Provider",
+        "location": "Location",
+        "locationValue": "{city} · {km} km from the beneficiary",
+        "since": "On Nabdi since",
+        "history": "Cases with your charity",
+        "historyValue": "{n, plural, =0 {None yet} other {# completed}}"
+      },
+      "dates": {
+        "title": "Dates and payment",
+        "deposit": "Deposit {pct}%",
+        "rest": "Rest after treatment"
+      },
+      "privacy": "The provider doesn’t know the beneficiary’s name until you choose them."
+    }
+  }
+}

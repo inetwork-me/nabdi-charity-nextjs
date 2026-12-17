@@ -72,30 +72,47 @@ export function CountdownBanner({ title, text, timeLeft, progress = null, publis
  * open:   tile `profile-2-user`, «اللجنة تصوّت لين {until}», «القرار بالأغلبية: …», warning pill «صوّت 3 من 4».
  * closed: success tile `tick-circle`, «اعتمدت اللجنة عرض {provider}», «3 من 4 أصوات. …», success pill «اكتمل التصويت».
  * Props: { state ('open' | 'closed'), until, voted, total, majority, youVoted (open: your vote is in), provider,
- * votes (closed: votes for the approved offer), title / text overrides, className }.
+ * votes (closed: votes for the approved offer), title / text / chipLabel overrides, as, className }.
+ * noMajority (Wave 4, not drawn): warning tile `info-circle` + warning pill (no timer); title / text / chipLabel come
+ * from the caller (offers.committee.noMajority.*) — the admin decides.
  * The page action («صوّت» / «اختر عرض وتين») sits on the page actions row, as drawn.
  */
-export function CommitteeStatusBanner({ state = 'open', until, voted, total, majority, youVoted = false, provider, votes, title, text, className }) {
+export function CommitteeStatusBanner({ state = 'open', until, voted, total, majority, youVoted = false, provider, votes, title, text, chipLabel, as, className }) {
   const t = useTranslations('portal.cases.committee')
   const s = (v) => String(v ?? '')
+  if (state === 'noMajority') {
+    return (
+      <StatusBanner
+        as={as}
+        icon="info-circle"
+        tone="warning"
+        title={title}
+        text={text}
+        chip={chipLabel ? { label: chipLabel, tone: 'warning', icon: 'info-circle' } : undefined}
+        className={className}
+      />
+    )
+  }
   if (state === 'closed') {
     return (
       <StatusBanner
+        as={as}
         icon="tick-circle"
         tone="success"
         title={title ?? t('closedTitle', { provider: s(provider) })}
         text={text ?? t('closedText', { votes: s(votes), total: s(total) })}
-        chip={{ label: t('closedChip'), tone: 'success', icon: 'tick-circle' }}
+        chip={{ label: chipLabel ?? t('closedChip'), tone: 'success', icon: 'tick-circle' }}
         className={className}
       />
     )
   }
   return (
     <StatusBanner
+      as={as}
       icon="profile-2-user"
       title={title ?? t('openTitle', { until: s(until) })}
       text={text ?? t(youVoted ? 'openTextVoted' : 'openText', { majority: s(majority), total: s(total), voted: s(voted) })}
-      chip={{ label: t('votedChip', { voted: s(voted), total: s(total) }), tone: 'warning', icon: 'timer-1' }}
+      chip={{ label: chipLabel ?? t('votedChip', { voted: s(voted), total: s(total) }), tone: 'warning', icon: 'timer-1' }}
       className={className}
     />
   )

@@ -1,1 +1,55 @@
-{}
+{
+  "case": {
+    "actions": {
+      "committee": "شوف تصويت اللجنة"
+    },
+    "strip": {
+      "meta": "‏{id} · {specialty} · {city} · انفتحت العروض {date}",
+      "metaNoDate": "‏{id} · {specialty} · {city}"
+    },
+    "rows": {
+      "total": "الإجمالي",
+      "earliest": "أقرب موعد",
+      "rating": "التقييم",
+      "lens": "العدسة",
+      "lensType": "نوع العدسة",
+      "followUp": "المتابعة",
+      "visits": "زيارات المتابعة",
+      "stay": "الإقامة",
+      "extrasCap": "سقف الإضافات",
+      "valid": "صلاحية العرض"
+    },
+    "capValue": "{pct}% · لين {amount}",
+    "until": "لين {date}",
+    "gridLabel": "العروض المفتوحة",
+    "detail": {
+      "items": {
+        "title": "بنود العرض",
+        "badge": "شامل الضريبة",
+        "desc": "كل بند بسعره، وأي إضافة لازم توافقون عليها قبل.",
+        "total": "الإجمالي"
+      },
+      "note": "ملاحظة المزود",
+      "included": {
+        "title": "يشمل وما يشمل",
+        "yes": "يشمل",
+        "no": "ما يشمل",
+        "capLine": "أي علاج خارج سقف الإضافات {amount}"
+      },
+      "provider": {
+        "title": "المزود",
+        "location": "المكان",
+        "locationValue": "{city} · {km} كم من {gender, select, female {المستفيدة} other {المستفيد}}",
+        "since": "معتمد في نبضي من",
+        "history": "حالات مع جمعيتكم",
+        "historyValue": "{n, plural, =0 {ما فيه للحين} other {# مكتملة}}"
+      },
+      "dates": {
+        "title": "المواعيد والدفع",
+        "deposit": "العربون {pct}%",
+        "rest": "الباقي بعد العلاج"
+      },
+      "privacy": "{gender, select, female {المزود ما يعرف اسم المستفيدة لين تختارونه.} other {المزود ما يعرف اسم المستفيد لين تختارونه.}}"
+    }
+  }
+}

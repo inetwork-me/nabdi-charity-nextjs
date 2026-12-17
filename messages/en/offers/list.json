@@ -1,1 +1,56 @@
-{}
+{
+  "list": {
+    "stats": {
+      "label": "Offer figures",
+      "waiting": "Waiting for you",
+      "waitingCaption": "{id} · opened {date}",
+      "committee": "With committee",
+      "committeeCaption": "Voting ends {date}",
+      "soon": "Opening soon",
+      "soonCaption": "{id} · {date}",
+      "chosen": "Chosen this month",
+      "chosenCaption": "Totalling {amount}"
+    },
+    "soonHeading": "Opening soon",
+    "facts": {
+      "prices": "Prices",
+      "earliest": "Earliest date",
+      "opened": "Offers opened",
+      "opens": "Opens",
+      "timeLeft": "Time left",
+      "budget": "Budget",
+      "votes": "Votes",
+      "votingEnds": "Voting ends",
+      "offers": "Offers",
+      "provider": "Provider",
+      "offer": "Offer",
+      "chosenOn": "Chosen on"
+    },
+    "range": "SAR {low} to {high}",
+    "days": "{n, plural, =0 {Less than a day} one {# day} other {# days}}",
+    "votesLeft": "{voted} of {total} · yours is left",
+    "votesCount": "{voted} of {total}",
+    "offerViaCommittee": "{amount} · committee {votes} of {of}",
+    "badges": {
+      "committee": "With committee",
+      "chosen": "Chosen"
+    },
+    "rowsLabel": "{id} offers",
+    "actions": {
+      "viewCase": "View case",
+      "voteNow": "{gender, select, f {Vote now} other {Vote now}}",
+      "viewVoting": "See the voting",
+      "follow": "Follow treatment"
+    },
+    "emptyTabs": {
+      "committee": {
+        "title": "Nothing with the committee",
+        "body": "When you send a case’s offers to the committee, they show here until voting ends."
+      },
+      "chosen": {
+        "title": "You haven’t chosen an offer yet",
+        "body": "Offers you choose show here, and you follow their treatment from the case page."
+      }
+    }
+  }
+}

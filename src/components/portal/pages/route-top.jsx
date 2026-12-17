@@ -11,7 +11,7 @@ import { useSearchParams } from 'next/navigation'
 import { usePathname } from '@/i18n/navigation'
 
 import { notify } from '@/components/nabdi/notify'
-import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { NavActive, PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { GreetingRow, TabsRow } from '@/components/portal/page-top'
 import { useCurrentUser } from '@/lib/domain/session'
 import { MODULES, matchRoute, fillPath, tabHref } from './routes'
@@ -45,7 +45,7 @@ export function useResolveAction(ns) {
 }
 
 /** Everything the current route's top needs. crumbLabels = { <param>: record name } for { param } crumbs. */
-export function useRouteTop({ crumbLabels = {} } = {}) {
+export function useRouteTop({ crumbLabels = {}, crumbModule } = {}) {
   const pathname = usePathname()
   const t = useTranslations()
   const m = matchRoute(pathname)
@@ -56,7 +56,10 @@ export function useRouteTop({ crumbLabels = {} } = {}) {
   const ns = mod.ns
 
   const trail = [{ label: t('common.home'), href: '/' }]
-  if (route.module !== 'dashboard') trail.push({ label: t(`${ns}.title`), href: route.moduleHref ?? mod.href })
+  // crumbModule: the module trail a view sits under when it isn't its route's (case Offers tab opened → Pending offers).
+  const crumbMod = crumbModule ? MODULES[crumbModule] : null
+  if (crumbMod) trail.push({ label: t(`${crumbMod.ns}.title`), href: crumbMod.href })
+  else if (route.module !== 'dashboard') trail.push({ label: t(`${ns}.title`), href: route.moduleHref ?? mod.href })
   for (const c of route.crumbs ?? []) {
     if (c.param) trail.push({ label: crumbLabels[c.param] ?? params[c.param], href: c.href && fillPath(c.href, params) })
     else {
@@ -133,8 +136,8 @@ export function applyActionOverrides(actions, overrides) {
  * The page top. noActions: states that drop the page action (Payments / Notifications Empty, Dashboard Loading).
  * actionOverrides: see applyActionOverrides (module pages wire their dialogs here).
  */
-export function RouteTop({ crumbLabels, noActions = false, greeting, actionOverrides, actionSpecs }) {
-  const top = useRouteTop({ crumbLabels })
+export function RouteTop({ crumbLabels, noActions = false, greeting, actionOverrides, actionSpecs, crumbModule }) {
+  const top = useRouteTop({ crumbLabels, crumbModule })
   const resolveSpec = useResolveAction(actionSpecs?.ns ?? top?.ns ?? 'common')
   if (!top) return null
   const { route, params, ns, crumbs, tabLabel } = top
@@ -149,6 +152,7 @@ export function RouteTop({ crumbLabels, noActions = false, greeting, actionOverr
       }
     : top.actions
   const actions = noActions ? undefined : applyActionOverrides(base, actionOverrides)
+  const navActive = crumbModule ? <NavActive href={MODULES[crumbModule].href} /> : null
   if (route.module === 'dashboard') {
     return (
       <>
@@ -161,6 +165,7 @@ export function RouteTop({ crumbLabels, noActions = false, greeting, actionOverr
   return (
     <>
       <PageCrumbs items={crumbs} />
+      {navActive}
       {route.tabs ? (
         <React.Suspense fallback={<StaticTabsRow spec={spec} label={tabLabel} actions={actions} />}>
           <QueryTabsRow spec={spec} label={tabLabel} actions={actions} />

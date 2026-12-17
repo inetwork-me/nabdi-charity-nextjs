@@ -13,7 +13,7 @@ import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { PortalSidebar } from '@/components/portal/portal-sidebar'
 import { PortalRail } from '@/components/portal/portal-rail'
 import { PortalHeader } from '@/components/portal/portal-header'
-import { useNavCountsHidden, usePageCrumbs } from '@/components/portal/app-shell/page-crumbs'
+import { useNavCountsHidden, useNavHref, usePageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 
 const DESKTOP = '(min-width: 1024px)'
 
@@ -25,6 +25,7 @@ export function AppShell({ shell = {}, onCollapsedChange, onLogout, children }) 
   const t = useTranslations('shell')
   const pageCrumbs = usePageCrumbs()
   const countsHidden = useNavCountsHidden() // Dashboard first run: no sidebar counters (design log)
+  const navHref = useNavHref()
   const expandRef = React.useRef(null)
   const rootRef = React.useRef(null)
 
@@ -61,7 +62,8 @@ export function AppShell({ shell = {}, onCollapsedChange, onLogout, children }) 
   }
 
   const nav = {
-    counts: countsHidden ? {} : (shell.counts ?? {}),
+    counts: countsHidden === true ? {} : Array.isArray(countsHidden) ? Object.fromEntries(Object.entries(shell.counts ?? {}).filter(([k]) => !countsHidden.includes(k))) : (shell.counts ?? {}),
+    ...(navHref ? { activeHref: navHref } : {}),
     hiddenModules: shell.hiddenModules ?? [],
     ...(shell.charity ? { charity: shell.charity } : {}),
     ...(shell.user ? { user: shell.user } : {}),

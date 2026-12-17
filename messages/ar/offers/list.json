@@ -1,1 +1,56 @@
-{}
+{
+  "list": {
+    "stats": {
+      "label": "أرقام العروض",
+      "waiting": "عروض تنتظر قراركم",
+      "waitingCaption": "{id} · انفتحت {date}",
+      "committee": "عند اللجنة",
+      "committeeCaption": "التصويت ينتهي {date}",
+      "soon": "تنفتح قريب",
+      "soonCaption": "{id} · {date}",
+      "chosen": "اخترتوا هالشهر",
+      "chosenCaption": "بمجموع {amount}"
+    },
+    "soonHeading": "تنفتح قريب",
+    "facts": {
+      "prices": "الأسعار",
+      "earliest": "أقرب موعد",
+      "opened": "انفتحت العروض",
+      "opens": "تنفتح",
+      "timeLeft": "باقي",
+      "budget": "الميزانية",
+      "votes": "الأصوات",
+      "votingEnds": "ينتهي التصويت",
+      "offers": "العروض",
+      "provider": "المزود",
+      "offer": "العرض",
+      "chosenOn": "اخترتوه"
+    },
+    "range": "من {low} إلى {high} ر.س",
+    "days": "{n, plural, =0 {أقل من يوم} one {يوم واحد} two {يومين} few {# أيام} other {# يوم}}",
+    "votesLeft": "{voted} من {total} · باقي صوتك",
+    "votesCount": "{voted} من {total}",
+    "offerViaCommittee": "{amount} · اعتمدته اللجنة {votes} من {of}",
+    "badges": {
+      "committee": "عند اللجنة",
+      "chosen": "تم الاختيار"
+    },
+    "rowsLabel": "عروض {id}",
+    "actions": {
+      "viewCase": "شوف الحالة",
+      "voteNow": "{gender, select, f {صوّتي الحين} other {صوّت الحين}}",
+      "viewVoting": "شوف التصويت",
+      "follow": "تابع التنفيذ"
+    },
+    "emptyTabs": {
+      "committee": {
+        "title": "ما فيه عروض عند اللجنة",
+        "body": "لما ترسلون عروض حالة للجنة تطلع هنا لين يخلص التصويت."
+      },
+      "chosen": {
+        "title": "ما اخترتوا أي عرض للحين",
+        "body": "العروض اللي تختارونها تطلع هنا، وتتابعون تنفيذها من صفحة الحالة."
+      }
+    }
+  }
+}

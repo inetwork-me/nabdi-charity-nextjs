@@ -89,6 +89,9 @@ describe('committee', () => {
     expect(r.outcome.status).toBe('noMajority')
     expect(O.canChooseOffer(getState(), find('CH-0322'), offer('OF-0322-sama')).ok).toBe(true)
   })
+  it('a «none suits us» vote counts as cast: Wateen 2 · Sama 1 · none 1 → no majority', () => {
+    expect(X.castVote('CH-0322', null).outcome.status).toBe('noMajority')
+  })
   it('only members vote, and only while voting is open', () => {
     as('U-02')
     expect(X.castVote('CH-0322', 'OF-0322-wateen')).toEqual({ ok: false, reason: 'notMember' })

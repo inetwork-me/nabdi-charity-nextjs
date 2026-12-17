@@ -48,7 +48,8 @@ export function committeeOutcome(votes, { majority = COMMITTEE_MAJORITY, members
   const tally = new Map()
   for (const v of votes) if (v.offerId) tally.set(v.offerId, (tally.get(v.offerId) ?? 0) + 1)
   for (const [offerId, n] of tally) if (n >= majority) return { status: 'approved', offerId }
-  const left = members - votes.filter((v) => v.offerId).length
+  // A «ما يناسبنا أي عرض» vote (offerId null) is cast too: it just backs no offer.
+  const left = members - votes.length
   const best = Math.max(0, ...tally.values())
   return best + left >= majority ? { status: 'open' } : { status: 'noMajority' }
 }

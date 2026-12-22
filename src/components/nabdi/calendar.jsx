@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { CalendarPeriod } from '@/components/nabdi/calendar-period'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
@@ -11,24 +12,48 @@ import {
   fromHijri,
   gregorianMonthName,
   hijriMonthName,
+  monthAltLine,
+  monthBounds,
   monthGrid,
   parseISO,
+  spanAllowed,
   toHijri,
   toISO,
+  yearAltLine,
+  yearBlockStart,
+  yearBounds,
+  yearOf,
+  isolateSpan,
 } from '@/lib/dates'
 
 const T = {
   ar: {
     prev: 'الشهر اللي قبل',
     next: 'الشهر الجاي',
+    prevYear: 'السنة اللي قبل',
+    nextYear: 'السنة الجاية',
+    prevYears: 'السنوات اللي قبل',
+    nextYears: 'السنوات الجاية',
+    chooseYear: 'اختاروا السنة',
+    chooseMonth: 'اختاروا الشهر',
+    chooseDay: 'اختاروا اليوم',
     weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
     ah: 'هـ',
+    sep: '، ',
   },
   en: {
     prev: 'Previous month',
     next: 'Next month',
+    prevYear: 'Previous year',
+    nextYear: 'Next year',
+    prevYears: 'Previous years',
+    nextYears: 'Next years',
+    chooseYear: 'Choose year',
+    chooseMonth: 'Choose month',
+    chooseDay: 'Pick the day',
     weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
     ah: ' AH',
+    sep: ', ',
   },
 }
 
@@ -95,6 +120,12 @@ function otherRange(calendar, weeks, locale) {
  * - States: default · hover · today (bg-accent + primary ring) · selected (bg-primary) · range ends / in range · outside · disabled.
  * - Keyboard: arrows move focus (Left/Right mirrored in RTL), Home/End week, PageUp/PageDown month, Enter/Space selects.
  * - month: optional controlled anchor (any ISO inside the month) with onMonthChange(iso).
+ * - view: 'years' | 'months' | 'days' (DS View, 2026-12-22), controlled with onViewChange or defaultView ('days').
+ *   Years: 12 Calendar Period cells (3×4), block starts 2 years before the anchor's year, arrows ±12 years, plain title.
+ *   Months: the anchor year's 12 months, arrows ±1 year, header = Outline sm button (year ⌄) → Years.
+ *   Days: the month grid, arrows ±1 month, header = Outline sm button (month year ⌄) → Months.
+ *   Picking a year → its Months; a month → its Days. Min / max disable whole years / months and stop the arrows.
+ *   The body keeps one height in all views (6-week month), so a popover never jumps.
  */
 export function Calendar({
   calendar = 'hijri',
@@ -108,6 +139,9 @@ export function Calendar({
   month: monthProp,
   defaultMonth,
   onMonthChange,
+  view: viewProp,
+  defaultView = 'days',
+  onViewChange,
   className,
   ...props
 }) {
@@ -127,7 +161,22 @@ export function Calendar({
     onMonthChange?.(iso)
   }
 
+  const [viewState, setViewState] = useState(defaultView)
+  const view = viewProp ?? viewState
+  const [announce, setAnnounce] = useState(false)
+  const setView = (v) => {
+    setAnnounce(true)
+    if (viewProp === undefined) setViewState(v)
+    onViewChange?.(v)
+  }
+
   const ym = monthOf(calendar, anchor)
+  const anchorYear = yearOf(calendar, anchor)
+  // The Years block: starts 2 years before the anchor year when Years opens or the calendar switches; arrows move it ±12.
+  const [block, setBlock] = useState(() => ({ calendar, start: yearBlockStart(anchorYear) }))
+  const blockStart =
+    block.calendar === calendar && anchorYear >= block.start && anchorYear < block.start + 12 ? block.start : yearBlockStart(anchorYear)
+  if (block.calendar !== calendar || block.start !== blockStart) setBlock({ calendar, start: blockStart })
   const grid = useMemo(() => monthGrid(calendar, ym.year, ym.month), [calendar, ym.year, ym.month])
 
   const [focusIso, setFocusIso] = useState(null)
@@ -159,6 +208,22 @@ export function Calendar({
   }
 
   const shiftMonth = (delta) => setAnchor(firstOf(calendar, ym.year, ym.month + delta))
+  const allowed = (span) => spanAllowed(span, minDate, maxDate)
+  const yearStart = (y) => yearBounds(calendar, y).first
+  const shift = (delta) => {
+    if (view === 'days') return shiftMonth(delta)
+    if (view === 'months') return setAnchor(yearStart(ym.year + delta))
+    const start = blockStart + delta * 12
+    setBlock({ calendar, start })
+    setAnchor(yearStart(start + 2))
+  }
+  // Arrows stop at min / max: the whole period next door is out of bounds.
+  const canShift = (delta) => {
+    if (view === 'days') return allowed(monthBounds(calendar, ...(() => { const m = monthOf(calendar, firstOf(calendar, ym.year, ym.month + delta)); return [m.year, m.month] })()))
+    if (view === 'months') return allowed(yearBounds(calendar, ym.year + delta))
+    const a = blockStart + delta * 12
+    return allowed({ first: yearBounds(calendar, a).first, last: yearBounds(calendar, a + 11).last })
+  }
 
   const select = (iso) => {
     if (isDisabled(iso)) return
@@ -218,22 +283,103 @@ export function Calendar({
 
   const title = monthTitle(calendar, ym, locale)
   const sub = otherRange(calendar, grid.weeks, locale)
+  const ahOf = (y) => (calendar === 'hijri' ? `${y}${t.ah}` : `${y}`)
+
+  let header
+  if (view === 'years') {
+    const span = isolateSpan(ahOf(`${blockStart} – ${blockStart + 11}`), locale)
+    const a = yearBounds(calendar, blockStart).first
+    const b = yearBounds(calendar, blockStart + 11).last
+    const alt = isolateSpan(
+      calendar === 'hijri'
+        ? `${parseISO(a).getUTCFullYear()} – ${parseISO(b).getUTCFullYear()}`
+        : `${toHijri(a).year} – ${toHijri(b).year}${t.ah}`,
+      locale,
+    )
+    header = { title: <span className="type-label text-foreground">{span}</span>, alt, label: span }
+  } else {
+    const label = view === 'months' ? ahOf(ym.year) : title
+    header = {
+      title: (
+        <Button type="button" variant="outline" size="sm" aria-label={`${label}${t.sep}${view === 'months' ? t.chooseYear : t.chooseMonth}`} onClick={() => setView(view === 'months' ? 'years' : 'months')} data-calendar-up="">
+          <span className="tabular-nums">{label}</span>
+          <Icon name="arrow-down-2" size={16} aria-hidden="true" />
+        </Button>
+      ),
+      alt: view === 'months' ? yearAltLine(calendar, ym.year, locale) : sub,
+      label,
+    }
+  }
+  const prevLabel = view === 'years' ? t.prevYears : view === 'months' ? t.prevYear : t.prev
+  const nextLabel = view === 'years' ? t.nextYears : view === 'months' ? t.nextYear : t.next
+  const viewName = view === 'years' ? t.chooseYear : view === 'months' ? t.chooseMonth : t.chooseDay
+
+  // Years / Months cells.
+  const periods =
+    view === 'years'
+      ? Array.from({ length: 12 }, (_, i) => {
+          const y = blockStart + i
+          const span = yearBounds(calendar, y)
+          return {
+            key: `y${y}`,
+            main: `${y}`,
+            alt: yearAltLine(calendar, y, locale),
+            label: `${ahOf(y)}${t.sep}${yearAltLine(calendar, y, locale)}`,
+            current: y === yearOf(calendar, todayIso),
+            selected: !!selFrom && y === yearOf(calendar, selFrom),
+            disabled: !allowed(span),
+            pick: () => {
+              setAnchor(span.first)
+              setView('months')
+            },
+          }
+        })
+      : view === 'months'
+        ? Array.from({ length: 12 }, (_, i) => {
+            const m = i + 1
+            const span = monthBounds(calendar, ym.year, m)
+            const name = calendar === 'hijri' ? hijriMonthName(m, locale) : gregorianMonthName(m, locale, locale === 'ar' ? 'long' : 'short')
+            const alt = monthAltLine(calendar, ym.year, m, locale)
+            const tm = monthOf(calendar, todayIso)
+            const sm = selFrom ? monthOf(calendar, selFrom) : null
+            return {
+              key: `m${m}`,
+              main: name,
+              alt,
+              label: `${name} ${ahOf(ym.year)}${t.sep}${alt.replace(/[\u2066\u2069]/g, '')}`,
+              current: tm.year === ym.year && tm.month === m,
+              selected: !!sm && sm.year === ym.year && sm.month === m,
+              disabled: !allowed(span),
+              pick: () => {
+                setAnchor(span.first)
+                setView('days')
+              },
+            }
+          })
+        : null
 
   return (
     <div data-slot="calendar" data-calendar={calendar} className={cn('flex w-full flex-col gap-2', className)} {...props}>
-      <div className="flex items-center justify-between gap-2">
-        <Button type="button" variant="outline" size="icon-sm" aria-label={t.prev} onClick={() => shiftMonth(-1)}>
+      <div className="flex items-center justify-between gap-1">
+        <Button type="button" variant="outline" size="icon-sm" aria-label={prevLabel} disabled={!canShift(-1)} onClick={() => shift(-1)}>
           <Icon name="arrow-left-2" />
         </Button>
-        <div className="flex min-w-0 flex-col items-center text-center" aria-live="polite">
-          <span className="type-label text-foreground">{title}</span>
-          <span className="type-caption text-muted-foreground">{sub}</span>
+        <div className="flex min-w-0 flex-col items-center gap-1 text-center">
+          {header.title}
+          <span className="type-caption text-muted-foreground tabular-nums">{header.alt}</span>
         </div>
-        <Button type="button" variant="outline" size="icon-sm" aria-label={t.next} onClick={() => shiftMonth(1)}>
+        <Button type="button" variant="outline" size="icon-sm" aria-label={nextLabel} disabled={!canShift(1)} onClick={() => shift(1)}>
           <Icon name="arrow-right-2" />
         </Button>
       </div>
+      {/* The view change, said politely (Figma step captions «اختاروا السنة / الشهر / اليوم»). */}
+      <span className="sr-only" aria-live="polite">{announce ? `${viewName}${t.sep}${header.label}` : ''}</span>
 
+      {/* One body height in every view (weekday row + 6 weeks), so the popover never jumps. */}
+      <div className="h-80">
+      {view !== 'days' ? (
+        <PeriodGrid key={`${view}-${calendar}`} label={`${viewName}${t.sep}${header.label}`} cells={periods} rtl={rtl} />
+      ) : (
       <div role="grid" aria-label={title} ref={gridRef} className="flex flex-col">
         <div role="row" className="grid grid-cols-7">
           {t.weekdays.map((w) => (
@@ -308,6 +454,61 @@ export function Calendar({
           </div>
         ))}
       </div>
+      )}
+      </div>
+    </div>
+  )
+}
+
+/** Years / Months: a 3 × 4 keyboard grid of Calendar Period cells. Arrows move (mirrored in RTL), Up / Down ±3,
+ *  Home / End the row's ends; Enter / Space pick (native button). Tab stop: Selected → Current → first enabled. */
+function PeriodGrid({ cells, label, rtl }) {
+  const refs = useRef([])
+  const start = Math.max(0, cells.findIndex((c) => c.selected) >= 0 ? cells.findIndex((c) => c.selected) : cells.findIndex((c) => c.current) >= 0 ? cells.findIndex((c) => c.current) : cells.findIndex((c) => !c.disabled))
+  const [focus, setFocus] = useState(start)
+  const onKeyDown = (e, i) => {
+    let n = null
+    if (e.key === 'ArrowRight') n = i + (rtl ? -1 : 1)
+    else if (e.key === 'ArrowLeft') n = i + (rtl ? 1 : -1)
+    else if (e.key === 'ArrowDown') n = i + 3
+    else if (e.key === 'ArrowUp') n = i - 3
+    else if (e.key === 'Home') n = i - (i % 3)
+    else if (e.key === 'End') n = i - (i % 3) + 2
+    if (n === null) return
+    e.preventDefault()
+    n = Math.min(11, Math.max(0, n))
+    setFocus(n)
+    refs.current[n]?.focus()
+  }
+  const rows = [0, 1, 2, 3].map((r) => cells.slice(r * 3, r * 3 + 3))
+  return (
+    <div role="grid" aria-label={label} className="grid h-full grid-rows-4 gap-2">
+      {rows.map((row, r) => (
+        <div role="row" key={r} className="grid grid-cols-3 gap-2">
+          {row.map((c, j) => {
+            const i = r * 3 + j
+            return (
+              <div role="gridcell" key={c.key} aria-selected={c.selected || undefined} className="flex">
+                <CalendarPeriod
+                  ref={(el) => (refs.current[i] = el)}
+                  data-period=""
+                  tabIndex={i === focus ? 0 : -1}
+                  main={c.main}
+                  alt={c.alt}
+                  current={c.current}
+                  selected={c.selected}
+                  disabled={c.disabled}
+                  aria-label={c.label}
+                  onFocus={() => setFocus(i)}
+                  onKeyDown={(e) => onKeyDown(e, i)}
+                  onClick={() => !c.disabled && c.pick()}
+                  className="h-full"
+                />
+              </div>
+            )
+          })}
+        </div>
+      ))}
     </div>
   )
 }

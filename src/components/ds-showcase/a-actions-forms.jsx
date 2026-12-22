@@ -33,6 +33,7 @@ import { CurrencyInput } from '@/components/nabdi/currency-input'
 import { PhoneInput } from '@/components/nabdi/phone-input'
 import { PasswordInput } from '@/components/nabdi/password-input'
 import { Calendar } from '@/components/nabdi/calendar'
+import { CalendarPeriod } from '@/components/nabdi/calendar-period'
 import { CalendarSwitch } from '@/components/nabdi/calendar-switch'
 import { DatePickerPanel } from '@/components/nabdi/date-picker'
 import { DateField } from '@/components/nabdi/date-field'
@@ -431,6 +432,18 @@ function DatesSection() {
       <Demo label="Calendar · Range · Hijri + Gregorian" className="items-start gap-8">
         <Calendar className="w-[332px]" mode="range" calendar="hijri" selected={range} onSelect={setRange} today={FIXTURE_TODAY} disabled={fridays} />
         <Calendar className="w-[332px]" mode="range" calendar="gregorian" selected={range} onSelect={setRange} today={FIXTURE_TODAY} disabled={fridays} />
+      </Demo>
+
+      <Demo label="Calendar (30:1290) · View = Years · Months · Days (2026-12-22) · Hijri, value 12 Ramadan 1449" className="items-start gap-8">
+        <Calendar className="w-[332px]" calendar="hijri" defaultView="years" selected="2028-02-08" today={FIXTURE_TODAY} />
+        <Calendar className="w-[332px]" calendar="hijri" defaultView="months" selected="2028-02-08" defaultMonth="2028-02-08" today={FIXTURE_TODAY} />
+        <Calendar className="w-[332px]" calendar="gregorian" defaultView="months" selected="2028-02-08" defaultMonth="2028-02-08" today={FIXTURE_TODAY} />
+      </Demo>
+      <Demo label="Calendar Period (147:2136) · Default · Hover (pointer) · Current · Selected · Disabled" className="grid max-w-[420px] grid-cols-4 gap-2">
+        <CalendarPeriod main="1450" alt="2028 – 2029" />
+        <CalendarPeriod main="1448" alt="2026 – 2027" current />
+        <CalendarPeriod main="1449" alt="2027 – 2028" selected />
+        <CalendarPeriod main="1447" alt="2025 – 2026" disabled />
       </Demo>
 
       <Demo label="Date Picker (31:1388) · Layout Popover · Sheet (static; the switch is the shared remembered choice)" className="items-start gap-8">

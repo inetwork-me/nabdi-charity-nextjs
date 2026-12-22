@@ -1,6 +1,7 @@
 // Wave 6 Beneficiaries (docs/WAVE6_BENEFICIARIES_MAP.md): list tabs + counts + search, add (B-0156) + validation, profile
 // tabs, send from the profile, archive with a reason → Archived tab, restore, role gating. Runs on the static build.
 import { test, expect } from '@playwright/test'
+import { pickInOpenPicker } from './helpers/date-picker'
 
 const KEY = 'nabdi-charity:v1'
 
@@ -23,9 +24,7 @@ async function action(page, info, name, { primary = false } = {}) {
 }
 async function pickDate(page, iso) {
   await page.locator('#bene-dob').click()
-  await page.locator(`[data-iso="${iso}"]:visible`).first().click()
-  const confirm = page.getByRole('button', { name: 'أكّد التاريخ' })
-  if (await confirm.isVisible().catch(() => false)) await confirm.click()
+  await pickInOpenPicker(page, iso)
 }
 
 test.beforeEach(async ({ page }) => {

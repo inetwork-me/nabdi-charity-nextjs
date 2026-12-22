@@ -31,10 +31,26 @@ const T = {
   en: { title: 'Pick a date', today: 'Today', confirm: 'Confirm date', cancel: 'Cancel' },
 }
 
+/** Year → month → day navigation (DS 2026-12-22): opens on Years around the value (or today). */
+function usePickerNav(start) {
+  const [view, setView] = useState('years')
+  const [anchor, setAnchor] = useState(start)
+  const reset = (iso) => {
+    setView('years')
+    setAnchor(iso)
+  }
+  const toToday = (iso) => {
+    setView('days')
+    setAnchor(iso)
+  }
+  return { view, setView, anchor, setAnchor, reset, toToday }
+}
+
 /** The picker body shared by the Popover and the Bottom Sheet: switch + calendar + readout. */
-function PickerBody({ calendar, setCalendar, value, onPick, today, disabled, minDate, maxDate, locale }) {
+function PickerBody({ calendar, setCalendar, value, onPick, today, disabled, minDate, maxDate, locale, nav }) {
   return (
     <>
+      {/* The switch keeps the view; the Calendar converts its anchor to the other calendar. */}
       <CalendarSwitch value={calendar} onValueChange={setCalendar} />
       <Calendar
         calendar={calendar}
@@ -44,6 +60,10 @@ function PickerBody({ calendar, setCalendar, value, onPick, today, disabled, min
         disabled={disabled}
         minDate={minDate}
         maxDate={maxDate}
+        view={nav.view}
+        onViewChange={nav.setView}
+        month={nav.anchor}
+        onMonthChange={nav.setAnchor}
       />
       <p className="text-center type-caption text-muted-foreground" aria-live="polite">
         {formatReadout(value ?? today, locale)}
@@ -83,18 +103,31 @@ export function DatePicker({
   const [draft, setDraft] = useState(value)
   const [today] = useState(() => todayProp ?? todayISO())
   const todayIso = todayProp ?? today
+  const nav = usePickerNav(value ?? todayIso)
 
   const setOpen = (next) => {
     if (openProp === undefined) setOpenState(next)
     onOpenChange?.(next)
-    if (next) setDraft(value)
+    if (next) {
+      setDraft(value)
+      nav.reset(value ?? todayIso)
+    }
+  }
+  // Opened from outside (controlled `open`): start on Years too.
+  const [seenOpen, setSeenOpen] = useState(open)
+  if (open !== seenOpen) {
+    setSeenOpen(open)
+    if (open && openProp !== undefined) {
+      setDraft(value)
+      nav.reset(value ?? todayIso)
+    }
   }
   const pick = (iso) => {
     onChange?.(iso)
     setOpen(false)
   }
 
-  const body = { calendar, setCalendar, today: todayIso, disabled, minDate, maxDate, locale }
+  const body = { calendar, setCalendar, today: todayIso, disabled, minDate, maxDate, locale, nav }
 
   if (isDesktop) {
     return (
@@ -105,8 +138,8 @@ export function DatePicker({
           className="flex w-[356px] flex-col gap-2 rounded-xl p-3"
           aria-label={title ?? t.title}
           onOpenAutoFocus={(e) => {
-            // Land on the selected day (or today) so arrows work right away.
-            const day = e.currentTarget.querySelector('[data-iso][tabindex="0"]')
+            // Land on the selected year (else this year) so arrows work right away.
+            const day = e.currentTarget.querySelector('[data-period][tabindex="0"], [data-iso][tabindex="0"]')
             if (day) {
               e.preventDefault()
               day.focus()
@@ -115,7 +148,8 @@ export function DatePicker({
         >
           <PickerBody {...body} value={value} onPick={pick} />
           <div className="flex justify-end">
-            <Button type="button" variant="outline" size="sm" onClick={() => pick(todayIso)}>
+            {/* «اليوم» jumps to today's month in Days (Figma 31:1388); the day itself is still a tap. */}
+            <Button type="button" variant="outline" size="sm" onClick={() => nav.toToday(todayIso)}>
               {t.today}
             </Button>
           </div>
@@ -158,7 +192,8 @@ export function DatePickerPanel({ layout = 'popover', value: initial, today, cla
   const t = T[locale] ?? T.en
   const [calendar, setCalendar] = useCalendarPreference()
   const [value, setValue] = useState(initial)
-  const body = { calendar, setCalendar, today, locale }
+  const nav = usePickerNav(initial ?? today ?? todayISO())
+  const body = { calendar, setCalendar, today, locale, nav }
   if (layout === 'sheet') {
     return (
       <div className={cn('flex w-full max-w-[390px] flex-col rounded-t-3xl bg-card pb-8 shadow-xl', className)}>
@@ -178,7 +213,7 @@ export function DatePickerPanel({ layout = 'popover', value: initial, today, cla
     <div className={cn('flex w-[356px] max-w-full flex-col gap-2 rounded-xl border border-border bg-popover p-3 shadow-md', className)}>
       <PickerBody {...body} value={value} onPick={setValue} />
       <div className="flex justify-end">
-        <Button type="button" variant="outline" size="sm" onClick={() => setValue(today)}>
+        <Button type="button" variant="outline" size="sm" onClick={() => nav.toToday(today ?? todayISO())}>
           {t.today}
         </Button>
       </div>

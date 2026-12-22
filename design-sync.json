@@ -153,20 +153,29 @@
       "set": "Date Picker",
       "code": [
         "src/components/nabdi/date-picker.jsx"
-      ]
+      ],
+      "note": "Opens on View=Years; example Year → month → day 149:2742 (2026-12-22)"
     },
     {
       "figma": "30:1290",
       "set": "Calendar",
       "code": [
         "src/components/nabdi/calendar.jsx"
-      ]
+      ],
+      "note": "View = Days | Months | Years (2026-12-22)"
     },
     {
       "figma": "30:151",
       "set": "Calendar Day",
       "code": [
         "src/components/nabdi/calendar.jsx"
+      ]
+    },
+    {
+      "figma": "147:2136",
+      "set": "Calendar Period",
+      "code": [
+        "src/components/nabdi/calendar-period.jsx"
       ]
     },
     {

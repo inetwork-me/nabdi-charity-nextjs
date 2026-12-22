@@ -3,6 +3,7 @@
 // Settings sections: info save, document renewal → under review, bank change with OTP (wrong code, then pending),
 // case policy and notification prefs saved to the store. Runs on the static build.
 import { test, expect } from '@playwright/test'
+import { pickInOpenPicker } from './helpers/date-picker'
 
 const KEY = 'nabdi-charity:v1'
 
@@ -166,10 +167,7 @@ test('settings: info save, renew the authorisation letter, policy and notificati
   await expect(submit).toBeDisabled()
   await dialog.locator('input[type=file]').setInputFiles({ name: 'letter.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') })
   await dialog.locator('#renew-expires').click()
-  for (let i = 0; i < 3 && !(await page.locator('[data-iso="2027-01-20"]:visible').count()); i++) await page.getByRole('button', { name: 'الشهر الجاي' }).first().click()
-  await page.locator('[data-iso="2027-01-20"]:visible').first().click()
-  const confirm = page.getByRole('button', { name: 'أكّد التاريخ' })
-  if (await confirm.isVisible().catch(() => false)) await confirm.click()
+  await pickInOpenPicker(page, '2027-01-20')
   await submit.click()
   await expect(page.getByText('وصلنا الخطاب').first()).toBeVisible()
   await expect(main).toContainText('نراجعه')

@@ -125,3 +125,60 @@ export function monthGrid(calendar, year, month) {
   for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7))
   return { weeks, year, month }
 }
+
+/* ── Year → month → day picker (DS Calendar View = Years | Months | Days, 2026-12-22) ── */
+
+/** First / last ISO day of a year in the calendar. */
+export function yearBounds(calendar, year) {
+  if (calendar === 'hijri') return { first: fromHijri(year, 1, 1), last: addDays(fromHijri(year + 1, 1, 1), -1) }
+  return { first: `${String(year).padStart(4, '0')}-01-01`, last: `${String(year).padStart(4, '0')}-12-31` }
+}
+/** First / last ISO day of a month in the calendar. */
+export function monthBounds(calendar, year, month) {
+  if (calendar === 'hijri') return { first: fromHijri(year, month, 1), last: addDays(fromHijri(year, month, 1), hijriMonthLength(year, month) - 1) }
+  const first = toISO(new Date(Date.UTC(year, month - 1, 1, 12)))
+  return { first, last: toISO(new Date(Date.UTC(year, month, 0, 12))) }
+}
+/** The year (in that calendar) holding an ISO day. */
+export function yearOf(calendar, iso) {
+  return calendar === 'hijri' ? toHijri(iso).year : parseISO(iso).getUTCFullYear()
+}
+/** 12-year block: starts 2 years before the anchor year (Figma: 1448 → 1446–1457). */
+export function yearBlockStart(year) {
+  return year - 2
+}
+/** Is any day of [first, last] allowed by min / max (ISO, optional)? */
+export function spanAllowed({ first, last }, minDate, maxDate) {
+  return !(minDate && last < minDate) && !(maxDate && first > maxDate)
+}
+const LRI = '\u2066'
+const PDI = '\u2069'
+/** Alt line of a year cell: Hijri year → Gregorian span «2027 – 2028»; Gregorian year → «1449 – 1450هـ» / "1449 – 1450 AH". */
+export function yearAltLine(calendar, year, locale = 'ar') {
+  const { first, last } = yearBounds(calendar, year)
+  if (calendar === 'hijri') {
+    const a = parseISO(first).getUTCFullYear()
+    const b = parseISO(last).getUTCFullYear()
+    return isolateSpan(a === b ? `${a}` : `${a} – ${b}`, locale)
+  }
+  const a = toHijri(first).year
+  const b = toHijri(last).year
+  const span = a === b ? `${a}` : `${a} – ${b}`
+  return locale === 'ar' ? isolateSpan(`${span}هـ`, locale) : `${span} AH`
+}
+/** Spans read left to right inside Arabic too (Figma «1446 – 1457هـ», «2024 – 2025»): isolate them LTR. */
+export function isolateSpan(s, locale = 'ar') {
+  return locale === 'ar' ? `${LRI}${s}${PDI}` : s
+}
+/** Alt line of a month cell: Hijri month → Gregorian months it covers, Latin even in Arabic («Jan – Feb», «Sep»);
+ *  Gregorian month → the Hijri month on the 1st («رمضان» / "Ramadan"). */
+export function monthAltLine(calendar, year, month, locale = 'ar') {
+  const { first, last } = monthBounds(calendar, year, month)
+  if (calendar === 'hijri') {
+    const a = gregorianMonthName(parseISO(first).getUTCMonth() + 1, 'en', 'short')
+    const b = gregorianMonthName(parseISO(last).getUTCMonth() + 1, 'en', 'short')
+    const s = a === b ? a : `${a} – ${b}`
+    return locale === 'ar' ? `${LRI}${s}${PDI}` : s
+  }
+  return hijriMonthName(toHijri(first).month, locale)
+}

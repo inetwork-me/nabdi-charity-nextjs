@@ -42,7 +42,8 @@ export function ModuleEmpty({ moduleKey, className }) {
   const tc = useTranslations('common')
   const user = useCurrentUser()
   const spec = mod.empty
-  const label = t('empty.action')
+  // Only modules whose Empty has a button carry `empty.action` (Payments / Notifications don't: no MISSING_MESSAGE).
+  const label = spec.noAction ? null : t('empty.action')
   const ok = allowed(user, spec)
   let action
   if (spec.noAction) {

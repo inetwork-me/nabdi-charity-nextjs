@@ -430,7 +430,7 @@ function DatesSection() {
         <Calendar className="w-[332px]" calendar="gregorian" selected={single} onSelect={setSingle} today={FIXTURE_TODAY} disabled={fridays} />
       </Demo>
       <Demo label="Calendar · Range · Hijri + Gregorian" className="items-start gap-8">
-        <Calendar className="w-[332px]" mode="range" calendar="hijri" selected={range} onSelect={setRange} today={FIXTURE_TODAY} disabled={fridays} />
+        <Calendar className="w-[332px]" mode="range" defaultView="years" calendar="hijri" selected={range} onSelect={setRange} today={FIXTURE_TODAY} disabled={fridays} />
         <Calendar className="w-[332px]" mode="range" calendar="gregorian" selected={range} onSelect={setRange} today={FIXTURE_TODAY} disabled={fridays} />
       </Demo>
 

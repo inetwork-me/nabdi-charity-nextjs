@@ -163,9 +163,11 @@ export function Calendar({
 
   const [viewState, setViewState] = useState(defaultView)
   const view = viewProp ?? viewState
-  const [announce, setAnnounce] = useState(false)
+  // Focus follows a view change made inside the Calendar (pick a year / month, header button up), so keys keep working.
+  const focusNext = useRef(false)
+  const bodyRef = useRef(null)
   const setView = (v) => {
-    setAnnounce(true)
+    focusNext.current = true
     if (viewProp === undefined) setViewState(v)
     onViewChange?.(v)
   }
@@ -173,10 +175,9 @@ export function Calendar({
   const ym = monthOf(calendar, anchor)
   const anchorYear = yearOf(calendar, anchor)
   // The Years block: starts 2 years before the anchor year when Years opens or the calendar switches; arrows move it ±12.
-  const [block, setBlock] = useState(() => ({ calendar, start: yearBlockStart(anchorYear) }))
+  const [block, setBlock] = useState(null) // set only by the Years arrows
   const blockStart =
-    block.calendar === calendar && anchorYear >= block.start && anchorYear < block.start + 12 ? block.start : yearBlockStart(anchorYear)
-  if (block.calendar !== calendar || block.start !== blockStart) setBlock({ calendar, start: blockStart })
+    block && block.calendar === calendar && anchorYear >= block.start && anchorYear < block.start + 12 ? block.start : yearBlockStart(anchorYear)
   const grid = useMemo(() => monthGrid(calendar, ym.year, ym.month), [calendar, ym.year, ym.month])
 
   const [focusIso, setFocusIso] = useState(null)
@@ -193,6 +194,12 @@ export function Calendar({
     (selFrom && inMonth(selFrom) && selFrom) ||
     (inMonth(todayIso) && todayIso) ||
     visible.find((c) => !c.outside).iso
+
+  useEffect(() => {
+    if (!focusNext.current) return
+    focusNext.current = false
+    bodyRef.current?.querySelector('[data-period][tabindex="0"], [data-iso][tabindex="0"]')?.focus()
+  }, [view, calendar])
 
   useEffect(() => {
     if (!wantFocus.current) return
@@ -287,15 +294,13 @@ export function Calendar({
 
   let header
   if (view === 'years') {
-    const span = isolateSpan(ahOf(`${blockStart} – ${blockStart + 11}`), locale)
+    const span = calendar === 'hijri' ? ahOf(`${blockStart} – ${blockStart + 11}`) : isolateSpan(`${blockStart} – ${blockStart + 11}`, locale)
     const a = yearBounds(calendar, blockStart).first
     const b = yearBounds(calendar, blockStart + 11).last
-    const alt = isolateSpan(
+    const alt =
       calendar === 'hijri'
-        ? `${parseISO(a).getUTCFullYear()} – ${parseISO(b).getUTCFullYear()}`
-        : `${toHijri(a).year} – ${toHijri(b).year}${t.ah}`,
-      locale,
-    )
+        ? isolateSpan(`${parseISO(a).getUTCFullYear()} – ${parseISO(b).getUTCFullYear()}`, locale)
+        : `${toHijri(a).year} – ${toHijri(b).year}${t.ah}`
     header = { title: <span className="type-label text-foreground">{span}</span>, alt, label: span }
   } else {
     const label = view === 'months' ? ahOf(ym.year) : title
@@ -365,7 +370,7 @@ export function Calendar({
           <Icon name="arrow-left-2" />
         </Button>
         <div className="flex min-w-0 flex-col items-center gap-1 text-center">
-          {header.title}
+          <div className="flex h-8 items-center max-lg:h-11">{header.title}</div>
           <span className="type-caption text-muted-foreground tabular-nums">{header.alt}</span>
         </div>
         <Button type="button" variant="outline" size="icon-sm" aria-label={nextLabel} disabled={!canShift(1)} onClick={() => shift(1)}>
@@ -373,12 +378,12 @@ export function Calendar({
         </Button>
       </div>
       {/* The view change, said politely (Figma step captions «اختاروا السنة / الشهر / اليوم»). */}
-      <span className="sr-only" aria-live="polite">{announce ? `${viewName}${t.sep}${header.label}` : ''}</span>
+      <span className="sr-only" aria-live="polite">{`${viewName}${t.sep}${header.label}`}</span>
 
       {/* One body height in every view (weekday row + 6 weeks), so the popover never jumps. */}
-      <div className="h-80">
+      <div className="h-80" ref={bodyRef}>
       {view !== 'days' ? (
-        <PeriodGrid key={`${view}-${calendar}`} label={`${viewName}${t.sep}${header.label}`} cells={periods} rtl={rtl} />
+        <PeriodGrid key={`${view}-${calendar}-${view === 'years' ? blockStart : ym.year}`} label={`${viewName}${t.sep}${header.label}`} cells={periods} rtl={rtl} />
       ) : (
       <div role="grid" aria-label={title} ref={gridRef} className="flex flex-col">
         <div role="row" className="grid grid-cols-7">
@@ -464,7 +469,9 @@ export function Calendar({
  *  Home / End the row's ends; Enter / Space pick (native button). Tab stop: Selected → Current → first enabled. */
 function PeriodGrid({ cells, label, rtl }) {
   const refs = useRef([])
-  const start = Math.max(0, cells.findIndex((c) => c.selected) >= 0 ? cells.findIndex((c) => c.selected) : cells.findIndex((c) => c.current) >= 0 ? cells.findIndex((c) => c.current) : cells.findIndex((c) => !c.disabled))
+  // Tab stop: Selected → Current → first enabled, skipping disabled cells (a disabled «this month» would trap Enter).
+  const pickable = (f) => cells.findIndex((c) => f(c) && !c.disabled)
+  const start = [pickable((c) => c.selected), pickable((c) => c.current), pickable(() => true), 0].find((i) => i >= 0)
   const [focus, setFocus] = useState(start)
   const onKeyDown = (e, i) => {
     let n = null

@@ -33,7 +33,7 @@ export const CalendarPeriod = forwardRef(function CalendarPeriod(
       )}
       {...props}
     >
-      <span className={cn('text-sm/5 rtl:text-sm/6', (current || selected) && !disabled ? 'font-medium' : 'font-normal')}>{main}</span>
+      <span data-period-main="" className={cn('text-sm/5 rtl:text-sm/6', (current || selected) && !disabled ? 'font-medium' : 'font-normal')}>{main}</span>
       {alt ? (
         <span
           className={cn(

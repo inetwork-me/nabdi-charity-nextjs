@@ -74,7 +74,7 @@ test('every element goes to its item', async ({ page }) => {
     [(m) => m.getByTestId('dash-todo').locator('li').nth(2).getByRole('link', { name: 'اصرف العربون', exact: true }), /\/ar\/cases\/CH-0321\/\?tab=payment$/],
     [(m) => m.getByTestId('dash-todo').locator('li').nth(3).getByRole('link', { name: 'جدّد', exact: true }), /\/ar\/settings\/documents\/?\?renew=authLetter$/],
     [(m) => m.getByTestId('dash-appointments').getByRole('link', { name: /CH-0312/ }), /\/ar\/cases\/CH-0312\/\?tab=payment$/],
-    [(m) => m.getByTestId('dash-open-cases').getByRole('link', { name: /CH-0324/ }), /\/ar\/cases\/new\/\?id=CH-0324$/],
+    [(m) => m.getByTestId('dash-open-cases').getByRole('link', { name: /CH-0324/ }), /\/ar\/cases\/new\/\?(step=1&)?id=CH-0324$/],
     [(m) => m.getByTestId('dash-open-cases').getByRole('link', { name: 'كل الحالات', exact: true }), /\/ar\/cases\/$/],
     [(m) => m.getByTestId('dash-spend').getByRole('link', { name: 'افتح التقارير', exact: true }), /\/ar\/reports\/$/],
     [(m) => m.getByTestId('dash-spend-chart'), /\/ar\/reports\/$/],

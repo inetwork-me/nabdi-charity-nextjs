@@ -9,7 +9,7 @@ const hijri = (iso) => {
 export async function pickInOpenPicker(page, iso) {
   const { year, month } = hijri(iso)
   const periods = page.locator('[data-period]:visible')
-  await periods.filter({ hasText: new RegExp(`^${year}`) }).first().click()
+  await periods.filter({ has: page.locator('[data-period-main]', { hasText: new RegExp(`^${year}$`) }) }).first().click()
   await page.locator('[data-period]:visible').nth(month - 1).click()
   await page.locator(`[data-iso="${iso}"]:visible`).first().click()
   const confirm = page.getByRole('button', { name: /^(أكّد التاريخ|Confirm date)$/ })

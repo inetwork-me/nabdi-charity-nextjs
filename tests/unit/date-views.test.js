@@ -19,7 +19,7 @@ describe('year → month → day helpers', () => {
   })
   it('year spans both ways', () => {
     expect(plain(yearAltLine('hijri', 1449, 'ar'))).toBe('2027 – 2028')
-    expect(plain(yearAltLine('gregorian', 2028, 'ar'))).toBe('1449 – 1450هـ')
+    expect(yearAltLine('gregorian', 2028, 'ar')).toBe('1449 – 1450هـ') // with هـ: Arabic order, not isolated
     expect(yearAltLine('hijri', 1449, 'ar')).toBe('\u20662027 – 2028\u2069') // isolated LTR inside Arabic
     expect(yearAltLine('gregorian', 2028, 'en')).toBe('1449 – 1450 AH')
   })

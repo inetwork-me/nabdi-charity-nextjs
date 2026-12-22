@@ -63,7 +63,8 @@ export function hijriMonthName(month, locale = 'ar', style = 'long') {
   const iso = fromHijri(1448, month, 15)
   const name = fmt(`${locale}-u-ca-${CAL}-nu-latn`, { month: style }).format(parseISO(iso))
   // Figma spells the last two months 'Dhu al-Qadah' / 'Dhu al-Hijjah' (ICU: 'Dhuʻl-…').
-  return locale === 'en' ? name.replace(/^Dhuʻl-Qiʻdah$/, 'Dhu al-Qadah').replace(/^Dhuʻl-Hijjah$/, 'Dhu al-Hijjah') : name
+  // and the third / fourth 'Rabi I' / 'Rabi II' (ICU: 'Rabiʻ I').
+  return locale === 'en' ? name.replace(/^Dhuʻl-Qiʻdah$/, 'Dhu al-Qadah').replace(/^Dhuʻl-Hijjah$/, 'Dhu al-Hijjah').replace(/^Rabiʻ /, 'Rabi ') : name
 }
 export function gregorianMonthName(month, locale = 'ar', style = 'long') {
   return fmt(`${locale}-u-nu-latn`, { month: style }).format(new Date(Date.UTC(2026, month - 1, 15, 12)))
@@ -164,9 +165,10 @@ export function yearAltLine(calendar, year, locale = 'ar') {
   const a = toHijri(first).year
   const b = toHijri(last).year
   const span = a === b ? `${a}` : `${a} – ${b}`
-  return locale === 'ar' ? isolateSpan(`${span}هـ`, locale) : `${span} AH`
+  // With «هـ» the span keeps the Arabic order (Figma 148:3458 «هـ1448 – 1447»); pure numbers are isolated LTR.
+  return locale === 'ar' ? `${span}هـ` : `${span} AH`
 }
-/** Spans read left to right inside Arabic too (Figma «1446 – 1457هـ», «2024 – 2025»): isolate them LTR. */
+/** Number / Latin spans read left to right inside Arabic (Figma «2024 – 2025», «Jan – Feb»): isolate them LTR. */
 export function isolateSpan(s, locale = 'ar') {
   return locale === 'ar' ? `${LRI}${s}${PDI}` : s
 }

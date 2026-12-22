@@ -26,7 +26,7 @@ function hijriNumeric(iso) {
 
 const popover = (page) => page.locator('[data-slot="popover-content"]')
 const periods = (page) => popover(page).locator('[data-period]')
-const periodByMain = (page, n) => periods(page).filter({ hasText: new RegExp(`^${n}`) }).first()
+const periodByMain = (page, n) => periods(page).filter({ has: page.locator('[data-period-main]', { hasText: new RegExp(`^${n}$`) }) }).first()
 
 async function signedOut(page) {
   await page.evaluate((key) => {
@@ -264,4 +264,54 @@ test('«اليوم» jumps to today\'s days without closing the Popover', async 
   await expect(popover(page).locator('[data-iso="2026-12-15"]')).toBeVisible()
   await expect(popover(page).locator('[data-iso="2026-12-15"]')).toHaveAttribute('aria-current', 'date')
   await expect(popover(page).locator('[data-calendar-up]')).toContainText('رجب')
+})
+
+test('keyboard: focus lands on the year, arrows are mirrored in RTL, Enter drills down and focus follows', async ({ page }) => {
+  await page.goto('ar/settings/documents/?renew=authLetter')
+  await page.locator('#renew-expires').click()
+  await expect(popover(page)).toBeVisible()
+  // Opening focus: the Current year (no value yet in the renew dialog → this year, 1448).
+  await expect(page.locator(':focus')).toHaveAttribute('data-period', '')
+  await expect(page.locator(':focus')).toContainText('1448')
+  // RTL: ArrowLeft goes to the next year (the grid reads right → left).
+  await page.keyboard.press('ArrowLeft')
+  await expect(page.locator(':focus')).toContainText('1449')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator(':focus')).toContainText('1448')
+  // Enter on a year → its Months, focus on a month cell (not lost to the page).
+  await page.keyboard.press('Enter')
+  await expect(popover(page).locator('[data-calendar-up]')).toContainText('1448')
+  await expect(page.locator(':focus')).toHaveAttribute('data-period', '')
+  // Enter on a month → its Days, focus on a day.
+  await page.keyboard.press('Enter')
+  await expect(page.locator(':focus')).toHaveAttribute('data-iso', /\d{4}-\d{2}-\d{2}/)
+})
+
+test('arrows stop at the limit: date of birth (max today) cannot page past this year block', async ({ page }) => {
+  await page.goto('ar/beneficiaries/new/')
+  await page.locator('#bene-dob').click()
+  await expect(popover(page)).toBeVisible()
+  await expect(popover(page).getByRole('button', { name: 'السنوات الجاية' })).toBeDisabled()
+  await expect(popover(page).getByRole('button', { name: 'السنوات اللي قبل' })).toBeEnabled()
+  await periodByMain(page, 1448).click()
+  await expect(popover(page).getByRole('button', { name: 'السنة الجاية' })).toBeDisabled()
+})
+
+test.describe('phone (390): the Bottom Sheet', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+  test('opens on Years, three taps + «أكّد التاريخ» set the value', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'one phone run is enough')
+    await page.goto('ar/settings/documents/?renew=authLetter')
+    await page.locator('#renew-expires').click()
+    const sheet = page.getByRole('dialog', { name: 'اختر التاريخ' })
+    await expect(sheet).toBeVisible()
+    await expect(sheet.locator('[data-period]')).toHaveCount(12)
+    const confirm = sheet.getByRole('button', { name: 'أكّد التاريخ' })
+    await expect(confirm).toBeVisible()
+    const box = await confirm.boundingBox()
+    expect(box.height).toBeGreaterThanOrEqual(44)
+    await pickInOpenPicker(page, '2027-01-20')
+    await expect(sheet).toBeHidden()
+    await expect(page.locator('#renew-expires')).toContainText(hijriNumeric('2027-01-20'))
+  })
 })

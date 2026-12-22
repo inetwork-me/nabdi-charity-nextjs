@@ -121,13 +121,14 @@ export function VerticalBars({ title, description, footer, data = [], valueForma
 /**
  * Horizontal bars «الحالات حسب التخصص» (2024:1115). Figma draws rows, not a plotted chart, so this follows Figma:
  * label Body sm (120, start) · MeterBar chart1 (6 px, muted track, fill from the start) · value Label sm (32, centred, end).
- * data: [{ key, label, value }]. Ratio = value / max. Rows gap 14, row gap 12.
+ * data: [{ key, label, value }]. Ratio = value / max. Rows gap 14 minimum, row gap 12. In an equal-height row the rows
+ * spread down the card (first at the top, last above the footer), so no empty block is left (user 2026-12-22).
  */
 export function HorizontalBars({ title, description, footer, data = [], valueFormatter = formatNumber, tableHeaders, className }) {
   const max = Math.max(0, ...data.map((d) => d.value ?? 0)) || 1
   return (
     <RecordsChartCard title={title} description={description} footer={footer} className={className}>
-      <ul aria-hidden="true" className="flex flex-col gap-3.5">
+      <ul aria-hidden="true" className="flex flex-1 flex-col justify-between gap-3.5">
         {data.map((d) => (
           <li key={d.key ?? d.label} className="flex min-h-6 items-center gap-3">
             <span className="w-30 shrink-0 truncate type-body-sm text-foreground max-md:w-24">{d.label}</span>

@@ -126,7 +126,7 @@ export function ReviewStep({ reg, go, leave }) {
 
       <ChoiceRow label={t('review.declaration')} checked={declared} onCheckedChange={(c) => setDeclared(c === true)} />
 
-      <ActionRow>
+      <ActionRow wizard>
         <Button type="button" variant="outline" onClick={() => go(2)}>
           {t('back')}
         </Button>

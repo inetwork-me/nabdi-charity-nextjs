@@ -369,3 +369,11 @@ html[lang="ar"] {
 @utility type-caption { font-size: 0.75rem; line-height: var(--lh-caption); font-weight: 400; }
 @utility type-price-lg { font-size: 1.5rem; line-height: var(--lh-price-lg); font-weight: 700; letter-spacing: var(--tr-price-lg); font-variant-numeric: tabular-nums; }
 @utility type-price { font-size: 1rem; line-height: var(--lh-price); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Arabic: every field lines up on the right (user 2026-12-22). Fields whose content is Latin / digits (email, phone,
+   IBAN, IDs, codes) keep dir="ltr" so characters stay in order, but align to the page start, not the left edge.
+   Unlayered on purpose, so it beats the `text-start` utility those inputs carry. */
+html[dir='rtl'] input[dir='ltr']:not(.text-center),
+html[dir='rtl'] textarea[dir='ltr']:not(.text-center) {
+  text-align: right;
+}

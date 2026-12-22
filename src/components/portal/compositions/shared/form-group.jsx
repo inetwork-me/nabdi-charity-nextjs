@@ -10,11 +10,15 @@ import { formatGregorian } from '@/lib/dates'
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
 
 /**
- * Wizard action row: children in reading order [outline, primary].
- * AR: justify-between (primary at the right edge, outline at the left edge). EN: both at the right, outline then primary.
+ * Action row: children in reading order [outline, primary]. EN: both at the right, outline then primary.
+ * `wizard` (register, publish a case): AR is the mirror of EN — both at the left, primary leftmost.
+ * Otherwise AR: justify-between (primary at the right edge, outline at the left edge).
  */
-export function ActionRow({ children, className }) {
+export function ActionRow({ children, className, wizard = false }) {
   const locale = useLocale()
+  // Step-by-step flows (Back / Continue) are an exact mirror of English: grouped at the end edge, DOM order kept,
+  // so in Arabic the forward button is the LEFTMOST (user 2026-12-22). Other rows keep the primary rightmost.
+  if (wizard) return <div className={cn('flex flex-wrap items-center justify-end gap-3', className)}>{children}</div>
   return (
     <div className={cn('flex flex-wrap items-center gap-3', locale === 'ar' ? 'justify-between' : 'justify-end', className)}>
       {primaryRightmost(children, locale)}

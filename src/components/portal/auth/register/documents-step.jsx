@@ -138,7 +138,7 @@ export function DocumentsStep({ reg, go }) {
       )}
 
       <div className="flex flex-col gap-2">
-        <ActionRow>
+        <ActionRow wizard>
           <Button type="button" variant="outline" onClick={() => go(1)}>
             {t('back')}
           </Button>

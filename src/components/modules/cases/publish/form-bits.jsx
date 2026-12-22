@@ -154,8 +154,8 @@ export function WizardActions({ primary, back, draft }) {
     ),
   ].filter(Boolean)
   return (
-    <ActionRow>
-      <div className="flex flex-wrap items-center gap-3">{primaryRightmost(outlines, locale)}</div>
+    <ActionRow wizard>
+      <div className="flex flex-wrap items-center gap-3">{outlines}</div>
       <GuardedButton type="button" label={primary.label} reason={primary.reason} onClick={primary.onClick} disabled={primary.disabled} data-tour="wizard-primary">
         {primary.icon ? <Icon name={primary.icon} size={16} aria-hidden="true" /> : null}
         {primary.label}

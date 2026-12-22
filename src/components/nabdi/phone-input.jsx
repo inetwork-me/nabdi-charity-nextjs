@@ -7,15 +7,16 @@ const LABEL = { ar: 'رقم الجوال', en: 'Mobile number' }
 
 /**
  * Input Group · Phone (Figma 10:84): "🇸🇦 +966" prefix (foreground) + 1×20 divider + number.
- * Always LTR (dir="ltr" on the group), in Arabic too. Placeholder "5X XXX XXXX".
+ * The group follows the page (Arabic: flag + «+966» at the right, user 2026-12-22); the number itself stays LTR so
+ * its digit groups keep their order, aligned right in Arabic (globals.css). Placeholder "5X XXX XXXX".
  */
 export function PhoneInput({ value, onChange, size = 'default', className, placeholder = '5X XXX XXXX', ...inputProps }) {
   const locale = useLocale()
   return (
-    <InputGroup size={size} dir="ltr" className={className}>
+    <InputGroup size={size} className={className}>
       <InputGroupAddon className="gap-2 text-foreground">
         <span aria-hidden="true">🇸🇦</span>
-        <span className="tabular-nums">+966</span>
+        <bdi dir="ltr" className="tabular-nums">+966</bdi>
         <InputGroupDivider />
       </InputGroupAddon>
       <InputGroupInput

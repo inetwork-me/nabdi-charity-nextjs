@@ -214,7 +214,7 @@ export function DetailsStep({ reg, go }) {
           {errors.terms && <FieldError id={`${fid('terms')}-error`}>{t('errors.terms')}</FieldError>}
         </div>
 
-        <ActionRow>
+        <ActionRow wizard>
           <Button type="button" variant="outline" onClick={onSaveLater}>
             {t('saveLater')}
           </Button>

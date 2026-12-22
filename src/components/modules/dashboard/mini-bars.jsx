@@ -5,6 +5,7 @@
 // month in chart-2 with a muted value (the same "so far" rule as Reports). Chronological; Arabic starts at the right.
 // Never gold. The drawing is aria-hidden; a visually hidden table carries the numbers. The whole plot links to Reports
 // (mouse); keyboard users get the card's «افتح التقارير» button (one tab stop, no duplicate link).
+// The plot grows with its card (equal-height row): 184 minimum, bars stretch to the card's height (user 2026-12-22).
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, XAxis, YAxis } from 'recharts'
@@ -35,7 +36,7 @@ export function MiniBars({ data, href, linkLabel, tableCaption, tableHeaders }) 
   }
 
   const chart = (
-    <ChartContainer config={config} aria-hidden="true" className="aspect-auto h-[184px] w-full" initialDimension={{ width: 312, height: 184 }}>
+    <ChartContainer config={config} aria-hidden="true" className="aspect-auto min-h-[184px] w-full flex-1" initialDimension={{ width: 312, height: 184 }}>
       <BarChart data={data} margin={{ top: 20, right: 0, left: 0, bottom: 0 }} barCategoryGap={4}>
         <CartesianGrid vertical={false} />
         <YAxis hide domain={[0, top]} ticks={ticks} />
@@ -51,9 +52,9 @@ export function MiniBars({ data, href, linkLabel, tableCaption, tableHeaders }) 
   )
 
   return (
-    <div data-slot="mini-bars" className="min-w-0">
+    <div data-slot="mini-bars" className="flex min-h-[184px] min-w-0 flex-1 flex-col">
       {href ? (
-        <Link href={href} tabIndex={-1} aria-hidden="true" title={linkLabel} className="block rounded-lg no-underline" data-testid="dash-spend-chart">
+        <Link href={href} tabIndex={-1} aria-hidden="true" title={linkLabel} className="flex flex-1 flex-col rounded-lg no-underline" data-testid="dash-spend-chart">
           {chart}
         </Link>
       ) : (

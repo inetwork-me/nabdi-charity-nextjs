@@ -20,10 +20,10 @@ import {
 import { Calendar, todayISO } from '@/components/nabdi/calendar'
 import { CalendarSwitch, useCalendarPreference } from '@/components/nabdi/calendar-switch'
 
-/** «الأحد 4 رجب 1448هـ · 13 Dec 2026» (isolated LTR) — Hijri first, Gregorian with Latin months in Arabic (lead decision). */
+/** «الأحد 4 رجب 1448هـ · 13 ديسمبر 2026» — Hijri first, Gregorian with Arabic month names in Arabic (Figma, user 2026-12-22). */
 function formatReadout(iso, locale) {
   if (locale !== 'ar') return `${formatHijri(iso, locale, { weekday: true })} AH · ${formatGregorian(iso, locale)}`
-  return `${formatHijri(iso, locale, { weekday: true })}هـ · \u2066${formatGregorian(iso, 'en', { month: 'short' })}\u2069`
+  return `${formatHijri(iso, locale, { weekday: true })}هـ · ${formatGregorian(iso, 'ar')}`
 }
 
 const T = {

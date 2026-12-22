@@ -81,8 +81,8 @@ function firstOf(calendar, year, month) {
 /** "Jumada II 1448 AH" / «جمادى الآخرة 1448هـ» · "December 2026" / «ديسمبر 2026». */
 function monthTitle(calendar, { year, month }, locale) {
   const t = T[locale] ?? T.en
-  // Gregorian inside Arabic keeps Latin months (lead decision): «Dec 2026», isolated LTR.
-  if (calendar !== 'hijri') return locale === 'ar' ? `\u2066${gregorianMonthName(month, 'en', 'short')} ${year}\u2069` : `${gregorianMonthName(month, locale)} ${year}`
+  // Gregorian in Arabic uses Arabic month names, as in Figma (user 2026-12-22): «ديسمبر 2026».
+  if (calendar !== 'hijri') return `${gregorianMonthName(month, locale)} ${year}`
   return `${hijriMonthName(month, locale)} ${year}${t.ah}`
 }
 
@@ -95,12 +95,13 @@ function otherRange(calendar, weeks, locale) {
   if (calendar === 'hijri') {
     const da = parseISO(a)
     const db = parseISO(b)
-    // Latin months in both languages (lead decision: «Nov – Dec 2026» inside Arabic too).
-    const ma = gregorianMonthName(da.getUTCMonth() + 1, 'en', 'short')
-    const mb = gregorianMonthName(db.getUTCMonth() + 1, 'en', 'short')
+    // Arabic month names in Arabic, as in Figma (user 2026-12-22): «نوفمبر – ديسمبر 2026»; EN "Nov – Dec 2026".
+    const style = locale === 'ar' ? 'long' : 'short'
+    const ma = gregorianMonthName(da.getUTCMonth() + 1, locale, style)
+    const mb = gregorianMonthName(db.getUTCMonth() + 1, locale, style)
     const ya = da.getUTCFullYear()
     const yb = db.getUTCFullYear()
-    const iso = (x) => (locale === 'ar' ? `\u2066${x}\u2069` : x)
+    const iso = (x) => x
     if (ma === mb && ya === yb) return iso(`${ma} ${ya}`)
     return iso(ya === yb ? `${ma} – ${mb} ${yb}` : `${ma} ${ya} – ${mb} ${yb}`)
   }

@@ -10,7 +10,8 @@ const T = {
   en: { show: 'Show password', hide: 'Hide password' },
 }
 
-/** Input Group · Password (Figma 10:84): lock + masked value + eye toggle at the end (eye / eye-slash). */
+/** Input Group · Password (Figma 10:84): lock + masked value + eye toggle at the end (eye / eye-slash).
+ *  Follows the page direction (Arabic: dots start on the right), not dir="auto", which flips to LTR on Latin input. */
 export function PasswordInput({ size = 'default', className, defaultVisible = false, ...inputProps }) {
   const locale = useLocale()
   const t = T[locale] ?? T.en
@@ -20,7 +21,7 @@ export function PasswordInput({ size = 'default', className, defaultVisible = fa
       <InputGroupAddon>
         <Icon name="lock" />
       </InputGroupAddon>
-      <InputGroupInput type={visible ? 'text' : 'password'} autoComplete="current-password" dir="auto" {...inputProps} />
+      <InputGroupInput type={visible ? 'text' : 'password'} autoComplete="current-password" dir={locale === 'ar' ? 'rtl' : 'ltr'} {...inputProps} />
       <InputGroupAddon align="inline-end">
         <button
           type="button"

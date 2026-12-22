@@ -941,6 +941,40 @@ export function tourCard(state, user = currentUser(state)) {
   }
 }
 
+/** The tour modules a page belongs to (user menu «جولة سريعة»), or null on pages without one (Dashboard, notifications). */
+export function pageTourModules(pathname, search = '') {
+  const segs = String(pathname ?? '/').split('?')[0].split('/').filter(Boolean)
+  const tab = new URLSearchParams(String(search ?? '').replace(/^\?/, '')).get('tab')
+  const [first, id, sub] = segs
+  if (first === 'cases' && id && id !== 'new') {
+    // A case page: its offers pages / Offers tab → offers flows; Payment tab → money flows; else the case flows.
+    if (['offers', 'compare', 'committee'].includes(sub) || tab === 'offers') return ['offers']
+    if (tab === 'payment') return ['money']
+    return ['cases']
+  }
+  const MAP = { beneficiaries: 'beneficiaries', cases: 'cases', offers: 'offers', payments: 'money', reports: 'reports', team: 'team', settings: 'settings', help: 'help' }
+  return MAP[first] ? [MAP[first]] : null
+}
+
+/**
+ * User menu «جولة سريعة» (every page, no trip to Help, like Nabdi Supply): the flows of this page's module that the user
+ * can run (`available` = tourKeysFor), in registry order, plus tours that start on this very page (static path), with
+ * the page's own tour (`first`, from tourForPage) on top. Pages without a module (Dashboard) get `fallback` (the
+ * user's suggested tours).
+ */
+export function sectionTours(pathname, search = '', available = TOUR_KEYS, first = null, fallback = []) {
+  const mods = pageTourModules(pathname, search)
+  const path = String(pathname ?? '/').split('?')[0].replace(/\/+$/, '') || '/'
+  const startsHere = (t) => {
+    const r = t.steps[0]?.route?.split('?')[0]
+    return !!r && !r.includes(':') && r === path
+  }
+  const list = mods
+    ? TOURS.filter((t) => available.includes(t.key) && (mods.includes(t.module) || startsHere(t))).map((t) => t.key)
+    : fallback.filter((k) => available.includes(k))
+  return first && list.includes(first) ? [first, ...list.filter((k) => k !== first)] : list
+}
+
 /** D2 «جولة سريعة»: the user's first suggested tour not done yet (else the first suggested). */
 export function quickTourFor(state, user = currentUser(state)) {
   const p = tourProgress(state)

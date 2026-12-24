@@ -13,6 +13,7 @@ import { useSearchParams } from 'next/navigation'
 import { useRouter } from '@/i18n/navigation'
 import { PageCrumbs } from '@/components/portal/app-shell/page-crumbs'
 import { TabsRow } from '@/components/portal/page-top'
+import { inPageUrl } from '@/lib/in-page-url'
 import { applyActionOverrides, useRouteTop } from '@/components/portal/pages/route-top'
 import { PageStack } from '@/components/portal/pages/module-page'
 import { ErrorWithIcon, NoAccess } from '@/components/portal/pages/states'
@@ -47,7 +48,12 @@ function ReportsTop({ value, actions, onCustom }) {
   const change = (v) => {
     if (v === 'custom') return onCustom()
     const tab = tabs.find((x) => x.value === v)
-    if (tab?.href) router.push(tab.href)
+    if (!tab?.href) return
+    // Same page, other query → push the URL here (no server round trip: placeholder pages / tabs left open across a deploy).
+    const local = typeof window !== 'undefined' ? inPageUrl(tab.href, window.location.pathname) : null
+    if (local) {
+      if (local !== window.location.pathname + window.location.search) window.history.pushState(null, '', local)
+    } else router.push(tab.href)
   }
   return (
     <>

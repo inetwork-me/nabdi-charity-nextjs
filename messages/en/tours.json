@@ -30,7 +30,10 @@
     "keysHint": "Press → for the next step.",
     "again": "Take it again",
     "allTours": "All tours",
-    "doneTitle": "Nice! Tour finished"
+    "doneTitle": "Nice! Tour finished",
+    "quickHere": "On this page",
+    "quickSection": "More in {section}",
+    "quickShell": "Anywhere in the portal"
   },
   "card": {
     "title": "Tours of the portal",
@@ -51,7 +54,8 @@
       "reports": "Reports",
       "team": "Team & roles",
       "settings": "Settings",
-      "help": "Help"
+      "help": "Help",
+      "shell": "General"
     }
   },
   "register": {

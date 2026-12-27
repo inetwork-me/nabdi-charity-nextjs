@@ -398,7 +398,8 @@ export function pillSpot(avoid, w, h, vw, vh, rtl, narrow, m = 12) {
 export function tourProblems(t) {
   const out = []
   if (!t.key) out.push('key missing')
-  if (!FLOW_BY_KEY[t.flow]) out.push(`flow must be a FLOWS key: ${t.flow}`)
+  // V1.1 tours (id ≥ 100) may be for everyone: flow null (like the app-wide tours).
+  if (!FLOW_BY_KEY[t.flow] && !(t.id >= 100 && t.flow === null)) out.push(`flow must be a FLOWS key: ${t.flow}`)
   if (!t.module) out.push('module missing')
   if (t.ability && !rolesFor(t.ability).length) out.push(`unknown ability ${t.ability}`)
   if (!t.steps?.length) out.push('no steps')

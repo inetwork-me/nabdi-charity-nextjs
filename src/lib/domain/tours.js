@@ -17,6 +17,28 @@ import { canEdit } from './cases'
 import { canChooseOffer, caseOffers, sealedOffers } from './offers'
 import { caseCommittee, pauseRefusal, userStatus } from './team'
 import { invoiceView, caseDispute } from './payments'
+import * as account from './tour-flows-all/account'
+import * as beneficiaries from './tour-flows-all/beneficiaries'
+import * as cases from './tour-flows-all/cases'
+import * as offers from './tour-flows-all/offers'
+import * as money from './tour-flows-all/money'
+import * as reports from './tour-flows-all/reports'
+import * as team from './tour-flows-all/team'
+import * as settings from './tour-flows-all/settings'
+import * as general from './tour-flows-all/general'
+
+/**
+ * V1.1 every-flow tours (docs/TOURS.md › "Every-flow tours (V1.1)"), one file per group, ids 100+ (account 100s …
+ * general 900s). A V1.1 tour = a core tour + flow (a FLOWS key = who it is listed for, or null = everyone), ability (the
+ * ability `needs: 'full'` steps ask for), read? (role keys that get it as a read walk-through when they lack the
+ * ability), shell? (general only: app-wide, listed under «جولات عامة»), pages (quick-tour pages).
+ */
+const GROUP_FILES = { account, beneficiaries, cases, offers, money, reports, team, settings, general }
+export const MORE_GROUPS = Object.fromEntries(Object.entries(GROUP_FILES).map(([g, m]) => [g, m.TOURS]))
+const MORE_TOKENS = Object.assign({}, ...Object.values(GROUP_FILES).map((m) => m.TOKENS ?? {}))
+const MORE_FACTS = Object.assign({}, ...Object.values(GROUP_FILES).map((m) => m.FACTS ?? {}))
+/** The 25 tours of the Wave 8 registry (ids 1–25). */
+export const isCoreTour = (t) => t.id < 100
 
 /* ------------------------------------------------------------------ the 25 tours */
 
@@ -663,8 +685,11 @@ export const TOURS = [
       S('tours', 'manual', { target: 'help-tours' }),
     ],
   },
+  ...Object.values(MORE_GROUPS).flat(),
 ].map((t) => ({
   ...t,
+  read: t.read ?? null,
+  shell: !!t.shell,
   start: t.steps[0]?.route ?? '/',
   // Help shows minutes: ≤ 4 steps → 2, 5–7 → 3, more → 4.
   minutes: t.minutes ?? (t.steps.length <= 4 ? 2 : t.steps.length <= 7 ? 3 : 4),
@@ -676,7 +701,7 @@ export const TOUR_KEYS = TOURS.map((t) => t.key)
 export const TOUR_BY_FLOW = Object.fromEntries(TOURS.map((t) => [t.flow, t.key]))
 
 /** Module order of the «كل الجولات» Sheet (map §1.4). */
-export const TOUR_MODULES = ['account', 'beneficiaries', 'cases', 'offers', 'money', 'reports', 'team', 'settings', 'help']
+export const TOUR_MODULES = ['account', 'beneficiaries', 'cases', 'offers', 'money', 'reports', 'team', 'settings', 'help', 'shell']
 
 /* ------------------------------------------------------------------ who sees a tour (map §1.4) */
 
@@ -695,6 +720,12 @@ export function tourAccess(user, tourOrKey) {
   if (!user || !tour) return 'none'
   const roles = rolesOf(user)
   if (tour.key === 'register') return roles.includes('admin') ? 'full' : 'none'
+  if (!isCoreTour(tour)) {
+    if (tour.read?.some((r) => roles.includes(r)) && !(tour.ability && can(user, tour.ability))) return 'read'
+    if (tour.flow === null) return 'full'
+    const f = FLOW_BY_KEY[tour.flow]
+    return f && flowForUser(f, user) ? 'full' : 'none'
+  }
   const flow = FLOW_BY_KEY[tour.flow]
   if (!flow || !flowForUser(flow, user)) return 'none'
   if (READ_SCOPES[tour.key]?.includes(user.role) && !(tour.key === 'payments' && can(user, 'exportPayments'))) return 'read'
@@ -735,6 +766,12 @@ export function tourRoles(key) {
       { role: 'all', scope: 'own' },
       { role: 'admin', scope: 'charityWide' },
     ]
+  if (!isCoreTour(t)) {
+    const reads = t.read ?? []
+    const f = t.flow === null ? { roles: ['all'] } : FLOW_BY_KEY[t.flow]
+    if (f.roles.includes('all')) return [{ role: 'all', scope: null }, ...reads.map((role) => ({ role, scope: 'read' }))]
+    return [...f.roles.map((role) => ({ role, scope: reads.includes(role) ? 'read' : null })), ...reads.filter((r) => !f.roles.includes(r)).map((role) => ({ role, scope: 'read' }))]
+  }
   const f = FLOW_BY_KEY[t.flow]
   const reads = READ_SCOPES[t.key] ?? []
   if (f.roles.includes('all')) return [{ role: 'all', scope: null }, ...reads.map((role) => ({ role, scope: 'read' }))]
@@ -782,6 +819,7 @@ export const TOUR_TOKENS = [
   'finalCase',
   'disputeTarget',
   'teamUser',
+  ...Object.keys(MORE_TOKENS),
 ]
 const first = (list, fn) => list.find(fn)?.id ?? null
 
@@ -834,6 +872,7 @@ export function tourTokens(state, user = currentUser(state)) {
       finalCase,
       disputeTarget: disputeCase ?? extrasCase,
       teamUser,
+      ...Object.fromEntries(Object.entries(MORE_TOKENS).map(([k, fn]) => [k, fn(state, user) ?? null])),
     },
     facts: {
       chooseViaCommittee: !direct && !!approved,
@@ -841,6 +880,7 @@ export function tourTokens(state, user = currentUser(state)) {
       disputeOpen: !!disputeCase,
       openViaCommittee: !decidingCase && !!committeeCase,
       teamUser: !!teamUser,
+      ...Object.fromEntries(Object.entries(MORE_FACTS).map(([k, fn]) => [k, !!fn(state, user)])),
     },
   }
 }
@@ -970,9 +1010,34 @@ export function sectionTours(pathname, search = '', available = TOUR_KEYS, first
     return !!r && !r.includes(':') && r === path
   }
   const list = mods
-    ? TOURS.filter((t) => available.includes(t.key) && (mods.includes(t.module) || startsHere(t))).map((t) => t.key)
-    : fallback.filter((k) => available.includes(k))
+    ? TOURS.filter((t) => !t.shell && available.includes(t.key) && (mods.includes(t.module) || startsHere(t))).map((t) => t.key)
+    : fallback.filter((k) => available.includes(k) && !TOUR_BY_KEY[k]?.shell)
   return first && list.includes(first) ? [first, ...list.filter((k) => k !== first)] : list
+}
+
+/**
+ * V1.1 «جولة سريعة» groups (like Supply v1.5 and the Provider Portal V1.4): { here, section, shell } tour keys.
+ *   here    = tours whose `pages` name this page exactly (else, when none does, a matching pattern), the page's own tour
+ *             (`first`) on top.
+ *   section = the rest of the page's module (sectionTours: registry order; the user's suggested tours off-module).
+ *   shell   = app-wide tours (`shell: true`) the user can run.
+ */
+export function quickTourGroups(pathname, search = '', available = TOUR_KEYS, first = null, fallback = []) {
+  const path = String(pathname ?? '/').split('?')[0].replace(/\/+$/, '') || '/'
+  const ok = TOURS.filter((t) => available.includes(t.key))
+  const exactPage = (p) => !p.includes(':') && !p.endsWith('*')
+  const onPattern = (p) => {
+    const re = new RegExp(`^${p.replace(/\/+$/, '').replace(/[.?+^$|()[\]{}]/g, '\\$&').replace(/:[a-zA-Z]+/g, '[^/]+').replace(/\*$/, '.*')}$`)
+    return re.test(path)
+  }
+  const pagesOf = (t) => (t.pages ?? (t.steps[0]?.route ? [t.steps[0].route] : [])).map((p) => p.split('?')[0])
+  const body = ok.filter((t) => !t.shell)
+  let here = body.filter((t) => pagesOf(t).some((p) => exactPage(p) && (p.replace(/\/+$/, '') || '/') === path)).map((t) => t.key)
+  if (!here.length) here = body.filter((t) => pagesOf(t).some((p) => !exactPage(p) && onPattern(p))).map((t) => t.key)
+  if (first && available.includes(first) && !TOUR_BY_KEY[first]?.shell) here = [first, ...here.filter((k) => k !== first)]
+  const section = sectionTours(pathname, search, available, null, fallback).filter((k) => !here.includes(k))
+  const shell = ok.filter((t) => t.shell).map((t) => t.key)
+  return { here, section, shell }
 }
 
 /** D2 «جولة سريعة»: the user's first suggested tour not done yet (else the first suggested). */

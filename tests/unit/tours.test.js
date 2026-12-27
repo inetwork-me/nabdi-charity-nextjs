@@ -14,7 +14,7 @@ globalThis.window = { localStorage: globalThis.localStorage, addEventListener() 
 const { getState, write, reset, __resetForTests } = await import('@/lib/store/store')
 const { setAsRole } = await import('@/lib/store/actions')
 const { currentUser } = await import('@/lib/domain/session')
-const { FLOWS, roleOverride } = await import('@/lib/domain/roles')
+const { FLOWS, FLOW_BY_KEY, roleOverride } = await import('@/lib/domain/roles')
 const T = await import('@/lib/domain/tours')
 const A = await import('@/lib/domain/tour-actions')
 const AUTH = await import('@/lib/domain/auth')
@@ -23,7 +23,9 @@ const L = await import('@/components/portal/tours/logic')
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'))
-const copyOf = (loc) => ({ ...readJson(`messages/${loc}/tours.json`), ...['cases', 'money', 'admin'].reduce((o, p) => ({ ...o, ...readJson(`messages/${loc}/tours/${p}.json`) }), {}) })
+// + the V1.1 every-flow copy parts (tours/all-<group>.json, one per tour-flows-all group).
+const PARTS = ['cases', 'money', 'admin', ...Object.keys(T.MORE_GROUPS).map((g) => `all-${g}`)]
+const copyOf = (loc) => ({ ...readJson(`messages/${loc}/tours.json`), ...PARTS.reduce((o, p) => ({ ...o, ...readJson(`messages/${loc}/tours/${p}.json`) }), {}) })
 const srcText = (() => {
   const out = []
   const walk = (d) => {
@@ -48,11 +50,28 @@ beforeEach(() => {
 })
 
 describe('tour registry', () => {
-  it('has 25 tours, one per flow, ids 1–25 in flow order', () => {
-    expect(T.TOURS).toHaveLength(25)
-    expect(T.TOURS.map((t) => t.id)).toEqual(FLOWS.map((f) => f.n))
-    expect(T.TOURS.map((t) => t.flow)).toEqual(FLOWS.map((f) => f.key))
-    expect(new Set(T.TOUR_KEYS).size).toBe(25)
+  it('has 25 core tours, one per flow, ids 1–25 in flow order', () => {
+    const core = T.TOURS.filter(T.isCoreTour)
+    expect(core).toHaveLength(25)
+    expect(core.map((t) => t.id)).toEqual(FLOWS.map((f) => f.n))
+    expect(core.map((t) => t.flow)).toEqual(FLOWS.map((f) => f.key))
+  })
+  it('V1.1 every-flow tours: ids inside their group range, unique ids and keys, flow / ability / read / shell valid', () => {
+    expect(new Set(T.TOURS.map((t) => t.id)).size).toBe(T.TOURS.length)
+    expect(new Set(T.TOUR_KEYS).size).toBe(T.TOURS.length)
+    const base = { account: 100, beneficiaries: 200, cases: 300, offers: 400, money: 500, reports: 600, team: 700, settings: 800, general: 900 }
+    const ROLE_KEYS = ['admin', 'caseManager', 'finance', 'viewer', 'committee']
+    for (const [group, list] of Object.entries(T.MORE_GROUPS)) {
+      for (const t of list) {
+        expect(t.id >= base[group] && t.id < base[group] + 100, `${t.key} id ${t.id} in ${group}`).toBe(true)
+        if (t.flow !== null) expect(FLOW_BY_KEY[t.flow], `${t.key} flow ${t.flow}`).toBeTruthy()
+        expect(T.TOUR_MODULES, `${t.key} module`).toContain(t.module)
+        expect(t.steps.length, `${t.key} steps`).toBeGreaterThanOrEqual(2)
+        expect(t.pages?.length, `${t.key} pages`).toBeTruthy()
+        for (const r of t.read ?? []) expect(ROLE_KEYS, `${t.key} read ${r}`).toContain(r)
+        if (t.shell) expect(group, `${t.key} shell`).toBe('general')
+      }
+    }
   })
   it('every tour is well formed', () => {
     for (const t of T.TOURS) expect(L.tourProblems(t), t.key).toEqual([])

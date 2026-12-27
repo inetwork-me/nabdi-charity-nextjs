@@ -51,6 +51,7 @@ import {
   stepAside,
   targetSelector,
   targetSelectors,
+  pressSelectors,
   tourForPage,
   wakeRoute,
 } from './logic'
@@ -340,6 +341,11 @@ function isOff(el) {
 const sameRect = (a, b) => !!a && !!b && a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
 /** Overlays the tour must never paint over: sheets, dialogs (Radix + vaul), and anything in a Radix popper. */
 const LAYERS = '[role=dialog], [role=alertdialog], [data-vaul-drawer], [data-radix-popper-content-wrapper]'
+/** A save that didn't go through shows why: a field error or an invalid field in the dialog (or form) of `el`. */
+function saveFailed(el) {
+  const box = el.closest('[role=dialog], [role=alertdialog], form') ?? el.parentElement
+  return !!box?.querySelector('[data-slot="field-error"], [aria-invalid="true"]')
+}
 const boxOf = (r) => ({
   left: r.left,
   top: r.top,
@@ -349,7 +355,10 @@ const boxOf = (r) => ({
 function openLayers(target) {
   // A layer playing its close animation (data-state=closed) no longer counts.
   const closing = (n) => n.getAttribute('data-state') === 'closed' || !!n.querySelector(':scope > [data-state=closed]')
-  const all = [...document.querySelectorAll(LAYERS)].filter((n) => visible(n) && !n.closest('[data-tour-host]') && !closing(n))
+  // A tooltip is not a layer to step aside for: after a dialog closes, focus returns to an icon button and its tooltip
+  // opened, folding the card to a pill with no Next until the user moved focus (as in the Main Portal).
+  const tip = (n) => !!n.querySelector('[data-slot="tooltip-content"]')
+  const all = [...document.querySelectorAll(LAYERS)].filter((n) => visible(n) && !n.closest('[data-tour-host]') && !closing(n) && !tip(n))
   const outer = all.filter((n) => !all.some((o) => o !== n && o.contains(n)))
   return outer.map((n) => ({
     box: boxOf(n.getBoundingClientRect()),
@@ -611,7 +620,9 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
       seen = true
       // A save that didn't close its dialog (an error, a field to fix): the button is usable again, so the press didn't
       // count; closing with Cancel after it is not a save.
-      if (pressed && step.advanceOn === 'gone' && Date.now() - pressedAt > 1500 && !isOff(el)) pressed = false
+      // Only when the form shows an error: a slow save (the button stays usable while it's on its way) is still the
+      // press; dropping it made the tour step back when the dialog closed, so the user saved twice.
+      if (pressed && step.advanceOn === 'gone' && Date.now() - pressedAt > 1500 && !isOff(el) && saveFailed(el)) pressed = false
       goneTicks = 0
       // A click step whose button is disabled (role-gated, nothing to act on): optional steps move on, others say so.
       // Only when it has been disabled since the step began: a button that turns disabled after its own click is the
@@ -711,7 +722,7 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
       const { run: r, filled: ok } = live.current
       if (handled && handled.i === r.i && Date.now() - handled.at < 800) return
       const hits = (target) =>
-        targetSelectors(target).some((sel) => {
+        pressSelectors(target).some((sel) => {
           try {
             return !!el.closest(sel)
           } catch {
@@ -725,6 +736,9 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
       const onCur = cur?.advanceOn === 'click' && cur.target && hits(cur.target)
       if (!onCur && nxt?.advanceOn === 'gone' && nxt.target && hits(nxt.target)) prePressed.current = r.i + 1
       handled = { i: r.i, at: Date.now() }
+      // The language switch remounts the [locale] layout (and this runner) within the 80 ms: move on at once, or the
+      // step is lost and the user is asked to switch again (as in the Main Portal).
+      if (el.closest('[data-slot="language-switch"]')) return go(n)
       // Let the app handle the click first (open the dialog, send the action), then move on.
       window.setTimeout(() => go(n), 80)
     }

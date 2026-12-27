@@ -166,7 +166,7 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
           {items.map((it, i) => (
             <React.Fragment key={it.key ?? i}>
               {it.separatorBefore && <DropdownMenuSeparator />}
-              <DropdownMenuItem variant={it.variant} disabled={it.disabled} onSelect={it.onSelect}>
+              <DropdownMenuItem variant={it.variant} disabled={it.disabled} onSelect={it.onSelect} data-tour={it.tour} data-tour-fallback={it.tourFallback}>
                 {it.icon && <Icon name={it.icon} size={16} />}
                 {it.label}
               </DropdownMenuItem>
@@ -190,6 +190,8 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
               <button
                 type="button"
                 role="menuitem"
+                data-tour={it.tour}
+                data-tour-fallback={it.tourFallback}
                 disabled={it.disabled}
                 onClick={() => {
                   setOpen(false)

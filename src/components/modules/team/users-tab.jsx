@@ -35,7 +35,7 @@ function Stats({ state }) {
   const latest = s.invites.latest
   const missing = s.users.active - state.data.users.filter((u) => userStatus(u) === 'active' && u.twoStep).length
   return (
-    <section aria-label={t('label')} className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
+    <section aria-label={t('label')} data-tour="team-stats" className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
       <StatCard label={t('users')} icon="profile-2-user" value={s.users.total} caption={t('usersCaption', { active: s.users.active, paused: s.users.paused })} />
       <StatCard
         label={t('invites')}
@@ -150,6 +150,7 @@ export function UsersTab({ state, on, quick }) {
             onValueChange={(v) => setFilters((f) => ({ ...f, role: v }))}
             options={[{ value: ALL, label: tf('allRoles') }, ...ROLE_FILTERS.map((k) => ({ value: k, label: pick(ROLE_LABEL[k], x.locale) }))]}
             aria-label={tf('role')}
+            data-tour="team-filter-role"
             title={tf('role')}
             className="w-full"
           />,
@@ -159,6 +160,7 @@ export function UsersTab({ state, on, quick }) {
             onValueChange={(v) => setFilters((f) => ({ ...f, status: v }))}
             options={[{ value: ALL, label: tf('allStatuses') }, ...USER_STATUSES.map((k) => ({ value: k, label: t(`status.${k}`) }))]}
             aria-label={tf('status')}
+            data-tour="team-filter-status"
             title={tf('status')}
             className="w-full"
           />,

@@ -35,15 +35,15 @@ export function UserRowMenu({ row, can, selfId, pauseBlock = null, on }) {
   const roleReason = can ? null : t('adminOnly')
   const block = (item, reason) => (reason ? { ...item, label: <Reason label={item.label} reason={reason} />, variant: undefined, disabled: true, onSelect: undefined } : item)
   const items = [
-    { key: 'open', icon: 'eye', label: t('menu.open'), onSelect: () => router.push(`/team/users/${encodeURIComponent(u.id)}`) },
-    block({ key: 'role', icon: 'profile-tick', label: t('menu.changeRole'), onSelect: () => on.role(u.id) }, roleReason),
+    { key: 'open', tour: 'team-row-open', icon: 'eye', label: t('menu.open'), onSelect: () => router.push(`/team/users/${encodeURIComponent(u.id)}`) },
+    block({ key: 'role', tour: 'team-row-role', icon: 'profile-tick', label: t('menu.changeRole'), onSelect: () => on.role(u.id) }, roleReason),
   ]
   if (st === 'active')
-    items.push(block({ key: 'pause', icon: 'minus-cirlce', label: t('menu.pause'), variant: 'destructive', separatorBefore: true, onSelect: () => on.pause(u.id) }, roleReason ?? pauseReasonOf(t, u.id === selfId ? 'self' : pauseBlock)))
-  if (st === 'paused') items.push(block({ key: 'restore', icon: 'refresh', label: t('menu.restore'), separatorBefore: true, onSelect: () => on.restore(u.id) }, roleReason))
+    items.push(block({ key: 'pause', tour: 'team-row-pause', icon: 'minus-cirlce', label: t('menu.pause'), variant: 'destructive', separatorBefore: true, onSelect: () => on.pause(u.id) }, roleReason ?? pauseReasonOf(t, u.id === selfId ? 'self' : pauseBlock)))
+  if (st === 'paused') items.push(block({ key: 'restore', tour: 'team-row-restore', icon: 'refresh', label: t('menu.restore'), separatorBefore: true, onSelect: () => on.restore(u.id) }, roleReason))
   if (st === 'invited') {
-    items.push(block({ key: 'resend', icon: 'send-2', label: t('menu.resend'), separatorBefore: true, onSelect: () => on.resend(u.id) }, roleReason))
-    items.push(block({ key: 'cancel', icon: 'close-circle', label: t('menu.cancel'), variant: 'destructive', onSelect: () => on.cancel(u.id) }, roleReason))
+    items.push(block({ key: 'resend', tour: 'team-row-resend', icon: 'send-2', label: t('menu.resend'), separatorBefore: true, onSelect: () => on.resend(u.id) }, roleReason))
+    items.push(block({ key: 'cancel', tour: 'team-row-cancel', icon: 'close-circle', label: t('menu.cancel'), variant: 'destructive', onSelect: () => on.cancel(u.id) }, roleReason))
   }
   const label = t('menu.trigger', { name: row.name })
   return (

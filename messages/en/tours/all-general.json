@@ -1,1 +1,429 @@
-{}
+{
+  "dashboard-stats": {
+    "title": "Home figures",
+    "summary": "The greeting, four figures, and each one opens its list.",
+    "done": "You know the home figures and where they lead.",
+    "steps": {
+      "greeting": {
+        "title": "Home",
+        "text": "From here you publish a case or add a beneficiary."
+      },
+      "stats": {
+        "title": "Cases and amounts",
+        "text": "“Receiving offers”, “With committee”, “In treatment” and “Held in Nabdi”."
+      },
+      "open": {
+        "title": "“Receiving offers”",
+        "text": "Press the figure to open the cases waiting for offers."
+      }
+    }
+  },
+  "dashboard-publish": {
+    "title": "Publish a case from home",
+    "summary": "“Publish a case” opens the case form.",
+    "done": "You reached the case form.",
+    "steps": {
+      "publish": {
+        "title": "“Publish a case”",
+        "text": "Press “Publish a case”."
+      },
+      "form": {
+        "title": "The form",
+        "text": "You start by choosing the beneficiary. The “Publish a case” tour goes all the way."
+      }
+    }
+  },
+  "dashboard-add-beneficiary": {
+    "title": "Add a beneficiary from home",
+    "summary": "“Add a beneficiary” opens the beneficiary form.",
+    "done": "You reached the beneficiary form.",
+    "steps": {
+      "add": {
+        "title": "“Add a beneficiary”",
+        "text": "Press “Add a beneficiary”. On small screens it’s under ⋯."
+      },
+      "form": {
+        "title": "The form",
+        "text": "You start with the full name. The “Add a beneficiary” tour goes all the way."
+      }
+    }
+  },
+  "dashboard-todo": {
+    "title": "Needs your decision",
+    "summary": "What waits for you: a vote, an invoice, a deposit or a document.",
+    "done": "You opened what was waiting for you.",
+    "steps": {
+      "card": {
+        "title": "“Needs your decision”",
+        "text": "Each row is something waiting for you; its button takes you there."
+      },
+      "open": {
+        "title": "An invoice waiting",
+        "text": "Press the invoice waiting for your approval.",
+        "missing": "No invoice is waiting for your approval right now."
+      },
+      "payment": {
+        "title": "Payment",
+        "text": "The invoice is on the payment tab; approve or dispute it there."
+      }
+    }
+  },
+  "dashboard-renew": {
+    "title": "Renew a document about to expire",
+    "summary": "From “Needs your decision” straight to renewing.",
+    "done": "You know how to renew the document.",
+    "steps": {
+      "row": {
+        "title": "“Renew”",
+        "text": "Press “Renew” next to the document.",
+        "missing": "No document is about to expire right now."
+      },
+      "dialog": {
+        "title": "The new document",
+        "text": "Upload the new one and fill in “New one expires”."
+      },
+      "later": {
+        "title": "Later",
+        "text": "We stop here: press “Cancel”."
+      }
+    }
+  },
+  "dashboard-appointments": {
+    "title": "Upcoming appointments",
+    "summary": "The next treatment dates; each opens its case.",
+    "done": "You opened the appointment’s case.",
+    "steps": {
+      "card": {
+        "title": "“Upcoming appointments”",
+        "text": "The day, provider and time for each case."
+      },
+      "open": {
+        "title": "Open an appointment",
+        "text": "Press the case.",
+        "missing": "There are no upcoming appointments right now."
+      }
+    }
+  },
+  "dashboard-open-cases": {
+    "title": "Your open cases",
+    "summary": "Where each case stands, and “All cases”.",
+    "done": "You reached all your cases.",
+    "steps": {
+      "card": {
+        "title": "“Your open cases”",
+        "text": "Each case and its stage: receiving offers, with the committee, or in treatment."
+      },
+      "all": {
+        "title": "“All cases”",
+        "text": "Press “All cases”."
+      }
+    }
+  },
+  "dashboard-spend": {
+    "title": "This year’s spending",
+    "summary": "Spending by month, and the reports.",
+    "done": "You reached the reports.",
+    "steps": {
+      "card": {
+        "title": "Spending",
+        "text": "How much you spent this year and on how many cases, month by month."
+      },
+      "open": {
+        "title": "“Open reports”",
+        "text": "Press “Open reports”."
+      }
+    }
+  },
+  "notifications-tabs": {
+    "title": "Notification tabs",
+    "summary": "Needs action, unread, and all.",
+    "done": "You know the notification tabs.",
+    "steps": {
+      "action": {
+        "title": "“Needs action”",
+        "text": "A vote, invoice or deposit waiting for you."
+      },
+      "unread": {
+        "title": "“Unread”",
+        "text": "What you haven’t opened yet."
+      },
+      "all": {
+        "title": "“All”",
+        "text": "Every notification."
+      }
+    }
+  },
+  "notifications-open": {
+    "title": "Open a notification",
+    "summary": "A notification takes you to what it’s about and turns read.",
+    "done": "You opened the notification.",
+    "steps": {
+      "row": {
+        "title": "A notification",
+        "text": "What happened and when; a dot means unread."
+      },
+      "open": {
+        "title": "Open it",
+        "text": "Press the notification."
+      }
+    }
+  },
+  "notifications-mark-read": {
+    "title": "Mark all as read",
+    "summary": "One button marks every notification read.",
+    "done": "Every notification is read.",
+    "steps": {
+      "unread": {
+        "title": "“Unread”",
+        "text": "Press “Unread”."
+      },
+      "mark": {
+        "title": "“Mark all as read”",
+        "text": "Press “Mark all as read”.",
+        "missing": "Everything is already read."
+      },
+      "empty": {
+        "title": "Nothing new",
+        "text": "Nothing unread is left."
+      }
+    }
+  },
+  "notifications-action": {
+    "title": "A notification that needs action",
+    "summary": "The notification’s button goes straight to the task.",
+    "done": "You reached the invoice.",
+    "steps": {
+      "tab": {
+        "title": "“Needs action”",
+        "text": "Press “Needs action”."
+      },
+      "review": {
+        "title": "“Review”",
+        "text": "Press “Review” to open the invoice.",
+        "missing": "No invoice is waiting for your review right now."
+      }
+    }
+  },
+  "notifications-prefs": {
+    "title": "Notification preferences",
+    "summary": "Where your alerts reach you, and where to edit them.",
+    "done": "You reached the notification settings.",
+    "steps": {
+      "card": {
+        "title": "“Notification preferences”",
+        "text": "Portal and email for everything, SMS for urgent only."
+      },
+      "edit": {
+        "title": "“Edit preferences”",
+        "text": "Press “Edit preferences”."
+      }
+    }
+  },
+  "help-topic": {
+    "title": "Help topics",
+    "summary": "Each topic shows its articles.",
+    "done": "You know how to browse the topics.",
+    "steps": {
+      "topic": {
+        "title": "A topic",
+        "text": "Press a topic."
+      },
+      "list": {
+        "title": "Articles",
+        "text": "This topic’s articles. Press one to read it."
+      },
+      "back": {
+        "title": "“Back to most read”",
+        "text": "Press “Back to most read”."
+      }
+    }
+  },
+  "help-no-results": {
+    "title": "No answer found?",
+    "summary": "If search finds nothing, contact us right there.",
+    "done": "You know how to reach support when nothing matches.",
+    "steps": {
+      "search": {
+        "title": "“What do you want to know?”",
+        "text": "Type your question."
+      },
+      "empty": {
+        "title": "Nothing found",
+        "text": "Try another word, or contact us."
+      },
+      "contact": {
+        "title": "“Contact us”",
+        "text": "Press “Contact us”."
+      },
+      "close": {
+        "title": "Later",
+        "text": "We stop here: press “Cancel”."
+      }
+    }
+  },
+  "help-contact-case": {
+    "title": "Message support about a case",
+    "summary": "Topic, case and message; you get a ticket number.",
+    "done": "Your message arrived; the ticket number is in the alert.",
+    "steps": {
+      "support": {
+        "title": "“Charity support team”",
+        "text": "Hours, phone and how fast they reply."
+      },
+      "open": {
+        "title": "“Send a message”",
+        "text": "Press “Send a message”."
+      },
+      "topic": {
+        "title": "“Topic”",
+        "text": "Choose your message’s topic."
+      },
+      "case": {
+        "title": "“Case (optional)”",
+        "text": "Choose the case you’re asking about."
+      },
+      "message": {
+        "title": "“Your message”",
+        "text": "Type your question or the problem."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Press “Send”."
+      }
+    }
+  },
+  "help-tours": {
+    "title": "The tours",
+    "summary": "Suggested tours, all tours, and the quick tour.",
+    "done": "You know where to find the tours.",
+    "steps": {
+      "card": {
+        "title": "Tours",
+        "text": "Short tours that walk you through the real screens."
+      },
+      "all": {
+        "title": "“All tours”",
+        "text": "Every tour your role can take, grouped by section."
+      },
+      "quick": {
+        "title": "“Quick tour”",
+        "text": "Pick a task and the tour walks you through it step by step."
+      }
+    }
+  },
+  "shell-nav": {
+    "title": "The side menu",
+    "summary": "The portal’s sections, and folding the menu.",
+    "done": "You know how to move around the portal.",
+    "steps": {
+      "nav": {
+        "title": "The menu",
+        "text": "Every section of the portal; a number means something new."
+      },
+      "cases": {
+        "title": "“My cases”",
+        "text": "Press “My cases”."
+      },
+      "collapse": {
+        "title": "“Collapse sidebar”",
+        "text": "Press “Collapse sidebar” to keep just the icons."
+      },
+      "expand": {
+        "title": "“Expand sidebar”",
+        "text": "Press “Expand sidebar” to bring the names back."
+      },
+      "home": {
+        "title": "“Home”",
+        "text": "Press “Home”."
+      }
+    }
+  },
+  "shell-search": {
+    "title": "Search",
+    "summary": "A case, a beneficiary, a team member or a page.",
+    "done": "You reached what you searched for.",
+    "steps": {
+      "search": {
+        "title": "“Search cases or people”",
+        "text": "Type a case number or a name. On small screens press the search button."
+      },
+      "pick": {
+        "title": "The result",
+        "text": "Press the result. “Go to” lists the portal’s pages."
+      }
+    }
+  },
+  "shell-language": {
+    "title": "Switch language",
+    "summary": "The same page in the other language, and back.",
+    "done": "You’re back in your language.",
+    "steps": {
+      "switch": {
+        "title": "“العربية”",
+        "text": "Press the language button at the top."
+      },
+      "same": {
+        "title": "The same page",
+        "text": "Same page and same data, in the other language."
+      },
+      "back": {
+        "title": "Back",
+        "text": "Press the language button again to switch back."
+      }
+    }
+  },
+  "shell-account": {
+    "title": "The account menu",
+    "summary": "Your profile, settings, the quick tour and logging out.",
+    "done": "You know what’s in the account menu.",
+    "steps": {
+      "open": {
+        "title": "Account menu",
+        "text": "Press your name."
+      },
+      "profile": {
+        "title": "“My profile”",
+        "text": "Press “My profile”."
+      },
+      "page": {
+        "title": "Your profile",
+        "text": "Your role, account and recent activity."
+      },
+      "again": {
+        "title": "The menu again",
+        "text": "Press your name."
+      },
+      "settings": {
+        "title": "“Settings”",
+        "text": "Press “Settings”."
+      },
+      "info": {
+        "title": "Settings",
+        "text": "The charity’s info, documents, account and policy."
+      },
+      "quick": {
+        "title": "“Quick tour”",
+        "text": "The same menu has “Quick tour”: pick a task and a tour walks you through it."
+      },
+      "logout": {
+        "title": "“Log out”",
+        "text": "And last, “Log out”. Use it on shared devices."
+      }
+    }
+  },
+  "shell-bell": {
+    "title": "The bell",
+    "summary": "A dot on the bell means something new.",
+    "done": "You reached your notifications.",
+    "steps": {
+      "bell": {
+        "title": "The bell",
+        "text": "Press the bell."
+      },
+      "list": {
+        "title": "Notifications",
+        "text": "Newest first; a dot means unread."
+      }
+    }
+  }
+}

@@ -52,6 +52,7 @@ export function TermsDialog({ open, onOpenChange, onAgree }) {
           </Button>
           <Button
             type="button"
+            data-tour="terms-agree"
             onClick={() => {
               onAgree?.()
               onOpenChange(false)
@@ -78,8 +79,9 @@ export function SavedDialog({ open, onOpenChange }) {
           <AlertDialogDescription>{t('desc')}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>{t('keep')}</AlertDialogCancel>
+          <AlertDialogCancel data-tour="saved-keep">{t('keep')}</AlertDialogCancel>
           <AlertDialogAction
+            data-tour="saved-later"
             onClick={() => {
               notify.success(tt('title'), { description: tt('body') })
               router.push('/sign-in')

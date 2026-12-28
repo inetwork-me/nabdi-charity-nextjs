@@ -185,7 +185,7 @@ export function DocumentsSection() {
           <AlertDescription>{td(warn.status === 'expired' ? 'expiredAlert' : 'expiringAlert', { doc: text(warn).short, date: formatHijri(warn.expires, locale, { year: false }) })}</AlertDescription>
         </Alert>
       ) : null}
-      <GroupCard title={td('title')}>
+      <GroupCard title={td('title')} data-tour="docs-list">
         <ul className="flex flex-col divide-y divide-border">
           {docs.map((d) => {
             const { name, meta } = text(d)
@@ -208,7 +208,7 @@ export function DocumentsSection() {
                       <span aria-hidden="true">{actionLabel}</span>
                     </MaybeBlocked>
                   ) : (
-                    <Button type="button" variant="outline" size="sm" aria-label={td('actionFor', { action: actionLabel, name })} onClick={() => view(d)}>
+                    <Button type="button" variant="outline" size="sm" aria-label={td('actionFor', { action: actionLabel, name })} onClick={() => view(d)} data-tour="settings-doc-view">
                       <Icon name="eye" size={16} aria-hidden="true" />
                       <span aria-hidden="true">{actionLabel}</span>
                     </Button>
@@ -219,7 +219,7 @@ export function DocumentsSection() {
           })}
         </ul>
       </GroupCard>
-      <GroupCard title={td('accreditation')}>
+      <GroupCard title={td('accreditation')} data-tour="docs-accreditation">
         <InfoRows
           rows={[
             { key: 'status', label: td('statusLabel'), value: td('approved') },

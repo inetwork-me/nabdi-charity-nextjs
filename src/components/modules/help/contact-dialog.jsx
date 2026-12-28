@@ -57,7 +57,7 @@ function ContactBody({ prefill, onClose }) {
         <ResponsiveDialogDescription>{t('desc')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <Field>
+        <Field data-tour="contact-topic">
           <FieldLabel htmlFor={ids.topic}>{t('topic')}</FieldLabel>
           <ResponsiveSelect
             id={ids.topic}
@@ -73,7 +73,7 @@ function ContactBody({ prefill, onClose }) {
             className="w-full"
           />
         </Field>
-        <Field>
+        <Field data-tour="contact-case">
           <FieldLabel htmlFor={ids.case}>{t('case')}</FieldLabel>
           <ResponsiveSelect
             id={ids.case}

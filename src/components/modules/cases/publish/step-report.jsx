@@ -235,6 +235,7 @@ export function StepReport({ form, update, nav, fileUrls }) {
       <div className="flex flex-col gap-1">
         <ChoiceRow
           id={fid('reportDeclared')}
+          data-tour="case-declaration"
           className="max-lg:min-h-11"
           label={tr('declaration')}
           checked={Boolean(form.reportDeclared)}

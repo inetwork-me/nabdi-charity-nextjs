@@ -1,1 +1,219 @@
-{}
+{
+  "settings-sections": {
+    "title": "Settings sections",
+    "summary": "Five sections: info, documents, bank account, case policy and notifications.",
+    "done": "You went through every settings section.",
+    "steps": {
+      "nav": {
+        "title": "Sections",
+        "text": "Each section is its own page. You start on “Charity info”."
+      },
+      "documents": {
+        "title": "Documents",
+        "text": "Press “Documents & accreditation”."
+      },
+      "bank": {
+        "title": "Bank account",
+        "text": "Press “Bank account & payment”."
+      },
+      "policy": {
+        "title": "Case policy",
+        "text": "Press “Case policy”."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "text": "Press “Notifications”."
+      }
+    }
+  },
+  "settings-address": {
+    "title": "Update the charity’s address",
+    "summary": "City and district under “Charity info”.",
+    "done": "The new address is saved.",
+    "steps": {
+      "city": {
+        "title": "“City”",
+        "text": "Choose the city."
+      },
+      "district": {
+        "title": "“District”",
+        "text": "Choose the district."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press “Save changes”."
+      }
+    }
+  },
+  "settings-discard": {
+    "title": "Undo an edit",
+    "summary": "“Cancel” brings back what was saved.",
+    "done": "The saved value is back, nothing changed.",
+    "steps": {
+      "website": {
+        "title": "“Website”",
+        "text": "Change the charity’s website link."
+      },
+      "cancel": {
+        "title": "Cancel",
+        "text": "Changed your mind? Press “Cancel”."
+      },
+      "back": {
+        "title": "Back as it was",
+        "text": "The link is back to the saved one."
+      }
+    }
+  },
+  "settings-logo": {
+    "title": "Change the logo",
+    "summary": "A square PNG up to 2 MB, shown on receipts and statements.",
+    "done": "The new logo is saved.",
+    "steps": {
+      "open": {
+        "title": "“Change logo”",
+        "text": "Press “Change logo”."
+      },
+      "file": {
+        "title": "The file",
+        "text": "Drag the logo here or choose it from your device."
+      },
+      "upload": {
+        "title": "Save it",
+        "text": "Press “Save logo”."
+      }
+    }
+  },
+  "settings-documents": {
+    "title": "Accreditation documents",
+    "summary": "Each document and when it expires, and your accreditation status.",
+    "done": "You know where your documents and accreditation status are.",
+    "steps": {
+      "list": {
+        "title": "“Accreditation documents”",
+        "text": "Each document and its expiry. Renew one that’s close with “Renew”."
+      },
+      "view": {
+        "title": "“View”",
+        "text": "Press “View” to open a copy of the document."
+      },
+      "status": {
+        "title": "“Accreditation status”",
+        "text": "Your charity’s status with Nabdi and the next review."
+      }
+    }
+  },
+  "settings-bank-read": {
+    "title": "The bank account",
+    "summary": "The charity’s account, how you pay, and where to change it.",
+    "done": "You know the charity’s account and how you pay.",
+    "steps": {
+      "account": {
+        "title": "“Charity bank account”",
+        "text": "Bank, IBAN and account name. Any refunds go here."
+      },
+      "how": {
+        "title": "“How you pay”",
+        "text": "How payment and holding in Nabdi work."
+      },
+      "change": {
+        "title": "“Change account”",
+        "text": "Changing it needs the IBAN certificate and a code, and Nabdi reviews it."
+      }
+    }
+  },
+  "settings-policy-offers": {
+    "title": "Offer window and summary",
+    "summary": "How long a case takes offers, and the neutral summary with each comparison.",
+    "done": "You know the offer window and the summary.",
+    "steps": {
+      "window": {
+        "title": "“Offer window”",
+        "text": "How many days a new case takes offers."
+      },
+      "summary": {
+        "title": "The neutral summary",
+        "text": "“Show Nabdi’s neutral summary with every comparison”: numbers only, no recommendation."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press “Save changes”."
+      },
+      "read": {
+        "title": "“Offer window”",
+        "text": "How many days a new case takes offers. The charity admin changes it."
+      },
+      "readSummary": {
+        "title": "The neutral summary",
+        "text": "Nabdi’s summary with each comparison: numbers only, no recommendation."
+      }
+    }
+  },
+  "settings-policy-hold": {
+    "title": "Hold and deposit",
+    "summary": "Holding the amount in Nabdi once you choose an offer, and the extras cap.",
+    "done": "You know about holding and the extras cap.",
+    "steps": {
+      "hold": {
+        "title": "“Hold and deposit”",
+        "text": "“Hold the amount in Nabdi as soon as we choose an offer”. You can change it per case."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press “Save changes”."
+      },
+      "read": {
+        "title": "“Hold and deposit”",
+        "text": "Whether the amount is held in Nabdi once you choose an offer. The charity admin changes it."
+      },
+      "extras": {
+        "title": "“Extras and privacy”",
+        "text": "Extras are capped at 5% of the offer, set by Nabdi."
+      }
+    }
+  },
+  "settings-policy-committee": {
+    "title": "The committee rule from policy",
+    "summary": "The policy shows the committee rule; you edit it in Committee.",
+    "done": "You reached the committee rule.",
+    "steps": {
+      "open": {
+        "title": "“Edit in Committee”",
+        "text": "Press “Edit in Committee”."
+      },
+      "rule": {
+        "title": "“Committee rule”",
+        "text": "Edit it here with “Edit rule”."
+      }
+    }
+  },
+  "settings-quiet-hours": {
+    "title": "Quiet hours",
+    "summary": "When we don’t send you SMS.",
+    "done": "Your quiet hours are saved.",
+    "steps": {
+      "quiet": {
+        "title": "“No SMS”",
+        "text": "Pick the hours. Urgent alerts still reach you in the portal."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press “Save changes”."
+      }
+    }
+  },
+  "settings-prefs-cancel": {
+    "title": "Try an alert, then undo",
+    "summary": "Turning an alert on or off, and “Cancel” brings back what was saved.",
+    "done": "Your alerts are back as they were.",
+    "steps": {
+      "toggle": {
+        "title": "An alert",
+        "text": "Each alert has its channels: portal, email or SMS. Turn one on or off."
+      },
+      "cancel": {
+        "title": "Cancel",
+        "text": "Press “Cancel” and it goes back."
+      }
+    }
+  }
+}

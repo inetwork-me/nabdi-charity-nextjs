@@ -114,7 +114,7 @@ export function DocumentsStep({ reg, go }) {
 
   return (
     <>
-      <Card className="gap-3 md:px-6 md:py-5">
+      <Card className="gap-3 md:px-6 md:py-5" data-tour="register-docs">
         <RequiredDocsHead done={done} total={total} title={t('documents.head')} description={t('documents.desc')} />
         <Separator />
         <div ref={listRef}>
@@ -129,7 +129,7 @@ export function DocumentsStep({ reg, go }) {
             <p className="type-body-sm text-muted-foreground">{t('documents.template.text')}</p>
           </div>
           <Button variant="outline" size="sm" className="self-end sm:self-auto" asChild>
-            <a href={withBase('/templates/nabdi-authorisation-letter.pdf')} download>
+            <a href={withBase('/templates/nabdi-authorisation-letter.pdf')} download data-tour="register-template">
               <Icon name="document-download" size={16} aria-hidden="true" />
               {t('documents.template.action')}
             </a>
@@ -139,7 +139,7 @@ export function DocumentsStep({ reg, go }) {
 
       <div className="flex flex-col gap-2">
         <ActionRow wizard>
-          <Button type="button" variant="outline" onClick={() => go(1)}>
+          <Button type="button" variant="outline" onClick={() => go(1)} data-tour="register-back">
             {t('back')}
           </Button>
           <Button

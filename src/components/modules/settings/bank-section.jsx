@@ -303,7 +303,7 @@ export function BankSection() {
           </Alert>
         ) : null}
       </GroupCard>
-      <GroupCard title={tb('howTitle')}>
+      <GroupCard title={tb('howTitle')} data-tour="bank-how">
         <InfoRows
           rows={[
             { key: 'method', label: tb('method'), value: tb('methodValue') },

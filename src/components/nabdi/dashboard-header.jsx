@@ -135,7 +135,7 @@ export function DashboardHeader({
 
       {statusSlot}
 
-      <div className="w-[280px] shrink-0 max-lg:hidden">
+      <div className="w-[280px] shrink-0 max-lg:hidden" data-tour="header-search">
         <SearchInput
           placeholder={searchPlaceholder ?? t('search')}
           value={query}
@@ -149,7 +149,7 @@ export function DashboardHeader({
         />
       </div>
       <SimpleTooltip label={t('open')}>
-        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t('open')} aria-haspopup="dialog" onClick={openCommand} data-slot="header-search-button">
+        <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t('open')} aria-haspopup="dialog" onClick={openCommand} data-slot="header-search-button" data-tour-fallback="header-search">
           <Icon name="search-normal-1" size={16} />
         </Button>
       </SimpleTooltip>

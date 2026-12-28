@@ -13,10 +13,10 @@ export function RolesTab({ state }) {
   const counts = React.useMemo(() => roleCounts(state), [state])
   return (
     <>
-      <section aria-label={t('label')}>
+      <section aria-label={t('label')} data-tour="team-role-cards">
         <RoleCards counts={counts} />
       </section>
-      <Alert variant="info">
+      <Alert variant="info" data-tour="team-addon">
         <AlertDescription>{t('addOn')}</AlertDescription>
       </Alert>
       <PermissionMatrix caption={t('matrixCaption')} />

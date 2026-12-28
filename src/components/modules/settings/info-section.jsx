@@ -198,7 +198,7 @@ export function InfoSection() {
             <span className="type-label text-foreground">{t('info.logoTitle')}</span>
             <span className="type-body-sm text-muted-foreground">{charity.logo ? t('info.logoFile', { name: `⁨${charity.logo.name}⁩` }) : t('info.logoDesc')}</span>
           </div>
-          <MaybeBlocked variant="outline" size="sm" reason={can ? null : t('adminOnly')} label={t('info.changeLogo')} onClick={() => setLogoOpen(true)}>
+          <MaybeBlocked variant="outline" size="sm" reason={can ? null : t('adminOnly')} label={t('info.changeLogo')} onClick={() => setLogoOpen(true)} data-tour="settings-logo">
             <Icon name="gallery" size={16} aria-hidden="true" />
             {t('info.changeLogo')}
           </MaybeBlocked>

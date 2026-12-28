@@ -158,16 +158,13 @@ export const mobile = () => `05${String(Math.floor(Math.random() * 1e8)).padStar
 /**
  * pay-deposit «release»: needs a case awaiting its deposit. When none is there (the fresh demo data has none), choose a
  * provider first on a deciding case, which is what the step's own «missing» text sends the user to do (tour
- * «اختاروا المزود»); then open that case's Payment tab and press «حرّر العربون».
+ * «اختاروا المزود»). Choosing is the admin's / case manager's job, so the walker does it in one go in the admin view
+ * (?as=admin: the run waits under its own view), then comes back to the tour's view on that case's Payment tab.
  */
 async function depositRelease({ page, target }) {
-  const dlg = dialog(page)
-  if (await dlg.count()) {
-    if (await pressIf(dlg.locator('[data-tour="dialog-confirm"]'))) await page.waitForTimeout(800)
-    return
-  }
   const url = page.url()
-  const cases = (await store(page))?.data?.cases ?? []
+  const s = await store(page)
+  const cases = s?.data?.cases ?? []
   const due = cases.find((c) => c.status === 'awaitingDeposit' && c.dateConfirmedAt)
   if (due) {
     if (!url.includes(`/cases/${due.id}`) || !url.includes('tab=payment')) return void (await page.goto(`${rootOf(url)}/cases/${due.id}/?tab=payment`))
@@ -176,8 +173,15 @@ async function depositRelease({ page, target }) {
   }
   const deciding = cases.find((c) => c.status === 'deciding')
   if (!deciding) return
-  if (!url.includes(`/cases/${deciding.id}`) || !url.includes('tab=offers')) return void (await page.goto(`${rootOf(url)}/cases/${deciding.id}/?tab=offers`))
-  await pressIf(page.locator('[data-tour="offer-choose"]'))
+  const as = s?.session?.asRole ?? 'admin'
+  // The tab's run (sessionStorage nc.tour.run) is dropped by the other view: keep it and put it back before returning.
+  const run = await page.evaluate(() => sessionStorage.getItem('nc.tour.run'))
+  await page.goto(`${rootOf(url)}/cases/${deciding.id}/?tab=offers&as=admin`, { waitUntil: 'networkidle' })
+  await page.locator('[data-tour="offer-choose"]').locator('visible=true').first().click({ timeout: 15000 })
+  await page.locator('[role=dialog]:not([data-tour-card]) [data-tour="dialog-confirm"], [role=alertdialog] [data-tour="dialog-confirm"]').locator('visible=true').first().click({ timeout: 15000 })
+  await page.waitForTimeout(1500)
+  if (run) await page.evaluate((r) => sessionStorage.setItem('nc.tour.run', r), run)
+  await page.goto(`${rootOf(url)}/cases/${deciding.id}/?tab=payment&as=${as}`, { waitUntil: 'networkidle' })
 }
 
 const say = (en, ar) => ({ locale }) => (locale === 'en' ? en : ar)

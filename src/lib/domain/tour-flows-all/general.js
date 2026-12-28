@@ -138,7 +138,7 @@ export const TOURS = [
     steps: [
       S('action', 'route', { route: '/notifications', target: 'tab-action', path: '/notifications?tab=action' }),
       S('unread', 'route', { target: 'tab-unread', path: '/notifications?tab=unread' }),
-      S('all', 'route', { target: 'tab-all', path: '/notifications?tab=all' }),
+      S('all', 'click', { target: 'tab-all' }),
     ],
   },
   {
@@ -176,7 +176,7 @@ export const TOURS = [
     // A row's own button («راجع الفاتورة») goes straight to the task.
     steps: [
       S('tab', 'route', { route: '/notifications', target: 'tab-action', path: '/notifications?tab=action' }),
-      S('review', 'route', { target: 'a[data-note-action="review"]', path: '/cases/*' }),
+      S('review', 'route', { target: '[data-note-action="review"]', path: '/cases/*' }),
     ],
   },
   {
@@ -265,7 +265,7 @@ export const TOURS = [
     pages: ['/'],
     // The menu: its three groups, go to a page; on wide screens fold it to icons and open it again.
     steps: [
-      S('nav', 'manual', { target: 'nav' }),
+      S('nav', 'manual', { route: '/', target: 'nav' }),
       S('cases', 'route', { target: 'nav-cases', path: '/cases' }),
       S('collapse', 'click', { target: COLLAPSE, optional: true }),
       S('expand', 'click', { target: EXPAND, optional: true }),
@@ -281,7 +281,7 @@ export const TOURS = [
     pages: ['/'],
     // Header search: a case number, a beneficiary, a member or a page; pick a result.
     steps: [
-      S('search', 'open', { target: 'header-search', selector: COMMAND }),
+      S('search', 'open', { route: '/', target: 'header-search', selector: COMMAND }),
       S('pick', 'click', { target: COMMAND_ITEM }),
     ],
   },
@@ -294,7 +294,7 @@ export const TOURS = [
     pages: ['/'],
     // English ⇄ العربية: the same page in the other language; and back.
     steps: [
-      S('switch', 'click', { target: LANGUAGE }),
+      S('switch', 'click', { route: '/', target: LANGUAGE }),
       S('same', 'manual', { target: 'nav' }),
       S('back', 'click', { target: LANGUAGE }),
     ],
@@ -308,7 +308,7 @@ export const TOURS = [
     pages: ['/'],
     // The account menu (menu items are click steps: the card is a pill while the menu is open): «ملفي الشخصي», «بيانات الجمعية»; «جولة سريعة» and «سجّلي خروجك» explained (never pressed).
     steps: [
-      S('open', 'click', { target: 'user-menu' }),
+      S('open', 'click', { route: '/', target: 'user-menu' }),
       S('profile', 'click', { target: 'user-menu-profile' }),
       S('page', 'manual', { route: '/team/users/U-01', target: 'user-head' }),
       S('again', 'click', { target: 'user-menu' }),
@@ -327,7 +327,7 @@ export const TOURS = [
     pages: ['/'],
     // The bell (a dot = something new) opens Notifications.
     steps: [
-      S('bell', 'route', { target: 'notifications-bell', path: '/notifications' }),
+      S('bell', 'route', { route: '/', target: 'notifications-bell', path: '/notifications' }),
       S('list', 'manual', { target: '[data-note-id]' }),
     ],
   },

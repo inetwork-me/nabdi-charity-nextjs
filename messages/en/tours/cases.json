@@ -14,7 +14,11 @@
       },
       "id": {
         "title": "ID number",
-        "text": "National ID or Iqama: 10 digits."
+        "text": "National ID or Iqama: 10 digits, starting with 1 or 2."
+      },
+      "dob": {
+        "title": "Date of birth",
+        "text": "Pick the beneficiary's date of birth: the year, then the month, then the day."
       },
       "mobile": {
         "title": "Mobile",
@@ -30,7 +34,7 @@
       },
       "save": {
         "title": "Save",
-        "text": "Press \"Save beneficiary\"."
+        "text": "Press \"Save beneficiary\". You go back to the list, with the new one in it."
       }
     }
   },
@@ -50,7 +54,19 @@
       },
       "what": {
         "title": "What is needed",
-        "text": "Choose the specialty and city, and type the procedure."
+        "text": "Choose the specialty."
+      },
+      "city": {
+        "title": "City",
+        "text": "Choose the city where the beneficiary is treated."
+      },
+      "procedure": {
+        "title": "Procedure",
+        "text": "Type the procedure needed, e.g. knee arthroscopy."
+      },
+      "deadline": {
+        "title": "Offers deadline",
+        "text": "Choose until when the case takes offers. It must be after today."
       },
       "budget": {
         "title": "Budget and deadline",
@@ -64,9 +80,21 @@
         "title": "Medical report",
         "text": "Upload the medical report. If we find personal details we hide them before providers see it. Press \"Next\"."
       },
+      "age": {
+        "title": "Age",
+        "text": "Type the beneficiary's age."
+      },
+      "sex": {
+        "title": "Sex",
+        "text": "Choose the beneficiary's sex."
+      },
       "medical": {
         "title": "Diagnosis",
         "text": "Write a short diagnosis."
+      },
+      "declare": {
+        "title": "Report declaration",
+        "text": "Confirm the reports are correct and hide the beneficiary's name and ID."
       },
       "next2": {
         "title": "Continue",
@@ -78,7 +106,7 @@
       },
       "consent": {
         "title": "Declaration",
-        "text": "Tick the declaration."
+        "text": "The declaration starts ticked. Read it, and leave it ticked if you agree."
       },
       "publish": {
         "title": "Publish",

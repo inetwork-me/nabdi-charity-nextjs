@@ -191,22 +191,22 @@ export default {
   'field-nationalId': () => nationalId(),
   'field-mobile': () => mobile(),
   'field-fullName': say('Hessa Alqahtani', 'حصة القحطاني'),
-  '$step:add-beneficiary:save': async ({ page, target, rnd }) => {
-    // Saving goes back to the list, not to the new profile the step waits for (core tour gap, reported): open the new row.
-    if (/\/beneficiaries\/?(\?|$)/.test(page.url())) {
-      const ids = ((await store(page))?.data?.beneficiaries ?? []).map((b) => b.id).sort()
-      const id = ids.at(-1)
-      if (id) await pressIf(page.locator(`a[href$="/beneficiaries/${id}"], a[href$="/beneficiaries/${id}/"]`))
-      return
-    }
+  // The date of birth: a past day (the picker opens on years, then months, then days).
+  '$step:add-beneficiary:dob': async ({ page, rnd }) => {
     if (await pickDate(page, page.locator('[data-tour="field-dob"]'), { rnd, past: true })) return
-    if (target && (await target.count())) await press(target)
+    await pressNext(page)
   },
 
   // publish-case: step 1 also needs the city, the procedure and the offers deadline; step 2 a report file, the age,
   // the sex and the declaration.
   'field-diagnosis': say('Torn meniscus, right knee', 'تمزق غضروف الركبة اليمنى'),
   'field-budget': '12000',
+  'field-procedure': say('Knee arthroscopy', 'منظار ركبة'),
+  'field-age': '34',
+  '$step:publish-case:deadline': async ({ page, rnd }) => {
+    if (await pickDate(page, page.locator('[data-tour="field-deadline"]'), { rnd })) return
+    await pressNext(page)
+  },
   '$step:publish-case:next1': async ({ page, target, rnd }) => {
     if (await pickSelect(page, page.locator('[data-tour="field-city"]'))) return
     if (await type(page.locator('[data-tour="field-procedure"] input, [data-tour="field-procedure"] textarea'), (await langOf(page)) === 'en' ? 'Knee arthroscopy' : 'منظار ركبة')) return

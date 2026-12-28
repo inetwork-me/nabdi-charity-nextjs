@@ -207,7 +207,7 @@
       "card": {
         "title": "Dispute status",
         "text": "The dispute reached Nabdi and the hospital; its status is here. Press \"Next\".",
-        "missing": "No invoice with extras to dispute right now."
+        "missing": "No open dispute to reply to right now, and no invoice with extras to dispute."
       },
       "reply": {
         "title": "Reply",
@@ -218,6 +218,18 @@
         "text": "Write your reply."
       },
       "sendReply": {
+        "title": "Send",
+        "text": "Press \"Send reply\"."
+      },
+      "replyOwn": {
+        "title": "Reply",
+        "text": "This case has an open dispute. Press \"Add a reply\"."
+      },
+      "textOwn": {
+        "title": "Your reply",
+        "text": "Write your reply."
+      },
+      "sendOwn": {
         "title": "Send",
         "text": "Press \"Send reply\"."
       }

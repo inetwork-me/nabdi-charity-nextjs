@@ -1,1 +1,299 @@
-{}
+{
+  "team-search": {
+    "title": "Find a team member",
+    "summary": "By name or email, then open their account.",
+    "done": "You found them and opened their account.",
+    "steps": {
+      "search": {
+        "title": "Search",
+        "text": "Type a name or email in “Search by name or email”."
+      },
+      "row": {
+        "title": "Open the account",
+        "text": "Press their name in the list."
+      },
+      "page": {
+        "title": "Their account",
+        "text": "Their role, account status and what they can do."
+      }
+    }
+  },
+  "team-filter": {
+    "title": "Filter the team",
+    "summary": "Team figures, and filtering by role and status.",
+    "done": "You filtered the team by role and status.",
+    "steps": {
+      "stats": {
+        "title": "Team figures",
+        "text": "Users, pending invites, committee members and two-step verification."
+      },
+      "sheet": {
+        "title": "Filters",
+        "text": "On small screens the filters are behind the filter button. Press it."
+      },
+      "role": {
+        "title": "Role",
+        "text": "Pick a role under “Role”."
+      },
+      "status": {
+        "title": "Status",
+        "text": "Pick from “Status”: active, paused or invited."
+      },
+      "results": {
+        "title": "Results",
+        "text": "Only matching people show. “Clear filters” brings everyone back."
+      }
+    }
+  },
+  "team-user-page": {
+    "title": "A user’s page",
+    "summary": "Their role, account, what they can do and recent activity.",
+    "done": "You know what’s on a user’s page.",
+    "steps": {
+      "open": {
+        "title": "Open a user",
+        "text": "Press a team member’s name.",
+        "missing": "There’s no other active user to open right now."
+      },
+      "head": {
+        "title": "Name and role",
+        "text": "Their name, role, and whether they sit on the committee."
+      },
+      "account": {
+        "title": "“Account”",
+        "text": "Email, mobile, two-step verification and last sign-in."
+      },
+      "can": {
+        "title": "What they can do",
+        "text": "What their role lets them do in the portal."
+      },
+      "activity": {
+        "title": "“Recent activity”",
+        "text": "The latest things they did in the portal."
+      }
+    }
+  },
+  "team-roles": {
+    "title": "Roles & permissions",
+    "summary": "The roles, the extra committee role, and what each role can do.",
+    "done": "You know the roles and what each can do.",
+    "steps": {
+      "tab": {
+        "title": "The tab",
+        "text": "Press “Roles & permissions”."
+      },
+      "cards": {
+        "title": "Roles",
+        "text": "Each role and how many people have it."
+      },
+      "addOn": {
+        "title": "Committee member",
+        "text": "Committee member is an extra role, added on top of any other."
+      },
+      "matrix": {
+        "title": "What each role can do",
+        "text": "The table shows every permission and who has it."
+      }
+    }
+  },
+  "team-committee": {
+    "title": "The committee",
+    "summary": "The rule, recent decisions, members and privacy.",
+    "done": "You know how the committee works.",
+    "steps": {
+      "tab": {
+        "title": "The tab",
+        "text": "Press “Committee”."
+      },
+      "rule": {
+        "title": "“Committee rule”",
+        "text": "Which cases go to the committee, how it decides, and how long voting lasts."
+      },
+      "decisions": {
+        "title": "“Recent committee decisions”",
+        "text": "Every case that reached the committee and what happened."
+      },
+      "members": {
+        "title": "“Members”",
+        "text": "Who sits on the committee and who has voted."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "text": "Members see the offers without the beneficiary’s name."
+      },
+      "member": {
+        "title": "Open a member",
+        "text": "Press a member’s name to open their account."
+      }
+    }
+  },
+  "team-committee-decision": {
+    "title": "Open a committee decision",
+    "summary": "From “Recent committee decisions” to its case.",
+    "done": "You opened the decision’s case.",
+    "steps": {
+      "decisions": {
+        "title": "Decisions",
+        "text": "Each decision with its votes and date."
+      },
+      "open": {
+        "title": "Open the case",
+        "text": "Press the case number.",
+        "missing": "No cases have reached the committee yet."
+      }
+    }
+  },
+  "team-row-role": {
+    "title": "Change a user’s role",
+    "summary": "From the options on their row; it applies at once.",
+    "done": "You changed the role.",
+    "steps": {
+      "more": {
+        "title": "Options",
+        "text": "Press ⋯ on the user’s row."
+      },
+      "item": {
+        "title": "Change role",
+        "text": "Press “Change role”."
+      },
+      "pick": {
+        "title": "The new role",
+        "text": "Choose the main role, and tick “Committee member” if you want."
+      },
+      "save": {
+        "title": "Save",
+        "text": "Press “Save role”."
+      }
+    }
+  },
+  "team-row-pause": {
+    "title": "Pause and restore an account",
+    "summary": "A paused account can’t sign in until you restore it.",
+    "done": "You paused the account and restored it.",
+    "steps": {
+      "more": {
+        "title": "Options",
+        "text": "Press ⋯ on the user’s row."
+      },
+      "item": {
+        "title": "Pause account",
+        "text": "Press “Pause account”."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press “Pause account” in the window. “No, keep it” goes back without pausing."
+      },
+      "again": {
+        "title": "Bring it back",
+        "text": "Press ⋯ on the same row again."
+      },
+      "restore": {
+        "title": "Restore account",
+        "text": "Press “Restore account”; they can sign in again at once."
+      }
+    }
+  },
+  "team-resend-invite": {
+    "title": "Resend an invite",
+    "summary": "When the link didn’t arrive or has expired.",
+    "done": "You sent the invite again.",
+    "steps": {
+      "row": {
+        "title": "A pending invite",
+        "text": "Someone you invited who hasn’t joined yet.",
+        "missing": "There are no pending invites right now."
+      },
+      "more": {
+        "title": "Options",
+        "text": "Press ⋯ on their row.",
+        "missing": "There are no pending invites right now."
+      },
+      "resend": {
+        "title": "Resend invite",
+        "text": "Press “Resend invite”; a new 7-day link goes out.",
+        "missing": "There are no pending invites right now."
+      }
+    }
+  },
+  "team-cancel-invite": {
+    "title": "Cancel an invite",
+    "summary": "From the invited person’s page; their link stops working.",
+    "done": "You cancelled the invite.",
+    "steps": {
+      "page": {
+        "title": "The invitee",
+        "text": "This is the page of someone you invited who hasn’t joined.",
+        "missing": "There are no pending invites right now."
+      },
+      "cancel": {
+        "title": "Cancel invite",
+        "text": "Press “Cancel invite”.",
+        "missing": "There are no pending invites right now."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press “Cancel invite” in the window. You can invite them again later."
+      },
+      "list": {
+        "title": "The team",
+        "text": "The invite is gone from “Pending invites”."
+      }
+    }
+  },
+  "team-restore-user": {
+    "title": "Restore a paused account",
+    "summary": "From the paused user’s page.",
+    "done": "You restored the account.",
+    "steps": {
+      "page": {
+        "title": "A paused account",
+        "text": "The note at the top says since when it’s paused.",
+        "missing": "There’s no paused account right now."
+      },
+      "can": {
+        "title": "What they can do",
+        "text": "While paused they can’t do anything."
+      },
+      "restore": {
+        "title": "Restore account",
+        "text": "Press “Restore account”.",
+        "missing": "There’s no paused account right now."
+      }
+    }
+  },
+  "team-add-member": {
+    "title": "Add a committee member",
+    "summary": "A new invite with committee membership on.",
+    "done": "You sent the invite; they vote once they join.",
+    "steps": {
+      "add": {
+        "title": "Add member",
+        "text": "Press “Add member”."
+      },
+      "who": {
+        "title": "“Name”",
+        "text": "Type their name."
+      },
+      "email": {
+        "title": "“Email”",
+        "text": "The sign-in link goes here."
+      },
+      "mobile": {
+        "title": "“Mobile”",
+        "text": "A Saudi mobile starting with 5, for two-step verification."
+      },
+      "role": {
+        "title": "“Role”",
+        "text": "Choose their main role. “Committee member” is already ticked."
+      },
+      "gender": {
+        "title": "“Gender”",
+        "text": "So the Arabic portal addresses them correctly."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Press “Send invite”."
+      }
+    }
+  }
+}

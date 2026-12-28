@@ -19,7 +19,8 @@ export const FACTS = {}
 const S = (key, advanceOn, rest = {}) => ({ key, advanceOn, ...rest })
 /** A row's ⋯ (DropdownMenu ≥ 768, Bottom Sheet below). */
 const MORE = (token) => `[data-row=":${token}"] button[aria-haspopup]`
-const SEARCH = '[data-slot="filter-bar"] input'
+// The Users tab's own filter bar (it sits right before the team figures): a selector no other page shares.
+const SEARCH = '[data-slot="filter-bar"]:has(~ [data-tour="team-stats"]) input'
 const FILTER_SHEET = '[data-slot="filter-bar"] button[aria-haspopup="dialog"]'
 
 export const TOURS = [

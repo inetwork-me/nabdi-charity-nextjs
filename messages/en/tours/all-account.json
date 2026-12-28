@@ -1,1 +1,132 @@
-{}
+{
+  "sign-in-password": {
+    "title": "Sign in",
+    "summary": "Email or mobile, password, and stay signed in if you like.",
+    "done": "You’re in. This is your charity’s home page.",
+    "steps": {
+      "identifier": {
+        "title": "Email or mobile",
+        "text": "Type your registered email or mobile in “Email or mobile number”."
+      },
+      "password": {
+        "title": "Password",
+        "text": "Type your password (8 characters or more). The eye button shows what you typed."
+      },
+      "remember": {
+        "title": "Stay signed in",
+        "text": "“Keep me signed in” keeps you in on this device. Leave it off on a shared device."
+      },
+      "submit": {
+        "title": "Sign in",
+        "text": "Press “Sign in”."
+      }
+    }
+  },
+  "forgot-change-number": {
+    "title": "Forgot your password?",
+    "summary": "We send you a code; if it went to the wrong number you change it.",
+    "done": "You know how to ask for the code and change the number.",
+    "steps": {
+      "forgot": {
+        "title": "Forgot it?",
+        "text": "Press “Forgot password?”."
+      },
+      "identifier": {
+        "title": "Where the code goes",
+        "text": "Type your registered email or mobile."
+      },
+      "send": {
+        "title": "Send the code",
+        "text": "Press “Send the code”."
+      },
+      "timer": {
+        "title": "The code",
+        "text": "The code is 6 digits. If it doesn’t come, ask for a new one when the timer ends."
+      },
+      "change": {
+        "title": "Wrong number?",
+        "text": "Press “Change number” to type it again."
+      },
+      "back": {
+        "title": "Back",
+        "text": "Press “Back to sign in”."
+      }
+    }
+  },
+  "register-start": {
+    "title": "Register your charity",
+    "summary": "From sign in to the registration form, and back if you have an account.",
+    "done": "You know where registration starts.",
+    "steps": {
+      "open": {
+        "title": "A new charity",
+        "text": "Press “Register your charity”."
+      },
+      "form": {
+        "title": "Three steps",
+        "text": "“Charity details”, “Documents” and “Review”. We check the request within one working day."
+      },
+      "have": {
+        "title": "Have an account?",
+        "text": "Press “Have an account? Sign in” to go back to sign in."
+      }
+    }
+  },
+  "register-terms": {
+    "title": "Read the terms",
+    "summary": "The Charity Portal terms, and agreeing from their window.",
+    "done": "You read the terms and agreed to them.",
+    "steps": {
+      "read": {
+        "title": "The terms",
+        "text": "Press “Read the terms”."
+      },
+      "agree": {
+        "title": "Agree",
+        "text": "When you’ve read them press “I agree”; the agreement box gets ticked for you."
+      }
+    }
+  },
+  "register-save-later": {
+    "title": "Save and continue later",
+    "summary": "The request is kept 30 days and you get a link to continue.",
+    "done": "You know how to save the request and come back to it.",
+    "steps": {
+      "save": {
+        "title": "Save it",
+        "text": "Press “Save and continue later”."
+      },
+      "later": {
+        "title": "We saved your request",
+        "text": "We send the link to your mobile and email. “OK, continue later” takes you out."
+      },
+      "keep": {
+        "title": "Carry on now",
+        "text": "Here we carry on: press “Keep registering”."
+      }
+    }
+  },
+  "register-documents": {
+    "title": "Registration documents",
+    "summary": "Step two: the four documents and the authorisation letter template.",
+    "done": "You know which documents are needed and where the template is.",
+    "steps": {
+      "details": {
+        "title": "Continue",
+        "text": "Fill in the charity and contact details, agree to the terms, then press “Continue”."
+      },
+      "docs": {
+        "title": "Required documents",
+        "text": "Licence, VAT certificate, authorisation letter and the contact’s ID. PDF or image up to 10 MB."
+      },
+      "template": {
+        "title": "No letter yet?",
+        "text": "Press “Download template”, print it on the charity’s letterhead, sign and stamp it."
+      },
+      "back": {
+        "title": "Back",
+        "text": "“Back” takes you to the details without losing anything."
+      }
+    }
+  }
+}

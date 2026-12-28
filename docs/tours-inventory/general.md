@@ -30,4 +30,4 @@ bell). Help tours use module help; the rest module shell. The five app-wide tour
 | Account menu: profile, settings, quick tour, log out | every page | everyone | `shell-account` (953) | new; log out explained, never pressed |
 | Bell → notifications | every page | everyone | `shell-bell` (954) | new |
 
-Before: 1 tour. After: 25.
+Before: 1 tour. After: 23.

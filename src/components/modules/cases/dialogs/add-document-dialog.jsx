@@ -74,7 +74,7 @@ function AddBody({ caseId, onOpenChange, onDone }) {
           <span id={legendId} className="sr-only">
             {t('dialogs.addDoc.visibility')}
           </span>
-          <RadioGroup value={visibility} onValueChange={setVisibility} className="gap-3">
+          <RadioGroup value={visibility} onValueChange={setVisibility} className="gap-3" data-tour="case-doc-visibility">
             <ChoiceRow control="radio" value="shared" label={t('dialogs.addDoc.shared')} description={t('dialogs.addDoc.sharedDesc')} />
             <ChoiceRow control="radio" value="internal" label={t('dialogs.addDoc.internal')} description={t('dialogs.addDoc.internalDesc')} />
           </RadioGroup>

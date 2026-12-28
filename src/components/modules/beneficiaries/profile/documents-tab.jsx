@@ -68,7 +68,7 @@ function DocRow({ doc, onView }) {
         <Badge variant={shared ? 'success' : 'secondary'} tone="soft">
           {t(shared ? 'shared' : 'internal')}
         </Badge>
-        <Button type="button" variant="outline" size="sm" className="max-lg:min-h-11" aria-label={t('viewFor', { name })} onClick={() => onView(doc)}>
+        <Button type="button" variant="outline" size="sm" className="max-lg:min-h-11" aria-label={t('viewFor', { name })} onClick={() => onView(doc)} data-tour="ben-doc-view">
           <Icon name="eye" size={16} aria-hidden="true" />
           <span aria-hidden="true">{t('view')}</span>
         </Button>
@@ -119,7 +119,7 @@ function AddDocBody({ state, b, onOpenChange }) {
         ) : null}
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-3 type-label-sm text-foreground">{td('visibility')}</legend>
-          <RadioGroup value={visibility} onValueChange={setVisibility} className="gap-3">
+          <RadioGroup value={visibility} onValueChange={setVisibility} className="gap-3" data-tour="ben-doc-visibility">
             <ChoiceRow control="radio" value="internal" label={td('internal')} description={td('internalDesc')} className="max-md:min-h-11" />
             <ChoiceRow
               control="radio"
@@ -183,14 +183,14 @@ export function DocumentsTab({ state, b }) {
 
   const addLabel = t('add')
   const addButton = (
-    <MaybeBlocked key="add" type="button" variant="outline" size="sm" className="max-lg:min-h-11" label={addLabel} reason={canAdd ? null : tc('errors.forbidden')} onClick={() => setAdding(true)}>
+    <MaybeBlocked key="add" data-tour="ben-doc-add" type="button" variant="outline" size="sm" className="max-lg:min-h-11" label={addLabel} reason={canAdd ? null : tc('errors.forbidden')} onClick={() => setAdding(true)}>
       <Icon name="add" size={16} aria-hidden="true" />
       {addLabel}
     </MaybeBlocked>
   )
 
   const main = (
-    <CaseCard>
+    <CaseCard data-tour="ben-docs">
       <DocsCardHead title={t('title')} action={[addButton]} />
       {docs.length ? (
         <div className="flex flex-col">

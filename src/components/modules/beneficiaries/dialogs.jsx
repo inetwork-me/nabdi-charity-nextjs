@@ -75,7 +75,7 @@ function ArchiveBody({ b, openCase, onOpenChange, onDone }) {
           {openCase ? ` ${t('archiveDialog.bodyCase', { gender, id: LTR(openCase.id) })}` : null}
         </AlertDialogDescription>
       </AlertDialogHeader>
-      <Field>
+      <Field data-tour="ben-archive-reason">
         <FieldLabel htmlFor={reasonId}>{t('archiveDialog.reason')}</FieldLabel>
         <ResponsiveSelect
           id={reasonId}
@@ -87,8 +87,9 @@ function ArchiveBody({ b, openCase, onOpenChange, onDone }) {
         />
       </Field>
       <AlertDialogFooter>
-        <AlertDialogCancel>{t('archiveDialog.keep')}</AlertDialogCancel>
+        <AlertDialogCancel data-tour="dialog-cancel">{t('archiveDialog.keep')}</AlertDialogCancel>
         <AlertDialogAction
+          data-tour="dialog-confirm"
           disabled={!reason}
           onClick={(e) => {
             e.preventDefault()

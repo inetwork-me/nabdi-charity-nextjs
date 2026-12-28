@@ -1,1 +1,108 @@
-{}
+{
+  "beneficiary-find": {
+    "title": "Find a beneficiary",
+    "summary": "Filter the list by city and status, and search by name or file number.",
+    "done": "You can find any file quickly. \"Clear filters\" brings the full list back.",
+    "steps": {
+      "filters": { "title": "Filters", "text": "The filters are behind this button. Press it." },
+      "city": { "title": "City", "text": "Pick a city in \"City\"." },
+      "status": { "title": "Status", "text": "Pick a status in \"Status\": active case, in progress, or no case." },
+      "show": { "title": "Show results", "text": "Press \"Show results\"." },
+      "search": { "title": "Search", "text": "Type a name or file number in \"Search by name or file number\", e.g. B-0128, then \"Next\"." },
+      "results": { "title": "Results", "text": "This shows how many match. Nobody? Press \"Clear filters\" to get the full list back." }
+    }
+  },
+  "beneficiary-tabs": {
+    "title": "Beneficiary tabs",
+    "summary": "All, those with active cases, and archived files.",
+    "done": "You know where every file is, archived ones included.",
+    "steps": {
+      "active": { "title": "With active cases", "text": "This tour walks the tabs. Press \"With active cases\": cases taking offers or in progress." },
+      "archived": { "title": "Archived", "text": "Press \"Archived\". Files you archived are here, with the reason." },
+      "open": { "title": "Open a file", "text": "Press any archived file." },
+      "head": { "title": "An archived file", "text": "Under the name: when it was archived and why. The file and its cases are kept, but it doesn't come up when you publish a case." }
+    }
+  },
+  "beneficiary-export": {
+    "title": "Export the beneficiaries list",
+    "summary": "An Excel (CSV) file of the tab on screen, with its filters.",
+    "done": "You exported the list. It holds personal data: keep it inside the charity.",
+    "steps": {
+      "tab": { "title": "Pick the tab", "text": "What's on screen is what gets exported. Press \"With active cases\"." },
+      "export": { "title": "Export", "text": "Press \"Export\" and the file downloads." }
+    }
+  },
+  "beneficiary-profile": {
+    "title": "A beneficiary's file",
+    "summary": "Details, contact, the current case, and all their cases and documents.",
+    "done": "You've seen the whole file. Numbers are masked here and shown in full only in \"Edit details\".",
+    "steps": {
+      "search": { "title": "Find the file", "text": "Type file number B-0128 (Mohammed Al-Anazi) in the search, then \"Next\"." },
+      "open": { "title": "Open the file", "text": "Press the file.", "missing": "No file has a confirmed appointment right now." },
+      "personal": { "title": "Personal details", "text": "The ID is masked except its last digits; the birth date is Hijri, with the age." },
+      "contact": { "title": "Contact", "text": "Mobile, WhatsApp, email and how they like to be contacted. Messages go to these." },
+      "current": { "title": "Current case", "text": "The case running for them now. Press it to open the case." },
+      "cases": { "title": "Cases", "text": "Press the \"Cases\" tab." },
+      "list": { "title": "All their cases", "text": "Each case with its provider, status and what the charity spent; the summary is on the side." },
+      "docs": { "title": "Documents", "text": "Press the \"Documents\" tab." },
+      "view": { "title": "View a document", "text": "Press \"View\" on any document to download a copy." }
+    }
+  },
+  "beneficiary-edit": {
+    "title": "Edit a beneficiary's details",
+    "summary": "Change the address and the social assessment, then save.",
+    "done": "You edited the file; the change shows right away.",
+    "steps": {
+      "edit": { "title": "Edit details", "text": "This tour edits a file in the demo data. Press \"Edit details\".", "missing": "No suitable file right now." },
+      "city": { "title": "City", "text": "Pick a city in \"City\"." },
+      "district": { "title": "District", "text": "Then pick the \"District\". The districts follow the city." },
+      "income": { "title": "Household income", "text": "Type the \"Monthly household income\" in SAR, then \"Next\". This part is internal and never reaches a provider." },
+      "save": { "title": "Save", "text": "Press \"Save changes\"." },
+      "saved": { "title": "Saved", "text": "You're back on the file; the new city and district are under the name." }
+    }
+  },
+  "beneficiary-send": {
+    "title": "Send to a beneficiary from their file",
+    "summary": "The case appointment and attendance code by SMS, WhatsApp, email or print.",
+    "done": "You sent it; it reaches them on the channels you picked.",
+    "steps": {
+      "open": { "title": "Send to him", "text": "On the file, press \"Send to him\".", "missing": "No beneficiary has a confirmed appointment right now." },
+      "what": { "title": "What to send", "text": "Pick what to send: the appointment or the attendance code. The message preview is below." },
+      "channels": { "title": "Channels", "text": "Pick the channels. We always send on more than the app." },
+      "send": { "title": "Send", "text": "Press \"Send\"." }
+    }
+  },
+  "beneficiary-archive": {
+    "title": "Archive a beneficiary's file",
+    "summary": "The file is kept, but it doesn't come up when you publish a case.",
+    "done": "You archived the file. Bring it back any time from ⋯ \"Restore file\".",
+    "steps": {
+      "open": { "title": "Archive the file", "text": "This tour archives a file in the demo data. Press \"Archive file\".", "missing": "No file without a case right now." },
+      "reason": { "title": "Reason", "text": "Pick the \"Reason\"." },
+      "confirm": { "title": "Confirm", "text": "Press \"Archive file\"." },
+      "archived": { "title": "In Archived", "text": "The file is now under \"Archived\", with its reason." }
+    }
+  },
+  "beneficiary-restore": {
+    "title": "Restore an archived file",
+    "summary": "From \"Archived\", with the file's row options.",
+    "done": "You restored the file; it comes up again when you publish a case.",
+    "steps": {
+      "menu": { "title": "File options", "text": "This tour restores an archived file. Press ⋯ on the file's row.", "missing": "No archived file right now." },
+      "restore": { "title": "Restore it", "text": "Press \"Restore file\"." },
+      "all": { "title": "All", "text": "Press \"All\": the file is back here." }
+    }
+  },
+  "beneficiary-add-document": {
+    "title": "Add a document to a beneficiary's file",
+    "summary": "A PDF or an image, internal to the charity or shared after anonymising.",
+    "done": "You added the document; it's in the file's documents.",
+    "steps": {
+      "add": { "title": "Add document", "text": "This tour adds a document in the demo data. Press \"Add document\".", "missing": "No suitable file right now." },
+      "file": { "title": "The file", "text": "Press \"Choose a file\" and pick a PDF or an image, up to 10 MB." },
+      "who": { "title": "Who sees it?", "text": "\"Internal, charity only\", or \"Shared, anonymised\": it goes with their case after we hide name, ID and mobile." },
+      "confirm": { "title": "Add it", "text": "Press \"Add document\"." },
+      "list": { "title": "Documents", "text": "The document is in the list, with who sees it." }
+    }
+  }
+}

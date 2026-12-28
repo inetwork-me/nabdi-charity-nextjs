@@ -208,7 +208,7 @@ export function StepDetails({ form, update, beneficiaries, nav, locked = false }
           <span id={`${fid('priority')}-label`} className="type-label-sm text-foreground">
             {tp('priority')}
           </span>
-          <RadioGroup value={form.priority} onValueChange={set('priority')} aria-labelledby={`${fid('priority')}-label`} className="grid gap-3 sm:grid-cols-2">
+          <RadioGroup value={form.priority} onValueChange={set('priority')} aria-labelledby={`${fid('priority')}-label`} className="grid gap-3 sm:grid-cols-2" data-tour="case-priority">
             {PRIORITIES.map((p) => (
               <ChoiceRow key={p} control="radio" id={fid(`priority-${p}`)} value={p} label={t(`priority.${p}`)} className="max-lg:min-h-11" />
             ))}

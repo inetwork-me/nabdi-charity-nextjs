@@ -126,7 +126,7 @@ function AddDocButton({ onClick }) {
   const { allowed } = useCan('publishCase')
   const label = t('portal.cases.docs.add')
   const button = (
-    <Button type="button" variant="outline" size="sm" disabled={!allowed} tabIndex={allowed ? undefined : -1} onClick={onClick} className="max-lg:min-h-11">
+    <Button type="button" variant="outline" size="sm" disabled={!allowed} tabIndex={allowed ? undefined : -1} onClick={onClick} className="max-lg:min-h-11" data-tour="case-doc-add">
       <Icon name="document-upload" size={16} aria-hidden="true" />
       {label}
     </Button>
@@ -152,7 +152,7 @@ export function DocumentsTab({ state, c }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 max-md:gap-4 lg:grid-cols-2">
-      <CaseCard className="h-full">
+      <CaseCard className="h-full" data-tour="case-docs">
         <DocsCardHead title={tp('caseTitle')} description={tp('caseDesc')} action={['cancelled', 'completed', 'noOffers'].includes(c.status) ? null : <AddDocButton onClick={() => setAdding(true)} />} />
         {files.length > 0 && (
           <DocList
@@ -167,7 +167,7 @@ export function DocumentsTab({ state, c }) {
           />
         )}
       </CaseCard>
-      <CaseCard className="h-full">
+      <CaseCard className="h-full" data-tour="case-log">
         <SideCardHead title={t('documentsTab.logTitle')} />
         {log.length ? (
           <ListRows>

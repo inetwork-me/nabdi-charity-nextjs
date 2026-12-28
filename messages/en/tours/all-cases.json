@@ -1,1 +1,153 @@
-{}
+{
+  "cases-tabs": {
+    "title": "My cases tabs",
+    "summary": "Active, in progress, completed, and drafts & cancelled.",
+    "done": "You know where to find each case by its stage.",
+    "steps": {
+      "inProgress": { "title": "In progress", "text": "This tour walks the tabs. Press \"In progress\": a provider is chosen and treatment is under way." },
+      "completed": { "title": "Completed", "text": "Press \"Completed\": treatment done and paid." },
+      "drafts": { "title": "Drafts & cancelled", "text": "Press \"Drafts & cancelled\": not published yet, or cancelled." },
+      "active": { "title": "Active", "text": "Back to \"Active\": taking offers or waiting for your decision." },
+      "open": { "title": "Open a case", "text": "Press the case to open it.", "missing": "No case is receiving offers right now." }
+    }
+  },
+  "cases-filters": {
+    "title": "Find a case",
+    "summary": "Filter by specialty and status, and search by case number or procedure.",
+    "done": "You can find any case quickly. \"Clear filters\" brings all cases back.",
+    "steps": {
+      "filters": { "title": "Filters", "text": "The filters are behind this button. Press it." },
+      "specialty": { "title": "Specialty", "text": "Pick a specialty in \"Specialty\"." },
+      "status": { "title": "Status", "text": "Pick a status in \"Status\". The statuses follow the tab." },
+      "show": { "title": "Show results", "text": "Press \"Show results\"." },
+      "search": { "title": "Search", "text": "Type a case number or procedure in \"Search by case number or procedure\", e.g. CH-03, then \"Next\"." },
+      "results": { "title": "Results", "text": "This shows how many match. Nothing? Press \"Clear filters\"." }
+    }
+  },
+  "cases-export": {
+    "title": "Export the cases list",
+    "summary": "An Excel (CSV) file of the tab on screen, with its filters.",
+    "done": "You exported the list; the file is on your device.",
+    "steps": {
+      "tab": { "title": "Pick the tab", "text": "What's on screen is what gets exported. Press \"Completed\"." },
+      "export": { "title": "Export", "text": "Press \"Export\"." }
+    }
+  },
+  "case-summary": {
+    "title": "A case's summary",
+    "summary": "Its details, what providers see, the beneficiary, payment and stages.",
+    "done": "You read the case summary and opened the beneficiary's file from it.",
+    "steps": {
+      "details": { "title": "Case details", "text": "Specialty, procedure, city, priority, offers deadline and budget.", "missing": "No case is receiving offers right now." },
+      "providers": { "title": "What providers see", "text": "Providers see only age, sex, diagnosis and the anonymised files." },
+      "beneficiary": { "title": "Beneficiary", "text": "Name and mobile are for you. A provider learns the name only once chosen." },
+      "payment": { "title": "Payment", "text": "Holding the amount in Nabdi, the deposit and the payment method." },
+      "stages": { "title": "Case stages", "text": "Where the case is, from publishing to the end of treatment." },
+      "profile": { "title": "Beneficiary's file", "text": "Press the beneficiary's name to open their file." }
+    }
+  },
+  "case-documents-log": {
+    "title": "Case documents and log",
+    "summary": "Files providers see, internal files, and everything that happened.",
+    "done": "You know where the case's documents and log are.",
+    "steps": {
+      "tab": { "title": "Documents & log", "text": "Press the \"Documents & log\" tab.", "missing": "No case is receiving offers right now." },
+      "docs": { "title": "Documents", "text": "\"Anonymised\" means providers see a masked copy; \"Internal\" stays with the charity and is never sent." },
+      "log": { "title": "Case log", "text": "Everything that happened and who did it, newest first." }
+    }
+  },
+  "case-add-document": {
+    "title": "Add a document to a case",
+    "summary": "Shared with providers after anonymising, or internal; it shows in the log.",
+    "done": "You added the document and a line was added to the case log.",
+    "steps": {
+      "add": { "title": "Add document", "text": "This tour adds a document in the demo data. Press \"Add document\".", "missing": "No case is receiving offers right now." },
+      "file": { "title": "The file", "text": "Press \"Choose a file\" and pick a PDF or an image, up to 10 MB." },
+      "who": { "title": "Who sees it?", "text": "\"Shared with providers\" after we hide the personal data, or \"Internal, charity only\"." },
+      "confirm": { "title": "Add it", "text": "Press \"Add document\"." },
+      "log": { "title": "In the log", "text": "The document is added, with a new line in the log." }
+    }
+  },
+  "case-cancel": {
+    "title": "Cancel a case",
+    "summary": "From the row options in My cases; offers received are deleted.",
+    "done": "You cancelled the case; it's under \"Drafts & cancelled\".",
+    "steps": {
+      "menu": { "title": "Case options", "text": "This tour cancels a case in the demo data. Press ⋯ on the case's row.", "missing": "No case is receiving offers right now." },
+      "cancel": { "title": "Cancel it", "text": "Press \"Cancel case\"." },
+      "confirm": { "title": "Confirm", "text": "This can't be undone and providers are told. Press \"Cancel case\"." },
+      "drafts": { "title": "Drafts & cancelled", "text": "Press \"Drafts & cancelled\"." },
+      "row": { "title": "The cancelled case", "text": "This is the case you cancelled." }
+    }
+  },
+  "case-copy": {
+    "title": "Copy a case as a new one",
+    "summary": "A new case from an old one: the details are filled in; add the report and publish.",
+    "done": "You published a new case copied from an old one.",
+    "steps": {
+      "tab": { "title": "Completed", "text": "This tour publishes a new case in the demo data. Press \"Completed\"." },
+      "menu": { "title": "Case options", "text": "Press ⋯ on the case's row.", "missing": "No completed case with an open beneficiary file right now." },
+      "copy": { "title": "Copy it", "text": "Press \"Copy as a new case\"." },
+      "filled": { "title": "Filled in", "text": "Beneficiary, specialty and procedure come from the old case, with a new offers deadline. Change what you need." },
+      "next1": { "title": "Continue", "text": "Press \"Continue\"." },
+      "file": { "title": "Medical report", "text": "Files aren't copied. Press \"Choose a file\" and pick the report." },
+      "age": { "title": "Age", "text": "Check the \"Age\", then \"Next\"." },
+      "diagnosis": { "title": "Diagnosis", "text": "Type or change the \"Diagnosis\", then \"Next\"." },
+      "next2": { "title": "Continue", "text": "Press \"Continue\"." },
+      "publish": { "title": "Publish", "text": "Check the payment and press \"Publish case\"." }
+    }
+  },
+  "case-save-draft": {
+    "title": "Save a case as a draft",
+    "summary": "Start a case and finish it later.",
+    "done": "You saved the draft; it's under \"Drafts & cancelled\".",
+    "steps": {
+      "beneficiary": { "title": "Beneficiary", "text": "This tour saves a draft in the demo data. Pick the \"Beneficiary\"." },
+      "specialty": { "title": "Specialty", "text": "Pick the \"Specialty\"." },
+      "procedure": { "title": "Procedure", "text": "Type the \"Procedure\", then \"Next\"." },
+      "draft": { "title": "Save it", "text": "Not done? Press \"Save as draft\". It works on any step." },
+      "drafts": { "title": "Drafts & cancelled", "text": "Your draft is here. Press it whenever you want to carry on." }
+    }
+  },
+  "case-resume-draft": {
+    "title": "Finish a draft and publish it",
+    "summary": "Open a draft, complete the report, and publish the case.",
+    "done": "You published the draft; it's now taking offers.",
+    "steps": {
+      "row": { "title": "The draft", "text": "This tour publishes a draft in the demo data. Press the draft.", "missing": "No draft right now." },
+      "next1": { "title": "Continue", "text": "The case details were saved before. Press \"Continue\"." },
+      "file": { "title": "Medical report", "text": "Press \"Choose a file\" and pick the report." },
+      "age": { "title": "Age", "text": "Check the \"Age\", then \"Next\"." },
+      "diagnosis": { "title": "Diagnosis", "text": "Type the \"Diagnosis\", then \"Next\"." },
+      "next2": { "title": "Continue", "text": "Press \"Continue\"." },
+      "publish": { "title": "Publish", "text": "Press \"Publish case\"." }
+    }
+  },
+  "case-wizard-options": {
+    "title": "Case publishing options",
+    "summary": "Priority, chronic conditions, deposit, payment method and the committee.",
+    "done": "You changed the case's options and saved them.",
+    "steps": {
+      "priority": { "title": "Priority", "text": "This tour edits a case in the demo data. Pick the \"Priority\": normal within a month, or urgent within a week.", "missing": "No case is receiving offers right now." },
+      "next1": { "title": "Continue", "text": "Press \"Continue\"." },
+      "chronic": { "title": "Chronic conditions", "text": "Type any \"Chronic conditions\", then \"Next\". Providers see them without the name." },
+      "next2": { "title": "Continue", "text": "Press \"Continue\"." },
+      "deposit": { "title": "Deposit", "text": "Pick the \"Deposit on booking\": what the provider gets once the appointment is booked." },
+      "method": { "title": "Payment method", "text": "Pick the \"Payment method\"." },
+      "committee": { "title": "Committee", "text": "Want the committee to vote before you choose? Tick \"Send the offers to the committee before choosing\". Above the committee limit it's ticked for you." },
+      "save": { "title": "Save", "text": "Press \"Save changes\"." }
+    }
+  },
+  "case-personal-data": {
+    "title": "A file with personal data",
+    "summary": "When a report shows a name, ID or mobile, we hide it before it reaches providers.",
+    "done": "The file was added with its personal data hidden; providers only see the masked copy.",
+    "steps": {
+      "file": { "title": "Upload a report", "text": "This tour adds a file to a case in the demo data. Press \"Choose a file\" and pick a PDF report.", "missing": "No case is receiving offers right now." },
+      "hide": { "title": "Hide it", "text": "We found personal data, and where. Press \"Hide it and continue\", or \"Upload another file\" to change the file." },
+      "hidden": { "title": "Hidden", "text": "The file now shows \"Anonymised\"." },
+      "next": { "title": "Continue", "text": "Press \"Continue\"." },
+      "save": { "title": "Save", "text": "Press \"Save changes\"." }
+    }
+  }
+}

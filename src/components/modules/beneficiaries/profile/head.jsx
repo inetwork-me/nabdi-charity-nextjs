@@ -20,7 +20,7 @@ export function ProfileHead({ state, b }) {
   const rest = [x.age(b), x.sex(b), x.guardian(b), ...where].filter(Boolean)
   const parts = x.locale === 'ar' ? [...rest, <Id key="id">{b.id}</Id>] : [<Id key="id">{b.id}</Id>, ...rest]
   return (
-    <CaseCard className="gap-3 md:flex-row md:items-center">
+    <CaseCard className="gap-3 md:flex-row md:items-center" data-tour="ben-profile-head">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <Avatar initials={pick(b.initials, x.locale)} aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-0.5">

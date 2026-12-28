@@ -51,7 +51,7 @@ function PersonalCard({ b }) {
     { key: 'marital', label: t('personal.marital'), value: pick(b.marital, x.locale) || dash },
   ]
   return (
-    <CaseCard>
+    <CaseCard data-tour="ben-personal">
       <SideCardHead title={t('personal.title')} as="h2" />
       <InfoRows rows={rows} />
     </CaseCard>
@@ -92,7 +92,7 @@ function ContactCard({ b }) {
     },
   ]
   return (
-    <CaseCard>
+    <CaseCard data-tour="ben-contact">
       <SideCardHead title={t('contact.title')} as="h2" />
       <InfoRows rows={rows} />
     </CaseCard>
@@ -141,6 +141,7 @@ function CurrentCaseCard({ state, b }) {
       <SideCardHead title={t('current.title', { gender: x.gender(b) })} />
       <Link
         href={caseHref(c)}
+        data-tour="ben-current-case"
         aria-label={t('current.open', { id: c.id })}
         className="-mx-2 flex items-start gap-3 rounded-lg px-2 py-2 no-underline outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >

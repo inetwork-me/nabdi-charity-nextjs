@@ -171,6 +171,7 @@ export function StepPayment({ form, update, nav, beneficiary, threshold, primary
       <GroupCard title={tp('committeeGroup')}>
         <ChoiceRow
           id={fid('committee')}
+          data-tour="case-committee"
           className="max-lg:min-h-11"
           label={tp('committee')}
           description={committeeDesc}

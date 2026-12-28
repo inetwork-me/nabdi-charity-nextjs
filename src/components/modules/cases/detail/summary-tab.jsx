@@ -61,7 +61,7 @@ function DetailsCard({ state, c }) {
     },
   ]
   return (
-    <CaseCard>
+    <CaseCard data-tour="case-details">
       <SideCardHead title={t('summary.details.title')} />
       <InfoRows rows={rows} />
     </CaseCard>
@@ -80,7 +80,7 @@ function ProvidersSeeCard({ state, c }) {
   const diagnosis = pick(c.medical?.diagnosis, locale)
   const shared = (c.files ?? []).filter((f) => f.shared)
   return (
-    <CaseCard>
+    <CaseCard data-tour="case-providers-see">
       <SideCardHead title={t('summary.providers.title')} badge={t('summary.providers.badge')} badgeVariant="success" />
       {(line || diagnosis) && (
         <div className="flex flex-col gap-1">
@@ -118,7 +118,7 @@ function BeneficiaryCard({ state, c }) {
   // A record edited since the seed keeps a real `mobile` (mobileMasked dropped): mask it like the Payment tab does.
   const mobile = b?.mobile ? maskMobile(b.mobile) : (b?.mobileMasked ?? null)
   return (
-    <CaseCard>
+    <CaseCard data-tour="case-beneficiary">
       <SideCardHead title={t('summary.beneficiary.title')} badge={t('summary.beneficiary.badge')} />
       {b ? (
         <PersonRow
@@ -155,7 +155,7 @@ function PaymentCard({ c, policy }) {
   const t = useTranslations('cases')
   const pct = c.depositPct ?? policy?.depositPct ?? null
   return (
-    <CaseCard>
+    <CaseCard data-tour="case-payment-card">
       <SideCardHead title={t('summary.payment.title')} />
       <InfoRows
         rows={[
@@ -182,7 +182,7 @@ function StagesCard({ state, c }) {
     if (s.key === 'open' && s.date) desc = hijri(s.date, locale)
     return { key: s.key, state: s.state, title: t(`stages.${s.key}`), desc }
   })
-  return <TimelineCard title={t('summary.stages.title')} steps={steps} className="h-auto" />
+  return <TimelineCard title={t('summary.stages.title')} steps={steps} className="h-auto" data-tour="case-stages" />
 }
 
 export function SummaryTab({ state, c }) {

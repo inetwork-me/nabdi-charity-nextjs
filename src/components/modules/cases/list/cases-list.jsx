@@ -175,24 +175,26 @@ function ListBody({ state, tab, filters, setFilters, model }) {
           shortcut: 'hint',
         }}
         controls={[
-          <ResponsiveSelect
-            key="specialty"
-            value={filters.specialty}
-            onValueChange={(v) => setFilters((f) => ({ ...f, specialty: v }))}
-            options={specialtyOptions}
-            aria-label={t('list.filters.specialty')}
-            title={t('list.filters.specialty')}
-            className="w-full"
-          />,
-          <ResponsiveSelect
-            key="status"
-            value={status}
-            onValueChange={(v) => setFilters((f) => ({ ...f, status: v }))}
-            options={statusOptions}
-            aria-label={t('list.filters.status')}
-            title={t('list.filters.status')}
-            className="w-full"
-          />,
+          <div key="specialty" data-tour="case-filter-specialty">
+            <ResponsiveSelect
+              value={filters.specialty}
+              onValueChange={(v) => setFilters((f) => ({ ...f, specialty: v }))}
+              options={specialtyOptions}
+              aria-label={t('list.filters.specialty')}
+              title={t('list.filters.specialty')}
+              className="w-full"
+            />
+          </div>,
+          <div key="status" data-tour="case-filter-status">
+            <ResponsiveSelect
+              value={status}
+              onValueChange={(v) => setFilters((f) => ({ ...f, status: v }))}
+              options={statusOptions}
+              aria-label={t('list.filters.status')}
+              title={t('list.filters.status')}
+              className="w-full"
+            />
+          </div>,
         ]}
         slotClassNames={['w-[180px]', 'w-[160px]']}
         onReset={reset}

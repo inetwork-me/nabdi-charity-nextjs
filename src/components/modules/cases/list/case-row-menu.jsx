@@ -16,7 +16,7 @@ import { canCancel, canEdit, canExtend } from '@/lib/domain/cases'
 function Trigger({ label, ...props }) {
   return (
     <SimpleTooltip label={label}>
-      <Button variant="ghost" size="icon-sm" aria-label={label} {...props}>
+      <Button variant="ghost" size="icon-sm" aria-label={label} data-tour="case-row-menu" {...props}>
         <Icon name="more" size={16} />
       </Button>
     </SimpleTooltip>
@@ -41,11 +41,11 @@ export function CaseRowMenu({ row, allowed, reason, onExtend, onCancel }) {
   const gated = (item) =>
     allowed ? item : { ...item, label: <Reason label={item.label} reason={reason} />, variant: undefined, disabled: true, onSelect: undefined }
   const items = [
-    { key: 'view', icon: 'eye', label: t('view'), onSelect: () => router.push(`/cases/${id}`) },
-    canEdit(c) && gated({ key: 'edit', icon: 'edit-2', label: t('edit'), onSelect: () => router.push(`/cases/new?id=${id}`) }),
-    canExtend(c) && gated({ key: 'extend', icon: 'calendar-tick', label: t('extend'), onSelect: () => onExtend(c.id) }),
-    c.status !== 'draft' && gated({ key: 'copy', icon: 'copy', label: t('copy'), onSelect: () => router.push(`/cases/new?copy=${id}`) }),
-    canCancel(c) && gated({ key: 'cancel', icon: 'close-circle', label: t('cancel'), variant: 'destructive', separatorBefore: true, onSelect: () => onCancel(c.id) }),
+    { key: 'view', tour: 'case-row-view', icon: 'eye', label: t('view'), onSelect: () => router.push(`/cases/${id}`) },
+    canEdit(c) && gated({ key: 'edit', tour: 'case-row-edit', icon: 'edit-2', label: t('edit'), onSelect: () => router.push(`/cases/new?id=${id}`) }),
+    canExtend(c) && gated({ key: 'extend', tour: 'case-row-extend', icon: 'calendar-tick', label: t('extend'), onSelect: () => onExtend(c.id) }),
+    c.status !== 'draft' && gated({ key: 'copy', tour: 'case-row-copy', icon: 'copy', label: t('copy'), onSelect: () => router.push(`/cases/new?copy=${id}`) }),
+    canCancel(c) && gated({ key: 'cancel', tour: 'case-row-cancel', icon: 'close-circle', label: t('cancel'), variant: 'destructive', separatorBefore: true, onSelect: () => onCancel(c.id) }),
   ].filter(Boolean)
   return (
     <ResponsiveMenu

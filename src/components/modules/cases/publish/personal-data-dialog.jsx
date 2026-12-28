@@ -44,10 +44,10 @@ export function PersonalDataDialog({ pending, onDrop, onHide }) {
           </ul>
         </ResponsiveDialogBody>
         <ResponsiveDialogFooter>
-          <Button type="button" variant="outline" onClick={onDrop}>
+          <Button type="button" variant="outline" onClick={onDrop} data-tour="found-another">
             {t('another')}
           </Button>
-          <Button type="button" onClick={onHide}>
+          <Button type="button" onClick={onHide} data-tour="found-hide">
             {t('hide')}
           </Button>
         </ResponsiveDialogFooter>

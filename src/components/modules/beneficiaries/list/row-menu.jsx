@@ -14,7 +14,7 @@ import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 function Trigger({ label, ...props }) {
   return (
     <SimpleTooltip label={label}>
-      <Button variant="ghost" size="icon-sm" aria-label={label} className="max-lg:size-11" {...props}>
+      <Button variant="ghost" size="icon-sm" aria-label={label} className="max-lg:size-11" data-tour="ben-row-menu" {...props}>
         <Icon name="more" size={16} />
       </Button>
     </SimpleTooltip>
@@ -42,12 +42,12 @@ export function BeneficiaryRowMenu({ row, can, forbidden, onSend, onArchive, onR
   const editReason = can.edit ? null : forbidden
   const sendReason = can.send ? row.sendReason : forbidden
   const items = [
-    { key: 'open', icon: 'eye', label: t('open'), onSelect: () => router.push(`/beneficiaries/${id}`) },
-    block({ key: 'edit', icon: 'edit-2', label: t('edit'), onSelect: () => router.push(`/beneficiaries/${id}/edit`) }, editReason),
-    block({ key: 'send', icon: 'send-2', label: t('send', { gender: row.gender }), onSelect: () => onSend(row.b.id) }, sendReason),
+    { key: 'open', tour: 'ben-row-open', icon: 'eye', label: t('open'), onSelect: () => router.push(`/beneficiaries/${id}`) },
+    block({ key: 'edit', tour: 'ben-row-edit', icon: 'edit-2', label: t('edit'), onSelect: () => router.push(`/beneficiaries/${id}/edit`) }, editReason),
+    block({ key: 'send', tour: 'ben-row-send', icon: 'send-2', label: t('send', { gender: row.gender }), onSelect: () => onSend(row.b.id) }, sendReason),
     row.archived
-      ? block({ key: 'restore', icon: 'undo', label: t('restore'), separatorBefore: true, onSelect: () => onRestore(row.b.id) }, editReason)
-      : block({ key: 'archive', icon: 'archive-tick', label: t('archive'), variant: 'destructive', separatorBefore: true, onSelect: () => onArchive(row.b.id) }, editReason),
+      ? block({ key: 'restore', tour: 'ben-row-restore', icon: 'undo', label: t('restore'), separatorBefore: true, onSelect: () => onRestore(row.b.id) }, editReason)
+      : block({ key: 'archive', tour: 'ben-row-archive', icon: 'archive-tick', label: t('archive'), variant: 'destructive', separatorBefore: true, onSelect: () => onArchive(row.b.id) }, editReason),
   ]
   return <ResponsiveMenu title={row.name} showLabel contentClassName="min-w-56" trigger={<Trigger label={t('trigger', { name: row.name })} />} items={items} />
 }

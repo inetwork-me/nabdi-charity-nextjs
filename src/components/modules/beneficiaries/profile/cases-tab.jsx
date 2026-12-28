@@ -64,7 +64,7 @@ function CaseRow({ state, row }) {
   const cls = 'flex min-h-[74px] items-center gap-3 py-3'
   if (!row.live) return <div className={cls}>{inner}</div>
   return (
-    <Link href={caseHref(row.case)} className={`${cls} -mx-2 rounded-lg px-2 no-underline outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50`}>
+    <Link href={caseHref(row.case)} data-tour="ben-case-row" className={`${cls} -mx-2 rounded-lg px-2 no-underline outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50`}>
       {inner}
     </Link>
   )
@@ -97,7 +97,7 @@ export function CasesTab({ state, b }) {
     .join(' · ')
 
   const main = (
-    <CaseCard>
+    <CaseCard data-tour="ben-cases">
       <div className="flex flex-col gap-1">
         <SideCardHead title={t('title', { gender })} as="h2" />
         {v.rows.length ? <CardDescription>{t('spent', { gender, amount: money })}</CardDescription> : null}

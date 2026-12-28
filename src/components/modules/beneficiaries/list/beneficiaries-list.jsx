@@ -129,7 +129,7 @@ function Cards({ rows, state, tab, renderMenu, className }) {
   return (
     <ul className={className} aria-label={t(`tabs.${tab}`)}>
       {rows.map((r) => (
-        <li key={r.id}>
+        <li key={r.id} data-row={r.id}>
           <CaseCard className="relative gap-3 p-4 hover:bg-muted/50 md:p-4">
             <div className="flex items-center gap-3">
               <Avatar initials={pick(r.b.initials, x.locale)} aria-hidden="true" />
@@ -264,16 +264,19 @@ function ListBody({ state, tab, filters, setFilters, rows, page, setPage }) {
           shortcut: 'hint',
         }}
         controls={[
-          <CitySelect key="city" value={filters.city} onChange={(v) => setFilters((f) => ({ ...f, city: v }))} />,
-          <ResponsiveSelect
-            key="status"
-            value={status}
-            onValueChange={(v) => setFilters((f) => ({ ...f, status: v }))}
-            options={statusOptions}
-            aria-label={t('list.filters.status')}
-            title={t('list.filters.status')}
-            className="w-full"
-          />,
+          <div key="city" data-tour="ben-filter-city">
+            <CitySelect value={filters.city} onChange={(v) => setFilters((f) => ({ ...f, city: v }))} />
+          </div>,
+          <div key="status" data-tour="ben-filter-status">
+            <ResponsiveSelect
+              value={status}
+              onValueChange={(v) => setFilters((f) => ({ ...f, status: v }))}
+              options={statusOptions}
+              aria-label={t('list.filters.status')}
+              title={t('list.filters.status')}
+              className="w-full"
+            />
+          </div>,
         ]}
         slotClassNames={['w-[180px]', 'w-[160px]']}
         onReset={reset}

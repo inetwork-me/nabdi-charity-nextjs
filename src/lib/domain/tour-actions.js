@@ -6,6 +6,7 @@ import { DEMO_NOW } from '@/lib/clock'
 import { getState, logEvent, reset, write } from '@/lib/store/store'
 import { currentUser } from './session'
 import { TOUR_BY_KEY, planTour, tourAccess, tourTokens, tourUserKey } from './tours'
+import { prepareDepositDemo } from './offer-actions'
 
 const slot = (s) => {
   const key = tourUserKey(s)
@@ -69,4 +70,10 @@ export function restoreDemo() {
   const as = getState().session?.asRole ?? null
   reset()
   if (as) write((s) => void (s.session.asRole = as))
+}
+
+/** Tour demo aids (a tour's `prepare`): set up the state the tour needs when the data has none. → truthy when done. */
+const PREPARE = { deposit: prepareDepositDemo }
+export function prepareDemo(kind) {
+  return PREPARE[kind]?.() ?? null
 }

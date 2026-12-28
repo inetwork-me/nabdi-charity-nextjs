@@ -43,6 +43,15 @@ Core tours changed in V1.1 because real users couldn't finish them: add-benefici
 save waits for /beneficiaries), publish-case (city, procedure, deadline, age, sex, declaration steps; the pre-ticked
 consent is a manual step), dispute (a case manager's reply steps run only when a dispute is open).
 
+Core tours changed on 2026-12-28 (same count, 138):
+
+- invite-user: every required field has a step (name, email, mobile, role, gender, then the optional committee box).
+- bank-policy: the bank and the IBAN certificate (`bank-proof`) have steps before «أرسل الرمز».
+- pay-deposit: the seed is the pre-choice moment, so no case awaits a deposit. The tour's `prepare: 'deposit'` puts
+  «جهّزوا حالة للتجربة» on its explained step (`data-tour-prepare`): `prepareDepositDemo` acts out the admin's choice
+  of CH-0321 (the provider confirms the date as after any choice) and the tour restarts on it. The seed is unchanged,
+  so every drawn figure stays as in Figma. Any tour can get a demo aid the same way (`PREPARE` in tour-actions.js).
+
 ### Engine rules learned in the Main / Provider portals (already in this runner)
 
 - Below 1024 a folded page action (`page-secondary`, `page-export`) is a row of the ⋯ menu that carries the slot id.

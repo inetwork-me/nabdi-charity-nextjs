@@ -28,7 +28,7 @@
       "bookedChip": "{count, plural, =0 {اليوم} one {بكرة} two {بعد يومين} few {بعد # أيام} other {بعد # يوم}}",
       "bookedPast": "فات الموعد",
       "invoiceTitle": "الفاتورة النهائية تنتظر اعتمادكم",
-      "invoiceText": "تمت {what} {surgery} و{gender, select, f {طلعت} other {طلع}} {name} {discharged}. راجعوا الفاتورة واعتمدوها عشان نحرر الباقي للمستشفى.",
+      "invoiceText": "خلّص المستشفى {what} {surgery} و{gender, select, f {طلعت} other {طلع}} {name} {discharged}. راجعوا الفاتورة واعتمدوها عشان نحرر الباقي للمستشفى.",
       "invoiceTextShort": "خلص العلاج {date}. راجعوا الفاتورة واعتمدوها عشان نحرر الباقي {toProvider}.",
       "invoiceChip": "وصلت {date}",
       "disputeTitle": "اعتراض على الفاتورة · تحت مراجعة نبضي",
@@ -63,7 +63,7 @@
     "plan": {
       "title": "خطة العلاج",
       "desc": "يحدّثها المزود بعد كل زيارة.",
-      "done": "{date} · تم",
+      "done": "{date} · خلص",
       "finalTitle": "الفاتورة النهائية وتحرير الباقي",
       "finalSub": "بعد التركيب"
     },
@@ -86,7 +86,7 @@
       "codeSub": "{date} · رمز الحضور {code}",
       "attended": "{gender, select, f {حضرت المستفيدة بالرمز {code}} other {حضر المستفيد بالرمز {code}}}",
       "attendedPlain": "{gender, select, f {حضرت المستفيدة} other {حضر المستفيد}}",
-      "surgeryDone": "تمت {what}",
+      "surgeryDone": "خلّص المزود {what}",
       "treatmentDone": "خلص العلاج",
       "reportPosted": "وصل تقرير ما بعد العلاج",
       "extraApproved": "وافقتوا على {item}",

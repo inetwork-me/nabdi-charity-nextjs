@@ -131,39 +131,66 @@ export function chooseOffer(caseId, offerId) {
     if (!userCan(s, 'chooseProvider')) return void (out = { ok: false, reason: 'role' })
     const check = canChooseOffer(s, c, o)
     if (!check.ok) return void (out = check)
-    for (const x of s.data.offers) if (x.caseId === caseId && x.status === 'open') x.status = x.id === offerId ? 'chosen' : 'notChosen'
-    o.chosenOn = DEMO_TODAY
-    Object.assign(c, {
-      status: 'awaitingDeposit',
-      providerId: o.providerId,
-      offerId: o.id,
-      total: o.total,
-      chosenOn: DEMO_TODAY,
-      chosenBy: s.session.userId,
-      viaCommittee: Boolean(c.committee),
-      revealedTo: o.providerId,
-      updatedOn: DEMO_TODAY,
-    })
-    if (c.hold !== false) {
-      s.data.transactions.unshift({ id: nextTxId(s), kind: 'holdFunding', caseId, providerId: o.providerId, direction: 'in', amount: o.total, status: 'received', at: nowIso() })
-    }
-    const closed = s.data.offers.filter((x) => x.caseId === caseId && x.status === 'notChosen').length
-    c.log = [...(c.log ?? []), { type: 'chosen', at: nowIso(), by: s.session.userId, offerId, closed }]
-    logEvent(s, { type: 'offerChosen', caseId, offerId })
-    const short = s.data.providers.find((p) => p.id === o.providerId)?.short ?? { ar: '', en: '' }
-    const held = (l) => formatMoney(o.total, l, { decimals: 'auto' })
-    addNotification(s, {
-      kind: 'chosen',
-      icon: 'tick-circle',
-      tone: 'success',
-      read: true, // the user's own action
-      title: { ar: `اخترتوا عرض ${short.ar} لـ ${caseId}`, en: `You chose ${short.en}’s offer for ${caseId}` },
-      body: c.hold !== false ? { ar: `حوّلتوا ${held('ar')} للحجز في نبضي.`, en: `You moved ${held('en')} into the Nabdi hold.` } : null,
-      caseId,
-    })
-    // Wave 5: the provider confirms the date straight away in the demo (B 2021:64 «أكد المزود الموعد»).
-    applyDateConfirmation(s, c)
+    applyChoice(s, c, o, s.session.userId)
     out = { ok: true }
+  })
+  return out
+}
+
+/** The choice itself (chooseOffer, prepareDepositDemo): mutates the draft `s`; `by` = who chose. */
+function applyChoice(s, c, o, by) {
+  const caseId = c.id
+  const offerId = o.id
+  for (const x of s.data.offers) if (x.caseId === caseId && x.status === 'open') x.status = x.id === offerId ? 'chosen' : 'notChosen'
+  o.chosenOn = DEMO_TODAY
+  Object.assign(c, {
+    status: 'awaitingDeposit',
+    providerId: o.providerId,
+    offerId: o.id,
+    total: o.total,
+    chosenOn: DEMO_TODAY,
+    chosenBy: by,
+    viaCommittee: Boolean(c.committee),
+    revealedTo: o.providerId,
+    updatedOn: DEMO_TODAY,
+  })
+  if (c.hold !== false) {
+    s.data.transactions.unshift({ id: nextTxId(s), kind: 'holdFunding', caseId, providerId: o.providerId, direction: 'in', amount: o.total, status: 'received', at: nowIso() })
+  }
+  const closed = s.data.offers.filter((x) => x.caseId === caseId && x.status === 'notChosen').length
+  c.log = [...(c.log ?? []), { type: 'chosen', at: nowIso(), by, offerId, closed }]
+  logEvent(s, { type: 'offerChosen', caseId, offerId })
+  const short = s.data.providers.find((p) => p.id === o.providerId)?.short ?? { ar: '', en: '' }
+  const held = (l) => formatMoney(o.total, l, { decimals: 'auto' })
+  addNotification(s, {
+    kind: 'chosen',
+    icon: 'tick-circle',
+    tone: 'success',
+    read: true, // the user's own action
+    title: { ar: `اخترتوا عرض ${short.ar} لـ ${caseId}`, en: `You chose ${short.en}’s offer for ${caseId}` },
+    body: c.hold !== false ? { ar: `حوّلتوا ${held('ar')} للحجز في نبضي.`, en: `You moved ${held('en')} into the Nabdi hold.` } : null,
+    caseId,
+  })
+  // Wave 5: the provider confirms the date straight away in the demo (B 2021:64 «أكد المزود الموعد»).
+  applyDateConfirmation(s, c)
+}
+
+/**
+ * Tour demo aid (pay-deposit, 2026-12-28): the seed is the pre-choice moment (no case awaits a deposit). «جهّزوا حالة
+ * للتجربة» acts out the charity admin choosing the first offer that needs no committee (CH-0321 · Al-Ruya in the seed);
+ * the provider confirms the date as after any choice. Works for a finance user too (who can't choose). → case id | null
+ */
+export function prepareDepositDemo() {
+  let out = null
+  write((s) => {
+    for (const c of s.data.cases.filter((x) => x.status === 'deciding')) {
+      const o = s.data.offers.find((x) => x.caseId === c.id && canChooseOffer(s, c, x).ok)
+      if (!o) continue
+      applyChoice(s, c, o, charityAdmin(s)?.id ?? s.session.userId)
+      logEvent(s, { type: 'tourDemoPrepared', tour: 'pay-deposit', caseId: c.id })
+      out = c.id
+      return
+    }
   })
   return out
 }

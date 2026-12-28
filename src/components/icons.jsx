@@ -22,6 +22,7 @@ import {
   ArrowUp,
   ArrowUp2,
   AttachCircle,
+  Back,
   Bag2,
   BagHappy,
   Bank,
@@ -427,6 +428,8 @@ export const ICONS = {
   'truck-fast': TruckFast,
   'unlock': Unlock,
   'user': User,
+  // Restore (archived beneficiary): Iconsax has no Undo; Back is its curved return arrow.
+  'undo': Back,
   'user-add': UserAdd,
   'user-tick': UserTick,
   'verify': Verify,

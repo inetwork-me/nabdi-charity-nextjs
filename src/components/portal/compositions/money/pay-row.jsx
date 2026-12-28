@@ -104,8 +104,8 @@ export function PaymentsCard({ title, description, rows = [], total, totalLabel,
         {description && <CardDescription>{description}</CardDescription>}
       </div>
       <SeparatedRows>
-        {rows.map((r, i) => (
-          <PayRow key={r.key ?? i} {...r} />
+        {rows.map(({ key, ...r }, i) => (
+          <PayRow key={key ?? i} {...r} />
         ))}
       </SeparatedRows>
       <Separator />

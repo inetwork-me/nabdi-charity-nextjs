@@ -97,6 +97,13 @@ for (const tour of picked) {
         const next = card.first().getByRole('button', { name: NEXT })
         const isExplained = (await card.first().locator('[data-tour-explain]').count()) > 0
         const hint = SAMPLE[`$step:${tour.key}:${key}`]
+        // A tour's demo aid (`prepare`, e.g. pay-deposit «جهّزوا حالة للتجربة»): a user with no such row presses it.
+        const prep = card.first().locator('[data-tour-prepare]')
+        if (isExplained && (await prep.count())) {
+          if (same === 0) trail.push(`${key}:prepare`)
+          await press(prep.first())
+          continue
+        }
         if (hint && !isExplained) {
           if (same === 0) trail.push(`${key}:hint`)
           await hint({ page, target: step?.target ? await find(page, step.target) : null, locale: LOCALE, rnd })

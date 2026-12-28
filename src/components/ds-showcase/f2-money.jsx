@@ -179,7 +179,7 @@ export function ShowcaseF2() {
             step="finalInvoice"
             title={L({ ar: 'الفاتورة النهائية تنتظر اعتمادكم', en: 'The final invoice is waiting for your approval' })}
             text={L({
-              ar: 'تمت العملية 28 جمادى الآخرة وطلعت فاطمة 1 رجب. راجعوا الفاتورة واعتمدوها عشان نحرر الباقي للمستشفى.',
+              ar: 'خلّص المستشفى العملية 28 جمادى الآخرة وطلعت فاطمة 1 رجب. راجعوا الفاتورة واعتمدوها عشان نحرر الباقي للمستشفى.',
               en: 'Surgery was on 28 Jumada II and Fatimah went home on 1 Rajab. Review and approve the invoice so we release the rest to the hospital.',
             })}
             chip={{ icon: 'timer', label: L({ ar: 'وصلت 2 رجب', en: 'Arrived 2 Rajab' }) }}

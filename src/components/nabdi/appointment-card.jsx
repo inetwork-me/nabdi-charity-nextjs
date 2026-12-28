@@ -12,7 +12,7 @@ const T = {
   ar: {
     upcoming: { badge: 'قادم', line: 'وصلك تذكير برسالة وواتساب', secondary: 'غيّر الموعد', primary: 'سجّل حضورك' },
     checkedIn: {
-      badge: 'تم تسجيل حضورك',
+      badge: 'سجّلنا حضورك',
       line: (q) => `دورك رقم ${q.position} · تقريباً ${q.minutes} دقيقة`,
       secondary: 'الاتجاهات',
       primary: 'اعرض الرمز',

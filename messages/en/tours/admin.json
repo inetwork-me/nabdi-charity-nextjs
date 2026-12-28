@@ -40,12 +40,28 @@
         "text": "This tour invites a user on the demo data. Press \"Invite a user\"."
       },
       "who": {
-        "title": "Name and email",
-        "text": "Type the name and email."
+        "title": "Name",
+        "text": "Type the member's name."
+      },
+      "email": {
+        "title": "Email",
+        "text": "Type their email; the invite goes there."
+      },
+      "mobile": {
+        "title": "Mobile",
+        "text": "Type their mobile number."
       },
       "role": {
         "title": "Role",
-        "text": "Pick the role; tick \"Committee member\" if they vote on large cases. Press \"Next\"."
+        "text": "Pick their role; it sets what they can do."
+      },
+      "gender": {
+        "title": "Gender",
+        "text": "Pick the gender so our messages address them correctly."
+      },
+      "committee": {
+        "title": "Committee member",
+        "text": "Tick \"Committee member\" if they vote on large cases. Press \"Next\"."
       },
       "send": {
         "title": "Send",
@@ -154,9 +170,17 @@
         "title": "Change account",
         "text": "Press \"Change account\"."
       },
+      "bankName": {
+        "title": "Bank",
+        "text": "Choose the new account's bank."
+      },
       "iban": {
         "title": "IBAN",
-        "text": "Choose the bank, type the IBAN and upload proof of account."
+        "text": "Type the IBAN; it starts with SA."
+      },
+      "proof": {
+        "title": "Proof of account",
+        "text": "Upload the bank's IBAN certificate, then press \"Next\"."
       },
       "code": {
         "title": "Code",

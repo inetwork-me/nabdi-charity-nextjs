@@ -342,7 +342,9 @@ export const TOURS = [
     flow: 'payDeposit',
     module: 'money',
     ability: 'releasePayments',
-    // Not `seed`: the seed has no case awaiting a deposit, so a reset can't help. The explained step points to T10 (D5).
+    // Not `seed`: the seed has no case awaiting a deposit, so a reset can't help. `prepare`: the explained step offers
+    // «جهّزوا حالة للتجربة» (prepareDepositDemo: the admin's choice of CH-0321 acted out), then the tour restarts on it.
+    prepare: 'deposit',
     steps: [
       S('stage', 'manual', {
         route: '/cases/:depositCase?tab=payment',
@@ -566,8 +568,13 @@ export const TOURS = [
     pages: ['/team', '/team/users/:id'],
     steps: [
       S('invite', 'click', { route: '/team', target: 'page-primary' }),
+      // Every required field of the dialog has its step (2026-12-28: email, mobile and gender were skipped).
       S('who', 'input', { target: 'field-invite-name' }),
-      S('role', 'manual', { target: 'field-invite-role' }),
+      S('email', 'input', { target: 'field-invite-email', match: '@' }),
+      S('mobile', 'input', { target: 'field-invite-mobile' }),
+      S('role', 'input', { target: 'field-invite-role' }),
+      S('gender', 'input', { target: 'field-invite-gender' }),
+      S('committee', 'manual', { target: 'invite-committee' }),
       S('send', 'gone', { target: 'dialog-confirm' }),
       // The role / pause half needs another active user (fact teamUser); a fresh charity (only the admin, the
       // Dashboard checklist entry) ends cleanly after the invite is sent.
@@ -632,11 +639,14 @@ export const TOURS = [
     steps: [
       S('bank', 'manual', { route: '/settings/bank', target: 'bank-account' }),
       S('change', 'click', { target: 'bank-change', needs: 'editCharity' }),
+      // Every required field of the dialog has its step (2026-12-28: the bank and the IBAN certificate were skipped).
+      S('bankName', 'input', { target: 'field-bank', needs: 'editCharity' }),
       S('iban', 'input', {
         target: 'field-iban',
         match: '^SA',
         needs: 'editCharity',
       }),
+      S('proof', 'manual', { target: 'bank-proof', needs: 'editCharity' }),
       S('code', 'open', { target: 'bank-send-code', selector: '[data-tour="bank-otp"]', needs: 'editCharity' }),
       S('otp', 'input', {
         target: 'bank-otp',

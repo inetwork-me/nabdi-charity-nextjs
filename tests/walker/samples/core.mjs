@@ -156,32 +156,13 @@ export const nationalId = () => `1${String(Math.floor(Math.random() * 1e9)).padS
 export const mobile = () => `05${String(Math.floor(Math.random() * 1e8)).padStart(8, '0')}`
 
 /**
- * pay-deposit «release»: needs a case awaiting its deposit. When none is there (the fresh demo data has none), choose a
- * provider first on a deciding case, which is what the step's own «missing» text sends the user to do (tour
- * «اختاروا المزود»). Choosing is the admin's / case manager's job, so the walker does it in one go in the admin view
- * (?as=admin: the run waits under its own view), then comes back to the tour's view on that case's Payment tab.
+ * pay-deposit: the fresh demo data has no case awaiting its deposit; the spec presses the explained step's
+ * «جهّزوا حالة للتجربة» (data-tour-prepare, 2026-12-28) and the tour restarts on that case's Payment tab.
  */
 async function depositRelease({ page, target }) {
-  const url = page.url()
-  const s = await store(page)
-  const cases = s?.data?.cases ?? []
-  const due = cases.find((c) => c.status === 'awaitingDeposit' && c.dateConfirmedAt)
-  if (due) {
-    if (!url.includes(`/cases/${due.id}`) || !url.includes('tab=payment')) return void (await page.goto(`${rootOf(url)}/cases/${due.id}/?tab=payment`))
-    if (target && (await target.count())) await press(target)
-    return
-  }
-  const deciding = cases.find((c) => c.status === 'deciding')
-  if (!deciding) return
-  const as = s?.session?.asRole ?? 'admin'
-  // The tab's run (sessionStorage nc.tour.run) is dropped by the other view: keep it and put it back before returning.
-  const run = await page.evaluate(() => sessionStorage.getItem('nc.tour.run'))
-  await page.goto(`${rootOf(url)}/cases/${deciding.id}/?tab=offers&as=admin`, { waitUntil: 'networkidle' })
-  await page.locator('[data-tour="offer-choose"]').locator('visible=true').first().click({ timeout: 15000 })
-  await page.locator('[role=dialog]:not([data-tour-card]) [data-tour="dialog-confirm"], [role=alertdialog] [data-tour="dialog-confirm"]').locator('visible=true').first().click({ timeout: 15000 })
-  await page.waitForTimeout(1500)
-  if (run) await page.evaluate((r) => sessionStorage.setItem('nc.tour.run', r), run)
-  await page.goto(`${rootOf(url)}/cases/${deciding.id}/?tab=payment&as=${as}`, { waitUntil: 'networkidle' })
+  // After «جهّزوا» the tour restarts and opens the case's Payment tab: press «حرّر العربون» there, not on the page left.
+  if (!/\/cases\/[^/?]+\/?\?(.*&)?tab=payment/.test(page.url())) return void (await page.waitForURL(/tab=payment/, { timeout: 10000 }).catch(() => {}))
+  if (target && (await target.count())) await press(target)
 }
 
 const say = (en, ar) => ({ locale }) => (locale === 'en' ? en : ar)

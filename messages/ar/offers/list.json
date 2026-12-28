@@ -33,7 +33,7 @@
     "offerViaCommittee": "{amount} · اعتمدته اللجنة {votes} من {of}",
     "badges": {
       "committee": "عند اللجنة",
-      "chosen": "تم الاختيار"
+      "chosen": "اخترتوه"
     },
     "rowsLabel": "عروض {id}",
     "actions": {

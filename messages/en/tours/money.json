@@ -7,12 +7,12 @@
       "stage": {
         "title": "The stage",
         "text": "The provider confirmed the date. The deposit secures it; the rest stays held in Nabdi. Press \"Next\".",
-        "missing": "No case is waiting for a deposit. Someone has to choose an offer first: see the \"Choose a provider\" tour."
+        "missing": "No case is waiting for a deposit. Set one up with the button below, or see the \"Choose a provider\" tour."
       },
       "release": {
         "title": "Release",
         "text": "This tour releases the deposit on the demo data. Press \"Release deposit\".",
-        "missing": "No case is waiting for a deposit. Someone has to choose an offer first: see the \"Choose a provider\" tour."
+        "missing": "No case is waiting for a deposit. Set one up with the button below, or see the \"Choose a provider\" tour."
       },
       "confirm": {
         "title": "Confirm",

@@ -26,6 +26,8 @@
     "blockedNote": "This button is locked for you right now (hover it to see why), but this is what it does. Press Next to carry on.",
     "restoreNote": "An earlier tour changed the demo data. Restore it and the tour starts again.",
     "restore": "Restore demo data",
+    "prepareNote": "We’ll set up a case awaiting its deposit: an offer is chosen on the charity admin’s behalf and the provider confirms the date. You can restore the demo data later.",
+    "prepare": "Set up a demo case",
     "explainedDone": "Some steps were only explained, because their data wasn't there during the tour.",
     "keysHint": "Press → for the next step.",
     "again": "Take it again",

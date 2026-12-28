@@ -89,7 +89,7 @@ function FormStep({ form, setForm, errors, setErrors, admin, onClose, onNext }) 
           )}
         />
         <FieldBlock name="accountName" label={t('bankDialog.accountName')} error={err('accountName')} control={(p) => <Input {...p} value={form.accountName} onChange={(e) => set('accountName')(e.target.value)} autoComplete="off" />} />
-        <Field data-invalid={errors.proof ? true : undefined}>
+        <Field data-invalid={errors.proof ? true : undefined} data-tour="bank-proof">
           <FieldLabel id="settings-proof-label">{t('bankDialog.proof')}</FieldLabel>
           <div id="settings-proof" aria-labelledby="settings-proof-label">
             <Dropzone multiple={false} title={t('bankDialog.proofDrop')} onFiles={(m) => set('proof')(m[0])} onReject={() => set('proof')(null)} />

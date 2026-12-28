@@ -194,6 +194,7 @@ function InviteBody({ committee: committeeDefault, onClose }) {
           </div>
           <ChoiceRow
             control="checkbox"
+            data-tour="invite-committee"
             label={t('invite.committee')}
             description={t('invite.committeeDesc', { amount: formatMoney(threshold, locale, { decimals: false }) })}
             checked={form.committee}

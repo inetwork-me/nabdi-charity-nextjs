@@ -108,15 +108,15 @@ function useTodoCopy() {
         return {
           title: t('review.title', { id: item.caseId }),
           body: item.extras
-            ? t.rich('review.body', { amount: <Amount>{money(item.amount, locale)}</Amount>, extras: <Amount>{extras}</Amount> })
-            : t.rich('review.bodyNoExtras', { amount: <Amount>{money(item.amount, locale)}</Amount> }),
+            ? t.rich('review.body', { amount: <Amount key="amount">{money(item.amount, locale)}</Amount>, extras: <Amount key="extras">{extras}</Amount> })
+            : t.rich('review.bodyNoExtras', { amount: <Amount key="amount">{money(item.amount, locale)}</Amount> }),
           meta,
         }
       }
       case 'release':
         return {
           title: t('release.title', { provider: pick(item.provider, locale), id: item.caseId }),
-          body: t.rich('release.body', { amount: <Amount>{money(item.amount, locale)}</Amount>, date: dayOf(item.dueBy, locale) }),
+          body: t.rich('release.body', { amount: <Amount key="amount">{money(item.amount, locale)}</Amount>, date: dayOf(item.dueBy, locale) }),
           meta: item.appointment ? t('release.meta', { date: dayOf(item.appointment, locale), time: formatClock(item.appointment, locale) }) : t('release.metaNoDate'),
         }
       case 'renew': {
@@ -288,7 +288,7 @@ export function SpendCard({ spend, canOpen }) {
   return (
     <DashCard
       title={t('title', { year: String(spend.year) })}
-      description={t.rich('desc', { amount: <Amount>{money(spend.amount, locale)}</Amount>, count: spend.cases })}
+      description={t.rich('desc', { amount: <Amount key="amount">{money(spend.amount, locale)}</Amount>, count: spend.cases })}
       data-testid="dash-spend"
       data-tour="dash-spend"
     >

@@ -25,7 +25,7 @@ import { pick } from '@/lib/format'
 import { ROLE_LABELS } from '@/lib/domain/roles'
 import { currentUser } from '@/lib/domain/session'
 import { TOURS, TOUR_BY_KEY, activeTour, tourKeysFor, tourRoles, tourUserKey } from '@/lib/domain/tours'
-import { endTour, restoreDemo, startTour, stepTour } from '@/lib/domain/tour-actions'
+import { endTour, prepareDemo, restoreDemo, startTour, stepTour } from '@/lib/domain/tour-actions'
 import { useStore, useHydrated } from '@/lib/store/use-store'
 import { IconTile } from '@/components/portal/icon-tile'
 import { Badge } from '@/components/ui/badge'
@@ -950,6 +950,22 @@ function TourRunner({ run, set, end, start, restore, noteAt }) {
             <p className="type-caption text-info-soft-foreground">
               {run.blockedAt === run.i && !step.noRow ? t('blockedNote') : (s.missing ?? (step.noRow ? t('nothingHere') : t('explainNote')))}
             </p>
+            {step.noRow && TOUR_BY_KEY[run.key]?.prepare && (
+              <>
+                <p className="type-caption text-info-soft-foreground">{t('prepareNote')}</p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className={btn}
+                  data-tour-prepare=""
+                  onClick={() => {
+                    if (prepareDemo(TOUR_BY_KEY[run.key].prepare)) start(run.key)
+                  }}
+                >
+                  {t('prepare')}
+                </Button>
+              </>
+            )}
             {step.noRow && TOUR_BY_KEY[run.key]?.seed && (
               <>
                 <p className="type-caption text-info-soft-foreground">{t('restoreNote')}</p>

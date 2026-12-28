@@ -201,7 +201,7 @@ describe('state-dependent tours (review fixes)', () => {
   const keys = (key) => plan(key).map((x) => x.key)
   it('T20 invite-user: the full run on the seed (teamUser = U-02)', () => {
     expect(T.tourTokens(getState()).facts.teamUser).toBe(true)
-    expect(keys('invite-user')).toEqual(['invite', 'who', 'role', 'send', 'user', 'changeRole', 'pickRole', 'save', 'pause', 'confirm', 'restore'])
+    expect(keys('invite-user')).toEqual(['invite', 'who', 'email', 'mobile', 'role', 'gender', 'committee', 'send', 'user', 'changeRole', 'pickRole', 'save', 'pause', 'confirm', 'restore'])
     expect(plan('invite-user').some((x) => x.noRow)).toBe(false)
   })
   it('T20 invite-user: a fresh charity (only the admin) ends after the invite is sent', () => {
@@ -209,13 +209,13 @@ describe('state-dependent tours (review fixes)', () => {
     const { tokens, facts } = T.tourTokens(getState())
     expect(tokens.teamUser).toBeNull()
     expect(facts.teamUser).toBe(false)
-    expect(keys('invite-user')).toEqual(['invite', 'who', 'role', 'send'])
+    expect(keys('invite-user')).toEqual(['invite', 'who', 'email', 'mobile', 'role', 'gender', 'committee', 'send'])
     expect(plan('invite-user').some((x) => x.noRow)).toBe(false)
   })
   it('T20 invite-user: an invited (not active) user does not count', () => {
     AUTH.enterFreshPortal()
     write((s) => void s.data.users.push({ id: 'U-99', name: { ar: 'س', en: 'S' }, role: 'finance', status: 'invited' }))
-    expect(keys('invite-user')).toEqual(['invite', 'who', 'role', 'send'])
+    expect(keys('invite-user')).toEqual(['invite', 'who', 'email', 'mobile', 'role', 'gender', 'committee', 'send'])
   })
   it('T6 read-offers: the seed uses the Waiting tab and the deciding case', () => {
     expect(T.TOUR_BY_KEY['read-offers'].seed).toBe(true)

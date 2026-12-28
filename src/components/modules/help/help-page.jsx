@@ -86,14 +86,14 @@ function ArticlesCard({ query, topic, onClearTopic, onOpen, onContact }) {
   const title = q ? t('results') : topic ? pick(topicByKey(topic)?.title, locale) : t('mostRead')
   const id = React.useId()
   return (
-    <Card className="gap-3 p-5 md:p-5" data-testid="help-articles">
+    <Card className="gap-3 p-5 md:p-5" data-testid="help-articles" data-tour="help-articles">
       <CardHeader>
         <CardTitle as="h2" id={id}>
           {title}
         </CardTitle>
         {topic && !q && (
           <CardAction>
-            <Button variant="outline" size="sm" onClick={onClearTopic}>
+            <Button variant="outline" size="sm" onClick={onClearTopic} data-tour="help-back">
               {t('backToMostRead')}
             </Button>
           </CardAction>
@@ -112,7 +112,7 @@ function ArticlesCard({ query, topic, onClearTopic, onOpen, onContact }) {
           title={t('noResults.title')}
           description={t('noResults.body')}
           action={
-            <Button variant="outline" onClick={onContact}>
+            <Button variant="outline" onClick={onContact} data-tour="help-empty-contact">
               <Icon name="headphone" size={16} />
               {t('actions.contact')}
             </Button>
@@ -141,7 +141,7 @@ function SupportCard({ onContact }) {
           </div>
         ))}
       </dl>
-      <Button variant="outline" onClick={onContact} className="self-start">
+      <Button variant="outline" onClick={onContact} className="self-start" data-tour="help-support-send">
         <Icon name="message-text" size={16} />
         {t('send')}
       </Button>
@@ -178,7 +178,7 @@ function ToursCard() {
           </li>
         ))}
       </ul>
-      <Button variant="outline" onClick={() => setOpen(true)} className="self-start max-lg:min-h-11">
+      <Button variant="outline" onClick={() => setOpen(true)} className="self-start max-lg:min-h-11" data-tour="help-all-tours">
         <Icon name="video" size={16} />
         {t('allTours', { n: String(card.total) })}
       </Button>

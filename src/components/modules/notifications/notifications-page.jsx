@@ -62,7 +62,7 @@ function PrefsCard() {
   ]
   return (
     <>
-      <Card className="gap-3 p-5 md:p-5">
+      <Card className="gap-3 p-5 md:p-5" data-tour="notes-prefs">
         <CardTitle as="h2">{t('title')}</CardTitle>
         <ul className="flex flex-col divide-y divide-border">
           {rows.map((r) => (
@@ -77,7 +77,7 @@ function PrefsCard() {
         </ul>
       </Card>
       <Button variant="outline" asChild className="self-start">
-        <Link href="/settings/notifications">
+        <Link href="/settings/notifications" data-tour="notes-prefs-edit">
           <Icon name="setting-2" size={16} />
           {t('edit')}
         </Link>

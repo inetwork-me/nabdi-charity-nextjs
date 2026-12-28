@@ -25,6 +25,7 @@ export function ResponsiveSelect({
   className,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
+  'data-tour': tour,
 }) {
   const desktop = useIsDesktop()
   const [inner, setInner] = React.useState(defaultValue)
@@ -38,7 +39,7 @@ export function ResponsiveSelect({
   if (desktop) {
     return (
       <Select value={current} onValueChange={change} disabled={disabled}>
-        <SelectTrigger id={id} size={size} aria-invalid={invalid || undefined} aria-label={ariaLabel} aria-describedby={ariaDescribedBy} className={className}>
+        <SelectTrigger id={id} size={size} aria-invalid={invalid || undefined} aria-label={ariaLabel} aria-describedby={ariaDescribedBy} className={className} data-tour={tour}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -64,6 +65,7 @@ export function ResponsiveSelect({
           aria-label={ariaLabel}
           aria-describedby={ariaDescribedBy}
           data-invalid={invalid || undefined}
+          data-tour={tour}
           className={cn(
             controlVariants({ size }),
             'justify-between text-start data-[invalid=true]:border-destructive data-[invalid=true]:ring-[3px] data-[invalid=true]:ring-destructive/25',

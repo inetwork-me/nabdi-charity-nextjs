@@ -207,7 +207,7 @@ export function DetailsStep({ reg, go }) {
                 'aria-describedby': errors.terms ? `${fid('terms')}-error` : undefined,
               }}
             />
-            <Button type="button" variant="link" size="sm" onClick={() => setTermsOpen(true)}>
+            <Button type="button" variant="link" size="sm" onClick={() => setTermsOpen(true)} data-tour="register-terms">
               {t('details.readTerms')}
             </Button>
           </div>
@@ -215,7 +215,7 @@ export function DetailsStep({ reg, go }) {
         </div>
 
         <ActionRow wizard>
-          <Button type="button" variant="outline" onClick={onSaveLater}>
+          <Button type="button" variant="outline" onClick={onSaveLater} data-tour="register-save-later">
             {t('saveLater')}
           </Button>
           <Button type="submit" data-tour="register-continue">
@@ -225,7 +225,7 @@ export function DetailsStep({ reg, go }) {
 
         <div className="flex justify-end">
           <Button variant="link" size="sm" asChild>
-            <Link href="/sign-in">{t('haveAccount')}</Link>
+            <Link href="/sign-in" data-tour="register-have-account">{t('haveAccount')}</Link>
           </Button>
         </div>
       </form>

@@ -106,12 +106,13 @@ export function SignInForm() {
           <div className="flex items-center justify-between gap-3">
             <ChoiceRow
               label={t('remember')}
+              data-tour="signin-remember"
               checked={remember}
               onCheckedChange={(v) => setRemember(v === true)}
               className="w-auto items-center lg:min-h-0 max-lg:min-h-11"
             />
             <Button variant="link" size="sm" asChild>
-              <Link href="/forgot-password">{t('forgot')}</Link>
+              <Link href="/forgot-password" data-tour="signin-forgot">{t('forgot')}</Link>
             </Button>
           </div>
           <Button type="submit" className="w-full" loading={loading} disabled={locked} data-tour="signin-submit">
@@ -122,7 +123,7 @@ export function SignInForm() {
       <div className="flex flex-col items-center gap-3 rounded-xl bg-primary-soft px-6 py-4 text-center">
         <p className="type-body-sm text-foreground">{t('newCharity')}</p>
         <Button variant="outline" className="w-full" asChild>
-          <Link href="/register">
+          <Link href="/register" data-tour="signin-register">
             <Icon name="add" size={16} />
             {t('register')}
           </Link>

@@ -66,7 +66,7 @@ function DecisionsCard({ state }) {
   const x = useTeamText()
   const list = React.useMemo(() => committeeDecisions(state), [state])
   return (
-    <GroupCard title={t('title')}>
+    <GroupCard title={t('title')} data-tour="committee-decisions">
       {list.length === 0 ? (
         <p className="type-body-sm text-muted-foreground">{t('empty')}</p>
       ) : (
@@ -118,8 +118,9 @@ function MembersCard({ state, onAdd }) {
   return (
     <GroupCard
       title={t('title')}
+      data-tour="committee-roster"
       action={
-        <MaybeBlocked variant="outline" size="sm" reason={can ? null : tt('adminOnly')} label={label} onClick={onAdd}>
+        <MaybeBlocked variant="outline" size="sm" reason={can ? null : tt('adminOnly')} label={label} onClick={onAdd} data-tour="committee-add-member">
           <Icon name="add" size={16} aria-hidden="true" />
           {label}
         </MaybeBlocked>
@@ -160,7 +161,7 @@ export function CommitteeTab({ state, onEditRule, onAddMember }) {
       </div>
       <div className="flex min-w-0 flex-col gap-6 max-md:gap-4">
         <MembersCard state={state} onAdd={onAddMember} />
-        <Alert variant="info">
+        <Alert variant="info" data-tour="committee-privacy">
           <AlertDescription>{t('privacy')}</AlertDescription>
         </Alert>
       </div>

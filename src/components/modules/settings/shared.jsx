@@ -47,7 +47,7 @@ export function SaveRow({ onCancel, onSave, canSave = true, dirty = true }) {
   const label = t('save')
   return (
     <ActionRow className="max-sm:[&>*]:flex-1">
-      <Button type="button" variant="outline" onClick={onCancel} disabled={!canSave || !dirty}>
+      <Button type="button" variant="outline" onClick={onCancel} disabled={!canSave || !dirty} data-tour="settings-cancel">
         {t('cancel')}
       </Button>
       <MaybeBlocked type="button" reason={canSave ? null : t('adminOnly')} label={label} onClick={onSave} data-tour="settings-save">

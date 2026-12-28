@@ -102,7 +102,7 @@ function ForgotStep({ initial, onSent }) {
         </form>
       </AuthCard>
       <Button variant="outline" className="w-full" asChild>
-        <Link href="/sign-in">
+        <Link href="/sign-in" data-tour="forgot-back">
           <Icon name="arrow-left" size={16} />
           {t('backToSignIn')}
         </Link>
@@ -155,7 +155,7 @@ function VerifyStep({ identifier, sentAt, onVerified, onBack }) {
               </Button>
             )}
             {last ? (
-              <Button type="button" variant="link" size="sm" onClick={onBack}>
+              <Button type="button" variant="link" size="sm" onClick={onBack} data-tour="forgot-change">
                 {t('changeNumber')}
               </Button>
             ) : null}

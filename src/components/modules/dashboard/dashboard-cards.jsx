@@ -65,7 +65,7 @@ export function StatsRow({ stats, links }) {
     { key: 'held', value: money(stats.held.amount, locale), caption: t('held.caption', { count: stats.held.cases }) },
   ]
   return (
-    <section aria-label={t('label')} className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
+    <section aria-label={t('label')} data-tour="dash-stats" className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4">
       {cards.map((c) => (
         <StatLink key={c.key} href={links[c.key]} statKey={c.key}>
           <StatCard label={t(`${c.key}.label`)} icon={STAT_ICONS[c.key]} value={c.value} caption={<IdText text={c.caption} />} className="min-h-0" />
@@ -162,6 +162,7 @@ export function TodoCard({ items }) {
     <DashCard
       title={t('title')}
       data-testid="dash-todo"
+      data-tour="dash-todo"
       end={
         items.length ? (
           <Badge variant="warning" aria-label={t('count', { count: items.length })}>
@@ -190,7 +191,7 @@ export function AppointmentsCard({ items }) {
   const tm = useTranslations('reports.months.short')
   const locale = useLocale()
   return (
-    <DashCard title={t('title')} description={t('desc')} data-testid="dash-appointments">
+    <DashCard title={t('title')} description={t('desc')} data-testid="dash-appointments" data-tour="dash-appointments">
       {items.length ? (
         <RowList>
           {items.map((a) => {
@@ -246,7 +247,7 @@ export function OpenCasesCard({ data }) {
   const locale = useLocale()
   const metaOf = useCaseMeta()
   return (
-    <DashCard title={t('title')} data-testid="dash-open-cases" data-tour="dash-open-cases" end={<RowAction label={t('all')} href="/cases" />}>
+    <DashCard title={t('title')} data-testid="dash-open-cases" data-tour="dash-open-cases" end={<RowAction label={t('all')} href="/cases" tour="dash-open-all" />}>
       {data.rows.length ? (
         <RowList>
           {data.rows.map((c) => (
@@ -293,7 +294,7 @@ export function SpendCard({ spend, canOpen }) {
     >
       <MiniBars data={data} href={canOpen ? '/reports' : null} linkLabel={t('chartLabel')} tableCaption={t('title', { year: String(spend.year) })} tableHeaders={[t('monthHeader'), t('valueHeader')]} />
       <div className={cn('mt-auto flex')}>
-        <RowAction label={t('open')} icon="graph" href="/reports" allowed={canOpen} size="default" />
+        <RowAction label={t('open')} icon="graph" href="/reports" allowed={canOpen} size="default" tour="dash-spend-open" />
       </div>
     </DashCard>
   )

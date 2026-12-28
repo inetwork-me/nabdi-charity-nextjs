@@ -46,7 +46,7 @@ function Head({ user }) {
   const invited = userStatus(user) === 'invited'
   const when = invited ? t('invitedOn', { date: x.date(user.invitedOn) }) : user.joinedOn ? t('joined', { gender, date: x.date(user.joinedOn) }) : null
   return (
-    <CaseCard className="gap-3 md:flex-row md:items-center">
+    <CaseCard className="gap-3 md:flex-row md:items-center" data-tour="user-head">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <Avatar initials={pick(user.initials, x.locale)} aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-0.5">
@@ -79,7 +79,7 @@ function AccountCard({ user }) {
   const signIn = x.lastSignIn(user)
   const city = pick(user.lastSignInCity, x.locale)
   return (
-    <Card className={CARD}>
+    <Card className={CARD} data-tour="user-account">
       <CardTitle as="h2">{t('title')}</CardTitle>
       <InfoRows
         rows={[
@@ -102,7 +102,7 @@ function CanCard({ user, state }) {
   const amount = formatMoney(committeeRule(state).threshold, x.locale, { decimals: false })
   const paused = userStatus(user) === 'paused'
   return (
-    <Card className={CARD}>
+    <Card className={CARD} data-tour="user-can">
       <CardTitle as="h2">{t('user.can.title', { gender })}</CardTitle>
       {paused ? <p className="type-body-sm text-muted-foreground">{t('user.can.paused', { gender })}</p> : null}
       <ul className="flex flex-col divide-y divide-border">
@@ -135,12 +135,12 @@ function ActivityCard({ user, state }) {
   })
   if (!steps.length)
     return (
-      <Card className={CARD}>
+      <Card className={CARD} data-tour="user-activity">
         <CardTitle as="h3">{t('user.activity.title')}</CardTitle>
         <p className="type-body-sm text-muted-foreground">{userStatus(user) === 'invited' ? t('never', { gender }) : t('user.activity.empty', { gender })}</p>
       </Card>
     )
-  return <TimelineCard title={t('user.activity.title')} steps={steps} />
+  return <TimelineCard title={t('user.activity.title')} steps={steps} data-tour="user-activity" />
 }
 
 function StateAlert({ user, self }) {

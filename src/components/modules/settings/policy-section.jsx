@@ -55,7 +55,7 @@ export function PolicySection() {
     <>
       {!can ? <ReadOnlyNote /> : null}
       <GroupCard title={tp('hold')}>
-        <ChoiceRow control="switch" label={tp('holdLabel')} description={tp('holdDesc')} checked={form.holdByDefault} onCheckedChange={(v) => set('holdByDefault')(Boolean(v))} disabled={!can} />
+        <ChoiceRow control="switch" data-tour="policy-hold" label={tp('holdLabel')} description={tp('holdDesc')} checked={form.holdByDefault} onCheckedChange={(v) => set('holdByDefault')(Boolean(v))} disabled={!can} />
         <Separator />
         <Row two>
           <FieldBlock
@@ -71,7 +71,7 @@ export function PolicySection() {
           <FieldBlock name="window" label={tp('window')} control={select('offerWindowDays', OFFER_WINDOWS.map((n) => ({ value: String(n), label: tp('days', { days: n }) })), tp('window'))} />
         </Row>
         <Separator />
-        <ChoiceRow control="switch" label={tp('summaryLabel')} description={tp('summaryDesc')} checked={form.neutralSummary} onCheckedChange={(v) => set('neutralSummary')(Boolean(v))} disabled={!can} />
+        <ChoiceRow control="switch" data-tour="policy-summary" label={tp('summaryLabel')} description={tp('summaryDesc')} checked={form.neutralSummary} onCheckedChange={(v) => set('neutralSummary')(Boolean(v))} disabled={!can} />
       </GroupCard>
       <GroupCard title={tp('committee')}>
         <div className="flex flex-wrap items-center gap-3">
@@ -80,14 +80,14 @@ export function PolicySection() {
             <span className="type-body-sm text-muted-foreground">{tp(committeeKey, { majority: rule.majority, members: rule.memberIds.length })}</span>
           </div>
           <Button asChild variant="outline" size="sm">
-            <Link href="/team?tab=committee">
+            <Link href="/team?tab=committee" data-tour="policy-committee">
               {tp('committeeEdit')}
               <Icon name="arrow-right" size={16} aria-hidden="true" />
             </Link>
           </Button>
         </div>
       </GroupCard>
-      <GroupCard title={tp('extras')}>
+      <GroupCard title={tp('extras')} data-tour="policy-extras">
         <InfoRows rows={[{ key: 'cap', label: tp('extrasCap'), value: tp('extrasCapValue', { pct: charity.policy?.extrasCapPct ?? 5 }) }]} />
         <ChoiceRow control="switch" label={tp('anonLabel')} description={tp('anonDesc')} checked disabled />
       </GroupCard>

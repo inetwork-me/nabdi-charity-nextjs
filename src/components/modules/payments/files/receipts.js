@@ -165,7 +165,8 @@ function useBillFiles() {
         const url = URL.createObjectURL(await documentPdf(doc))
         if (win) win.location.href = url
         else window.open(url, '_blank')
-        setTimeout(() => URL.revokeObjectURL(url), 60000)
+        // Not revoked on a timer (2026-12-28): Back / reload in the PDF tab after a minute showed «File not found». The
+        // browser frees it when this portal tab closes or reloads.
         // body: doc = receipt | invoice; kind = hospital | provider (the PDF prints the provider's name + VAT no., no logo).
         notify.info(t('toasts.print.title', { kind: ctx.kind }), { description: t('toasts.print.body', { doc: ctx.kind, kind: providerKind(ctx.provider) }) })
         return { ok: true }

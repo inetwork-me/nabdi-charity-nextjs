@@ -34,7 +34,19 @@ export function placeholderFor(pathname, base = '') {
   return null
 }
 
+/**
+ * A URL without the language (an old link or bookmark: /<base>/cases/) → the same page in Arabic, the default
+ * (2026-12-28; the Provider portal's 404 already does this). Files (/favicon.ico, /_next/…) and the root stay as they
+ * are. → the URL to open, or null. Pure, unit-tested; inlined into the 404 script.
+ */
+export function withLocale(pathname, base = '') {
+  let path = pathname
+  if (base && path.indexOf(base) === 0) path = path.slice(base.length)
+  if (!path || path === '/' || /^\/(ar|en)(\/|$)/.test(path) || /^\/_next\//.test(path) || /\.[a-z0-9]+$/i.test(path)) return null
+  return `${base}/ar${path}`
+}
+
 /** The inline script for 404.html (ES5, no imports). */
 export function fallbackScript(base = '') {
-  return `(function(){try{var base=${JSON.stringify(base)};var R=${JSON.stringify(DETAIL_ROUTES)};var p=location.pathname;var path=p;if(base&&path.indexOf(base)===0)path=path.slice(base.length);var m=path.match(/^\\/(ar|en)(\\/.*?)\\/?$/);if(m){document.documentElement.lang=m[1];document.documentElement.dir=m[1]==='en'?'ltr':'rtl';for(var i=0;i<R.length;i++){if(new RegExp(R[i][0]).test(m[2])){if(m[2]!==R[i][1]){sessionStorage.setItem(${JSON.stringify(RESTORE_KEY)},p+location.search+location.hash);location.replace(base+'/'+m[1]+R[i][1]+'/');return}break}}}else if(/^\\/en(\\/|$)/.test(path)){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}})();`
+  return `(function(){try{var base=${JSON.stringify(base)};var R=${JSON.stringify(DETAIL_ROUTES)};var p=location.pathname;var path=p;if(base&&path.indexOf(base)===0)path=path.slice(base.length);var m=path.match(/^\\/(ar|en)(\\/.*?)\\/?$/);if(m){document.documentElement.lang=m[1];document.documentElement.dir=m[1]==='en'?'ltr':'rtl';for(var i=0;i<R.length;i++){if(new RegExp(R[i][0]).test(m[2])){if(m[2]!==R[i][1]){sessionStorage.setItem(${JSON.stringify(RESTORE_KEY)},p+location.search+location.hash);location.replace(base+'/'+m[1]+R[i][1]+'/');return}break}}}else if(/^\\/en(\\/|$)/.test(path)){document.documentElement.lang='en';document.documentElement.dir='ltr'}else if(path&&path!=='/'&&!/^\\/ar(\\/|$)/.test(path)&&!/^\\/_next\\//.test(path)&&!/\\.[a-z0-9]+$/i.test(path)){location.replace(base+'/ar'+path+location.search+location.hash);return}}catch(e){}})();`
 }

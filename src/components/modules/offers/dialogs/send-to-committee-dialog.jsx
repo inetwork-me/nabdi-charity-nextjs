@@ -143,7 +143,7 @@ function SendBody({ c, onOpenChange, onDone }) {
         </Field>
         <Field>
           <FieldLabel htmlFor={ids.note}>{t('dialogs.send.note')}</FieldLabel>
-          <Textarea id={ids.note} size={size} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
+          <Textarea id={ids.note} data-tour="committee-note" size={size} value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} />
         </Field>
         {error?.field === 'form' && (
           <Alert variant="destructive" live>

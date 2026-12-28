@@ -116,7 +116,7 @@ export function CompareTable({ offers, rows, onChoose, label, compact = false, c
                         {t('choose')}
                       </ReasonButton>
                     ) : (
-                      <Button type="button" variant="outline" size="sm" className="w-full" aria-label={t('chooseFor', { name: o.name })} onClick={() => onChoose(o)}>
+                      <Button type="button" variant="outline" size="sm" className="w-full" aria-label={t('chooseFor', { name: o.name })} onClick={() => onChoose(o)} data-tour="compare-choose">
                         {t('choose')}
                       </Button>
                     )}

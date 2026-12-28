@@ -1,1 +1,379 @@
-{}
+{
+  "offers-tabs": {
+    "title": "Get to know the offers page",
+    "summary": "The figures, offers waiting for you, with the committee, and chosen.",
+    "done": "You know where every offer sits: waiting for you, with the committee, or chosen.",
+    "steps": {
+      "stats": {
+        "title": "Offer figures",
+        "text": "How many offers wait for your decision, how many are with the committee, how many open soon and how many you chose this month. Press “Next”."
+      },
+      "waiting": {
+        "title": "Waiting for you",
+        "text": "Each case with opened offers has a card: prices, earliest date and every offer with its price. From here you compare or send to the committee. Press “Next”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      },
+      "soon": {
+        "title": "Opening soon",
+        "text": "These cases’ offers are still sealed: you see when they open, the time left and the budget, never a provider or a price. Press “Next”.",
+        "missing": "No case has offers opening soon right now."
+      },
+      "committee": {
+        "title": "With committee",
+        "text": "Press the “With committee” tab."
+      },
+      "committeeCard": {
+        "title": "A case with the committee",
+        "text": "How many members have voted, when voting ends and how many votes each offer has. Press “Next”.",
+        "missing": "No case is with the committee right now."
+      },
+      "chosen": {
+        "title": "Chosen",
+        "text": "Press the “Chosen” tab."
+      },
+      "follow": {
+        "title": "Follow treatment",
+        "text": "Every case you chose a provider for shows here. Press “Follow treatment” on the first one.",
+        "missing": "You haven’t chosen an offer yet."
+      },
+      "payment": {
+        "title": "Payment & execution",
+        "text": "Follow the case after choosing from here: the deposit, the date and the invoice. Press “Finish”."
+      }
+    }
+  },
+  "opening-soon": {
+    "title": "A case whose offers open soon",
+    "summary": "See when sealed offers open and how many have arrived.",
+    "done": "You know when the case’s offers open, and that they stay sealed until then.",
+    "steps": {
+      "card": {
+        "title": "Opening soon",
+        "text": "Under “Opening soon” are cases whose offers are still sealed: when they open, the time left and the budget. Press “Next”.",
+        "missing": "No case has offers opening soon right now."
+      },
+      "open": {
+        "title": "Open the case",
+        "text": "Press “View case”.",
+        "missing": "No case has offers opening soon right now."
+      },
+      "banner": {
+        "title": "When they open",
+        "text": "How many offers arrived, when they all open and the time left. Press “Next”."
+      },
+      "sealed": {
+        "title": "Sealed offers",
+        "text": "Each offer is sealed and shows only when it arrived. The provider and the price stay hidden until the deadline. Press “Finish”."
+      }
+    }
+  },
+  "none-suit-reopen": {
+    "title": "None suit you? Reopen the case",
+    "summary": "Close the offers and publish the case again with a new deadline.",
+    "done": "You closed the offers and the case reopened with a new offers deadline.",
+    "steps": {
+      "open": {
+        "title": "None suit us",
+        "text": "This tour closes a case’s offers on the demo data. Press “None suit us” on the case.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      },
+      "deadline": {
+        "title": "New offers deadline",
+        "text": "“Reopen the case” is selected and the new deadline is two weeks away. You can change it. Press “Next”."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Write a reason if you like. Only you see it, never the providers."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press “Confirm”."
+      },
+      "reopened": {
+        "title": "The case reopened",
+        "text": "The case takes offers again until the new deadline, and the old offers are closed. Press “Finish”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      }
+    }
+  },
+  "none-suit-cancel": {
+    "title": "Cancel the case from Compare",
+    "summary": "None suit you and you don’t want to publish it again? Cancel it.",
+    "done": "You cancelled the case; we told the providers and closed the offers.",
+    "steps": {
+      "open": {
+        "title": "None suit us",
+        "text": "This tour cancels a case on the demo data. Press “None suit us” (under ⋯ on small screens).",
+        "missing": "No case has opened offers waiting for your decision right now."
+      },
+      "cancel": {
+        "title": "Cancel the case",
+        "text": "Choose “Cancel case”. It moves to Drafts & cancelled."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Write a reason if you like. Only you see it."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press “Confirm”."
+      },
+      "cancelled": {
+        "title": "Case cancelled",
+        "text": "The case is cancelled; you’ll find it under Drafts & cancelled in the cases list. Press “Finish”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      }
+    }
+  },
+  "choose-from-compare": {
+    "title": "Choose an offer from Compare",
+    "summary": "Compare the offers side by side and choose one right in the table.",
+    "done": "You chose the provider from the compare table; next is releasing the deposit.",
+    "steps": {
+      "table": {
+        "title": "Compare table",
+        "text": "This tour chooses a provider on the demo data. Each column is an offer, with a button under it to choose it. Press “Next”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      },
+      "choose": {
+        "title": "Choose",
+        "text": "Press “Choose this offer” under the offer that suits you."
+      },
+      "reveal": {
+        "title": "Note",
+        "text": "You see the deposit and the rest. The beneficiary’s details go to this provider only, and the other offers close. Press “Next”."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press “Choose offer”."
+      },
+      "chosen": {
+        "title": "Provider chosen",
+        "text": "The case is now under “Chosen”, and the provider sends the date within a working day. Press “Finish”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      }
+    }
+  },
+  "choose-from-offer": {
+    "title": "Choose an offer from its page",
+    "summary": "Read the whole offer and choose it from its own page.",
+    "done": "You chose the provider from the offer page; next is releasing the deposit.",
+    "steps": {
+      "items": {
+        "title": "Offer items",
+        "text": "This tour chooses a provider on the demo data. Each item is priced incl. VAT, with the total below. Press “Next”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      },
+      "choose": {
+        "title": "Choose this offer",
+        "text": "Press “Choose this offer” at the top."
+      },
+      "reveal": {
+        "title": "Note",
+        "text": "You see the deposit and the rest. The beneficiary’s details go to this provider only, and the other offers close. Press “Next”."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press “Choose offer”."
+      },
+      "chosen": {
+        "title": "Provider chosen",
+        "text": "The case is now under “Chosen”, and the provider sends the date within a working day. Press “Finish”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      }
+    }
+  },
+  "offer-page": {
+    "title": "Read an offer’s page",
+    "summary": "Items, what’s included, the provider, deposit and rest, and why the name is hidden.",
+    "done": "You read the whole offer and opened Compare.",
+    "steps": {
+      "items": {
+        "title": "Offer items",
+        "text": "Each item is priced incl. VAT, and any extra needs your approval first. Press “Next”.",
+        "missing": "No offers are open right now. They open after the deadline."
+      },
+      "note": {
+        "title": "Provider note",
+        "text": "What the provider wrote about the offer. Press “Next”."
+      },
+      "included": {
+        "title": "Included and not included",
+        "text": "What the price covers and what it doesn’t; the last line is the extras cap. Press “Next”."
+      },
+      "provider": {
+        "title": "Provider",
+        "text": "The provider’s rating, distance from the beneficiary, time on Nabdi and cases completed with you. Press “Next”."
+      },
+      "dates": {
+        "title": "Dates and payment",
+        "text": "Earliest date, validity, extras cap, the deposit and the rest after treatment. Press “Next”."
+      },
+      "privacy": {
+        "title": "The name stays hidden",
+        "text": "The provider doesn’t know the beneficiary’s name until you choose them. Press “Next”."
+      },
+      "compare": {
+        "title": "Compare with the others",
+        "text": "Press “Compare offers” (under ⋯ on small screens).",
+        "missing": "No offers are open right now. They open after the deadline."
+      }
+    }
+  },
+  "send-from-offer": {
+    "title": "Send to the committee from an offer, with a note",
+    "summary": "From an offer’s page, send the case’s offers to the committee with a note.",
+    "done": "You sent the offers to the committee with your note; they wait for the members’ votes.",
+    "steps": {
+      "open": {
+        "title": "Send to committee",
+        "text": "This tour sends a case’s offers to the committee on the demo data. Press “Send to committee” (under ⋯ on small screens).",
+        "missing": "No case has opened offers waiting for your decision right now."
+      },
+      "members": {
+        "title": "Members",
+        "text": "All active members are ticked. Untick anyone who shouldn’t vote, but keep enough for a majority. Press “Next”."
+      },
+      "note": {
+        "title": "Note to the committee",
+        "text": "Write a note to the members, for example what to look out for."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Press “Send to committee”."
+      },
+      "tab": {
+        "title": "With committee",
+        "text": "The case is “With committee” until voting ends. Press “Finish”.",
+        "missing": "No case has opened offers waiting for your decision right now."
+      }
+    }
+  },
+  "committee-page": {
+    "title": "Follow the committee vote",
+    "summary": "When voting ends, the votes on each offer, and who voted for what.",
+    "done": "You know where the vote stands and who voted for which offer.",
+    "steps": {
+      "card": {
+        "title": "A case with the committee",
+        "text": "Press the case.",
+        "missing": "No case is with the committee right now."
+      },
+      "banner": {
+        "title": "Where the vote stands",
+        "text": "The voting deadline, how many have voted and how many votes a majority needs. Press “Next”."
+      },
+      "offers": {
+        "title": "Offers and their votes",
+        "text": "Each offer with its price, earliest date, stay and number of votes. Press “Next”."
+      },
+      "summary": {
+        "title": "Nabdi summary",
+        "text": "The differences between the offers, without recommending one. Press “Next”."
+      },
+      "votes": {
+        "title": "Committee votes",
+        "text": "Who sent it and when, and which offer each member voted for, with their comment. Press “Next”."
+      },
+      "action": {
+        "title": "Voting",
+        "text": "Committee members on this case vote with this button. If it’s locked for you, hover over it to see why. Press “Finish”."
+      }
+    }
+  },
+  "vote-none-suit": {
+    "title": "Vote that no offer suits you",
+    "summary": "A “Neither suits us” vote with a comment, and what happens without a majority.",
+    "done": "Your vote is in; with no offer reaching a majority, the decision goes back to the charity.",
+    "steps": {
+      "open": {
+        "title": "Vote",
+        "text": "This tour records your vote on the demo data. Press “Cast your vote”.",
+        "missing": "No vote is waiting for you right now."
+      },
+      "none": {
+        "title": "Neither suits us",
+        "text": "Choose “Neither suits us”. It suggests reopening the case."
+      },
+      "comment": {
+        "title": "Your comment",
+        "text": "Write why; the members see your comment."
+      },
+      "send": {
+        "title": "Send your vote",
+        "text": "Press “Submit vote”."
+      },
+      "result": {
+        "title": "No majority",
+        "text": "When everyone has voted and no offer reached a majority, voting ends and the charity admin decides. Press “Finish”."
+      }
+    }
+  },
+  "choose-approved": {
+    "title": "Complete the majority and choose the approved offer",
+    "summary": "Your vote completes the majority, then you choose the offer the committee approved.",
+    "done": "The committee approved the offer and you chose it; next is releasing the deposit.",
+    "steps": {
+      "open": {
+        "title": "Vote",
+        "text": "This tour records your vote and chooses a provider on the demo data. Press “Cast your vote”.",
+        "missing": "No vote is waiting for you right now."
+      },
+      "pick": {
+        "title": "Pick the offer",
+        "text": "Pick the offer with the most votes, so your vote completes the majority."
+      },
+      "send": {
+        "title": "Send your vote",
+        "text": "Press “Submit vote”."
+      },
+      "approved": {
+        "title": "The committee approved",
+        "text": "The majority is complete and the offer is approved. Press “Next”."
+      },
+      "choose": {
+        "title": "Choose the approved offer",
+        "text": "Press “Choose …’s offer” at the top.",
+        "missing": "No offer reached a majority, so there is no approved offer to choose."
+      },
+      "reveal": {
+        "title": "Note",
+        "text": "The beneficiary’s details go to this provider only, and the other offers close. Press “Next”."
+      },
+      "confirm": {
+        "title": "Confirm",
+        "text": "Press “Choose offer”."
+      },
+      "chosen": {
+        "title": "Provider chosen",
+        "text": "The case is now under “Chosen”. Press “Finish”.",
+        "missing": "No vote is waiting for you right now."
+      }
+    }
+  },
+  "committee-case-offers": {
+    "title": "Offers of a case with the committee",
+    "summary": "Why choosing is locked during the vote, and how to reach the vote from the case.",
+    "done": "You know choosing waits for the committee, and how to reach its vote from the case.",
+    "steps": {
+      "strip": {
+        "title": "With the committee",
+        "text": "At the top: how many offers the case has, and that it’s “With committee”. Press “Next”.",
+        "missing": "No case is with the committee right now."
+      },
+      "locked": {
+        "title": "Choosing is locked",
+        "text": "“Choose offer” stays locked until voting ends. Hover over it to see why. Press “Next”."
+      },
+      "committee": {
+        "title": "See the vote",
+        "text": "Press “View committee vote”.",
+        "missing": "No case is with the committee right now."
+      },
+      "votes": {
+        "title": "Committee votes",
+        "text": "Who voted for which offer, and how many are left. Press “Finish”."
+      }
+    }
+  }
+}

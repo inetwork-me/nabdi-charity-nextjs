@@ -35,7 +35,7 @@ function ItemsCard({ o }) {
   const f = useOfferFormat()
   const items = o.items ?? []
   return (
-    <CaseCard>
+    <CaseCard data-tour="offer-items">
       <div className="flex flex-col gap-1">
         <SideCardHead title={t('title')} badge={t('badge')} />
         <p className="type-body-sm text-muted-foreground">{t('desc')}</p>
@@ -59,7 +59,7 @@ function IncludedCard({ c, o, policyPct }) {
     { yes: false, text: t('capLine', { amount: f.money(cap) }) },
   ]
   return (
-    <CaseCard>
+    <CaseCard data-tour="offer-included">
       <SideCardHead title={t('title')} />
       <ul className="flex flex-col divide-y divide-border">
         {rows.map((r, i) => (
@@ -92,7 +92,7 @@ function ProviderCard({ state, c, o }) {
     { key: 'history', label: t('history'), value: t('historyValue', { n: history.completed }) },
   ].filter(Boolean)
   return (
-    <CaseCard>
+    <CaseCard data-tour="offer-provider">
       <SideCardHead title={t('title')} />
       <OfferHead name={f.pick(p?.name)} rating={p?.rating} reviews={p?.reviews} />
       <InfoRows rows={rows} />
@@ -112,7 +112,7 @@ function DatesCard({ c, o, policyPct }) {
     { key: 'rest', label: t('detail.dates.rest'), value: <MoneyCell halalas={rest} /> },
   ].filter(Boolean)
   return (
-    <CaseCard>
+    <CaseCard data-tour="offer-dates">
       <SideCardHead title={t('detail.dates.title')} />
       <InfoRows rows={rows} />
     </CaseCard>
@@ -129,7 +129,7 @@ function DetailBody({ state, c, o }) {
       <div className="flex min-w-0 flex-col gap-4" data-tour="offer-detail">
         <ItemsCard o={o} />
         {note && (
-          <CaseCard>
+          <CaseCard data-tour="offer-note">
             <SideCardHead title={t('note')} />
             <p className="type-body text-foreground">{note}</p>
           </CaseCard>
@@ -139,7 +139,7 @@ function DetailBody({ state, c, o }) {
       <div className="flex min-w-0 flex-col gap-4">
         <ProviderCard state={state} c={c} o={o} />
         <DatesCard c={c} o={o} policyPct={policyPct} />
-        <Alert variant="info">
+        <Alert variant="info" data-tour="offer-privacy">
           <AlertTitle>{t('privacy', { gender: beneficiaryGender(state, c) })}</AlertTitle>
         </Alert>
       </div>

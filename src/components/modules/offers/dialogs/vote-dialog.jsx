@@ -98,12 +98,12 @@ function VoteBody({ c, onOpenChange, onDone }) {
                 description={t('dialogs.vote.optionMeta', { date: day(o.earliest), stay: t('dialogs.vote.stay', { stay: o.stay }) })}
               />
             ))}
-            <ChoiceRow control="radio" value={NONE} label={t('dialogs.vote.none')} description={t('dialogs.vote.noneMeta')} />
+            <ChoiceRow control="radio" value={NONE} data-tour="vote-none" label={t('dialogs.vote.none')} description={t('dialogs.vote.noneMeta')} />
           </RadioGroup>
         </div>
         <Field>
           <FieldLabel htmlFor={commentId}>{t('dialogs.vote.comment')}</FieldLabel>
-          <Textarea id={commentId} size={size} value={comment} onChange={(e) => setComment(e.target.value)} maxLength={500} />
+          <Textarea id={commentId} data-tour="vote-comment" size={size} value={comment} onChange={(e) => setComment(e.target.value)} maxLength={500} />
         </Field>
         {error && (
           <Alert variant="destructive" live>

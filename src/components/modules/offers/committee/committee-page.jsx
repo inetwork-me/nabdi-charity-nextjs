@@ -184,7 +184,7 @@ export function CommitteePage() {
             }
             badges={[{ label: count, variant: 'offer' }]}
           />
-          <section aria-label={to('committee.offersLabel')} className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+          <section aria-label={to('committee.offersLabel')} data-tour="committee-offers" className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {offers.map(({ o, p, votes }) => (
               <OfferCard
                 key={o.id}

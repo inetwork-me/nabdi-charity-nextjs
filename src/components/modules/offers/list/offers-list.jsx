@@ -49,7 +49,7 @@ function Stats({ stats }) {
   const short = (iso) => formatHijri(iso.slice(0, 10), locale, { year: false })
   const { waiting, committee, soon, chosen } = stats
   return (
-    <section aria-label={t('label')} className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
+    <section aria-label={t('label')} data-tour="offers-stats" className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
       <StatCard
         label={t('waiting')}
         icon="ticket-discount"

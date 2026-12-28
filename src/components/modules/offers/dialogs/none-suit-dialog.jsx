@@ -70,10 +70,11 @@ function NoneBody({ c, onOpenChange, onDone }) {
           }}
           aria-labelledby={ids.legend}
           className="gap-3"
+          data-tour="none-options"
         >
           <ChoiceRow control="radio" value="reopen" label={t('dialogs.none.reopen')} description={t('dialogs.none.reopenDesc')} />
           {mode === 'reopen' && (
-            <Field data-invalid={dateError ? true : undefined} className="ps-7">
+            <Field data-invalid={dateError ? true : undefined} className="ps-7" data-tour="none-deadline">
               <FieldLabel htmlFor={ids.date}>{t('dialogs.none.newDeadline')}</FieldLabel>
               <DateField
                 id={ids.date}
@@ -92,11 +93,11 @@ function NoneBody({ c, onOpenChange, onDone }) {
               {dateError && <FieldError id={ids.err}>{dateError}</FieldError>}
             </Field>
           )}
-          <ChoiceRow control="radio" value="cancel" label={t('dialogs.none.cancelCase')} description={t('dialogs.none.cancelDesc')} />
+          <ChoiceRow control="radio" value="cancel" data-tour="none-cancel" label={t('dialogs.none.cancelCase')} description={t('dialogs.none.cancelDesc')} />
         </RadioGroup>
         <Field>
           <FieldLabel htmlFor={ids.reason}>{t('dialogs.none.reason')}</FieldLabel>
-          <Textarea id={ids.reason} size={size} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} />
+          <Textarea id={ids.reason} data-tour="none-reason" size={size} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} />
         </Field>
         {error?.field === 'form' && (
           <Alert variant="destructive" live>

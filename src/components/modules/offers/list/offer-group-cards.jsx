@@ -131,7 +131,7 @@ export function DecidingCard({ g, providers, can, forbidden, onSend, onNoneSuit 
       }))}
       actions={
         <Actions>
-          <Action label={t('actions.noneSuit')} reason={can.choose ? null : forbidden} onClick={() => onNoneSuit(g.c.id)} />
+          <Action label={t('actions.noneSuit')} reason={can.choose ? null : forbidden} onClick={() => onNoneSuit(g.c.id)} tour="offers-none-suit" />
           <Action icon="profile-2-user" label={t('actions.sendToCommittee')} reason={can.send ? null : forbidden} onClick={() => onSend(g.c.id)} />
           <Action variant="default" icon="arrow-swap-horizontal" label={t('actions.compare')} href={`/cases/${id}/compare`} tour="offers-compare" />
         </Actions>
@@ -161,7 +161,7 @@ export function SoonCard({ g }) {
         { key: 'left', label: t('list.facts.timeLeft'), value: t('list.days', { n: g.daysLeft }) },
         { key: 'budget', label: t('list.facts.budget'), value: g.c.budget ? <Money value={g.c.budget} /> : '—' },
       ]}
-      actions={<Action label={t('list.actions.viewCase')} href={href} />}
+      actions={<Action label={t('list.actions.viewCase')} href={href} tour="offers-view-case" />}
     />
   )
 }
@@ -237,7 +237,7 @@ export function ChosenCard({ g, decision }) {
         { key: 'offer', label: t('list.facts.offer'), value: <bdi className="tabular-nums">{offer}</bdi> },
         { key: 'on', label: t('list.facts.chosenOn'), value: dateOf(g.c.chosenOn, locale) ?? '—' },
       ]}
-      actions={<Action label={t('list.actions.follow')} href={href} />}
+      actions={<Action label={t('list.actions.follow')} href={href} tour="offers-follow" />}
     />
   )
 }

@@ -4,8 +4,11 @@
 // dispute, payments) stay in tours.js; these cover the rest of /payments, the invoice page and the case Payment tab.
 import { documents, invoiceReceipts, paymentRows, receiptFor } from '../bills'
 import { caseDispute, invoiceView } from '../payments'
+import { can } from '../roles'
 
 const cases = (s) => s.data.cases ?? []
+const openDisputeCase = (s) => cases(s).find((c) => c.status === 'dispute' && !!caseDispute(s, c.id))
+const extrasInvoiceCase = (s) => cases(s).find((c) => c.status === 'invoice' && (invoiceView(s, c)?.extras.length ?? 0) > 0)
 
 /** Extra tour tokens: { name: (state, user) => id | null } (filled in routes / targets as :name). */
 export const TOKENS = {
@@ -22,13 +25,13 @@ export const TOKENS = {
   // Case Payment tab: a completed case, a case with its final invoice, and the dispute case (else the invoice with extras).
   payCompletedCase: (s) => cases(s).find((c) => c.status === 'completed' && invoiceView(s, c))?.id ?? null,
   payInvoiceCase: (s) => cases(s).find((c) => c.status === 'invoice')?.id ?? null,
-  payDisputeCase: (s) =>
-    cases(s).find((c) => c.status === 'dispute' && !!caseDispute(s, c.id))?.id ??
-    cases(s).find((c) => c.status === 'invoice' && (invoiceView(s, c)?.extras.length ?? 0) > 0)?.id ??
-    null,
+  payDisputeCase: (s) => openDisputeCase(s)?.id ?? extrasInvoiceCase(s)?.id ?? null,
 }
 /** Extra facts for a step's `when`: { name: (state, user) => boolean }. */
-export const FACTS = {}
+export const FACTS = {
+  // dispute-follow has a dispute to follow: one is open, or this user opens one in the tour (an invoice with extras).
+  payDisputeToFollow: (s, u) => !!openDisputeCase(s) || (can(u, 'openDispute') && !!extrasInvoiceCase(s)),
+}
 
 // The shared FilterBar (no tour props): its search field, the Filters button (below 1024 the filters sit in a sheet),
 // Clear filters (in the bar ≥1024, in the sheet's footer below) and the sheet's «اعرض النتائج».
@@ -379,9 +382,11 @@ export const TOURS = [
       S('items', 'input', { target: 'dispute-items', needs: 'openDispute', when: '!disputeOpen' }),
       S('reason', 'input', { target: 'dispute-reason', needs: 'openDispute', when: '!disputeOpen' }),
       S('send', 'gone', { target: 'dialog-confirm', needs: 'openDispute', when: '!disputeOpen' }),
-      S('card', 'manual', { route: '/cases/:payDisputeCase?tab=payment', target: 'dispute-card' }),
-      S('thread', 'manual', { target: '[data-slot="conversation-thread"]' }),
-      S('steps', 'manual', { target: 'dispute-steps' }),
+      // No dispute open and the role can't open one (case manager, viewer): the stage says so, the rest still applies.
+      S('none', 'manual', { route: '/cases/:payDisputeCase?tab=payment', target: 'payment-stage', when: '!payDisputeToFollow' }),
+      S('card', 'manual', { route: '/cases/:payDisputeCase?tab=payment', target: 'dispute-card', when: 'payDisputeToFollow' }),
+      S('thread', 'manual', { target: '[data-slot="conversation-thread"]', when: 'payDisputeToFollow' }),
+      S('steps', 'manual', { target: 'dispute-steps', when: 'payDisputeToFollow' }),
       S('money', 'manual', { target: 'payments-card' }),
       S('download', 'click', { target: 'page-export' }),
     ],

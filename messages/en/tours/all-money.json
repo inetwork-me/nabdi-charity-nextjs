@@ -536,6 +536,11 @@
         "title": "Open it",
         "text": "Press “Open dispute”."
       },
+      "none": {
+        "title": "No dispute open",
+        "text": "No dispute is open on this case right now. The admin or the finance officer opens one from the final invoice; then you follow it here: the card, the conversation and the steps. Press “Next”.",
+        "missing": "No invoice has extras right now."
+      },
       "card": {
         "title": "The dispute",
         "text": "The item, amount and reason, who opened it, and who follows it at Nabdi. Press “Next”.",

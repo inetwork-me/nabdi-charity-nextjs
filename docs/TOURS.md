@@ -34,6 +34,15 @@ Arabic copy: conversational Saudi, plural address like the rest of this portal (
 «جولة سريعة» groups (`quickTourGroups` in tours.js): **في هذي الصفحة** · **باقي جولات <module>** · **جولات عامة**.
 Headings show only when there is more than one group.
 
+### Counts (V1.1, 2026-12-28)
+
+138 tours: 25 core + 113 every-flow (account 6, beneficiaries 9, cases 12, offers 12, money 23, reports 6, team 12,
+settings 11, general 22 of which 5 app-wide). With `WALK_ROLES=all`: 443 runs per language; all pass on the Pages build in AR and EN at 1440 and 768.
+
+Core tours changed in V1.1 because real users couldn't finish them: add-beneficiary (date of birth step, ID match,
+save waits for /beneficiaries), publish-case (city, procedure, deadline, age, sex, declaration steps; the pre-ticked
+consent is a manual step), dispute (a case manager's reply steps run only when a dispute is open).
+
 ### Engine rules learned in the Main / Provider portals (already in this runner)
 
 - Below 1024 a folded page action (`page-secondary`, `page-export`) is a row of the ⋯ menu that carries the slot id.

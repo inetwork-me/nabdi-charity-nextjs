@@ -21,6 +21,7 @@ const S = (key, advanceOn, rest = {}) => ({ key, advanceOn, ...rest })
 const MORE = (token) => `[data-row=":${token}"] button[aria-haspopup]`
 // The Users tab's own filter bar (it sits right before the team figures): a selector no other page shares.
 const SEARCH = '[data-slot="filter-bar"]:has(~ [data-tour="team-stats"]) input'
+const SHOW_RESULTS = '[role=dialog]:not([data-tour-card]) [data-slot$="footer"] button:not([data-variant="outline"])'
 const FILTER_SHEET = '[data-slot="filter-bar"] button[aria-haspopup="dialog"]'
 
 export const TOURS = [
@@ -49,6 +50,8 @@ export const TOURS = [
       S('sheet', 'click', { target: FILTER_SHEET, optional: true }),
       S('role', 'input', { target: 'team-filter-role' }),
       S('status', 'input', { target: 'team-filter-status' }),
+      // Below 1024 the filters sit in a sheet: «اعرض النتائج» closes it (its non-outline footer button).
+      S('show', 'click', { target: SHOW_RESULTS, optional: true }),
       S('results', 'manual', { target: '[data-slot="filter-bar"]' }),
     ],
   },

@@ -39,6 +39,10 @@
         "title": "Status",
         "text": "Pick from “Status”: active, paused or invited."
       },
+      "show": {
+        "title": "Show results",
+        "text": "On small screens press “Show results” to close the filters."
+      },
       "results": {
         "title": "Results",
         "text": "Only matching people show. “Clear filters” brings everyone back."

@@ -18,7 +18,7 @@ export const TOURS = [
     flow: 'signIn',
     ability: null,
     pages: ['/sign-in'],
-    // The everyday sign-in: email or mobile, password (the eye shows it), «تذكّرني», «دخول».
+    // The everyday sign-in: email or mobile, password (the eye shows it), «خلّني مسجّل», «سجّل الدخول».
     steps: [
       S('identifier', 'input', { route: '/sign-in', target: '#sign-in-identifier' }),
       S('password', 'input', { target: '#sign-in-password', match: '^.{8,}$' }),

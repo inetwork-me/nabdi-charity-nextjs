@@ -66,7 +66,7 @@ export function StatementsTab({ state, stats, onRequest, canExport, exportReason
   const joined = names.length > 1 ? `${names.slice(0, -1).join('، ')}${t('and')}${names.at(-1)}` : (names[0] ?? '')
 
   const request = (
-    <Button variant="outline" className="max-lg:h-11" onClick={canExport ? onRequest : undefined} disabled={!canExport} tabIndex={canExport ? undefined : -1}>
+    <Button variant="outline" className="max-lg:h-11" data-tour="statement-request" onClick={canExport ? onRequest : undefined} disabled={!canExport} tabIndex={canExport ? undefined : -1}>
       <Icon name="calendar-2" size={16} />
       {t('request')}
     </Button>
@@ -79,7 +79,7 @@ export function StatementsTab({ state, stats, onRequest, canExport, exportReason
         <Card className="min-w-0 flex-1 gap-2 shadow-none md:py-5">
           <CardTitle as="h2">{t('title')}</CardTitle>
           <CardDescription>{t('sub')}</CardDescription>
-          <ul className="mt-2 flex flex-col divide-y divide-border">
+          <ul className="mt-2 flex flex-col divide-y divide-border" data-tour="statements-list">
             {months.map((m) => (
               <StatementRow key={`${m.year}-${m.month}`} stmt={m} onDownload={files.monthly} />
             ))}
@@ -102,7 +102,7 @@ export function StatementsTab({ state, stats, onRequest, canExport, exportReason
             </div>
           </Card>
           <Card className="gap-3 shadow-none md:py-5">
-            <CardTitle as="h3">{t('monthlyTitle')}</CardTitle>
+            <CardTitle as="h3" data-tour="statements-monthly">{t('monthlyTitle')}</CardTitle>
             <Separator />
             <div className="flex items-start gap-2">
               <Icon name="sms" size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />

@@ -33,7 +33,7 @@ export function PeriodLine({ from, to, onChange }) {
         <span>{t('periodLine', rangeParts(from, to, locale))}</span>
       </p>
       {onChange && (
-        <Button variant="outline" size="sm" onClick={onChange}>
+        <Button variant="outline" size="sm" onClick={onChange} data-tour="report-change-period">
           <Icon name="calendar-2" size={16} />
           {t('actions.changePeriod')}
         </Button>
@@ -50,7 +50,7 @@ export function ReportEmpty({ reason, joinedOn, onChange }) {
   return (
     <Card className="items-center justify-center px-6 py-16 shadow-none md:px-6" data-testid="report-empty">
       <Empty icon="graph" title={t('empty.title')} description={body} className="max-w-[440px] py-0" />
-      <Button variant="outline" onClick={onChange}>
+      <Button variant="outline" onClick={onChange} data-tour="report-empty-change">
         <Icon name="calendar-2" size={16} />
         {t('empty.action')}
       </Button>
@@ -62,7 +62,7 @@ function Stats({ stats }) {
   const t = useTranslations('reports.stats')
   const locale = useLocale()
   return (
-    <section aria-label={t('label')} className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
+    <section aria-label={t('label')} data-tour="report-stats" className="grid grid-cols-2 gap-4 max-sm:grid-cols-1 lg:grid-cols-4 lg:gap-6">
       <StatCard label={t('cases')} icon="tick-circle" value={stats.cases} caption={t('casesCaption', { count: stats.beneficiaries })} />
       <StatCard
         label={t('spent')}
@@ -174,13 +174,13 @@ function ReadyReports({ onDownload }) {
     setBusy(null)
   }
   return (
-    <Card className="gap-4 shadow-none md:px-6 md:py-5" data-testid="ready-reports">
+    <Card className="gap-4 shadow-none md:px-6 md:py-5" data-testid="ready-reports" data-tour="ready-reports">
       <CardHeader>
         <CardTitle>{t('title')}</CardTitle>
         <CardDescription>{t('desc')}</CardDescription>
       </CardHeader>
       <ListRows>
-        {READY_REPORTS.map((r) => {
+        {READY_REPORTS.map((r, i) => {
           const title = t(`items.${r.key}.title`)
           return (
             <ListRow
@@ -198,6 +198,7 @@ function ReadyReports({ onDownload }) {
                   loading={busy === `${r.key}-${f}`}
                   disabled={busy != null}
                   onClick={() => go(r.key, f)}
+                  data-tour={i === 0 ? (f === 'pdf' ? 'ready-pdf' : 'ready-excel') : undefined}
                 >
                   <Icon name="document-download" size={16} />
                   {t(f)}
@@ -224,12 +225,12 @@ export function ReportBody({ report, onDownload }) {
         <MonthsCard report={report} />
         <PathCard report={report} />
       </div>
-      <div className="grid items-stretch gap-6 max-md:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid items-stretch gap-6 max-md:gap-4 lg:grid-cols-[minmax(0,1fr)_360px]" data-tour="report-specialty">
         <SpecialtyCard report={report} />
         <ProvidersCard report={report} />
       </div>
       <ReadyReports onDownload={onDownload} />
-      <Alert variant="info">
+      <Alert variant="info" data-tour="report-privacy">
         <AlertDescription>{t('privacy')}</AlertDescription>
       </Alert>
     </div>

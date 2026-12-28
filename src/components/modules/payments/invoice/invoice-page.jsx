@@ -110,7 +110,7 @@ function CaseLink({ c }) {
   const t = useTranslations('payments.invoice')
   const locale = useLocale()
   return (
-    <Link href={`/cases/${c.id}`} className={LINK} aria-label={t('caseAria', { id: c.id })}>
+    <Link href={`/cases/${c.id}`} className={LINK} aria-label={t('caseAria', { id: c.id })} data-tour="invoice-case-link">
       <Ltr>{c.id}</Ltr> · {pick(c.title, locale)}
     </Link>
   )
@@ -218,7 +218,7 @@ function AwaitingAlert({ c }) {
       variant="info"
       action={
         <Button asChild variant="outline" size="sm" className="max-lg:min-h-11">
-          <Link href={`/cases/${c.id}?tab=payment`}>{t('action')}</Link>
+          <Link href={`/cases/${c.id}?tab=payment`} data-tour="invoice-awaiting-open">{t('action')}</Link>
         </Button>
       }
     >
@@ -276,9 +276,9 @@ function ReceiptsCard({ receipts }) {
   const [busy, setBusy] = React.useState(null)
   if (!receipts.length) return null
   return (
-    <BillCard title={t('title')} data-slot="invoice-receipts">
+    <BillCard title={t('title')} data-slot="invoice-receipts" data-tour="invoice-receipts">
       <ul className="flex flex-col divide-y divide-border">
-        {receipts.map((r) => {
+        {receipts.map((r, i) => {
           const name = t(`names.${receiptKind(r)}`)
           return (
             <li key={r.id} className="flex items-center gap-3 py-3">
@@ -293,6 +293,7 @@ function ReceiptsCard({ receipts }) {
                 size="sm"
                 className="max-lg:min-h-11"
                 aria-label={t('downloadAria', { name })}
+                data-tour={i === 0 ? 'receipt-download' : undefined}
                 loading={busy === r.id}
                 onClick={async () => {
                   setBusy(r.id)

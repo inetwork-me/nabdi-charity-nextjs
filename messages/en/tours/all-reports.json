@@ -1,1 +1,148 @@
-{}
+{
+  "reports-previous-year": {
+    "title": "See last year’s report",
+    "summary": "The previous Hijri year’s numbers, and back to this year in one click.",
+    "done": "You saw last year’s report.",
+    "steps": {
+      "tab": {
+        "title": "Last year",
+        "text": "Press last year in the tabs."
+      },
+      "stats": {
+        "title": "Its numbers",
+        "text": "Completed cases, amount spent, what you saved and the average time to choose, for the whole year. Press “Next”."
+      },
+      "charts": {
+        "title": "Spending and choosing",
+        "text": "Spending month by month, and how you chose the provider: directly or by committee. Press “Next”."
+      },
+      "back": {
+        "title": "This year",
+        "text": "Back to this year? Press this year’s tab."
+      }
+    }
+  },
+  "reports-read": {
+    "title": "Read the report",
+    "summary": "Every card of the report, top to bottom: numbers, charts, specialties and providers.",
+    "done": "You know what each card of the report shows.",
+    "steps": {
+      "period": {
+        "title": "Period",
+        "text": "The period the report covers, in Hijri and Gregorian. Press “Next”."
+      },
+      "stats": {
+        "title": "Numbers",
+        "text": "“Completed cases”, “Amount spent” with the extras, “You saved” against the budget, and “Average time to choose”. Press “Next”."
+      },
+      "charts": {
+        "title": "Spending by month",
+        "text": "What you spent each month, in thousands of SAR, next to how you chose the provider. Press “Next”."
+      },
+      "specialty": {
+        "title": "Specialties and providers",
+        "text": "Cases by specialty, and the providers you work with most and what you spent with them. Press “Next”."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "text": "Reports never show beneficiaries’ names, only their file numbers. Press “Finish”."
+      }
+    }
+  },
+  "reports-ready": {
+    "title": "Download a ready-made report",
+    "summary": "Spending, cases, providers and committee reports, as PDF or Excel for the period on screen.",
+    "done": "You downloaded the ready-made report.",
+    "steps": {
+      "list": {
+        "title": "Ready-made reports",
+        "text": "Four ready-made reports, each for the period on screen. Press “Next”."
+      },
+      "pdf": {
+        "title": "PDF",
+        "text": "Press “PDF” next to “Spending report”."
+      },
+      "excel": {
+        "title": "Excel",
+        "text": "Want it for analysis? Press “Excel”."
+      }
+    }
+  },
+  "reports-export-options": {
+    "title": "Export a report with your options",
+    "summary": "Pick the report and the format, with a copy to the finance officer’s email.",
+    "done": "You exported the report with the options you picked.",
+    "steps": {
+      "open": {
+        "title": "Export the report",
+        "text": "Press “Export report”."
+      },
+      "report": {
+        "title": "Report",
+        "text": "Pick the report: spending, cases and beneficiaries, provider performance, or committee decisions."
+      },
+      "format": {
+        "title": "Format",
+        "text": "Pick “Excel for analysis”, or keep the PDF for printing."
+      },
+      "copy": {
+        "title": "Email copy",
+        "text": "A copy goes to the finance officer’s email; untick it if you don’t want one. Press “Next”."
+      },
+      "export": {
+        "title": "Export it",
+        "text": "Press “Export”."
+      }
+    }
+  },
+  "reports-change-period": {
+    "title": "Change the report’s period",
+    "summary": "On a custom period you change the dates from the report itself.",
+    "done": "You changed the report’s period.",
+    "steps": {
+      "line": {
+        "title": "Custom period",
+        "text": "This is the period you picked. Press “Next”."
+      },
+      "change": {
+        "title": "Change it",
+        "text": "Press “Change the period”."
+      },
+      "show": {
+        "title": "New dates",
+        "text": "Pick “From” and “To”, then press “Show report”."
+      },
+      "stats": {
+        "title": "The new report",
+        "text": "The numbers and charts update for the new period. Press “Finish”."
+      }
+    }
+  },
+  "reports-empty": {
+    "title": "A period with no data",
+    "summary": "What you see for a period before you joined Nabdi, and the way out.",
+    "done": "You know what to do when a period has no data.",
+    "steps": {
+      "empty": {
+        "title": "No data",
+        "text": "This period is before you joined Nabdi, so there’s nothing to show. Press “Next”."
+      },
+      "change": {
+        "title": "Change the period",
+        "text": "Press “Change the period” to pick other dates."
+      },
+      "close": {
+        "title": "Not now",
+        "text": "You pick the dates here. This time press “Cancel”."
+      },
+      "year": {
+        "title": "This year",
+        "text": "Press this year’s tab."
+      },
+      "stats": {
+        "title": "Numbers are back",
+        "text": "These are this year’s numbers. Press “Finish”."
+      }
+    }
+  }
+}

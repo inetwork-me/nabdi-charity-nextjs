@@ -42,7 +42,7 @@ export function HeldTab({ state, stats }) {
     <>
       {stats}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
-        <section aria-label={t('label')} className="flex min-w-0 flex-1 flex-col gap-4">
+        <section aria-label={t('label')} data-tour="held-list" className="flex min-w-0 flex-1 flex-col gap-4">
           {items.length === 0 ? (
             <NoRows icon="lock" title={t('emptyTitle')} body={t('emptyBody')} />
           ) : (
@@ -61,7 +61,7 @@ export function HeldTab({ state, stats }) {
             ))
           )}
         </section>
-        <aside className="flex flex-col gap-4 lg:w-[360px] lg:shrink-0">
+        <aside className="flex flex-col gap-4 lg:w-[360px] lg:shrink-0" data-tour="held-how">
           <HoldHowItWorks />
         </aside>
       </div>

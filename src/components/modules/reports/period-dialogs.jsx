@@ -111,7 +111,7 @@ function ExportBody({ initial, onClose }) {
         <ResponsiveDialogDescription>{t('export.desc')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <Field>
+        <Field data-tour="export-report">
           <FieldLabel htmlFor={ids.report}>{t('export.report')}</FieldLabel>
           <ResponsiveSelect
             id={ids.report}
@@ -127,13 +127,14 @@ function ExportBody({ initial, onClose }) {
           <span id={ids.fmt} className="type-label-sm text-foreground">
             {t('export.format')}
           </span>
-          <RadioGroup value={format} onValueChange={setFormat} aria-labelledby={ids.fmt} className="gap-3">
+          <RadioGroup value={format} onValueChange={setFormat} aria-labelledby={ids.fmt} className="gap-3" data-tour="export-format">
             <ChoiceRow control="radio" value="pdf" label={t('export.pdf')} className="max-lg:min-h-11" />
             <ChoiceRow control="radio" value="excel" label={t('export.excel')} className="max-lg:min-h-11" />
           </RadioGroup>
         </div>
         <ChoiceRow
           label={t('export.copy')}
+          data-tour="export-copy"
           description={recipient ? undefined : t('export.copyNone')}
           checked={copy && Boolean(recipient)}
           disabled={!recipient}

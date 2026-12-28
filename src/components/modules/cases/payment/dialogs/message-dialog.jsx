@@ -54,7 +54,7 @@ function MessageBody({ c, onOpenChange }) {
         <ResponsiveDialogDescription>{t('message.desc')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <Field>
+        <Field data-tour="message-subject">
           <FieldLabel htmlFor={ids.subject}>{t('message.subject')}</FieldLabel>
           <ResponsiveSelect
             id={ids.subject}
@@ -74,6 +74,7 @@ function MessageBody({ c, onOpenChange }) {
           <FieldLabel htmlFor={ids.text}>{t('message.text')}</FieldLabel>
           <Textarea
             id={ids.text}
+            data-tour="message-text"
             size={size}
             value={text}
             onChange={(e) => {

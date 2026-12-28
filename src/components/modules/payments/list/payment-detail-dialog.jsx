@@ -117,7 +117,7 @@ function DetailBody({ row, onClose }) {
           {out && approver && <Kv label={t('approvedBy')}>{pick(approver.name)}</Kv>}
         </dl>
         {awaiting && (
-          <div className="flex flex-col gap-1 rounded-lg bg-muted px-4 py-3">
+          <div className="flex flex-col gap-1 rounded-lg bg-muted px-4 py-3" data-tour="pay-detail-transfer">
             <p className="type-label-sm text-foreground">{t('transferTitle', { amount: money(row.amount) })}</p>
             <dl className="flex flex-col">
               {(hold.bankFull ?? hold.bank) && <Kv label={t('bank')}>{pick(hold.bankFull ?? hold.bank)}</Kv>}
@@ -138,6 +138,7 @@ function DetailBody({ row, onClose }) {
         {out && receipt && (
           <Button
             type="button"
+            data-tour="pay-detail-receipt"
             disabled={busy}
             onClick={async () => {
               setBusy(true)

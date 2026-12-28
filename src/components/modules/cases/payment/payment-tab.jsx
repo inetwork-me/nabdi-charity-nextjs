@@ -420,7 +420,7 @@ function PaymentBody({ state, c }) {
         }
         side={
           <>
-            <TimelineCard title={tm('disputeSteps')} steps={disputeSteps(dispute, t, locale)} className="h-auto" />
+            <TimelineCard data-tour="dispute-steps" title={tm('disputeSteps')} steps={disputeSteps(dispute, t, locale)} className="h-auto" />
             {providerCard}
             <Documents c={c} iv={iv} view={view} />
           </>

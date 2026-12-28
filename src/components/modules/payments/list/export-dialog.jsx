@@ -85,13 +85,13 @@ function ExportBody({ onClose }) {
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
         <div className="flex flex-col gap-1">
-          <div className="flex gap-3 max-sm:flex-col">
+          <div className="flex gap-3 max-sm:flex-col" data-tour="export-dates">
             {dateField('from')}
             {dateField('to')}
           </div>
           {badRange && <FieldError id={ids.err}>{t('rangeError')}</FieldError>}
         </div>
-        <div role="group" aria-labelledby={ids.inc} className="flex flex-col gap-3">
+        <div role="group" aria-labelledby={ids.inc} data-tour="export-include" className="flex flex-col gap-3">
           <span id={ids.inc} className="type-label-sm text-foreground">
             {t('include')}
           </span>
@@ -104,7 +104,7 @@ function ExportBody({ onClose }) {
           <span id={ids.fmt} className="type-label-sm text-foreground">
             {t('format')}
           </span>
-          <RadioGroup value={format} onValueChange={setFormat} aria-labelledby={ids.fmt} className="gap-3">
+          <RadioGroup value={format} onValueChange={setFormat} aria-labelledby={ids.fmt} className="gap-3" data-tour="export-format">
             <ChoiceRow control="radio" value="pdf" label={t('pdf')} description={t('pdfDesc')} className="max-lg:min-h-11" />
             <ChoiceRow control="radio" value="excel" label={t('excel')} description={t('excelDesc')} className="max-lg:min-h-11" />
           </RadioGroup>

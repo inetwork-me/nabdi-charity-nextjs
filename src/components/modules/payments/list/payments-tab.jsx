@@ -38,8 +38,8 @@ function RowMenu({ row, title, onReceipt }) {
   const router = useRouter()
   const label = t('trigger', { id: row.id })
   const items = [
-    { key: 'case', icon: 'clipboard-text', label: t('openCase'), onSelect: () => router.push(`/cases/${encodeURIComponent(row.caseId)}?tab=payment`) },
-    row.direction === 'toProvider' && row.status === 'paidOut' && { key: 'receipt', icon: 'document-download', label: t('downloadReceipt'), onSelect: () => onReceipt(row) },
+    { key: 'case', icon: 'clipboard-text', label: t('openCase'), tour: 'pay-menu-case', onSelect: () => router.push(`/cases/${encodeURIComponent(row.caseId)}?tab=payment`) },
+    row.direction === 'toProvider' && row.status === 'paidOut' && { key: 'receipt', icon: 'document-download', label: t('downloadReceipt'), tour: 'pay-menu-receipt', onSelect: () => onReceipt(row) },
   ].filter(Boolean)
   return (
     <ResponsiveMenu
@@ -47,7 +47,7 @@ function RowMenu({ row, title, onReceipt }) {
       showLabel
       contentClassName="min-w-56"
       items={items}
-      trigger={<RowMenuTrigger label={label} />}
+      trigger={<RowMenuTrigger label={label} data-tour="pay-row-more" />}
     />
   )
 }
@@ -139,24 +139,26 @@ export function PaymentsTab({ state, filters, setFilters, stats, onOpen }) {
         compactChipsOnly
         search={{ value: filters.q, onChange: (e) => setFilters((f) => ({ ...f, q: e.target.value })), placeholder: t('filters.search'), shortcut: 'hint' }}
         controls={[
-          <ResponsiveSelect
-            key="type"
-            value={filters.type}
-            onValueChange={(v) => setFilters((f) => ({ ...f, type: v }))}
-            options={typeOptions}
-            aria-label={t('filters.type')}
-            title={t('filters.type')}
-            className="w-full"
-          />,
-          <ResponsiveSelect
-            key="status"
-            value={filters.status}
-            onValueChange={(v) => setFilters((f) => ({ ...f, status: v }))}
-            options={statusOptions}
-            aria-label={t('filters.status')}
-            title={t('filters.status')}
-            className="w-full"
-          />,
+          <div key="type" data-tour="pay-filter-type">
+            <ResponsiveSelect
+              value={filters.type}
+              onValueChange={(v) => setFilters((f) => ({ ...f, type: v }))}
+              options={typeOptions}
+              aria-label={t('filters.type')}
+              title={t('filters.type')}
+              className="w-full"
+            />
+          </div>,
+          <div key="status" data-tour="pay-filter-status">
+            <ResponsiveSelect
+              value={filters.status}
+              onValueChange={(v) => setFilters((f) => ({ ...f, status: v }))}
+              options={statusOptions}
+              aria-label={t('filters.status')}
+              title={t('filters.status')}
+              className="w-full"
+            />
+          </div>,
         ]}
         slotClassNames={['w-[180px]', 'w-[170px]']}
         onReset={reset}

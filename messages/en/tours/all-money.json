@@ -1,1 +1,564 @@
-{}
+{
+  "payments-search": {
+    "title": "Search and filter payments",
+    "summary": "Search by case or reference, and filter by type and status.",
+    "done": "You know how to search and filter payments.",
+    "steps": {
+      "search": {
+        "title": "Search",
+        "text": "Type a case or reference, like CH-03, and the list narrows at once. Press “Next”."
+      },
+      "filters": {
+        "title": "Filters",
+        "text": "On smaller screens the filters are here. Press the filters button."
+      },
+      "type": {
+        "title": "Type",
+        "text": "Pick a type: deposit, final payment, extras or hold funding."
+      },
+      "status": {
+        "title": "Status",
+        "text": "Pick a status: received by Nabdi, paid to the provider, or awaiting your transfer."
+      },
+      "reset": {
+        "title": "Clear filters",
+        "text": "Back to the full list? Press “Clear filters”.",
+        "missing": "No filter is on to clear."
+      },
+      "show": {
+        "title": "Show results",
+        "text": "Press “Show results” to go back to the list."
+      }
+    }
+  },
+  "payment-open-case": {
+    "title": "Open a payment’s case",
+    "summary": "From the payments list to the case’s Payment & execution tab.",
+    "done": "You opened the case from its payment.",
+    "steps": {
+      "more": {
+        "title": "Payment options",
+        "text": "Press ⋯ next to the payment.",
+        "missing": "No payment to a provider in the last 30 days."
+      },
+      "case": {
+        "title": "Open the case",
+        "text": "Press “Open case”."
+      },
+      "stage": {
+        "title": "Where the case is",
+        "text": "This is the case’s stage, with all its payments below. Press “Finish”."
+      }
+    }
+  },
+  "payment-receipt": {
+    "title": "Download a payment receipt",
+    "summary": "A payment’s detail: from where to where, who approved it, and its Nabdi receipt.",
+    "done": "You downloaded the payment receipt.",
+    "steps": {
+      "open": {
+        "title": "A payment to a provider",
+        "text": "Press the payment to see its detail.",
+        "missing": "No payment to a provider in the last 30 days."
+      },
+      "details": {
+        "title": "Detail",
+        "text": "The amount, from the Nabdi hold to the provider’s account, the date, reference and who approved it. Press “Next”."
+      },
+      "download": {
+        "title": "Receipt",
+        "text": "Press “Download receipt”: the receipt saves as a PDF."
+      }
+    }
+  },
+  "payment-receipt-row": {
+    "title": "Download a receipt from the list",
+    "summary": "Any payout’s receipt in two clicks, without opening it.",
+    "done": "You downloaded the receipt from the list.",
+    "steps": {
+      "more": {
+        "title": "Payment options",
+        "text": "Press ⋯ next to the payment.",
+        "missing": "No payment to a provider in the last 30 days."
+      },
+      "receipt": {
+        "title": "Download the receipt",
+        "text": "Press “Download receipt”."
+      }
+    }
+  },
+  "payment-transfer": {
+    "title": "Transfer extras to Nabdi",
+    "summary": "Where to send the extras and the reference to put on the transfer.",
+    "done": "You know where to transfer the extras and which reference to use.",
+    "steps": {
+      "open": {
+        "title": "A transfer waiting for you",
+        "text": "These extras are waiting for your transfer. Press them.",
+        "missing": "No transfer is waiting for you right now."
+      },
+      "transfer": {
+        "title": "Transfer details",
+        "text": "Send the amount to this IBAN and put the reference on the transfer, so it reaches the right case. Press “Next”."
+      },
+      "close": {
+        "title": "Close it",
+        "text": "Press “Close”."
+      }
+    }
+  },
+  "held-amounts": {
+    "title": "Held amounts per case",
+    "summary": "How much is held for each case, how much went out, and the next step.",
+    "done": "You know where each case’s money is and what comes next.",
+    "steps": {
+      "tab": {
+        "title": "Held amounts",
+        "text": "Press “Held amounts”."
+      },
+      "cards": {
+        "title": "Case by case",
+        "text": "For each case: the full amount, what went to the provider, what’s still held, and the next step. Press “Next”.",
+        "missing": "Nothing is held right now."
+      },
+      "how": {
+        "title": "How the hold works",
+        "text": "Nabdi pays nothing from the hold without your approval, and a provider who cancels before treatment means a full refund. Press “Next”."
+      },
+      "open": {
+        "title": "Open the case",
+        "text": "Press “Open case” on the first case.",
+        "missing": "Nothing is held right now."
+      },
+      "stage": {
+        "title": "Payment & execution",
+        "text": "Everything about the case’s money is here. Press “Finish”."
+      }
+    }
+  },
+  "invoices-search": {
+    "title": "Search invoices and receipts",
+    "summary": "Search by invoice or case, and filter by provider and status.",
+    "done": "You know how to search invoices and receipts.",
+    "steps": {
+      "tab": {
+        "title": "Invoices and receipts",
+        "text": "Press “Invoices and receipts”."
+      },
+      "search": {
+        "title": "Search",
+        "text": "Type an invoice or case number and the list narrows at once. Press “Next”."
+      },
+      "filters": {
+        "title": "Filters",
+        "text": "On smaller screens the filters are here. Press the filters button."
+      },
+      "provider": {
+        "title": "Provider",
+        "text": "Pick a provider to see only their invoices and receipts."
+      },
+      "status": {
+        "title": "Status",
+        "text": "Pick a status: awaiting your approval or paid."
+      },
+      "reset": {
+        "title": "Clear filters",
+        "text": "Back to the full list? Press “Clear filters”.",
+        "missing": "No filter is on to clear."
+      },
+      "show": {
+        "title": "Show results",
+        "text": "Press “Show results” to go back to the list."
+      }
+    }
+  },
+  "invoice-row-download": {
+    "title": "Download an invoice from the list",
+    "summary": "The invoice as a PDF in two clicks, without opening it.",
+    "done": "You downloaded the invoice.",
+    "steps": {
+      "more": {
+        "title": "Invoice options",
+        "text": "Press ⋯ next to the invoice.",
+        "missing": "No paid invoice right now."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "Press “Download”."
+      }
+    }
+  },
+  "invoice-row-case": {
+    "title": "Open an invoice’s case",
+    "summary": "From the invoice to its case’s Payment & execution tab.",
+    "done": "You opened the case from its invoice.",
+    "steps": {
+      "more": {
+        "title": "Invoice options",
+        "text": "Press ⋯ next to the invoice.",
+        "missing": "No paid invoice right now."
+      },
+      "case": {
+        "title": "Open the case",
+        "text": "Press “Open case”."
+      },
+      "lines": {
+        "title": "The invoice on the case",
+        "text": "The same invoice with its items, next to the case’s payments. Press “Finish”."
+      }
+    }
+  },
+  "statements-monthly": {
+    "title": "Download a monthly statement",
+    "summary": "A statement for every Hijri month, also emailed on the 1st of each month.",
+    "done": "You downloaded the monthly statement.",
+    "steps": {
+      "tab": {
+        "title": "Statements",
+        "text": "Press “Statements”."
+      },
+      "list": {
+        "title": "Monthly statements",
+        "text": "One per month: “So far” for the month still running, “Ready” for the months before. Press “Next”."
+      },
+      "download": {
+        "title": "Download one",
+        "text": "Press “Download” next to the first month."
+      },
+      "monthly": {
+        "title": "Sent every month",
+        "text": "On the 1st of each month the statement is emailed to the people who handle money. Press “Finish”."
+      }
+    }
+  },
+  "statements-request": {
+    "title": "Request a statement for any period",
+    "summary": "From one date to another, with what to include and PDF or Excel.",
+    "done": "You exported a statement for the period you wanted.",
+    "steps": {
+      "tab": {
+        "title": "Statements",
+        "text": "Press “Statements”."
+      },
+      "request": {
+        "title": "A statement for any period",
+        "text": "Press “Request a statement”."
+      },
+      "dates": {
+        "title": "The period",
+        "text": "Pick “From” and “To” in Hijri; the Gregorian date shows under each. Press “Next”."
+      },
+      "include": {
+        "title": "What to include",
+        "text": "Payments, held amounts and invoices are all ticked; untick what you don’t need. Press “Next”."
+      },
+      "format": {
+        "title": "Format",
+        "text": "Pick “Excel file” if you want to work with the numbers."
+      },
+      "export": {
+        "title": "Export it",
+        "text": "Press “Export”."
+      },
+      "readOnly": {
+        "title": "For the admin and finance",
+        "text": "Requesting a statement is for the admin and the finance officer; you can download the monthly statements. Press “Finish”."
+      }
+    }
+  },
+  "invoice-detail": {
+    "title": "Read an invoice",
+    "summary": "The provider and VAT number, the invoice details, the items and the payment trail.",
+    "done": "You know what’s on the invoice.",
+    "steps": {
+      "open": {
+        "title": "Open an invoice",
+        "text": "Press the invoice.",
+        "missing": "No paid invoice right now."
+      },
+      "head": {
+        "title": "Provider",
+        "text": "The provider, their city and VAT number, and the invoice’s status. Press “Next”."
+      },
+      "details": {
+        "title": "Invoice details",
+        "text": "The invoice number, its Hijri and Gregorian dates, who it’s addressed to, the case and the beneficiary. Press “Next”."
+      },
+      "items": {
+        "title": "Items",
+        "text": "The agreed offer and any extras, then VAT and the total. Press “Next”."
+      },
+      "trail": {
+        "title": "Payment trail",
+        "text": "When the amount was held, and when the deposit and the rest went out. Press “Finish”."
+      }
+    }
+  },
+  "invoice-files": {
+    "title": "Print and download an invoice",
+    "summary": "A print copy in a new tab, or a PDF saved on your device.",
+    "done": "You printed and downloaded the invoice.",
+    "steps": {
+      "print": {
+        "title": "Print it",
+        "text": "Press “Print”: the invoice opens in a new tab, ready to print.",
+        "missing": "No paid invoice right now."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "Press “Download invoice”."
+      }
+    }
+  },
+  "invoice-send-finance": {
+    "title": "Send an invoice to finance",
+    "summary": "The invoice reaches the finance officer’s email in one click.",
+    "done": "You sent the invoice to finance.",
+    "steps": {
+      "head": {
+        "title": "The invoice",
+        "text": "This is the invoice. Press “Next”.",
+        "missing": "No paid invoice right now."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Press “Send to finance”: it goes to the finance officer’s email."
+      },
+      "readOnly": {
+        "title": "For the admin and finance",
+        "text": "“Send to finance” is for the admin and the finance officer. You can print or download it. Press “Finish”."
+      }
+    }
+  },
+  "invoice-receipts": {
+    "title": "Download the case’s receipts from the invoice",
+    "summary": "Every payout has a Nabdi receipt next to the invoice.",
+    "done": "You downloaded the receipt.",
+    "steps": {
+      "receipts": {
+        "title": "Nabdi receipts",
+        "text": "A receipt for each payout to the provider: the deposit and the rest. Press “Next”.",
+        "missing": "No paid invoice right now."
+      },
+      "download": {
+        "title": "Download one",
+        "text": "Press “Download” next to the first receipt."
+      }
+    }
+  },
+  "invoice-awaiting": {
+    "title": "An invoice awaiting your approval",
+    "summary": "An invoice not approved yet, and where you approve it.",
+    "done": "You know approval happens on the case page.",
+    "steps": {
+      "open": {
+        "title": "Awaiting approval",
+        "text": "Press the invoice that’s awaiting your approval.",
+        "missing": "No invoice is awaiting your approval right now."
+      },
+      "items": {
+        "title": "Items",
+        "text": "The items and the extras on it. Press “Next”."
+      },
+      "case": {
+        "title": "Approve it on the case",
+        "text": "Approving or disputing happens on the case. Press “Open case”."
+      },
+      "lines": {
+        "title": "Final invoice",
+        "text": "Here you review the items and approve them or open a dispute. Press “Finish”."
+      }
+    }
+  },
+  "invoice-case-link": {
+    "title": "From the invoice to its case",
+    "summary": "The case number on the invoice is a link to the case.",
+    "done": "You opened the case from the invoice.",
+    "steps": {
+      "link": {
+        "title": "Case number",
+        "text": "Press the case number in “Invoice details”.",
+        "missing": "No paid invoice right now."
+      },
+      "tab": {
+        "title": "Payment & execution",
+        "text": "All the case’s money is in the “Payment & execution” tab. Press “Finish”."
+      }
+    }
+  },
+  "receipt-detail": {
+    "title": "Read a Nabdi receipt",
+    "summary": "The receipt number, where the money went from and to, and who approved it.",
+    "done": "You downloaded the receipt.",
+    "steps": {
+      "open": {
+        "title": "A receipt",
+        "text": "Press the receipt.",
+        "missing": "No receipt right now."
+      },
+      "details": {
+        "title": "Receipt details",
+        "text": "Its number, kind and date, from the Nabdi hold to the provider’s account, the reference and who approved it. Press “Next”."
+      },
+      "trail": {
+        "title": "Payment trail",
+        "text": "The case’s money up to this payout. Press “Next”."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "Press “Download receipt”."
+      }
+    }
+  },
+  "message-provider": {
+    "title": "Message the provider",
+    "summary": "A question about the date, preparation or reports; the reply comes in your notifications.",
+    "done": "You sent your message to the provider.",
+    "steps": {
+      "stage": {
+        "title": "A booked case",
+        "text": "The appointment is booked with the provider. Press “Next”.",
+        "missing": "No booked case right now."
+      },
+      "open": {
+        "title": "Message the provider",
+        "text": "Press “Message provider”."
+      },
+      "subject": {
+        "title": "Subject",
+        "text": "Pick a subject: date and preparation, reports and documents, payment and invoice, or something else."
+      },
+      "text": {
+        "title": "Your message",
+        "text": "Write your message. It reaches the provider in the provider portal and by email. Press “Next”."
+      },
+      "send": {
+        "title": "Send it",
+        "text": "Press “Send”."
+      },
+      "readOnly": {
+        "title": "Who messages the provider",
+        "text": "“Message provider” is for the admin, case managers and finance. Press “Finish”."
+      }
+    }
+  },
+  "case-invoice-download": {
+    "title": "Download the invoice from the case",
+    "summary": "The final invoice as a PDF from the Payment & execution tab, and where the provider’s details are.",
+    "done": "You downloaded the case’s invoice.",
+    "steps": {
+      "invoice": {
+        "title": "Final invoice",
+        "text": "The final invoice and its items. Press “Next”.",
+        "missing": "No case with a final invoice right now."
+      },
+      "download": {
+        "title": "Download it",
+        "text": "Press “Download invoice”."
+      },
+      "provider": {
+        "title": "Provider",
+        "text": "The provider’s location, phone and the person to contact. Press “Finish”."
+      }
+    }
+  },
+  "case-completed": {
+    "title": "A completed case",
+    "summary": "What was paid and for what, its documents, and the full case report.",
+    "done": "You downloaded the case report.",
+    "steps": {
+      "stage": {
+        "title": "Completed",
+        "text": "The case is complete: you approved the invoice and everything went to the provider. Press “Next”.",
+        "missing": "No completed case right now."
+      },
+      "lines": {
+        "title": "Invoice",
+        "text": "The final invoice with its items. Press “Next”."
+      },
+      "money": {
+        "title": "Payments",
+        "text": "The deposit, the rest and the extras, and when each went out. Press “Next”."
+      },
+      "docs": {
+        "title": "Documents",
+        "text": "The discharge report, the invoice and the extras receipt. Press “Next”."
+      },
+      "view": {
+        "title": "View a document",
+        "text": "Press “View” next to the first document."
+      },
+      "report": {
+        "title": "Case report",
+        "text": "Press “Download case report”: everything about the case in one file."
+      }
+    }
+  },
+  "case-booked-contacts": {
+    "title": "Who to contact on a booked case",
+    "summary": "The provider’s details, and the beneficiary with their attendance code.",
+    "done": "You know the provider’s and the beneficiary’s details.",
+    "steps": {
+      "provider": {
+        "title": "Provider",
+        "text": "The provider’s location, phone and the person to contact. Press “Next”.",
+        "missing": "No booked case right now."
+      },
+      "beneficiary": {
+        "title": "Beneficiary",
+        "text": "The beneficiary’s name and mobile, who knows their name, and the attendance code they give the provider on the day. Press “Next”."
+      },
+      "actions": {
+        "title": "Messaging the provider",
+        "text": "Want to ask the provider something? “Message provider” is here; see the “Message the provider” tour. Press “Finish”."
+      }
+    }
+  },
+  "dispute-follow": {
+    "title": "Follow a dispute",
+    "summary": "The dispute card, the conversation with Nabdi and the provider, its steps, and the amount that stays held.",
+    "done": "You know how to follow a dispute.",
+    "steps": {
+      "open": {
+        "title": "Open a dispute",
+        "text": "No dispute is open, so the tour opens one on the demo data. Press “Open a dispute”.",
+        "missing": "No invoice has extras to dispute right now."
+      },
+      "items": {
+        "title": "Item",
+        "text": "Pick the item you dispute."
+      },
+      "reason": {
+        "title": "Reason",
+        "text": "Pick the reason, then press “Next”."
+      },
+      "send": {
+        "title": "Open it",
+        "text": "Press “Open dispute”."
+      },
+      "card": {
+        "title": "The dispute",
+        "text": "The item, amount and reason, who opened it, and who follows it at Nabdi. Press “Next”.",
+        "missing": "No dispute is open right now. The admin or the finance officer opens one from the final invoice."
+      },
+      "thread": {
+        "title": "Conversation",
+        "text": "Replies from the provider and Nabdi’s disputes team come here. Press “Next”.",
+        "missing": "No dispute is open right now."
+      },
+      "steps": {
+        "title": "Dispute steps",
+        "text": "Where the dispute is, and when you get the decision. Press “Next”.",
+        "missing": "No dispute is open right now."
+      },
+      "money": {
+        "title": "What’s held",
+        "text": "Only the disputed amount stays held; the rest goes to the provider as usual. Press “Next”."
+      },
+      "download": {
+        "title": "Invoice",
+        "text": "Need the invoice? Press “Download invoice”."
+      }
+    }
+  }
+}
